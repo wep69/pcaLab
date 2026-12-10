@@ -20,6 +20,11 @@
   }
   names(eigenvalues) <- cn
   metrics <- .pca_metric_tables(processed_data, scores, loadings, eigenvalues)
+  if (identical(method, "classical") && isTRUE(preprocessing$center)) {
+    classical_metrics <- .pca_classical_axis_metrics(processed_data, loadings, eigenvalues)
+    for (field in c("correlation_loadings", "cos2", "contributions", "communalities"))
+      metrics[[field]] <- classical_metrics[[field]]
+  }
   partition_valid <- extra$variance_partition_valid %||% orthogonal
   total_variance <- extra$total_variance %||% NA_real_
   if (!is.finite(total_variance) && isTRUE(partition_valid) && nrow(processed_data) > 1L && !anyNA(processed_data)) {
@@ -60,7 +65,7 @@
     diagnostics = NULL,
     ncomp_selection = NULL,
     warnings = character(),
-    version = "0.1.0"
+    version = .pca_fit_version(), schema_version = 1L
   )
   class(object) <- "pca_fit"
   object
@@ -75,7 +80,11 @@
 print.pca_fit <- function(x, ...) {
   cat("pcaLab fit\n")
   cat("  Method: ", x$method, "\n", sep = "")
-  cat("  Observations: ", nrow(x$processed_data), "\n", sep = "")
+  if (is.list(x$extra$experiment) && isTRUE(x$extra$experiment$level %in% c("means", "weighted_means", "adjusted_means"))) {
+    cat("  Experimental level: ", x$extra$experiment$level, if (identical(x$extra$experiment$level,"adjusted_means")) " (model-adjusted)\n" else " (unadjusted)\n", sep = "")
+    cat("  Fitted profiles: ", nrow(x$processed_data), "; source observations: ",
+        x$extra$experiment$n_observations, "\n", sep = "")
+  } else cat("  Observations: ", nrow(x$processed_data), "\n", sep = "")
   cat("  Variables: ", ncol(x$processed_data), "\n", sep = "")
   cat("  Components retained: ", x$ncomp, "\n", sep = "")
   if (length(x$variance_explained) && any(is.finite(x$variance_explained))) {
@@ -128,6 +137,10 @@ print.summary.pca_fit <- function(x, ...) {
 #' dim(rec)
 #' # rank-2 approximation error in the processed space
 #' sqrt(mean((fit$processed_data - pca_reconstruct(fit, 2, FALSE))^2))
+#'
+#' # Full-rank reconstruction in the original units.
+#' full <- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 4)
+#' max(abs(as.matrix(iris[, 1:4]) - pca_reconstruct(full)))
 #' @export
 pca_reconstruct <- function(fit, ncomp = fit$ncomp, original_scale = TRUE) {
   stopifnot(inherits(fit, "pca_fit"))
@@ -189,7 +202,9 @@ residuals.pca_fit <- function(object, original_scale = TRUE, ...) {
 #' @method predict pca_fit
 #' @rdname pca_fit
 #' @param object A \code{pca_fit} object.
-#' @param newdata New observations with the original variables.
+#' @param newdata New observations with the original variables. Named columns
+#'   must match the training variables; unnamed matrices are allowed only for
+#'   the canonical V1, V2, ... naming convention.
 predict.pca_fit <- function(object, newdata, ncomp = object$ncomp, ...) {
   stopifnot(inherits(object, "pca_fit"))
   Xin <- newdata

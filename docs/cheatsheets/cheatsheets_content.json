@@ -1,0 +1,473 @@
+[
+  {
+    "title": "PCA foundations",
+    "subtitle": "Understand the geometry before interpreting any component.",
+    "refs": "v01, v02, v20",
+    "cols": [
+      [
+        [
+          "01  Geometry",
+          "For a centered n × p matrix Z, the singular value decomposition is Z = U D Vᵀ. Scores T = ZV = UD; eigenvalues of the sample covariance are λₖ = dₖ²/(n−1). Columns of V are orthonormal. PCA maximizes projected variance, not biological relevance.",
+          "library(pcaLab)\nX <- iris[, 1:4]\nf <- pca_fit(X, scale = TRUE, ncomp = 3)\nsummary(f)"
+        ],
+        [
+          "02  Select the geometry",
+          "Use covariance PCA when units and relative variances are scientifically meaningful; use correlation PCA when variables on unlike scales should receive equal variance weighting. Standardization is not a substitute for data quality.",
+          "g <- pca_fit(X, scale = FALSE, ncomp = 3)\nsummary(g)"
+        ]
+      ],
+      [
+        [
+          "03  Interpret and reconstruct",
+          "For a standardized classical PCA, rⱼₖ = √λₖ vⱼₖ and contribution (%) = 100 vⱼₖ². Squared correlations describe representation, not contribution. Truncated reconstruction in processed coordinates is Tₖ Vₖᵀ. Signs of axes are arbitrary.",
+          "pca_variable_metrics(f, 1:2)$axis\nr <- pca_reconstruct(f, ncomp = 2)\nhead(r)"
+        ],
+        [
+          "04  Check before reporting",
+          "State the preprocessing, retained axes, variance denominator and variable units. Near-tied eigenvalues make individual directions unstable; interpret the joint subspace. Do not label a component solely from one high loading.",
+          ""
+        ]
+      ]
+    ],
+    "functions": [
+      "pca_fit",
+      "pca_reconstruct",
+      "pca_variable_metrics"
+    ]
+  },
+  {
+    "title": "Data preparation and method choice",
+    "subtitle": "Choose an estimator and preprocessing that match the data-generating process.",
+    "refs": "v02, v04–v06, v09, v12",
+    "cols": [
+      [
+        [
+          "01  Audit the input",
+          "Check numeric response columns, missingness, constant variables, units and observation identifiers. Keep factors and identifiers outside the response matrix. Diagnose discrepancies before deciding on treatment.",
+          "library(pcaLab)\nX <- iris[, 1:4]\npca_doctor(X)\np <- pca_preprocess(X, scale = \"uv\")\np$audit"
+        ],
+        [
+          "02  Make preprocessing explicit",
+          "Centering, scaling and nonlinear transformations change the estimand. log1p requires a valid domain. Document omissions and fit preprocessing using training data for prediction. Do not silently delete extreme observations.",
+          "x <- X; x[1, 1] <- NA_real_\npca_preprocess(x, transform = \"log1p\",\n  scale = TRUE, na_action = \"omit\")$audit"
+        ]
+      ],
+      [
+        [
+          "03  Select a method",
+          "Classical: complete quantitative data. Weighted: justified row weights. NIPALS/EM: method-specific missingness assumptions. Sparse: constrained loadings. Robust/cellwise: contamination model. Compositional: logratio coordinates and explicit zero policy. Kernel: nonlinear geometry; do not reuse classical loading formulas.",
+          "subset(pca_capabilities(), available)\nf <- pca_fit(X, method = \"classical\",\n  scale = TRUE, ncomp = 2)\nw <- pca_fit(X, method = \"weighted\",\n  weights = seq_len(nrow(X)), ncomp = 2)"
+        ],
+        [
+          "04  Preserve the contract",
+          "Check optional engines before fitting; availability does not prove appropriateness. Record the package version and input transformations. Compare methods only on commensurate targets.",
+          ""
+        ]
+      ]
+    ],
+    "functions": [
+      "pca_capabilities",
+      "pca_doctor",
+      "pca_fit",
+      "pca_preprocess"
+    ]
+  },
+  {
+    "title": "Dimension selection and diagnostics",
+    "subtitle": "Triangulate dimensionality, reconstruction error and scientific interpretability.",
+    "refs": "v03, v04, v18, v19",
+    "cols": [
+      [
+        [
+          "01  Compare retention rules",
+          "Scree: shape of spectrum. Cumulative variance: descriptive target. Broken stick and parallel analysis: reference structures. Cross-validation: predictive reconstruction under its holdout scheme. No single criterion is universally optimal.",
+          "library(pcaLab)\nX <- iris[, 1:4]\nf <- pca_fit(X, scale = TRUE)\ns <- pca_ncomp(f, methods = c(\"scree\",\n  \"cumulative\", \"broken_stick\"))\ns$recommendations\ns$consensus"
+        ],
+        [
+          "02  Independent reference checks",
+          "Use fixed seeds for Monte Carlo methods. Choose the null and the holdout scheme deliberately. The small simulation counts below demonstrate the API only.",
+          "pca_parallel(X, nperm = 49, null = \"normal\",\n  seed = 1)$k\npca_cv(X, kmax = 3, repeats = 5,\n  seed = 1)$table"
+        ]
+      ],
+      [
+        [
+          "03  Inspect residual geometry",
+          "A large score distance and a large orthogonal residual answer different questions. Inspect outliers rather than removing them mechanically. Compare reconstruction errors in the same units.",
+          "g <- pca_fit(X, scale = TRUE, ncomp = 2)\nhead(pca_diagnose(g))\nr <- pca_reconstruct(g, 2, FALSE)\nsqrt(mean((g$processed_data - r)^2))"
+        ],
+        [
+          "04  Permutation inference",
+          "Column-wise permutations test a particular independence null; they are not a generic experimental randomization test. Respect exchangeability. The finite-simulation correction is (b+1)/(B+1). Do not interpret a component retention rule as a p-value.",
+          "t <- pca_test(f, nperm = 49, seed = 1)\nt$global\nt$axes"
+        ]
+      ]
+    ],
+    "functions": [
+      "pca_cv",
+      "pca_diagnose",
+      "pca_fit",
+      "pca_ncomp",
+      "pca_parallel",
+      "pca_reconstruct",
+      "pca_test"
+    ]
+  },
+  {
+    "title": "Experimental PCA: means and replicates",
+    "subtitle": "Keep the analysis unit, design and projection geometry explicit.",
+    "refs": "v12–v15, v17, v32",
+    "cols": [
+      [
+        [
+          "01  Define the experiment",
+          "A plot, a treatment mean and an adjusted mean are different units of analysis. Specify observation IDs, treatment, blocks and repeated units. Never infer independence from the number of rows.",
+          "library(pcaLab)\ne <- pca_example_agronomy(seed = 12)\nmd <- transform(e$metadata,\n  observation_id = rownames(e$data))\nd <- pca_data(e$data, metadata = md)\ng <- pca_design(d, \"treatment\", block = \"block\",\n  design = \"RCBD\")\npca_design_audit(g)"
+        ],
+        [
+          "02  Choose the active rows",
+          "Individual PCA represents total observed variation. Mean PCA describes variation among profiles. Weighted means alter aggregation weights, not necessarily PCA weights. Report the actual active row count.",
+          "i <- pca_experiment(d, g, level = \"individual\",\n  ncomp = 2)\nm <- pca_experiment(d, g, level = \"means\",\n  ncomp = 2)"
+        ]
+      ],
+      [
+        [
+          "03  Adjust and project",
+          "Use an explicit estimable model for adjusted means. Model block effects and declare repeated units. The current mixed-model adjustment is limited to random intercepts. Marginal SEs are not PCA uncertainty.",
+          "if (requireNamespace(\"emmeans\", quietly=TRUE)) {\n  a <- pca_experiment(d, g, level=\"adjusted_means\",\n    formula=~ treatment + block, ncomp=2)\n}\nhead(pca_project_replicates(m)$observations)"
+        ],
+        [
+          "04  Compare, not conflate",
+          "Fit geometry stays fixed during supplementary projection. A projected raw mean can differ from the mean of projected rows after nonlinear transformations. Compare subspaces using common original observations, not raw explained variance percentages.",
+          "pca_compare_levels(list(individual=i, means=m))\nif (requireNamespace(\"ggplot2\", quietly=TRUE))\n  pca_plot_experiment(m, view=\"combined\",\n    links=TRUE, labels=\"profiles\")"
+        ]
+      ]
+    ],
+    "functions": [
+      "pca_compare_levels",
+      "pca_data",
+      "pca_design",
+      "pca_design_audit",
+      "pca_example_agronomy",
+      "pca_experiment",
+      "pca_plot_experiment",
+      "pca_project_replicates"
+    ]
+  },
+  {
+    "title": "ASCA, ASCA+ and RM-ASCA+",
+    "subtitle": "Decompose multivariate responses according to an explicit experimental model.",
+    "refs": "v07, v16, v19",
+    "cols": [
+      [
+        [
+          "01  Define the effects",
+          "ASCA combines ANOVA effect matrices with PCA. Use the classical engine for orthogonal fixed effects; ASCA+ for compatible nonorthogonal models. Type I sums depend on term order; type III compares adjusted hypotheses. Nonorthogonal effect percentages need not sum to 100%.",
+          "library(pcaLab)\nm <- expand.grid(A=factor(1:2),\n  B=factor(1:2), rep=1:3)\nY <- cbind(y=2*as.numeric(m$A)+m$rep,\n  z=as.numeric(m$B)+m$rep^2)\nf <- pca_asca(Y, ~ A*B, m, ncomp=2)\nf$effect_table"
+        ],
+        [
+          "02  Unbalanced data",
+          "Inspect rank and estimability before interpreting an adjusted effect. Do not normalize nonadditive hypothesis sums to force a total of 100%.",
+          "k <- seq_len(nrow(m))[-1]\na <- pca_asca(Y[k,], ~ A*B, m[k,],\n  engine=\"asca_plus\")\na$hypothesis_table"
+        ]
+      ],
+      [
+        [
+          "03  Effect and augmented scores",
+          "Project the effect plus the explicitly chosen reference matrix into the same effect axes. This describes dispersion and is not a confidence region. Unvalidated or nonsignificant effects require an exploratory flag.",
+          "pca_asca_scores(f, \"A\", exploratory=TRUE)"
+        ],
+        [
+          "04  Inference and repeated measures",
+          "Residual permutations are approximate and require exchangeability; block restriction is not sufficient for every effect. Current RM-ASCA+ is descriptive with random intercepts. Do not report mixed-model permutation significance. Examine residuals, rank and sensitivity to the model. Calibrate error rates before scientific inference.",
+          "# Demonstration only: exchangeability must be justified.\nm <- expand.grid(trt=factor(1:3),\n  block=factor(1:4))\nset.seed(8)\nY <- cbind(y=as.numeric(m$trt)+rnorm(12),\n  z=rnorm(12))\nf <- pca_asca(Y, ~trt+block, m, nperm=19,\n  seed=3, permutation_blocks=\"block\",\n  exchangeable=TRUE)\nf$hypothesis_table"
+        ]
+      ]
+    ],
+    "functions": [
+      "pca_asca",
+      "pca_asca_scores"
+    ]
+  },
+  {
+    "title": "Clustering and validation",
+    "subtitle": "Specify the space, distance, algorithm and validation target.",
+    "refs": "v11, v27–v31, v33",
+    "cols": [
+      [
+        [
+          "01  Choose a partitioning target",
+          "Cluster the original processed variables or retained scores; the latter omit residual directions. Cluster treatment means or plots depending on the scientific question. Ward.D2 requires Euclidean geometry; k-means minimizes within-group squared Euclidean distances.",
+          "library(pcaLab)\nf <- pca_fit(iris[,1:4], scale=TRUE, ncomp=2)\nh <- pca_cluster_hierarchical(f, k=3)\nk <- pca_cluster_partition(f, k=3, seed=7)\npca_cluster_validate(h)$metrics"
+        ],
+        [
+          "02  Alternative geometries",
+          "PAM/CLARA: medoid-based alternatives. DBSCAN/HDBSCAN: density structure and noise. Gaussian mixtures: model-based probabilities; fuzzy c-means: memberships, not posterior probabilities. Check optional backends.",
+          "if (requireNamespace(\"dbscan\", quietly=TRUE)) {\n  d <- pca_cluster_density(f, eps=.4, minPts=5)\n  pca_cluster_validate(d)$metrics\n}"
+        ]
+      ],
+      [
+        [
+          "03  Validate with multiple criteria",
+          "Silhouette assesses cohesion/separation; CH and WSS require compatible geometry; Gap uses a reference distribution. BIC compares fitted mixture models. Density metrics conditioned on grouped rows must be paired with coverage. No universal best k.",
+          "g <- pca_cluster_grid(f, list(\n  a=list(method=\"kmeans\", k=2),\n  b=list(method=\"hclust\", k=3)), seed=7)\ng$evaluation\ng$agreement"
+        ],
+        [
+          "04  Report stability separately",
+          "ARI is label-invariant; high agreement does not establish biological validity. Fixed-score stability and complete PCA refits quantify different uncertainty. Show pair support with consensus; noise and missing pairs are not ordinary clusters.",
+          "p <- cbind(c(1,1,2), c(2,2,1), c(1,NA,2))\na <- pca_cluster_consensus(p)\na$consensus_matrix\na$grouped_counts"
+        ]
+      ]
+    ],
+    "functions": [
+      "pca_cluster_consensus",
+      "pca_cluster_density",
+      "pca_cluster_grid",
+      "pca_cluster_hierarchical",
+      "pca_cluster_partition",
+      "pca_cluster_validate",
+      "pca_fit"
+    ]
+  },
+  {
+    "title": "Bootstrap, alignment and stability",
+    "subtitle": "Resample the correct units and separate axis identity from subspace stability.",
+    "refs": "v23–v26, v31",
+    "cols": [
+      [
+        [
+          "01  Specify the sampling unit",
+          "iid is for independent rows. Stratified, unit, block and whole_plot resampling preserve different structures. Choose using the scientific sampling mechanism, not merely a convenient data layout. The following simulation is an API demonstration.",
+          "library(pcaLab)\ns <- pca_simulate(n=80, p=5, rank=2, seed=7)\nf <- pca_fit(s$data, scale=TRUE, ncomp=2)\np <- pca_boot_plan(f, \"iid\", confirm=TRUE)\nb <- pca_boot_design(p, nboot=199, seed=7)\nb$ledger\nb$n_valid"
+        ],
+        [
+          "02  Refit the complete workflow",
+          "Design-aware bootstrap reconstructs the data and re-estimates preprocessing and PCA. Failed draws are logged, not silently replaced. Record valid fraction and seed. Use larger B and calibrate coverage for actual inference.",
+          ""
+        ]
+      ],
+      [
+        [
+          "03  Align axes and subspaces",
+          "Optimal matching and sign correction address arbitrary axis labeling. Near-tied eigenvalues make individual axes unreliable. Procrustes alignment compares subspaces; rotated axes are not individual eigenvectors with their original eigenvalues.",
+          "a <- pca_boot_align(b)\na$axis_summary\na$subspace_summary\nv <- pca_boot_variable_metrics(a)\nv$axis"
+        ],
+        [
+          "04  Cluster stability",
+          "Compare fixed-geometry reampling with complete refits only under comparable sampling assumptions. Inspect eligible denominators, failures, noise, and group-specific Jaccard stability. Conditional percentile intervals do not guarantee nominal coverage.",
+          "pca_boot_cluster(b, \"kmeans\", k=3,\n  seed=7)$jaccard_summary"
+        ]
+      ]
+    ],
+    "functions": [
+      "pca_boot_align",
+      "pca_boot_cluster",
+      "pca_boot_design",
+      "pca_boot_plan",
+      "pca_boot_variable_metrics",
+      "pca_fit",
+      "pca_simulate"
+    ]
+  },
+  {
+    "title": "Variable geometry and contributions",
+    "subtitle": "Distinguish coefficients, correlation loadings, contributions and representation.",
+    "refs": "v20, v22, v25, v34",
+    "cols": [
+      [
+        [
+          "01  Interpret distinct metrics",
+          "For classical correlation PCA: vⱼₖ is an eigenvector coefficient; rⱼₖ = √λₖ vⱼₖ is a correlation; contribution = 100 vⱼₖ²; cos² = rⱼₖ². Contributions sum to 100% for a nonzero axis. Communality over retained axes is the sum of squared correlations. Do not apply correlation-PCA identities unchanged to other geometries.",
+          "library(pcaLab)\nf <- pca_fit(iris[,1:4], scale=TRUE, ncomp=3)\nm <- pca_variable_metrics(f, 1:2)\nm$axis\nm$variable"
+        ],
+        [
+          "02  Rank and screen",
+          "Weighted contribution and communality are proportional in correlation PCA. Avoid double counting. Redundancy based on correlation does not imply biological equivalence.",
+          "pca_variable_rank(f, 1:2)$ranking\npca_variable_redundancy(f, 1:2,\n  threshold=.9)$groups"
+        ]
+      ],
+      [
+        [
+          "03  Display the right units",
+          "Use signed correlation plots to show direction, contribution percentages for relative importance, and communality to show quality of representation. A contribution above 100/p is a descriptive reference, not significance.",
+          "if (requireNamespace(\"ggplot2\", quietly=TRUE)) {\n  pca_plot_variable(f,\"pareto\",components=1)\n  pca_plot_variable(f,\"heatmap\",\n    metric=\"correlation_loading\")\n}"
+        ],
+        [
+          "04  Uncertainty",
+          "Use eligible aligned draws to estimate conditional intervals. A missing interval is not a zero contribution. For nearly tied axes emphasize the joint subspace rather than a deceptively precise axis-specific ranking.",
+          "b <- pca_boot_design(pca_boot_plan(f,\"iid\",TRUE),\n  nboot=199, seed=7)\na <- pca_boot_align(b)\nv <- pca_boot_variable_metrics(a)\nif (requireNamespace(\"ggplot2\", quietly=TRUE))\n  pca_plot_variable(v,\"dot\",\n    metric=\"contribution_pct\")"
+        ]
+      ]
+    ],
+    "functions": [
+      "pca_boot_align",
+      "pca_boot_design",
+      "pca_boot_plan",
+      "pca_boot_variable_metrics",
+      "pca_fit",
+      "pca_plot_variable",
+      "pca_variable_metrics",
+      "pca_variable_rank",
+      "pca_variable_redundancy"
+    ]
+  },
+  {
+    "title": "Ovalles–Collins selection criterion",
+    "subtitle": "Apply a magnitude rule, evaluate sensitivity, then quantify bootstrap stability.",
+    "refs": "v21, v26, v35",
+    "cols": [
+      [
+        [
+          "01  Original rule and extension",
+          "For classical correlation PCA, select when |vⱼₖ| > c/√λₖ, equivalently |rⱼₖ| > c. The original c = 0.50; pcaLab extends it to 0.70. Equality is not selected. Only positive eligible eigenvalues permit interpretation. This is not a statistical test.",
+          "library(pcaLab)\nf <- pca_fit(iris[,1:4],scale=TRUE,ncomp=3)\no <- pca_ovalles_collins(f, 1:2, cutoff=.50)\no$axis\npca_ovalles_collins(f, 1:2, cutoff=.70)$axis"
+        ],
+        [
+          "02  Sensitivity",
+          "With a fixed PCA, the selected set cannot grow as c increases. Grid persistence is not a bootstrap probability. Compare the same components and units.",
+          "s <- pca_oc_sensitivity(f, 1:2, step=.01)\ns$axis\nif (requireNamespace(\"ggplot2\", quietly=TRUE))\n  pca_plot_oc(f,\"trajectory\")"
+        ]
+      ],
+      [
+        [
+          "03  Recalculate within each draw",
+          "Re-estimate λ and coefficients for each draw. Selection frequency uses only eligible draws for the specific variable/component; failed or ineligible draws are not nonselections. Check both frequency and support.",
+          "b <- pca_boot_design(pca_boot_plan(f,\"iid\",TRUE),\n  nboot=199, seed=7)\na <- pca_boot_align(b)\nz <- pca_boot_oc(a, cutoffs=c(.50,.60,.70))\nz$axis\nif (requireNamespace(\"ggplot2\", quietly=TRUE)) {\n  pca_plot_oc(z,\"frequency\")\n  pca_plot_oc(z,\"eligibility\")\n}"
+        ],
+        [
+          "04  Report decisions",
+          "Report cutoff, component, eigenvalue, sign, margin, number of eligible draws and stability warning. Bootstrap frequency is not a posterior probability or a p-value. The original source is Ovalles & Collins (1988), SSSAJ 52:1430–1435; see the package bibliography for details.",
+          ""
+        ]
+      ]
+    ],
+    "functions": [
+      "pca_boot_align",
+      "pca_boot_design",
+      "pca_boot_oc",
+      "pca_boot_plan",
+      "pca_fit",
+      "pca_oc_sensitivity",
+      "pca_ovalles_collins",
+      "pca_plot_oc"
+    ]
+  },
+  {
+    "title": "Scientific 2D and 3D graphics",
+    "subtitle": "Choose the plot by the question, not by visual complexity.",
+    "refs": "v32–v36",
+    "cols": [
+      [
+        [
+          "01  Scores, biplots and groups",
+          "A score plot displays projected observations. A biplot uses a particular scaling of scores and vectors; distances and angles must be interpreted within that scaling. Distinguish data ellipses and centroid confidence regions. A hull describes the observed boundary.",
+          "library(pcaLab)\nf <- pca_fit(iris[,1:4],scale=TRUE,ncomp=3)\nif (requireNamespace(\"ggplot2\", quietly=TRUE)) {\n  pca_plot(f,\"scree\")\n  pca_plot_cluster(pca_cluster_hierarchical(f,k=3),\n    \"dendrogram\")\n}"
+        ],
+        [
+          "02  Match variable plots to metrics",
+          "Use dot/heatmap for signed loadings, Pareto for contributions, and separate support panels for uncertainty. The cumulative Pareto curve has no bootstrap interval in the current implementation.",
+          "if (requireNamespace(\"ggplot2\", quietly=TRUE))\n  pca_plot_variable(f,\"heatmap\",\n    metric=\"correlation_loading\")"
+        ]
+      ],
+      [
+        [
+          "03  Explore three dimensions",
+          "Use plotly for interactive rotation; keep the geometry and vector scaling recorded. Select three eligible components. A cube aspect can visually distort distances relative to a data aspect. A static companion is needed for publication.",
+          "if (requireNamespace(\"plotly\", quietly=TRUE)) {\n  pca_plot_3d(f,group=iris$Species)\n  pca_plot_3d(f,\"biplot\",vector_scale=3)\n}\nif (requireNamespace(\"ggplot2\", quietly=TRUE))\n  pca_plot_3d_static(f,group=iris$Species)"
+        ],
+        [
+          "04  Graphic checklist",
+          "Label axes with variance fractions for the correct geometry. Provide sample size, grouping unit, scaling, cutoff, method and uncertainty type. Use accessible palettes; avoid overplotting. Do not change estimates when changing aesthetics.",
+          ""
+        ]
+      ]
+    ],
+    "functions": [
+      "pca_cluster_hierarchical",
+      "pca_fit",
+      "pca_plot",
+      "pca_plot_3d",
+      "pca_plot_3d_static",
+      "pca_plot_cluster",
+      "pca_plot_variable"
+    ]
+  },
+  {
+    "title": "Publication export and reporting",
+    "subtitle": "Export figures at physical dimensions and retain the numerical provenance.",
+    "refs": "v08, v37, v39",
+    "cols": [
+      [
+        [
+          "01  Editorial settings",
+          "Define output size in mm, base typography, palette, legend and dpi. For raster images, pixels = mm/25.4 × dpi. Resolution does not improve statistical accuracy. Vector PDF/SVG preserves scalable geometry where supported.",
+          "library(pcaLab)\nf <- pca_fit(iris[,1:4],scale=TRUE,ncomp=2)\ns <- pca_plot_style(\"single_column\", dpi=300)\nif (requireNamespace(\"ggplot2\",quietly=TRUE)) {\n  p <- pca_plot(f,\"scree\")\n  path <- tempfile(fileext=\".pdf\")\n  pca_export_figure(p,path,style=s)\n  pca_graphic_audit(path,style=s)\n}"
+        ],
+        [
+          "02  Audit the export",
+          "Use unique file destinations. Check physical dimensions, resolution, readable text and colors; an audit of file headers does not replace visual inspection. Archive figure inputs and scripts.",
+          ""
+        ]
+      ],
+      [
+        [
+          "03  Reproducible reports",
+          "Generate reports from existing estimates, not a fresh stochastic fit. Store settings, package version, random seed and data identity. Observation-level tables can disclose data; enable them deliberately.",
+          "r <- pca_report_data(f, profile=\"scientific\")\npca_report_render(r, tempfile(fileext=\".md\"),\n  figures=FALSE)\nif (requireNamespace(\"rmarkdown\",quietly=TRUE) &&\n    rmarkdown::pandoc_available()) {\n  pca_report_render(r,tempfile(fileext=\".html\"),\n    figures=FALSE)\n}"
+        ],
+        [
+          "04  Evidence and limitations",
+          "Distinguish independent numerical checks, native unit tests, benchmark accuracy, inference calibration and performance. Keep failed or unavailable cases in the ledger. HTML interactivity, DOCX/PDF generation and optional engines need local checks.",
+          ""
+        ]
+      ]
+    ],
+    "functions": [
+      "pca_export_figure",
+      "pca_fit",
+      "pca_graphic_audit",
+      "pca_plot",
+      "pca_plot_style",
+      "pca_report_data",
+      "pca_report_render"
+    ]
+  },
+  {
+    "title": "Explorer, teaching and integrated workflow",
+    "subtitle": "Use the same public API for interactive and scripted analyses.",
+    "refs": "v00, v10, v38, v39",
+    "cols": [
+      [
+        [
+          "01  Prepare a scientific workflow",
+          "Import complete finite numeric responses, preserve metadata, choose the analysis unit and diagnose preprocessing. Explorer accepts a data frame and settings list. Start small, then reproduce with a scripted workflow.",
+          "library(pcaLab)\ne <- pca_explorer_analyze(iris,list(\n  variables=names(iris)[1:4],cluster=\"kmeans\"))\nr <- pca_report_data(e,title=\"Iris analysis\")\npca_report_render(r,tempfile(fileext=\".md\"),\n  figures=FALSE)"
+        ],
+        [
+          "02  Teach using contrasts",
+          "Vary one element at a time: scaling, angle, rank, cutoff or outliers. Ask students to predict the change before revealing the result. Synthetic scenarios illustrate concepts, not empirical crop conclusions.",
+          "a <- pca_teach_lab_data(\"mixed_units\",\n  standardize=FALSE,rank=2)\na$scaling\nb <- pca_teach_lab_data(\"outlier\",cutoff=.65,k=4)\nb$reconstruction$rows"
+        ]
+      ],
+      [
+        [
+          "03  Launch or construct apps",
+          "Use run=FALSE for noninteractive smoke checks; interactive launch needs local Shiny and compatible dependencies. Keep data and settings under local control.",
+          "if (requireNamespace(\"shiny\",quietly=TRUE) &&\n    requireNamespace(\"ggplot2\",quietly=TRUE)) {\n  app <- pca_explorer_app(run=FALSE)\n  lab <- pca_teach_lab_app(run=FALSE)\n  stopifnot(inherits(app,\"shiny.appobj\"),\n            inherits(lab,\"shiny.appobj\"))\n}"
+        ],
+        [
+          "04  End-to-end checklist",
+          "1. Define question and units. 2. Audit inputs and design. 3. Fit and select axes. 4. Inspect diagnostics. 5. Evaluate contributions and clustering. 6. Resample compatible units. 7. Export figures and report. 8. Archive scripts, seeds and failures. Compare methods using the same target, not just attractive plots.",
+          ""
+        ]
+      ]
+    ],
+    "functions": [
+      "pca_explorer_analyze",
+      "pca_explorer_app",
+      "pca_report_data",
+      "pca_report_render",
+      "pca_teach_lab_app",
+      "pca_teach_lab_data"
+    ]
+  }
+]

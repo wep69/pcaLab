@@ -1,0 +1,41 @@
+vignette,title,file,prose_words,code_chunks,origin,figure_mentions,ratio_to_main
+v00,Start Here: An Integrated pcaLab Workflow from Data Audit to Scientific Reporting,v00-start-here-integrated-workflow.Rmd,4488,60,updated,0,1.0
+v01,"PCA Foundations: Rotation, Eigenvalues, Eigenvectors, SVD, and Reconstruction",v01-foundations-eigen-svd-and-reconstruction.Rmd,1781,19,updated,3,0.3968
+v02,"Classical PCA in Practice: Preprocessing, Scores, Loadings, Biplots, Prediction, and Supplementary Information",v02-classical-preprocessing-interpretation.Rmd,2491,38,updated,0,0.555
+v03,"How Many Components? Dimensionality, Permutation Inference, Bootstrap, and Stability",v03-dimension-inference-bootstrap-stability.Rmd,2410,32,updated,1,0.537
+v04,"Difficult Observations: Diagnostics, ROBPCA, Cellwise PCA, Sparse PCA, and RPCA",v04-diagnostics-robust-sparse-rpca.Rmd,1163,20,updated,0,0.2591
+v05,"Incomplete and High-Dimensional Data: NIPALS, EM, PPCA, Bayesian, Shrinkage, and Randomized PCA",v05-missing-probabilistic-high-dimensional.Rmd,825,13,updated,0,0.1838
+v06,"Beyond Ordinary Euclidean PCA: Kernel, Nonlinear, Logistic, GLM, Compositional, Functional, Dynamic, and Multilevel PCA",v06-nonlinear-generalized-special-geometries.Rmd,1051,33,updated,0,0.2342
+v07,"Structured PCA: ASCA, Multiblock Integration, and Incremental Workflows",v07-structured-experimental-streaming-pca.Rmd,1873,20,updated,1,0.4173
+v08,"Exploration and Communication: Tours, Publication-Ready Figures, Tables, and Reproducible Reports",v08-tours-publication-reporting.Rmd,1936,38,updated,0,0.4314
+v09,"Choosing the Right PCA: Method Comparison, Failure Modes, State of the Art, and Validation",v09-method-choice-limitations-validation.Rmd,2839,21,updated,0,0.6326
+v10,Teaching PCA with pcaLab: From Visual Rotation to Advanced Component Reasoning,v10-teaching-lab-course-sequence.Rmd,1676,10,updated,0,0.3734
+v11,Clustering on PCA Scores,v11-clustering.Rmd,1967,22,updated,1,0.4383
+v12,"Data contracts, identifiers and experimental metadata",v12-data-contracts.Rmd,1136,14,new,0,0.2531
+v13,"Experimental design, units and exchangeability",v13-design-contracts.Rmd,1400,9,new,0,0.3119
+v14,Individual PCA and observed treatment profiles,v14-observations-and-means.Rmd,1395,6,new,1,0.3108
+v15,Model-adjusted means and incomplete blocks,v15-adjusted-profiles.Rmd,1370,5,new,1,0.3053
+v16,ASCA and within-between experimental decomposition,v16-effect-decomposition.Rmd,1374,6,new,0,0.3061
+v17,"Frozen projections, centroids and comparable levels",v17-supplementary-projections.Rmd,1457,8,new,1,0.3246
+v18,Dimensionality selection and validation leakage,v18-dimension-selection.Rmd,1365,14,new,1,0.3041
+v19,Permutation inference and variable associations,v19-permutation-inference.Rmd,960,9,new,0,0.2139
+v20,"Eigenvectors, correlations and contribution geometry",v20-variable-geometry.Rmd,1182,4,new,1,0.2634
+v21,Ovalles-Collins screening and cutoff sensitivity,v21-ovalles-collins.Rmd,1797,6,new,1,0.4004
+v22,"Variable ranking, redundancy and consensus",v22-ranking-and-redundancy.Rmd,1172,6,new,0,0.2611
+v23,Design-aware bootstrap plans and sampling maps,v23-design-bootstrap.Rmd,1456,8,new,0,0.3244
+v24,"Optimal alignment, Procrustes and spectral ambiguity",v24-alignment-and-subspaces.Rmd,1149,5,new,1,0.256
+v25,Bootstrap intervals for contributions and communalities,v25-bootstrap-variable-uncertainty.Rmd,1150,4,new,1,0.2562
+v26,Bootstrap Ovalles-Collins frequencies and margins,v26-bootstrap-oc.Rmd,1222,4,new,1,0.2723
+v27,Hierarchical clustering and geometry of distances,v27-hierarchical-clustering.Rmd,1215,7,new,0,0.2707
+v28,Partition and density clustering with noise,v28-partition-density-clustering.Rmd,1069,5,new,0,0.2382
+v29,Gaussian mixtures and fuzzy membership,v29-soft-clustering.Rmd,1000,5,new,0,0.2228
+v30,Cluster validation and candidate comparison,v30-cluster-validation.Rmd,1220,9,new,0,0.2718
+v31,Bootstrap clustering stability and coassociation,v31-cluster-bootstrap-consensus.Rmd,1374,7,new,1,0.3061
+v32,Scientific figures for experimental scores,v32-experimental-graphics.Rmd,1264,6,new,1,0.2816
+v33,"Cluster figures, membership and consensus maps",v33-cluster-graphics.Rmd,1287,7,new,1,0.2868
+v34,"Contribution, communality and ranking figures",v34-variable-graphics.Rmd,1028,6,new,0,0.2291
+v35,Ovalles-Collins graphics and selection trajectories,v35-oc-graphics.Rmd,1311,6,new,1,0.2921
+v36,Interactive three-dimensional PCA and projections,v36-interactive-3d.Rmd,1162,6,new,0,0.2589
+v37,"Editorial styles, export and graphical audit",v37-editorial-export.Rmd,1907,15,new,0,0.4249
+v38,Explorer and interactive agronomy laboratory,v38-explorer-and-teaching.Rmd,1194,8,new,0,0.266
+v39,Reproducible reports and benchmark evidence,v39-scientific-reports-benchmarks.Rmd,1618,12,new,1,0.3605

@@ -36,6 +36,7 @@
   }
   if (missing(subject)) .pca_stop("multilevel PCA requires a subject/group identifier.")
   if (length(subject) != nrow(X)) .pca_stop("subject must have one value per observation.")
+  .pca_design_values(subject, "subject")
   level <- match.arg(level)
   f <- as.factor(subject)
   subject_means <- rowsum(X, f) / as.vector(table(f))
@@ -115,8 +116,7 @@
   fit$extra$spar <- spar
   fit$data <- Z
   fit$extra$input_transform <- function(newdata) {
-    A <- .pca_as_numeric_matrix(newdata, allow_na = FALSE)
-    if (ncol(A) != length(grid)) .pca_stop("New functional data have the wrong number of grid points.")
+    A <- .pca_process_newdata(newdata, list(variable_names = colnames(X), transform = "none"))
     if (isTRUE(smooth)) {
       for (ii in seq_len(nrow(A))) {
         sm <- stats::smooth.spline(grid, A[ii, ], spar = spar)
@@ -131,89 +131,6 @@
     A
   }
   fit
-}
-
-#' ANOVA-Simultaneous Component Analysis (ASCA)
-#'
-#' Decomposes a multivariate response matrix into model-effect matrices using
-#' linear-model projections, then applies PCA to each effect matrix.
-#'
-#' @param data Numeric response matrix (observations x variables).
-#' @param formula Model formula using columns in `design`.
-#' @param design Data frame containing experimental factors/covariates.
-#' @param ncomp Components retained per effect.
-#' @param scale Scale response variables before decomposition.
-#' @param nperm Number of Freedman-Lane residual permutations for term-level sums of squares; 0 disables testing.
-#' @param seed Optional random seed for permutations.
-#' @return A list containing effect matrices, PCA fits, sums of squares, and design information.
-#' @examples
-#' set.seed(1)
-#' design <- data.frame(A = factor(rep(1:2, each = 10)),
-#'                      B = factor(rep(1:2, 10)))
-#' Y <- cbind(y1 = rnorm(20) + 2 * as.numeric(design$A),
-#'            y2 = rnorm(20) + as.numeric(design$B))
-#' asca <- pca_asca(Y, ~ A + B, design, ncomp = 1, nperm = 19, seed = 1)
-#' asca$effect_ss
-#' asca$effect_p
-#' @export
-pca_asca <- function(data, formula, design, ncomp = 2L, scale = FALSE, nperm = 0L, seed = NULL) {
-  Y <- .pca_as_numeric_matrix(data, allow_na = FALSE)
-  if (nrow(design) != nrow(Y)) .pca_stop("design must have one row per observation.")
-  prep <- pca_preprocess(Y, center = TRUE, scale = scale, na_action = "fail")
-  Yp <- prep$data
-  mm <- stats::model.matrix(formula, data = design)
-  fit <- stats::lm.fit(mm, Yp)
-  fitted_full <- mm %*% fit$coefficients
-  assign <- attr(mm, "assign")
-  term_labels <- attr(stats::terms(formula), "term.labels")
-  effects <- list()
-  fits <- list()
-  ss <- numeric()
-  for (idx in seq_along(term_labels)) {
-    cols <- which(assign == idx)
-    if (!length(cols)) next
-    # Effect matrices are projections of the centered response onto the
-    # mean-adjusted effect subspace, so that the ASCA decomposition
-    # SS_total = sum(SS_effect) + SS_residual holds exactly for orthogonal
-    # designs and each effect excludes the overall mean.
-    Ecm <- sweep(mm[, cols, drop = FALSE], 2, colMeans(mm[, cols, drop = FALSE]), "-")
-    E <- Ecm %*% qr.coef(qr(Ecm), Yp)
-    effects[[term_labels[idx]]] <- E
-    fits[[term_labels[idx]]] <- pca_fit(E, method = "classical", center = FALSE, scale = FALSE,
-                                        ncomp = min(ncomp, .pca_rank_limit(E, centered = FALSE)))
-    ss[term_labels[idx]] <- sum(E^2)
-  }
-  residuals <- Yp - fitted_full
-  ss_res <- sum(residuals^2)
-  nperm <- as.integer(nperm)
-  perm_null <- NULL; effect_p <- setNames(rep(NA_real_,length(ss)),names(ss))
-  if (nperm > 0L && length(ss)) {
-    if (!is.null(seed)) set.seed(seed)
-    perm_null <- matrix(NA_real_,nperm,length(ss),dimnames=list(NULL,names(ss)))
-    for (idx in seq_along(term_labels)) {
-      term <- term_labels[idx]
-      if (!term %in% names(ss)) next
-      cols <- which(assign == idx)
-      keep_cols <- setdiff(seq_len(ncol(mm)), cols)
-      mm_red <- mm[, keep_cols, drop=FALSE]
-      red <- stats::lm.fit(mm_red,Yp)
-      yhat_red <- mm_red %*% red$coefficients
-      resid_red <- Yp-yhat_red
-      Ecm <- sweep(mm[, cols, drop = FALSE], 2, colMeans(mm[, cols, drop = FALSE]), "-")
-      for (b in seq_len(nperm)) {
-        Yb <- yhat_red + resid_red[sample.int(nrow(Yp)),,drop=FALSE]
-        Eb <- Ecm %*% qr.coef(qr(Ecm), Yb)
-        perm_null[b,term] <- sum(Eb^2)
-      }
-      effect_p[term] <- (1+sum(perm_null[,term]>=ss[term],na.rm=TRUE))/(nperm+1)
-    }
-  }
-  structure(list(effect_matrices = effects, pca = fits, effect_ss = ss,
-       residuals = residuals, residual_ss = ss_res,
-       total_ss = sum(Yp^2), formula = formula, design = design, preprocessing = prep,
-       nperm=nperm, effect_p=effect_p, permutation_null=perm_null,
-       permutation_note=if(nperm>0) "Term-level Freedman-Lane residual permutation using reduced models." else NULL),
-       class = "pca_asca")
 }
 
 #' Multiblock PCA by block scaling and concatenation
@@ -232,6 +149,13 @@ pca_asca <- function(data, formula, design, ncomp = 2L, scale = FALSE, nperm = 0
 #' mb <- pca_multiblock(list(soil = soil, climate = climate),
 #'                      block_scale = "frobenius", ncomp = 2)
 #' mb$extra$block_contributions
+#'
+#' # Equalize the leading singular value of each block.
+#' pca_multiblock(list(soil = soil, climate = climate),
+#'                block_scale = "first_singular", ncomp = 2)$eigenvalues
+#' # Keep block scales unchanged; compare the resulting geometry.
+#' pca_multiblock(list(soil = soil, climate = climate),
+#'                block_scale = "none", ncomp = 2)$extra$block_contributions
 #' @export
 pca_multiblock <- function(blocks, ncomp = NULL,
                            block_scale = c("frobenius", "first_singular", "none"),
@@ -272,6 +196,7 @@ pca_multiblock <- function(blocks, ncomp = NULL,
 #' @param p Number of variables.
 #' @param center Center data in the final model.
 #' @param scale Scale data to unit variance in the final model.
+#' @return An object of class pca_incremental_state with zero observations, running means and cross-product accumulators, centering and scaling flags, and initially unset variable names.
 #' @examples
 #' # Streaming PCA over three chunks
 #' set.seed(9)
@@ -282,6 +207,15 @@ pca_multiblock <- function(blocks, ncomp = NULL,
 #' st <- pca_incremental_update(st, X[101:150, ])
 #' fit <- pca_incremental_finalize(st, ncomp = 2)
 #' fit$eigenvalues
+#'
+#' # Initialize a covariance-scale stream.
+#' a <- pca_incremental_init(3, scale = FALSE)
+#' a <- pca_incremental_update(a, X[, 1:3])
+#' pca_incremental_finalize(a, ncomp = 2)$eigenvalues
+#' # Initialize a stream for a two-variable instrument.
+#' b <- pca_incremental_init(2, center = TRUE, scale = TRUE)
+#' b <- pca_incremental_update(b, X[, 1:2])
+#' pca_incremental_finalize(b, ncomp = 2)$loadings
 #' @export
 pca_incremental_init <- function(p, center = TRUE, scale = FALSE) {
   p <- as.integer(p)
@@ -295,10 +229,21 @@ pca_incremental_init <- function(p, center = TRUE, scale = FALSE) {
 #' Update an incremental PCA state with a batch
 #' @param state Incremental state.
 #' @param batch Numeric matrix with the same variables.
+#' @return The updated pca_incremental_state containing the accumulated observation count, mean and cross-products. Assign the returned object to retain the update.
 #' @examples
+#' set.seed(7)
 #' st <- pca_incremental_init(3, center = TRUE)
 #' st <- pca_incremental_update(st, matrix(rnorm(30), 10, 3))
 #' st$n
+#'
+#' # Add a second batch to an existing state.
+#' set.seed(7)
+#' st <- pca_incremental_update(st, matrix(rnorm(45), 15, 3))
+#' st$n
+#' # Accumulate observations in a standardized stream.
+#' a <- pca_incremental_init(2, scale = TRUE)
+#' a <- pca_incremental_update(a, matrix(rnorm(40), 20, 2))
+#' pca_incremental_finalize(a, ncomp = 2)$eigenvalues
 #' @export
 pca_incremental_update <- function(state, batch) {
   if (!inherits(state, "pca_incremental_state")) .pca_stop("state must come from pca_incremental_init().")
@@ -328,10 +273,19 @@ pca_incremental_update <- function(state, batch) {
 #' @param ncomp Number of components.
 #' @return A `pca_fit` object containing eigenvectors/eigenvalues; scores are not available without replaying observations.
 #' @examples
+#' set.seed(7)
 #' st <- pca_incremental_init(3, center = TRUE)
 #' st <- pca_incremental_update(st, matrix(rnorm(60), 20, 3))
 #' fit <- pca_incremental_finalize(st, ncomp = 2)
 #' fit$loadings
+#'
+#' # Standardized streaming covariance, retaining one direction.
+#' set.seed(7)
+#' x <- matrix(rnorm(90), 30, 3)
+#' a <- pca_incremental_update(pca_incremental_init(3, scale = TRUE), x)
+#' pca_incremental_finalize(a, ncomp = 1)$eigenvalues
+#' # Retain the complete three-dimensional covariance geometry.
+#' pca_incremental_finalize(a, ncomp = 3)$eigenvalues
 #' @export
 pca_incremental_finalize <- function(state, ncomp = NULL) {
   if (!inherits(state, "pca_incremental_state") || state$n < 2L) .pca_stop("Need at least two accumulated observations.")
@@ -367,7 +321,7 @@ pca_incremental_finalize <- function(state, ncomp = NULL) {
               ncomp = k, orthogonal = TRUE,
               extra = list(n = state$n, covariance = C, incremental_state = state),
               inference = NULL, bootstrap = NULL, stability = NULL, diagnostics = NULL,
-              ncomp_selection = NULL, warnings = "Scores require replaying the data through predict().", version = "0.1.0")
+              ncomp_selection = NULL, warnings = "Scores require replaying the data through predict().", version = .pca_fit_version(), schema_version = 1L)
   class(out) <- "pca_fit"
   out
 }

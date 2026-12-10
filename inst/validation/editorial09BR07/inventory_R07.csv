@@ -1,0 +1,5 @@
+id,file,title,baseline_R06_words,narrative_words,added_words,ratio_to_main,word_gate,new_figures,new_cases,new_exercises,new_R_blocks,mathml,html_bytes
+23,v23-design-bootstrap.Rmd,Design-aware bootstrap plans and sampling maps,1349,6500,5151,0.523265,PASS,5,3,5,4,49,212513
+24,v24-alignment-and-subspaces.Rmd,"Optimal alignment, Procrustes and spectral ambiguity",986,6434,5448,0.517952,PASS,5,3,5,4,60,215307
+25,v25-bootstrap-variable-uncertainty.Rmd,Bootstrap intervals for contributions and communalities,982,6363,5381,0.512236,PASS,5,3,5,3,44,283659
+26,v26-bootstrap-oc.Rmd,Bootstrap Ovalles-Collins frequencies and margins,1021,6399,5378,0.515134,PASS,5,3,5,3,33,393830

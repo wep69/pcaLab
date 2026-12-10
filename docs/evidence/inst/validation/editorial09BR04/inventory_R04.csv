@@ -1,0 +1,7 @@
+id,file,title,previous_words,narrative_words,ratio_to_main,words_to_minimum,word_gate,new_figures,new_cases,new_exercises,new_R_blocks,mathml,html_bytes
+06,v06-nonlinear-generalized-special-geometries.Rmd,"Beyond Ordinary Euclidean PCA: Kernel, Nonlinear, Logistic, GLM, Compositional, Functional, Dynamic, and Multilevel PCA",725,3702,0.29802,2509,PENDING,5,3,5,5,75,698319
+07,v07-structured-experimental-streaming-pca.Rmd,"Structured PCA: ASCA, Multiblock Integration, and Incremental Workflows",1461,4142,0.333441,2069,PENDING,5,3,5,3,41,238676
+08,v08-tours-publication-reporting.Rmd,"Exploration and Communication: Tours, Publication-Ready Figures, Tables, and Reproducible Reports",1630,4187,0.337063,2024,PENDING,5,3,5,3,36,678110
+09,v09-method-choice-limitations-validation.Rmd,"Choosing the Right PCA: Method Comparison, Failure Modes, State of the Art, and Validation",1700,4572,0.368057,1639,PENDING,5,3,5,3,29,211757
+10,v10-teaching-lab-course-sequence.Rmd,Teaching PCA with pcaLab: From Visual Rotation to Advanced Component Reasoning,1128,3601,0.289889,2610,PENDING,5,3,5,5,71,229385
+11,v11-clustering.Rmd,Clustering on PCA Scores,1731,4619,0.37184,1592,PENDING,5,3,5,3,34,254713

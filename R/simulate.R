@@ -20,6 +20,13 @@
 #' # recover the planted subspace with classical PCA
 #' fit <- pca_fit(s$data, scale = FALSE)
 #' fit$eigenvalues[1:3]
+#'
+#' # Inject casewise contamination for sensitivity analysis.
+#' a <- pca_simulate(n = 80, p = 6, rank = 2, casewise = 0.05, seed = 7)
+#' summary(a$data)
+#' # Increase residual noise while keeping a low-dimensional signal.
+#' b <- pca_simulate(n = 80, p = 6, rank = 2, noise = 1, seed = 7)
+#' dim(b$data)
 #' @export
 pca_simulate <- function(n=200L,p=10L,rank=3L,eigenvalues=NULL,noise=.3,
                          casewise=0,cellwise=0,nonlinear=FALSE,seed=1L) {
@@ -49,6 +56,20 @@ pca_simulate <- function(n=200L,p=10L,rank=3L,eigenvalues=NULL,noise=.3,
 #' ex <- pca_example_agronomy(seed = 1)
 #' head(ex$data)
 #' table(ex$metadata$treatment)
+#'
+#' # Reproduce the same simulated experiment using a fixed seed.
+#' a <- pca_example_agronomy(seed = 12)
+#' stopifnot(identical(a$data, pca_example_agronomy(seed = 12)$data))
+#' # Inspect a different simulated experiment before fitting.
+#' b <- pca_example_agronomy(seed = 22)
+#' summary(b$data)
+#'
+#' # Use synthetic treatment means; metadata are supplementary.
+#' ex <- pca_example_agronomy(seed = 7)
+#' md <- transform(ex$metadata, observation_id = rownames(ex$data))
+#' d <- pca_data(ex$data, metadata = md)
+#' g <- pca_design(d, "treatment", block = "block", design = "RCBD")
+#' pca_experiment(d, g, level = "means", ncomp = 2, scale = TRUE)
 #' @export
 pca_example_agronomy <- function(seed=42L) {
   set.seed(seed)

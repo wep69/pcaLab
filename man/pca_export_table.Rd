@@ -24,4 +24,13 @@ fit <- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 3)
 f <- tempfile(fileext = ".csv")
 pca_export_table(pca_table(fit, type = "eigenvalues"), f)
 utils::read.csv(f)
+
+# Tab-separated scores for downstream analysis.
+f <- tempfile(fileext = ".tsv")
+pca_export_table(pca_table(fit, "scores"), f)
+head(utils::read.delim(f)); unlink(f)
+# Markdown summary with controlled display precision.
+f <- tempfile(fileext = ".md")
+pca_export_table(pca_table(fit, "eigenvalues"), f, digits = 3)
+head(readLines(f)); unlink(f)
 }

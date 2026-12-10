@@ -1,0 +1,770 @@
+chapter,block,source,line,header,interactive_or_render,setup,runtime
+v00,1,v00-start-here-integrated-workflow.Rmd,38,"{r setup, include=FALSE}",False,True,not_run
+v00,2,v00-start-here-integrated-workflow.Rmd,42,{r registry},False,False,not_run
+v00,3,v00-start-here-integrated-workflow.Rmd,88,{r geometry},False,False,not_run
+v00,4,v00-start-here-integrated-workflow.Rmd,148,{r spectral},False,False,not_run
+v00,5,v00-start-here-integrated-workflow.Rmd,176,{r reconstruction},False,False,not_run
+v00,6,v00-start-here-integrated-workflow.Rmd,204,{r audit-scaling},False,False,not_run
+v00,7,v00-start-here-integrated-workflow.Rmd,237,{r retention},False,False,not_run
+v00,8,v00-start-here-integrated-workflow.Rmd,252,{r permutation},False,False,not_run
+v00,9,v00-start-here-integrated-workflow.Rmd,267,{r diagnose},False,False,not_run
+v00,10,v00-start-here-integrated-workflow.Rmd,310,{r design-contract},False,False,not_run
+v00,11,v00-start-here-integrated-workflow.Rmd,334,{r experimental-projection},False,False,not_run
+v00,12,v00-start-here-integrated-workflow.Rmd,354,{r weighted},False,False,not_run
+v00,13,v00-start-here-integrated-workflow.Rmd,367,{r adjusted},False,False,not_run
+v00,14,v00-start-here-integrated-workflow.Rmd,386,{r factorial},False,False,not_run
+v00,15,v00-start-here-integrated-workflow.Rmd,437,{r variable-metrics},False,False,not_run
+v00,16,v00-start-here-integrated-workflow.Rmd,469,{r oc-manual},False,False,not_run
+v00,17,v00-start-here-integrated-workflow.Rmd,487,{r oc-sensitivity},False,False,not_run
+v00,18,v00-start-here-integrated-workflow.Rmd,533,{r near-tie},False,False,not_run
+v00,19,v00-start-here-integrated-workflow.Rmd,558,{r design-bootstrap},False,False,not_run
+v00,20,v00-start-here-integrated-workflow.Rmd,588,{r clustering},False,False,not_run
+v00,21,v00-start-here-integrated-workflow.Rmd,628,{r consensus-mini},False,False,not_run
+v00,22,v00-start-here-integrated-workflow.Rmd,638,{r cluster-bootstrap},False,False,not_run
+v00,23,v00-start-here-integrated-workflow.Rmd,660,{r graphics},False,False,not_run
+v00,24,v00-start-here-integrated-workflow.Rmd,686,{r interactive-apps},True,False,not_run
+v00,25,v00-start-here-integrated-workflow.Rmd,698,{r reporting},False,False,not_run
+v00,26,v00-start-here-integrated-workflow.Rmd,732,{r workflow-one},False,False,not_run
+v00,27,v00-start-here-integrated-workflow.Rmd,742,{r workflow-two},False,False,not_run
+v00,28,v00-start-here-integrated-workflow.Rmd,755,{r workflow-three},False,False,not_run
+v00,29,v00-start-here-integrated-workflow.Rmd,768,{r workflow-four},False,False,not_run
+v00,30,v00-start-here-integrated-workflow.Rmd,781,{r workflow-five},False,False,not_run
+v01,1,v01-foundations-eigen-svd-and-reconstruction.Rmd,16,"{r setup, include=FALSE}",False,True,not_run
+v01,2,v01-foundations-eigen-svd-and-reconstruction.Rmd,24,{r registry},False,False,not_run
+v01,3,v01-foundations-eigen-svd-and-reconstruction.Rmd,132,{r hand-matrix},False,False,not_run
+v01,4,v01-foundations-eigen-svd-and-reconstruction.Rmd,164,{r crop-geometry},False,False,not_run
+v01,5,v01-foundations-eigen-svd-and-reconstruction.Rmd,192,{r near-tie-and-rank},False,False,not_run
+v01,6,v01-foundations-eigen-svd-and-reconstruction.Rmd,232,{r dual-rank},False,False,not_run
+v01,7,v01-foundations-eigen-svd-and-reconstruction.Rmd,317,{r dual-geometry-r03c},False,False,not_run
+v01,8,v01-foundations-eigen-svd-and-reconstruction.Rmd,350,{r row-accounting-r03c},False,False,not_run
+v02,1,v02-classical-preprocessing-interpretation.Rmd,16,"{r setup, include=FALSE}",False,True,not_run
+v02,2,v02-classical-preprocessing-interpretation.Rmd,24,{r registry},False,False,not_run
+v02,3,v02-classical-preprocessing-interpretation.Rmd,104,{r scale-audit},False,False,not_run
+v02,4,v02-classical-preprocessing-interpretation.Rmd,134,{r nutrient-geometry},False,False,not_run
+v02,5,v02-classical-preprocessing-interpretation.Rmd,149,{r frozen-holdout},False,False,not_run
+v02,6,v02-classical-preprocessing-interpretation.Rmd,177,{r weighted-reference},False,False,not_run
+v02,7,v02-classical-preprocessing-interpretation.Rmd,206,{r group-overlay},False,False,not_run
+v02,8,v02-classical-preprocessing-interpretation.Rmd,273,{r correlation-accounting-r03c},False,False,not_run
+v02,9,v02-classical-preprocessing-interpretation.Rmd,303,{r biplot-factorization-r03c},False,False,not_run
+v03,1,v03-dimension-inference-bootstrap-stability.Rmd,16,"{r setup, include=FALSE}",False,True,not_run
+v03,2,v03-dimension-inference-bootstrap-stability.Rmd,24,{r registry},False,False,not_run
+v03,3,v03-dimension-inference-bootstrap-stability.Rmd,90,{r descriptive-retention},False,False,not_run
+v03,4,v03-dimension-inference-bootstrap-stability.Rmd,115,{r null-inference},False,False,not_run
+v03,5,v03-dimension-inference-bootstrap-stability.Rmd,141,{r masked-baseline},False,False,not_run
+v03,6,v03-dimension-inference-bootstrap-stability.Rmd,190,{r stability},False,False,not_run
+v03,7,v03-dimension-inference-bootstrap-stability.Rmd,228,{r global-structure},False,False,not_run
+v03,8,v03-dimension-inference-bootstrap-stability.Rmd,277,{r distinct-null-r03c},False,False,not_run
+v04,1,v04-diagnostics-robust-sparse-rpca.Rmd,16,"{r setup, include=FALSE}",False,True,not_run
+v04,2,v04-diagnostics-robust-sparse-rpca.Rmd,24,{r registry},False,False,not_run
+v04,3,v04-diagnostics-robust-sparse-rpca.Rmd,103,{r contamination-reference},False,False,not_run
+v04,4,v04-diagnostics-robust-sparse-rpca.Rmd,134,{r rowwise-method},False,False,not_run
+v04,5,v04-diagnostics-robust-sparse-rpca.Rmd,151,{r cellwise-case},False,False,not_run
+v04,6,v04-diagnostics-robust-sparse-rpca.Rmd,176,{r sparse-case},False,False,not_run
+v04,7,v04-diagnostics-robust-sparse-rpca.Rmd,207,{r pcp-case},False,False,not_run
+v04,8,v04-diagnostics-robust-sparse-rpca.Rmd,234,{r combined-alternative},False,False,not_run
+v04,9,v04-diagnostics-robust-sparse-rpca.Rmd,308,{r leave-one-plane-r03c},False,False,not_run
+v05,1,v05-missing-probabilistic-high-dimensional.Rmd,16,"{r setup, include=FALSE}",False,True,not_run
+v05,2,v05-missing-probabilistic-high-dimensional.Rmd,24,{r registry},False,False,not_run
+v05,3,v05-missing-probabilistic-high-dimensional.Rmd,106,{r missing-audit},False,False,not_run
+v05,4,v05-missing-probabilistic-high-dimensional.Rmd,127,{r missing-evaluation},False,False,not_run
+v05,5,v05-missing-probabilistic-high-dimensional.Rmd,193,{r ppca-model},False,False,not_run
+v05,6,v05-missing-probabilistic-high-dimensional.Rmd,214,{r bayesian-optional},False,False,not_run
+v05,7,v05-missing-probabilistic-high-dimensional.Rmd,246,{r highdim},False,False,not_run
+v05,8,v05-missing-probabilistic-high-dimensional.Rmd,271,{r randomized-approximation},False,False,not_run
+v05,9,v05-missing-probabilistic-high-dimensional.Rmd,302,{r likelihood-selection},False,False,not_run
+v05,10,v05-missing-probabilistic-high-dimensional.Rmd,361,{r pairwise-counterexample-r03c},False,False,not_run
+v05,11,v05-missing-probabilistic-high-dimensional.Rmd,399,{r scalar-target-r03c},False,False,not_run
+v06,1,v06-nonlinear-generalized-special-geometries.Rmd,15,"{r setup, include=FALSE}",False,True,not_run
+v06,2,v06-nonlinear-generalized-special-geometries.Rmd,21,"{r legacy-1, eval=FALSE}",False,False,not_run
+v06,3,v06-nonlinear-generalized-special-geometries.Rmd,69,"{r r04-registry, eval=FALSE}",False,False,not_run
+v06,4,v06-nonlinear-generalized-special-geometries.Rmd,89,"{r legacy-2, eval=FALSE}",False,False,not_run
+v06,5,v06-nonlinear-generalized-special-geometries.Rmd,104,"{r legacy-3, eval=FALSE}",False,False,not_run
+v06,6,v06-nonlinear-generalized-special-geometries.Rmd,118,"{r legacy-4, eval=FALSE}",False,False,not_run
+v06,7,v06-nonlinear-generalized-special-geometries.Rmd,137,"{r legacy-5, eval=FALSE}",False,False,not_run
+v06,8,v06-nonlinear-generalized-special-geometries.Rmd,163,"{r legacy-6, eval=FALSE}",False,False,not_run
+v06,9,v06-nonlinear-generalized-special-geometries.Rmd,187,"{r legacy-7, eval=FALSE}",False,False,not_run
+v06,10,v06-nonlinear-generalized-special-geometries.Rmd,214,"{r legacy-8, eval=FALSE}",False,False,not_run
+v06,11,v06-nonlinear-generalized-special-geometries.Rmd,230,"{r legacy-9, eval=FALSE}",False,False,not_run
+v06,12,v06-nonlinear-generalized-special-geometries.Rmd,255,"{r legacy-10, eval=FALSE}",False,False,not_run
+v06,13,v06-nonlinear-generalized-special-geometries.Rmd,276,"{r legacy-11, eval=FALSE}",False,False,not_run
+v06,14,v06-nonlinear-generalized-special-geometries.Rmd,304,"{r legacy-12, eval=FALSE}",False,False,not_run
+v06,15,v06-nonlinear-generalized-special-geometries.Rmd,321,"{r legacy-13, eval=FALSE}",False,False,not_run
+v06,16,v06-nonlinear-generalized-special-geometries.Rmd,337,"{r legacy-14, eval=FALSE}",False,False,not_run
+v06,17,v06-nonlinear-generalized-special-geometries.Rmd,343,"{r legacy-15, eval=FALSE}",False,False,not_run
+v06,18,v06-nonlinear-generalized-special-geometries.Rmd,356,"{r legacy-16, eval=FALSE}",False,False,not_run
+v06,19,v06-nonlinear-generalized-special-geometries.Rmd,372,"{r legacy-17, eval=FALSE}",False,False,not_run
+v06,20,v06-nonlinear-generalized-special-geometries.Rmd,394,"{r legacy-18, eval=FALSE}",False,False,not_run
+v06,21,v06-nonlinear-generalized-special-geometries.Rmd,420,"{r legacy-19, eval=FALSE}",False,False,not_run
+v06,22,v06-nonlinear-generalized-special-geometries.Rmd,434,"{r legacy-20, eval=FALSE}",False,False,not_run
+v06,23,v06-nonlinear-generalized-special-geometries.Rmd,443,"{r legacy-21, eval=FALSE}",False,False,not_run
+v06,24,v06-nonlinear-generalized-special-geometries.Rmd,463,"{r legacy-22, eval=FALSE}",False,False,not_run
+v06,25,v06-nonlinear-generalized-special-geometries.Rmd,478,"{r legacy-23, eval=FALSE}",False,False,not_run
+v06,26,v06-nonlinear-generalized-special-geometries.Rmd,494,"{r legacy-24, eval=FALSE}",False,False,not_run
+v06,27,v06-nonlinear-generalized-special-geometries.Rmd,504,"{r legacy-25, eval=FALSE}",False,False,not_run
+v06,28,v06-nonlinear-generalized-special-geometries.Rmd,523,"{r legacy-26, eval=FALSE}",False,False,not_run
+v06,29,v06-nonlinear-generalized-special-geometries.Rmd,543,"{r legacy-27, eval=FALSE}",False,False,not_run
+v06,30,v06-nonlinear-generalized-special-geometries.Rmd,557,"{r legacy-28, eval=FALSE}",False,False,not_run
+v06,31,v06-nonlinear-generalized-special-geometries.Rmd,571,"{r legacy-29, eval=FALSE}",False,False,not_run
+v06,32,v06-nonlinear-generalized-special-geometries.Rmd,591,"{r legacy-30, eval=FALSE}",False,False,not_run
+v06,33,v06-nonlinear-generalized-special-geometries.Rmd,604,"{r legacy-31, eval=FALSE}",False,False,not_run
+v06,34,v06-nonlinear-generalized-special-geometries.Rmd,616,"{r legacy-32, eval=FALSE}",False,False,not_run
+v06,35,v06-nonlinear-generalized-special-geometries.Rmd,628,"{r legacy-33, eval=FALSE}",False,False,not_run
+v06,36,v06-nonlinear-generalized-special-geometries.Rmd,687,"{r r04-kernel-curve, eval=FALSE}",False,False,not_run
+v06,37,v06-nonlinear-generalized-special-geometries.Rmd,720,"{r r04-deviance, eval=FALSE}",False,False,not_run
+v06,38,v06-nonlinear-generalized-special-geometries.Rmd,752,"{r r04-logratio, eval=FALSE}",False,False,not_run
+v06,39,v06-nonlinear-generalized-special-geometries.Rmd,777,"{r r04-repeated, eval=FALSE}",False,False,not_run
+v06,40,v06-nonlinear-generalized-special-geometries.Rmd,799,"{r r04-functional, eval=FALSE}",False,False,not_run
+v06,41,v06-nonlinear-generalized-special-geometries.Rmd,850,"{r r04c-kernel-prediction, eval=FALSE}",False,False,not_run
+v06,42,v06-nonlinear-generalized-special-geometries.Rmd,898,"{r r04c-composition-limits, eval=FALSE}",False,False,not_run
+v07,1,v07-structured-experimental-streaming-pca.Rmd,15,"{r setup, include=FALSE}",False,True,not_run
+v07,2,v07-structured-experimental-streaming-pca.Rmd,21,"{r legacy-1, eval=FALSE}",False,False,not_run
+v07,3,v07-structured-experimental-streaming-pca.Rmd,66,"{r r04-registry, eval=FALSE}",False,False,not_run
+v07,4,v07-structured-experimental-streaming-pca.Rmd,86,{r experimental-means},False,False,not_run
+v07,5,v07-structured-experimental-streaming-pca.Rmd,107,"{r legacy-2, eval=FALSE}",False,False,not_run
+v07,6,v07-structured-experimental-streaming-pca.Rmd,135,"{r legacy-3, eval=FALSE}",False,False,not_run
+v07,7,v07-structured-experimental-streaming-pca.Rmd,155,"{r legacy-4, eval=FALSE}",False,False,not_run
+v07,8,v07-structured-experimental-streaming-pca.Rmd,179,"{r legacy-5, eval=FALSE}",False,False,not_run
+v07,9,v07-structured-experimental-streaming-pca.Rmd,206,"{r legacy-6, eval=FALSE}",False,False,not_run
+v07,10,v07-structured-experimental-streaming-pca.Rmd,226,"{r legacy-7, eval=FALSE}",False,False,not_run
+v07,11,v07-structured-experimental-streaming-pca.Rmd,246,"{r legacy-8, eval=FALSE}",False,False,not_run
+v07,12,v07-structured-experimental-streaming-pca.Rmd,261,"{r legacy-9, eval=FALSE}",False,False,not_run
+v07,13,v07-structured-experimental-streaming-pca.Rmd,271,"{r legacy-10, eval=FALSE}",False,False,not_run
+v07,14,v07-structured-experimental-streaming-pca.Rmd,287,"{r legacy-11, eval=FALSE}",False,False,not_run
+v07,15,v07-structured-experimental-streaming-pca.Rmd,303,"{r legacy-12, eval=FALSE}",False,False,not_run
+v07,16,v07-structured-experimental-streaming-pca.Rmd,355,"{r adjusted-profiles, eval=FALSE}",False,False,not_run
+v07,17,v07-structured-experimental-streaming-pca.Rmd,373,"{r legacy-13, eval=FALSE}",False,False,not_run
+v07,18,v07-structured-experimental-streaming-pca.Rmd,390,"{r frozen-projection, eval=FALSE}",False,False,not_run
+v07,19,v07-structured-experimental-streaming-pca.Rmd,440,r,False,False,not_run
+v07,20,v07-structured-experimental-streaming-pca.Rmd,472,"{r legacy-14, eval=FALSE}",False,False,not_run
+v07,21,v07-structured-experimental-streaming-pca.Rmd,487,r,False,False,not_run
+v07,22,v07-structured-experimental-streaming-pca.Rmd,501,"{r legacy-15, eval=FALSE}",False,False,not_run
+v07,23,v07-structured-experimental-streaming-pca.Rmd,519,r,False,False,not_run
+v07,24,v07-structured-experimental-streaming-pca.Rmd,530,"{r legacy-16, eval=FALSE}",False,False,not_run
+v07,25,v07-structured-experimental-streaming-pca.Rmd,542,r,False,False,not_run
+v07,26,v07-structured-experimental-streaming-pca.Rmd,555,"{r legacy-17, eval=FALSE}",False,False,not_run
+v07,27,v07-structured-experimental-streaming-pca.Rmd,611,"{r r04-factorial, eval=FALSE}",False,False,not_run
+v07,28,v07-structured-experimental-streaming-pca.Rmd,657,"{r r04-blocks, eval=FALSE}",False,False,not_run
+v07,29,v07-structured-experimental-streaming-pca.Rmd,689,"{r r04-stream, eval=FALSE}",False,False,not_run
+v07,30,v07-structured-experimental-streaming-pca.Rmd,741,"{r r04c-factorial-estimability, eval=FALSE}",False,False,not_run
+v07,31,v07-structured-experimental-streaming-pca.Rmd,778,"{r r04c-block-duplication, eval=FALSE}",False,False,not_run
+v08,1,v08-tours-publication-reporting.Rmd,15,"{r setup, include=FALSE}",False,True,not_run
+v08,2,v08-tours-publication-reporting.Rmd,21,"{r legacy-1, eval=FALSE}",False,False,not_run
+v08,3,v08-tours-publication-reporting.Rmd,67,"{r r04-registry, eval=FALSE}",False,False,not_run
+v08,4,v08-tours-publication-reporting.Rmd,93,"{r legacy-2, eval=FALSE}",False,False,not_run
+v08,5,v08-tours-publication-reporting.Rmd,108,"{r legacy-3, eval=FALSE}",False,False,not_run
+v08,6,v08-tours-publication-reporting.Rmd,122,"{r legacy-4, eval=FALSE}",False,False,not_run
+v08,7,v08-tours-publication-reporting.Rmd,136,"{r legacy-5, eval=FALSE}",False,False,not_run
+v08,8,v08-tours-publication-reporting.Rmd,150,"{r legacy-6, eval=FALSE}",False,False,not_run
+v08,9,v08-tours-publication-reporting.Rmd,164,"{r legacy-7, eval=FALSE}",False,False,not_run
+v08,10,v08-tours-publication-reporting.Rmd,182,"{r legacy-8, eval=FALSE}",False,False,not_run
+v08,11,v08-tours-publication-reporting.Rmd,211,"{r legacy-9, eval=FALSE}",False,False,not_run
+v08,12,v08-tours-publication-reporting.Rmd,240,"{r legacy-10, eval=FALSE}",False,False,not_run
+v08,13,v08-tours-publication-reporting.Rmd,246,"{r legacy-11, eval=FALSE}",False,False,not_run
+v08,14,v08-tours-publication-reporting.Rmd,252,"{r legacy-12, eval=FALSE}",False,False,not_run
+v08,15,v08-tours-publication-reporting.Rmd,269,"{r legacy-13, eval=FALSE}",False,False,not_run
+v08,16,v08-tours-publication-reporting.Rmd,281,"{r legacy-14, eval=FALSE}",False,False,not_run
+v08,17,v08-tours-publication-reporting.Rmd,293,"{r legacy-15, eval=FALSE}",False,False,not_run
+v08,18,v08-tours-publication-reporting.Rmd,305,"{r legacy-16, eval=FALSE}",False,False,not_run
+v08,19,v08-tours-publication-reporting.Rmd,336,"{r legacy-17, eval=FALSE}",False,False,not_run
+v08,20,v08-tours-publication-reporting.Rmd,347,"{r legacy-18, eval=FALSE}",False,False,not_run
+v08,21,v08-tours-publication-reporting.Rmd,356,"{r legacy-19, eval=FALSE}",False,False,not_run
+v08,22,v08-tours-publication-reporting.Rmd,365,"{r legacy-20, eval=FALSE}",False,False,not_run
+v08,23,v08-tours-publication-reporting.Rmd,375,"{r legacy-21, eval=FALSE}",False,False,not_run
+v08,24,v08-tours-publication-reporting.Rmd,384,"{r legacy-22, eval=FALSE}",False,False,not_run
+v08,25,v08-tours-publication-reporting.Rmd,393,"{r legacy-23, eval=FALSE}",False,False,not_run
+v08,26,v08-tours-publication-reporting.Rmd,403,"{r legacy-24, eval=FALSE}",False,False,not_run
+v08,27,v08-tours-publication-reporting.Rmd,419,"{r legacy-25, eval=FALSE}",False,False,not_run
+v08,28,v08-tours-publication-reporting.Rmd,429,"{r legacy-26, eval=FALSE}",False,False,not_run
+v08,29,v08-tours-publication-reporting.Rmd,441,"{r legacy-27, eval=FALSE}",False,False,not_run
+v08,30,v08-tours-publication-reporting.Rmd,455,"{r legacy-28, eval=FALSE}",False,False,not_run
+v08,31,v08-tours-publication-reporting.Rmd,464,"{r legacy-29, eval=FALSE}",False,False,not_run
+v08,32,v08-tours-publication-reporting.Rmd,487,"{r legacy-30, eval=FALSE}",False,False,not_run
+v08,33,v08-tours-publication-reporting.Rmd,499,"{r legacy-31, eval=FALSE}",False,False,not_run
+v08,34,v08-tours-publication-reporting.Rmd,539,"{r editorial-presets, eval=FALSE}",False,False,not_run
+v08,35,v08-tours-publication-reporting.Rmd,557,"{r experimental-score-views, eval=FALSE}",False,False,not_run
+v08,36,v08-tours-publication-reporting.Rmd,576,"{r variable-figures-07d, eval=FALSE}",False,False,not_run
+v08,37,v08-tours-publication-reporting.Rmd,599,"{r oc-graphics-07e, eval=FALSE}",False,False,not_run
+v08,38,v08-tours-publication-reporting.Rmd,620,"{r graphics-3d-07f, eval=FALSE}",False,False,not_run
+v08,39,v08-tours-publication-reporting.Rmd,638,"{r export-07g, eval=FALSE}",False,False,not_run
+v08,40,v08-tours-publication-reporting.Rmd,657,"{r report-snapshot, eval=FALSE}",False,False,not_run
+v08,41,v08-tours-publication-reporting.Rmd,705,"{r r04-two-views, eval=FALSE}",False,False,not_run
+v08,42,v08-tours-publication-reporting.Rmd,739,"{r r04-circle-distance, eval=FALSE}",False,False,not_run
+v08,43,v08-tours-publication-reporting.Rmd,767,"{r r04-export-report, eval=FALSE}",False,False,not_run
+v08,44,v08-tours-publication-reporting.Rmd,834,"{r r04c-pair-distortion, eval=FALSE}",False,False,not_run
+v09,1,v09-method-choice-limitations-validation.Rmd,17,"{r setup, include=FALSE}",False,True,not_run
+v09,2,v09-method-choice-limitations-validation.Rmd,23,"{r legacy-1, eval=FALSE}",False,False,not_run
+v09,3,v09-method-choice-limitations-validation.Rmd,66,"{r r04-registry, eval=FALSE}",False,False,not_run
+v09,4,v09-method-choice-limitations-validation.Rmd,86,"{r legacy-2, eval=FALSE}",False,False,not_run
+v09,5,v09-method-choice-limitations-validation.Rmd,102,"{r legacy-3, eval=FALSE}",False,False,not_run
+v09,6,v09-method-choice-limitations-validation.Rmd,600,"{r legacy-4, eval=FALSE}",False,False,not_run
+v09,7,v09-method-choice-limitations-validation.Rmd,648,"{r legacy-5, eval=FALSE}",False,False,not_run
+v09,8,v09-method-choice-limitations-validation.Rmd,682,"{r r04-adjusted-decision, eval=FALSE}",False,False,not_run
+v09,9,v09-method-choice-limitations-validation.Rmd,711,"{r r04-contamination-decision, eval=FALSE}",False,False,not_run
+v09,10,v09-method-choice-limitations-validation.Rmd,742,"{r r04-holdout, eval=FALSE}",False,False,not_run
+v09,11,v09-method-choice-limitations-validation.Rmd,800,"{r r04c-split-unit, eval=FALSE}",False,False,not_run
+v10,1,v10-teaching-lab-course-sequence.Rmd,15,"{r setup, include=FALSE}",False,True,not_run
+v10,2,v10-teaching-lab-course-sequence.Rmd,21,"{r legacy-1, eval=FALSE}",False,False,not_run
+v10,3,v10-teaching-lab-course-sequence.Rmd,66,"{r r04-registry, eval=FALSE}",False,False,not_run
+v10,4,v10-teaching-lab-course-sequence.Rmd,84,"{r legacy-2, eval=FALSE}",False,False,not_run
+v10,5,v10-teaching-lab-course-sequence.Rmd,121,"{r legacy-3, eval=FALSE}",True,False,not_run
+v10,6,v10-teaching-lab-course-sequence.Rmd,138,"{r legacy-4, eval=FALSE}",False,False,not_run
+v10,7,v10-teaching-lab-course-sequence.Rmd,162,"{r legacy-5, eval=FALSE}",False,False,not_run
+v10,8,v10-teaching-lab-course-sequence.Rmd,176,"{r legacy-6, eval=FALSE}",False,False,not_run
+v10,9,v10-teaching-lab-course-sequence.Rmd,187,"{r legacy-7, eval=FALSE}",False,False,not_run
+v10,10,v10-teaching-lab-course-sequence.Rmd,273,"{r legacy-8, eval=FALSE}",False,False,not_run
+v10,11,v10-teaching-lab-course-sequence.Rmd,362,"{r legacy-9, eval=FALSE}",False,False,not_run
+v10,12,v10-teaching-lab-course-sequence.Rmd,431,"{r legacy-10, eval=FALSE}",True,False,not_run
+v10,13,v10-teaching-lab-course-sequence.Rmd,483,"{r r04-hand-calculation, eval=FALSE}",False,False,not_run
+v10,14,v10-teaching-lab-course-sequence.Rmd,506,"{r r04-unit-conversion, eval=FALSE}",False,False,not_run
+v10,15,v10-teaching-lab-course-sequence.Rmd,521,"{r r04-reconstruction-class, eval=FALSE}",False,False,not_run
+v10,16,v10-teaching-lab-course-sequence.Rmd,547,"{r r04-centroid-lab, eval=FALSE}",False,False,not_run
+v10,17,v10-teaching-lab-course-sequence.Rmd,559,"{r r04-teaching-app, eval=FALSE}",True,False,not_run
+v10,18,v10-teaching-lab-course-sequence.Rmd,626,"{r r04c-classroom-metrics, eval=FALSE}",False,False,not_run
+v11,1,v11-clustering.Rmd,15,"{r setup, include=FALSE}",False,True,not_run
+v11,2,v11-clustering.Rmd,21,"{r legacy-1, eval=FALSE}",False,False,not_run
+v11,3,v11-clustering.Rmd,37,"{r r04-registry, eval=FALSE}",False,False,not_run
+v11,4,v11-clustering.Rmd,114,{r legacy-2},False,False,not_run
+v11,5,v11-clustering.Rmd,125,{r legacy-3},False,False,not_run
+v11,6,v11-clustering.Rmd,138,{r legacy-4},False,False,not_run
+v11,7,v11-clustering.Rmd,151,{r legacy-5},False,False,not_run
+v11,8,v11-clustering.Rmd,160,{r legacy-6},False,False,not_run
+v11,9,v11-clustering.Rmd,171,{r legacy-7},False,False,not_run
+v11,10,v11-clustering.Rmd,184,{r legacy-8},False,False,not_run
+v11,11,v11-clustering.Rmd,192,{r legacy-9},False,False,not_run
+v11,12,v11-clustering.Rmd,209,{r legacy-10},False,False,not_run
+v11,13,v11-clustering.Rmd,216,{r legacy-11},False,False,not_run
+v11,14,v11-clustering.Rmd,223,{r legacy-12},False,False,not_run
+v11,15,v11-clustering.Rmd,236,{r legacy-13},False,False,not_run
+v11,16,v11-clustering.Rmd,250,{r legacy-14},False,False,not_run
+v11,17,v11-clustering.Rmd,269,{r legacy-15},False,False,not_run
+v11,18,v11-clustering.Rmd,299,{r legacy-16},False,False,not_run
+v11,19,v11-clustering.Rmd,326,{r legacy-17},False,False,not_run
+v11,20,v11-clustering.Rmd,357,{r soft-clustering},False,False,not_run
+v11,21,v11-clustering.Rmd,396,{r validation-grid-04d},False,False,not_run
+v11,22,v11-clustering.Rmd,405,{r validation-density-04d},False,False,not_run
+v11,23,v11-clustering.Rmd,426,"{r cluster-editorial-07c, eval=FALSE}",False,False,not_run
+v11,24,v11-clustering.Rmd,443,"{r cluster-consensus-07c, eval=FALSE}",False,False,not_run
+v11,25,v11-clustering.Rmd,522,"{r r04-cluster-rank, eval=FALSE}",False,False,not_run
+v11,26,v11-clustering.Rmd,560,"{r r04-density-coverage, eval=FALSE}",False,False,not_run
+v11,27,v11-clustering.Rmd,579,"{r r04-cluster-sensitivity, eval=FALSE}",False,False,not_run
+v11,28,v11-clustering.Rmd,633,"{r r04c-whitening, eval=FALSE}",False,False,not_run
+v11,29,v11-clustering.Rmd,659,"{r r04c-ward-identity, eval=FALSE}",False,False,not_run
+v12,1,v12-data-contracts.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v12,2,v12-data-contracts.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v12,3,v12-data-contracts.Rmd,45,"{r, eval=FALSE}",False,False,not_run
+v12,4,v12-data-contracts.Rmd,56,"{r, eval=FALSE}",False,False,not_run
+v12,5,v12-data-contracts.Rmd,78,"{r, eval=FALSE}",False,False,not_run
+v12,6,v12-data-contracts.Rmd,104,"{r, eval=FALSE}",False,False,not_run
+v12,7,v12-data-contracts.Rmd,115,"{r, eval=FALSE}",False,False,not_run
+v12,8,v12-data-contracts.Rmd,129,"{r, eval=FALSE}",False,False,not_run
+v12,9,v12-data-contracts.Rmd,156,"{r, eval=FALSE}",False,False,not_run
+v12,10,v12-data-contracts.Rmd,174,"{r, eval=FALSE}",False,False,not_run
+v12,11,v12-data-contracts.Rmd,198,"{r, eval=FALSE}",False,False,not_run
+v12,12,v12-data-contracts.Rmd,225,r,False,False,not_run
+v12,13,v12-data-contracts.Rmd,252,"{r, eval=FALSE}",False,False,not_run
+v12,14,v12-data-contracts.Rmd,271,r,False,False,not_run
+v12,15,v12-data-contracts.Rmd,281,"{r, eval=FALSE}",False,False,not_run
+v12,16,v12-data-contracts.Rmd,297,r,False,False,not_run
+v12,17,v12-data-contracts.Rmd,313,"{r, eval=FALSE}",False,False,not_run
+v12,18,v12-data-contracts.Rmd,323,r,False,False,not_run
+v12,19,v12-data-contracts.Rmd,352,"{r, eval=FALSE}",False,False,not_run
+v12,20,v12-data-contracts.Rmd,363,"{r r05-data-registry, eval=FALSE}",False,False,not_run
+v12,21,v12-data-contracts.Rmd,450,"{r r05-v12-keyed, eval=FALSE}",False,False,not_run
+v12,22,v12-data-contracts.Rmd,471,"{r r05-v12-missing, eval=FALSE}",False,False,not_run
+v12,23,v12-data-contracts.Rmd,501,"{r r05-v12-supplementary, eval=FALSE}",False,False,not_run
+v13,1,v13-design-contracts.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v13,2,v13-design-contracts.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v13,3,v13-design-contracts.Rmd,45,{r experimental-means},False,False,not_run
+v13,4,v13-design-contracts.Rmd,64,"{r, eval=FALSE}",False,False,not_run
+v13,5,v13-design-contracts.Rmd,90,r,False,False,not_run
+v13,6,v13-design-contracts.Rmd,135,"{r, eval=FALSE}",False,False,not_run
+v13,7,v13-design-contracts.Rmd,157,r,False,False,not_run
+v13,8,v13-design-contracts.Rmd,169,"{r, eval=FALSE}",False,False,not_run
+v13,9,v13-design-contracts.Rmd,184,r,False,False,not_run
+v13,10,v13-design-contracts.Rmd,194,"{r, eval=FALSE}",False,False,not_run
+v13,11,v13-design-contracts.Rmd,209,r,False,False,not_run
+v13,12,v13-design-contracts.Rmd,223,"{r, eval=FALSE}",False,False,not_run
+v13,13,v13-design-contracts.Rmd,238,r,False,False,not_run
+v13,14,v13-design-contracts.Rmd,250,"{r, eval=FALSE}",False,False,not_run
+v13,15,v13-design-contracts.Rmd,263,r,False,False,not_run
+v13,16,v13-design-contracts.Rmd,273,"{r, eval=FALSE}",False,False,not_run
+v13,17,v13-design-contracts.Rmd,287,"{r r05-data-registry, eval=FALSE}",False,False,not_run
+v13,18,v13-design-contracts.Rmd,357,"{r r05-v13-block, eval=FALSE}",False,False,not_run
+v13,19,v13-design-contracts.Rmd,389,"{r r05-v13-split, eval=FALSE}",False,False,not_run
+v13,20,v13-design-contracts.Rmd,420,"{r r05-v13-repeated, eval=FALSE}",False,False,not_run
+v14,1,v14-observations-and-means.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v14,2,v14-observations-and-means.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v14,3,v14-observations-and-means.Rmd,45,{r experimental-means},False,False,not_run
+v14,4,v14-observations-and-means.Rmd,64,"{r, eval=FALSE}",False,False,not_run
+v14,5,v14-observations-and-means.Rmd,113,r,False,False,not_run
+v14,6,v14-observations-and-means.Rmd,150,"{r, eval=FALSE}",False,False,not_run
+v14,7,v14-observations-and-means.Rmd,191,r,False,False,not_run
+v14,8,v14-observations-and-means.Rmd,210,"{r, eval=FALSE}",False,False,not_run
+v14,9,v14-observations-and-means.Rmd,232,r,False,False,not_run
+v14,10,v14-observations-and-means.Rmd,242,"{r, eval=FALSE}",False,False,not_run
+v14,11,v14-observations-and-means.Rmd,273,"{r r05-data-registry, eval=FALSE}",False,False,not_run
+v14,12,v14-observations-and-means.Rmd,367,"{r r05-v14-individual, eval=FALSE}",False,False,not_run
+v14,13,v14-observations-and-means.Rmd,400,"{r r05-v14-means, eval=FALSE}",False,False,not_run
+v14,14,v14-observations-and-means.Rmd,434,"{r r05-v14-weighted, eval=FALSE}",False,False,not_run
+v15,1,v15-adjusted-profiles.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v15,2,v15-adjusted-profiles.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v15,3,v15-adjusted-profiles.Rmd,45,"{r adjusted-profiles, eval=FALSE}",False,False,not_run
+v15,4,v15-adjusted-profiles.Rmd,63,"{r, eval=FALSE}",False,False,not_run
+v15,5,v15-adjusted-profiles.Rmd,116,r,False,False,not_run
+v15,6,v15-adjusted-profiles.Rmd,139,"{r, eval=FALSE}",False,False,not_run
+v15,7,v15-adjusted-profiles.Rmd,161,r,False,False,not_run
+v15,8,v15-adjusted-profiles.Rmd,198,"{r, eval=FALSE}",False,False,not_run
+v15,9,v15-adjusted-profiles.Rmd,238,"{r r05-data-registry, eval=FALSE}",False,False,not_run
+v15,10,v15-adjusted-profiles.Rmd,312,"{r r05-v15-balanced, eval=FALSE}",False,False,not_run
+v15,11,v15-adjusted-profiles.Rmd,368,"{r r05-v15-incomplete, eval=FALSE}",False,False,not_run
+v15,12,v15-adjusted-profiles.Rmd,398,"{r r05-v15-disconnected, eval=FALSE}",False,False,not_run
+v15,13,v15-adjusted-profiles.Rmd,466,"{r r05-v15-reference-grid, eval=FALSE}",False,False,not_run
+v16,1,v16-effect-decomposition.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v16,2,v16-effect-decomposition.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v16,3,v16-effect-decomposition.Rmd,45,"{r, eval=FALSE}",False,False,not_run
+v16,4,v16-effect-decomposition.Rmd,62,"{r, eval=FALSE}",False,False,not_run
+v16,5,v16-effect-decomposition.Rmd,90,r,False,False,not_run
+v16,6,v16-effect-decomposition.Rmd,128,"{r, eval=FALSE}",False,False,not_run
+v16,7,v16-effect-decomposition.Rmd,155,r,False,False,not_run
+v16,8,v16-effect-decomposition.Rmd,173,"{r, eval=FALSE}",False,False,not_run
+v16,9,v16-effect-decomposition.Rmd,190,r,False,False,not_run
+v16,10,v16-effect-decomposition.Rmd,208,"{r, eval=FALSE}",False,False,not_run
+v16,11,v16-effect-decomposition.Rmd,234,"{r r05-data-registry, eval=FALSE}",False,False,not_run
+v16,12,v16-effect-decomposition.Rmd,321,"{r r05-v16-factorial, eval=FALSE}",False,False,not_run
+v16,13,v16-effect-decomposition.Rmd,347,"{r r05-v16-split, eval=FALSE}",False,False,not_run
+v16,14,v16-effect-decomposition.Rmd,375,"{r r05-v16-within, eval=FALSE}",False,False,not_run
+v16,15,v16-effect-decomposition.Rmd,426,"{r r05-v16-order, eval=FALSE}",False,False,not_run
+v17,1,v17-supplementary-projections.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v17,2,v17-supplementary-projections.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v17,3,v17-supplementary-projections.Rmd,45,"{r frozen-projection, eval=FALSE}",False,False,not_run
+v17,4,v17-supplementary-projections.Rmd,66,"{r, eval=FALSE}",False,False,not_run
+v17,5,v17-supplementary-projections.Rmd,115,r,False,False,not_run
+v17,6,v17-supplementary-projections.Rmd,132,"{r, eval=FALSE}",False,False,not_run
+v17,7,v17-supplementary-projections.Rmd,150,r,False,False,not_run
+v17,8,v17-supplementary-projections.Rmd,172,"{r, eval=FALSE}",False,False,not_run
+v17,9,v17-supplementary-projections.Rmd,189,r,False,False,not_run
+v17,10,v17-supplementary-projections.Rmd,213,"{r, eval=FALSE}",False,False,not_run
+v17,11,v17-supplementary-projections.Rmd,233,r,False,False,not_run
+v17,12,v17-supplementary-projections.Rmd,249,"{r, eval=FALSE}",False,False,not_run
+v17,13,v17-supplementary-projections.Rmd,264,r,False,False,not_run
+v17,14,v17-supplementary-projections.Rmd,304,"{r, eval=FALSE}",False,False,not_run
+v17,15,v17-supplementary-projections.Rmd,317,"{r r05-data-registry, eval=FALSE}",False,False,not_run
+v17,16,v17-supplementary-projections.Rmd,403,"{r r05-v17-replicates, eval=FALSE}",False,False,not_run
+v17,17,v17-supplementary-projections.Rmd,436,"{r r05-v17-centroids, eval=FALSE}",False,False,not_run
+v17,18,v17-supplementary-projections.Rmd,472,"{r r05-v17-time, eval=FALSE}",False,False,not_run
+v18,1,v18-dimension-selection.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v18,2,v18-dimension-selection.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v18,3,v18-dimension-selection.Rmd,45,"{r, eval=FALSE}",False,False,not_run
+v18,4,v18-dimension-selection.Rmd,65,"{r, eval=FALSE}",False,False,not_run
+v18,5,v18-dimension-selection.Rmd,73,"{r, eval=FALSE}",False,False,not_run
+v18,6,v18-dimension-selection.Rmd,87,"{r, eval=FALSE}",False,False,not_run
+v18,7,v18-dimension-selection.Rmd,98,"{r, eval=FALSE}",False,False,not_run
+v18,8,v18-dimension-selection.Rmd,111,"{r, eval=FALSE}",False,False,not_run
+v18,9,v18-dimension-selection.Rmd,126,"{r, eval=FALSE}",False,False,not_run
+v18,10,v18-dimension-selection.Rmd,163,"{r, eval=FALSE}",False,False,not_run
+v18,11,v18-dimension-selection.Rmd,187,"{r, eval=FALSE}",False,False,not_run
+v18,12,v18-dimension-selection.Rmd,232,r,False,False,not_run
+v18,13,v18-dimension-selection.Rmd,270,"{r, eval=FALSE}",False,False,not_run
+v18,14,v18-dimension-selection.Rmd,284,r,False,False,not_run
+v18,15,v18-dimension-selection.Rmd,312,"{r, eval=FALSE}",False,False,not_run
+v18,16,v18-dimension-selection.Rmd,327,r,False,False,not_run
+v18,17,v18-dimension-selection.Rmd,349,"{r, eval=FALSE}",False,False,not_run
+v18,18,v18-dimension-selection.Rmd,361,r,False,False,not_run
+v18,19,v18-dimension-selection.Rmd,371,"{r, eval=FALSE}",False,False,not_run
+v18,20,v18-dimension-selection.Rmd,382,"{r r06-data-registry, eval=FALSE}",False,False,not_run
+v18,21,v18-dimension-selection.Rmd,444,"{r r06-18-dimensions, eval=FALSE}",False,False,not_run
+v18,22,v18-dimension-selection.Rmd,507,"{r r06-18-cv, eval=FALSE}",False,False,not_run
+v18,23,v18-dimension-selection.Rmd,549,"{r r06-18-highdim, eval=FALSE}",False,False,not_run
+v19,1,v19-permutation-inference.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v19,2,v19-permutation-inference.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v19,3,v19-permutation-inference.Rmd,51,"{r, eval=FALSE}",False,False,not_run
+v19,4,v19-permutation-inference.Rmd,75,"{r, eval=FALSE}",False,False,not_run
+v19,5,v19-permutation-inference.Rmd,91,"{r, eval=FALSE}",False,False,not_run
+v19,6,v19-permutation-inference.Rmd,111,"{r, eval=FALSE}",False,False,not_run
+v19,7,v19-permutation-inference.Rmd,138,r,False,False,not_run
+v19,8,v19-permutation-inference.Rmd,170,"{r, eval=FALSE}",False,False,not_run
+v19,9,v19-permutation-inference.Rmd,183,r,False,False,not_run
+v19,10,v19-permutation-inference.Rmd,211,"{r, eval=FALSE}",False,False,not_run
+v19,11,v19-permutation-inference.Rmd,223,r,False,False,not_run
+v19,12,v19-permutation-inference.Rmd,251,"{r, eval=FALSE}",False,False,not_run
+v19,13,v19-permutation-inference.Rmd,264,r,False,False,not_run
+v19,14,v19-permutation-inference.Rmd,293,"{r, eval=FALSE}",False,False,not_run
+v19,15,v19-permutation-inference.Rmd,304,"{r r06-data-registry, eval=FALSE}",False,False,not_run
+v19,16,v19-permutation-inference.Rmd,390,"{r r06-19-test, eval=FALSE}",False,False,not_run
+v19,17,v19-permutation-inference.Rmd,434,"{r r06-19-design-boundary, eval=FALSE}",False,False,not_run
+v19,18,v19-permutation-inference.Rmd,454,"{r r06-19-associate, eval=FALSE}",False,False,not_run
+v20,1,v20-variable-geometry.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v20,2,v20-variable-geometry.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v20,3,v20-variable-geometry.Rmd,55,{r},False,False,not_run
+v20,4,v20-variable-geometry.Rmd,78,"{r, eval=FALSE}",False,False,not_run
+v20,5,v20-variable-geometry.Rmd,121,r,False,False,not_run
+v20,6,v20-variable-geometry.Rmd,137,"{r, eval=FALSE}",False,False,not_run
+v20,7,v20-variable-geometry.Rmd,151,"{r r06-data-registry, eval=FALSE}",False,False,not_run
+v20,8,v20-variable-geometry.Rmd,251,"{r r06-20-metrics, eval=FALSE}",False,False,not_run
+v20,9,v20-variable-geometry.Rmd,275,"{r r06-20-covariance, eval=FALSE}",False,False,not_run
+v20,10,v20-variable-geometry.Rmd,312,"{r r06-20-rotation, eval=FALSE}",False,False,not_run
+v20,11,v20-variable-geometry.Rmd,345,"{r r06-20-independent-audit, eval=FALSE}",False,False,not_run
+v21,1,v21-ovalles-collins.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v21,2,v21-ovalles-collins.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v21,3,v21-ovalles-collins.Rmd,51,{r},False,False,not_run
+v21,4,v21-ovalles-collins.Rmd,88,{r},False,False,not_run
+v21,5,v21-ovalles-collins.Rmd,101,"{r, eval=FALSE}",False,False,not_run
+v21,6,v21-ovalles-collins.Rmd,141,r,False,False,not_run
+v21,7,v21-ovalles-collins.Rmd,160,"{r, eval=FALSE}",False,False,not_run
+v21,8,v21-ovalles-collins.Rmd,176,r,False,False,not_run
+v21,9,v21-ovalles-collins.Rmd,197,"{r, eval=FALSE}",False,False,not_run
+v21,10,v21-ovalles-collins.Rmd,209,"{r r06-data-registry, eval=FALSE}",False,False,not_run
+v21,11,v21-ovalles-collins.Rmd,309,"{r r06-21-screen, eval=FALSE}",False,False,not_run
+v21,12,v21-ovalles-collins.Rmd,338,"{r r06-21-levels, eval=FALSE}",False,False,not_run
+v21,13,v21-ovalles-collins.Rmd,359,"{r r06-21-boundaries, eval=FALSE}",False,False,not_run
+v22,1,v22-ranking-and-redundancy.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v22,2,v22-ranking-and-redundancy.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v22,3,v22-ranking-and-redundancy.Rmd,54,{r},False,False,not_run
+v22,4,v22-ranking-and-redundancy.Rmd,68,"{r, eval=FALSE}",False,False,not_run
+v22,5,v22-ranking-and-redundancy.Rmd,93,r,False,False,not_run
+v22,6,v22-ranking-and-redundancy.Rmd,113,"{r, eval=FALSE}",False,False,not_run
+v22,7,v22-ranking-and-redundancy.Rmd,127,r,False,False,not_run
+v22,8,v22-ranking-and-redundancy.Rmd,152,"{r, eval=FALSE}",False,False,not_run
+v22,9,v22-ranking-and-redundancy.Rmd,167,r,False,False,not_run
+v22,10,v22-ranking-and-redundancy.Rmd,186,"{r, eval=FALSE}",False,False,not_run
+v22,11,v22-ranking-and-redundancy.Rmd,203,"{r r06-data-registry, eval=FALSE}",False,False,not_run
+v22,12,v22-ranking-and-redundancy.Rmd,269,"{r r06-22-ranks, eval=FALSE}",False,False,not_run
+v22,13,v22-ranking-and-redundancy.Rmd,296,"{r r06-22-sensitivity, eval=FALSE}",False,False,not_run
+v22,14,v22-ranking-and-redundancy.Rmd,337,"{r r06-22-redundancy, eval=FALSE}",False,False,not_run
+v22,15,v22-ranking-and-redundancy.Rmd,378,"{r r06-22-consensus, eval=FALSE}",False,False,not_run
+v23,1,v23-design-bootstrap.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v23,2,v23-design-bootstrap.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v23,3,v23-design-bootstrap.Rmd,50,{r design-bootstrap-06a},False,False,not_run
+v23,4,v23-design-bootstrap.Rmd,74,"{r, eval=FALSE}",False,False,not_run
+v23,5,v23-design-bootstrap.Rmd,95,"{r, eval=FALSE}",False,False,not_run
+v23,6,v23-design-bootstrap.Rmd,123,r,False,False,not_run
+v23,7,v23-design-bootstrap.Rmd,146,"{r, eval=FALSE}",False,False,not_run
+v23,8,v23-design-bootstrap.Rmd,164,r,False,False,not_run
+v23,9,v23-design-bootstrap.Rmd,179,"{r, eval=FALSE}",False,False,not_run
+v23,10,v23-design-bootstrap.Rmd,198,r,False,False,not_run
+v23,11,v23-design-bootstrap.Rmd,224,"{r, eval=FALSE}",False,False,not_run
+v23,12,v23-design-bootstrap.Rmd,242,r,False,False,not_run
+v23,13,v23-design-bootstrap.Rmd,261,"{r, eval=FALSE}",False,False,not_run
+v23,14,v23-design-bootstrap.Rmd,272,"{r r07-data-registry, eval=FALSE}",False,False,not_run
+v23,15,v23-design-bootstrap.Rmd,332,"{r r07-blocks, eval=FALSE}",False,False,not_run
+v23,16,v23-design-bootstrap.Rmd,367,"{r r07-units, eval=FALSE}",False,False,not_run
+v23,17,v23-design-bootstrap.Rmd,394,"{r r07-splitplot, eval=FALSE}",False,False,not_run
+v23,18,v23-design-bootstrap.Rmd,429,"{r r07-repeatability, eval=FALSE}",False,False,not_run
+v24,1,v24-alignment-and-subspaces.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v24,2,v24-alignment-and-subspaces.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v24,3,v24-alignment-and-subspaces.Rmd,48,{r eval=FALSE},False,False,not_run
+v24,4,v24-alignment-and-subspaces.Rmd,72,"{r, eval=FALSE}",False,False,not_run
+v24,5,v24-alignment-and-subspaces.Rmd,116,r,False,False,not_run
+v24,6,v24-alignment-and-subspaces.Rmd,140,"{r, eval=FALSE}",False,False,not_run
+v24,7,v24-alignment-and-subspaces.Rmd,158,r,False,False,not_run
+v24,8,v24-alignment-and-subspaces.Rmd,178,"{r, eval=FALSE}",False,False,not_run
+v24,9,v24-alignment-and-subspaces.Rmd,193,"{r r07-data-registry, eval=FALSE}",False,False,not_run
+v24,10,v24-alignment-and-subspaces.Rmd,282,"{r r07-spectra, eval=FALSE}",False,False,not_run
+v24,11,v24-alignment-and-subspaces.Rmd,323,"{r r07-procrustes, eval=FALSE}",False,False,not_run
+v24,12,v24-alignment-and-subspaces.Rmd,349,"{r r07-nutrient-alignment, eval=FALSE}",False,False,not_run
+v24,13,v24-alignment-and-subspaces.Rmd,377,"{r r07-alignment-sensitivity, eval=FALSE}",False,False,not_run
+v25,1,v25-bootstrap-variable-uncertainty.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v25,2,v25-bootstrap-variable-uncertainty.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v25,3,v25-bootstrap-variable-uncertainty.Rmd,43,{r eval=FALSE},False,False,not_run
+v25,4,v25-bootstrap-variable-uncertainty.Rmd,78,"{r, eval=FALSE}",False,False,not_run
+v25,5,v25-bootstrap-variable-uncertainty.Rmd,124,r,False,False,not_run
+v25,6,v25-bootstrap-variable-uncertainty.Rmd,145,"{r, eval=FALSE}",False,False,not_run
+v25,7,v25-bootstrap-variable-uncertainty.Rmd,163,"{r r07-data-registry, eval=FALSE}",False,False,not_run
+v25,8,v25-bootstrap-variable-uncertainty.Rmd,241,"{r r07-g07-metrics, eval=FALSE}",False,False,not_run
+v25,9,v25-bootstrap-variable-uncertainty.Rmd,276,"{r r07-neartie-metrics, eval=FALSE}",False,False,not_run
+v25,10,v25-bootstrap-variable-uncertainty.Rmd,309,"{r r07-paired-description, eval=FALSE}",False,False,not_run
+v26,1,v26-bootstrap-oc.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v26,2,v26-bootstrap-oc.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v26,3,v26-bootstrap-oc.Rmd,43,{r eval=FALSE},False,False,not_run
+v26,4,v26-bootstrap-oc.Rmd,78,"{r, eval=FALSE}",False,False,not_run
+v26,5,v26-bootstrap-oc.Rmd,122,r,False,False,not_run
+v26,6,v26-bootstrap-oc.Rmd,150,"{r, eval=FALSE}",False,False,not_run
+v26,7,v26-bootstrap-oc.Rmd,166,"{r r07-data-registry, eval=FALSE}",False,False,not_run
+v26,8,v26-bootstrap-oc.Rmd,273,"{r r07-oc-g07, eval=FALSE}",False,False,not_run
+v26,9,v26-bootstrap-oc.Rmd,305,"{r r07-joint-example, eval=FALSE}",False,False,not_run
+v26,10,v26-bootstrap-oc.Rmd,328,"{r r07-oc-experiment, eval=FALSE}",False,False,not_run
+v27,1,v27-hierarchical-clustering.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v27,2,v27-hierarchical-clustering.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v27,3,v27-hierarchical-clustering.Rmd,49,{r},False,False,not_run
+v27,4,v27-hierarchical-clustering.Rmd,69,"{r, eval=FALSE}",False,False,not_run
+v27,5,v27-hierarchical-clustering.Rmd,99,r,False,False,not_run
+v27,6,v27-hierarchical-clustering.Rmd,137,"{r, eval=FALSE}",False,False,not_run
+v27,7,v27-hierarchical-clustering.Rmd,151,r,False,False,not_run
+v27,8,v27-hierarchical-clustering.Rmd,183,"{r, eval=FALSE}",False,False,not_run
+v27,9,v27-hierarchical-clustering.Rmd,202,r,False,False,not_run
+v27,10,v27-hierarchical-clustering.Rmd,239,"{r, eval=FALSE}",False,False,not_run
+v27,11,v27-hierarchical-clustering.Rmd,255,r,False,False,not_run
+v27,12,v27-hierarchical-clustering.Rmd,287,"{r, eval=FALSE}",False,False,not_run
+v27,13,v27-hierarchical-clustering.Rmd,300,"{r r08-data-helpers, eval=FALSE}",False,False,not_run
+v27,14,v27-hierarchical-clustering.Rmd,361,"{r r08-27-a, eval=FALSE}",False,False,not_run
+v27,15,v27-hierarchical-clustering.Rmd,409,"{r r08-27-b, eval=FALSE}",False,False,not_run
+v27,16,v27-hierarchical-clustering.Rmd,446,"{r r08-27-c, eval=FALSE}",False,False,not_run
+v27,17,v27-hierarchical-clustering.Rmd,510,"{r r08-27-units, eval=FALSE}",False,False,not_run
+v27,18,v27-hierarchical-clustering.Rmd,529,"{r r08-27-projection-audit, eval=FALSE}",False,False,not_run
+v27,19,v27-hierarchical-clustering.Rmd,547,"{r r08-27-rotation, eval=FALSE}",False,False,not_run
+v27,20,v27-hierarchical-clustering.Rmd,570,"{r r08-27-tie-audit, eval=FALSE}",False,False,not_run
+v28,1,v28-partition-density-clustering.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v28,2,v28-partition-density-clustering.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v28,3,v28-partition-density-clustering.Rmd,52,{r},False,False,not_run
+v28,4,v28-partition-density-clustering.Rmd,80,"{r, eval=FALSE}",False,False,not_run
+v28,5,v28-partition-density-clustering.Rmd,105,r,False,False,not_run
+v28,6,v28-partition-density-clustering.Rmd,142,"{r, eval=FALSE}",False,False,not_run
+v28,7,v28-partition-density-clustering.Rmd,156,r,False,False,not_run
+v28,8,v28-partition-density-clustering.Rmd,187,"{r, eval=FALSE}",False,False,not_run
+v28,9,v28-partition-density-clustering.Rmd,203,"{r r08-data-helpers, eval=FALSE}",False,False,not_run
+v28,10,v28-partition-density-clustering.Rmd,260,"{r r08-28-a, eval=FALSE}",False,False,not_run
+v28,11,v28-partition-density-clustering.Rmd,309,"{r r08-28-b, eval=FALSE}",False,False,not_run
+v28,12,v28-partition-density-clustering.Rmd,353,"{r r08-28-c, eval=FALSE}",False,False,not_run
+v28,13,v28-partition-density-clustering.Rmd,413,"{r r08-28-medoid-exact, eval=FALSE}",False,False,not_run
+v28,14,v28-partition-density-clustering.Rmd,432,"{r r08-28-starts, eval=FALSE}",False,False,not_run
+v28,15,v28-partition-density-clustering.Rmd,449,"{r r08-28-knn, eval=FALSE}",False,False,not_run
+v29,1,v29-soft-clustering.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v29,2,v29-soft-clustering.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v29,3,v29-soft-clustering.Rmd,48,{r soft-clustering},False,False,not_run
+v29,4,v29-soft-clustering.Rmd,80,"{r, eval=FALSE}",False,False,not_run
+v29,5,v29-soft-clustering.Rmd,106,r,False,False,not_run
+v29,6,v29-soft-clustering.Rmd,140,"{r, eval=FALSE}",False,False,not_run
+v29,7,v29-soft-clustering.Rmd,155,r,False,False,not_run
+v29,8,v29-soft-clustering.Rmd,195,"{r, eval=FALSE}",False,False,not_run
+v29,9,v29-soft-clustering.Rmd,211,"{r r08-data-helpers, eval=FALSE}",False,False,not_run
+v29,10,v29-soft-clustering.Rmd,270,"{r r08-29-a, eval=FALSE}",False,False,not_run
+v29,11,v29-soft-clustering.Rmd,308,"{r r08-29-b, eval=FALSE}",False,False,not_run
+v29,12,v29-soft-clustering.Rmd,355,"{r r08-29-c, eval=FALSE}",False,False,not_run
+v29,13,v29-soft-clustering.Rmd,417,"{r r08-29-density-example, eval=FALSE}",False,False,not_run
+v29,14,v29-soft-clustering.Rmd,435,"{r r08-29-covariance-grid, eval=FALSE}",False,False,not_run
+v29,15,v29-soft-clustering.Rmd,455,"{r r08-29-label-audit, eval=FALSE}",False,False,not_run
+v29,16,v29-soft-clustering.Rmd,469,"{r r08-29-fuzzy-audit, eval=FALSE}",False,False,not_run
+v30,1,v30-cluster-validation.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v30,2,v30-cluster-validation.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v30,3,v30-cluster-validation.Rmd,51,{r validation-grid-04d},False,False,not_run
+v30,4,v30-cluster-validation.Rmd,60,{r validation-density-04d},False,False,not_run
+v30,5,v30-cluster-validation.Rmd,76,"{r, eval=FALSE}",False,False,not_run
+v30,6,v30-cluster-validation.Rmd,101,r,False,False,not_run
+v30,7,v30-cluster-validation.Rmd,115,"{r, eval=FALSE}",False,False,not_run
+v30,8,v30-cluster-validation.Rmd,129,r,False,False,not_run
+v30,9,v30-cluster-validation.Rmd,151,"{r, eval=FALSE}",False,False,not_run
+v30,10,v30-cluster-validation.Rmd,167,r,False,False,not_run
+v30,11,v30-cluster-validation.Rmd,191,"{r, eval=FALSE}",False,False,not_run
+v30,12,v30-cluster-validation.Rmd,205,r,False,False,not_run
+v30,13,v30-cluster-validation.Rmd,229,"{r, eval=FALSE}",False,False,not_run
+v30,14,v30-cluster-validation.Rmd,243,r,False,False,not_run
+v30,15,v30-cluster-validation.Rmd,267,"{r, eval=FALSE}",False,False,not_run
+v30,16,v30-cluster-validation.Rmd,282,"{r r08-data-helpers, eval=FALSE}",False,False,not_run
+v30,17,v30-cluster-validation.Rmd,355,"{r r08-30-a, eval=FALSE}",False,False,not_run
+v30,18,v30-cluster-validation.Rmd,404,"{r r08-30-b, eval=FALSE}",False,False,not_run
+v30,19,v30-cluster-validation.Rmd,442,"{r r08-30-c, eval=FALSE}",False,False,not_run
+v30,20,v30-cluster-validation.Rmd,513,"{r r08-30-inertia-audit, eval=FALSE}",False,False,not_run
+v30,21,v30-cluster-validation.Rmd,534,"{r r08-30-common-rows, eval=FALSE}",False,False,not_run
+v31,1,v31-cluster-bootstrap-consensus.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v31,2,v31-cluster-bootstrap-consensus.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v31,3,v31-cluster-bootstrap-consensus.Rmd,45,{r},False,False,not_run
+v31,4,v31-cluster-bootstrap-consensus.Rmd,53,{r},False,False,not_run
+v31,5,v31-cluster-bootstrap-consensus.Rmd,68,"{r, eval=FALSE}",False,False,not_run
+v31,6,v31-cluster-bootstrap-consensus.Rmd,113,r,False,False,not_run
+v31,7,v31-cluster-bootstrap-consensus.Rmd,145,"{r, eval=FALSE}",False,False,not_run
+v31,8,v31-cluster-bootstrap-consensus.Rmd,160,r,False,False,not_run
+v31,9,v31-cluster-bootstrap-consensus.Rmd,181,"{r, eval=FALSE}",False,False,not_run
+v31,10,v31-cluster-bootstrap-consensus.Rmd,194,r,False,False,not_run
+v31,11,v31-cluster-bootstrap-consensus.Rmd,221,"{r, eval=FALSE}",False,False,not_run
+v31,12,v31-cluster-bootstrap-consensus.Rmd,235,"{r r08-data-helpers, eval=FALSE}",False,False,not_run
+v31,13,v31-cluster-bootstrap-consensus.Rmd,298,"{r r08-31-a, eval=FALSE}",False,False,not_run
+v31,14,v31-cluster-bootstrap-consensus.Rmd,335,"{r r08-31-b, eval=FALSE}",False,False,not_run
+v31,15,v31-cluster-bootstrap-consensus.Rmd,371,"{r r08-31-c, eval=FALSE}",False,False,not_run
+v31,16,v31-cluster-bootstrap-consensus.Rmd,421,"{r r08-31-exact, eval=FALSE}",False,False,not_run
+v31,17,v31-cluster-bootstrap-consensus.Rmd,440,"{r r08-31-support-audit, eval=FALSE}",False,False,not_run
+v31,18,v31-cluster-bootstrap-consensus.Rmd,457,"{r r08-31-inclusion, eval=FALSE}",False,False,not_run
+v32,1,v32-experimental-graphics.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v32,2,v32-experimental-graphics.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v32,3,v32-experimental-graphics.Rmd,45,"{r experimental-score-views, eval=FALSE}",False,False,not_run
+v32,4,v32-experimental-graphics.Rmd,64,"{r, eval=FALSE}",False,False,not_run
+v32,5,v32-experimental-graphics.Rmd,114,r,False,False,not_run
+v32,6,v32-experimental-graphics.Rmd,149,"{r, eval=FALSE}",False,False,not_run
+v32,7,v32-experimental-graphics.Rmd,166,r,False,False,not_run
+v32,8,v32-experimental-graphics.Rmd,185,"{r, eval=FALSE}",False,False,not_run
+v32,9,v32-experimental-graphics.Rmd,204,r,False,False,not_run
+v32,10,v32-experimental-graphics.Rmd,225,"{r, eval=FALSE}",False,False,not_run
+v32,11,v32-experimental-graphics.Rmd,244,"{r r09-data-helpers, eval=FALSE}",False,False,not_run
+v32,12,v32-experimental-graphics.Rmd,278,"{r r09-32-balanced, eval=FALSE}",False,False,not_run
+v32,13,v32-experimental-graphics.Rmd,309,"{r r09-32-regions, eval=FALSE}",False,False,not_run
+v32,14,v32-experimental-graphics.Rmd,330,"{r r09-32-adjusted, eval=FALSE}",False,False,not_run
+v32,15,v32-experimental-graphics.Rmd,357,"{r r09-32-time, eval=FALSE}",False,False,not_run
+v32,16,v32-experimental-graphics.Rmd,379,"{r r09-32-nonlinear, eval=FALSE}",False,False,not_run
+v32,17,v32-experimental-graphics.Rmd,436,"{r r09-32-key-audit, eval=FALSE}",False,False,not_run
+v32,18,v32-experimental-graphics.Rmd,459,"{r r09-32-direct, eval=FALSE}",False,False,not_run
+v32,19,v32-experimental-graphics.Rmd,493,"{r r09-32-export, eval=FALSE}",False,False,not_run
+v32,20,v32-experimental-graphics.Rmd,515,"{r r09-32-weights, eval=FALSE}",False,False,not_run
+v33,1,v33-cluster-graphics.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v33,2,v33-cluster-graphics.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v33,3,v33-cluster-graphics.Rmd,50,"{r cluster-editorial-07c, eval=FALSE}",False,False,not_run
+v33,4,v33-cluster-graphics.Rmd,67,"{r cluster-consensus-07c, eval=FALSE}",False,False,not_run
+v33,5,v33-cluster-graphics.Rmd,80,"{r, eval=FALSE}",False,False,not_run
+v33,6,v33-cluster-graphics.Rmd,124,r,False,False,not_run
+v33,7,v33-cluster-graphics.Rmd,157,"{r, eval=FALSE}",False,False,not_run
+v33,8,v33-cluster-graphics.Rmd,172,r,False,False,not_run
+v33,9,v33-cluster-graphics.Rmd,195,"{r, eval=FALSE}",False,False,not_run
+v33,10,v33-cluster-graphics.Rmd,210,r,False,False,not_run
+v33,11,v33-cluster-graphics.Rmd,231,"{r, eval=FALSE}",False,False,not_run
+v33,12,v33-cluster-graphics.Rmd,247,"{r r09-data-helpers, eval=FALSE}",False,False,not_run
+v33,13,v33-cluster-graphics.Rmd,279,"{r r09-33-ward, eval=FALSE}",False,False,not_run
+v33,14,v33-cluster-graphics.Rmd,313,"{r r09-33-candidates, eval=FALSE}",False,False,not_run
+v33,15,v33-cluster-graphics.Rmd,328,"{r r09-33-density, eval=FALSE}",False,False,not_run
+v33,16,v33-cluster-graphics.Rmd,355,"{r r09-33-soft, eval=FALSE}",False,False,not_run
+v33,17,v33-cluster-graphics.Rmd,374,"{r r09-33-consensus, eval=FALSE}",False,False,not_run
+v33,18,v33-cluster-graphics.Rmd,440,"{r r09-33-small-ledger, eval=FALSE}",False,False,not_run
+v33,19,v33-cluster-graphics.Rmd,466,"{r r09-33-order-audit, eval=FALSE}",False,False,not_run
+v33,20,v33-cluster-graphics.Rmd,493,"{r r09-33-experimental-clusters, eval=FALSE}",False,False,not_run
+v33,21,v33-cluster-graphics.Rmd,513,"{r r09-33-export, eval=FALSE}",False,False,not_run
+v33,22,v33-cluster-graphics.Rmd,534,"{r r09-33-dimensions, eval=FALSE}",False,False,not_run
+v33,23,v33-cluster-graphics.Rmd,552,"{r r09-33-partition-table, eval=FALSE}",False,False,not_run
+v34,1,v34-variable-graphics.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v34,2,v34-variable-graphics.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v34,3,v34-variable-graphics.Rmd,45,"{r variable-figures-07d, eval=FALSE}",False,False,not_run
+v34,4,v34-variable-graphics.Rmd,68,"{r, eval=FALSE}",False,False,not_run
+v34,5,v34-variable-graphics.Rmd,94,r,False,False,not_run
+v34,6,v34-variable-graphics.Rmd,123,"{r, eval=FALSE}",False,False,not_run
+v34,7,v34-variable-graphics.Rmd,136,r,False,False,not_run
+v34,8,v34-variable-graphics.Rmd,155,"{r, eval=FALSE}",False,False,not_run
+v34,9,v34-variable-graphics.Rmd,170,r,False,False,not_run
+v34,10,v34-variable-graphics.Rmd,191,"{r, eval=FALSE}",False,False,not_run
+v34,11,v34-variable-graphics.Rmd,206,"{r r09-data-helpers, eval=FALSE}",False,False,not_run
+v34,12,v34-variable-graphics.Rmd,238,"{r r09-34-nutrients, eval=FALSE}",False,False,not_run
+v34,13,v34-variable-graphics.Rmd,275,"{r r09-34-rank, eval=FALSE}",False,False,not_run
+v34,14,v34-variable-graphics.Rmd,294,"{r r09-34-bootstrap, eval=FALSE}",False,False,not_run
+v34,15,v34-variable-graphics.Rmd,324,"{r r09-34-tied, eval=FALSE}",False,False,not_run
+v34,16,v34-variable-graphics.Rmd,342,"{r r09-34-soil, eval=FALSE}",False,False,not_run
+v34,17,v34-variable-graphics.Rmd,396,"{r r09-34-direct, eval=FALSE}",False,False,not_run
+v34,18,v34-variable-graphics.Rmd,421,"{r r09-34-units, eval=FALSE}",False,False,not_run
+v34,19,v34-variable-graphics.Rmd,441,"{r r09-34-rotation, eval=FALSE}",False,False,not_run
+v34,20,v34-variable-graphics.Rmd,457,"{r r09-34-consensus, eval=FALSE}",False,False,not_run
+v34,21,v34-variable-graphics.Rmd,478,"{r r09-34-export, eval=FALSE}",False,False,not_run
+v34,22,v34-variable-graphics.Rmd,514,"{r r09-34-highdim, eval=FALSE}",False,False,not_run
+v35,1,v35-oc-graphics.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v35,2,v35-oc-graphics.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v35,3,v35-oc-graphics.Rmd,45,"{r oc-graphics-07e, eval=FALSE}",False,False,not_run
+v35,4,v35-oc-graphics.Rmd,66,"{r, eval=FALSE}",False,False,not_run
+v35,5,v35-oc-graphics.Rmd,106,r,False,False,not_run
+v35,6,v35-oc-graphics.Rmd,139,"{r, eval=FALSE}",False,False,not_run
+v35,7,v35-oc-graphics.Rmd,152,r,False,False,not_run
+v35,8,v35-oc-graphics.Rmd,172,"{r, eval=FALSE}",False,False,not_run
+v35,9,v35-oc-graphics.Rmd,187,r,False,False,not_run
+v35,10,v35-oc-graphics.Rmd,208,"{r, eval=FALSE}",False,False,not_run
+v35,11,v35-oc-graphics.Rmd,223,"{r r09-data-helpers, eval=FALSE}",False,False,not_run
+v35,12,v35-oc-graphics.Rmd,255,"{r r09-35-fit, eval=FALSE}",False,False,not_run
+v35,13,v35-oc-graphics.Rmd,284,"{r r09-35-margin, eval=FALSE}",False,False,not_run
+v35,14,v35-oc-graphics.Rmd,301,"{r r09-35-sensitivity, eval=FALSE}",False,False,not_run
+v35,15,v35-oc-graphics.Rmd,332,"{r r09-35-bootstrap, eval=FALSE}",False,False,not_run
+v35,16,v35-oc-graphics.Rmd,367,"{r r09-35-block, eval=FALSE}",False,False,not_run
+v35,17,v35-oc-graphics.Rmd,424,"{r r09-35-unit-audit, eval=FALSE}",False,False,not_run
+v35,18,v35-oc-graphics.Rmd,449,"{r r09-35-article, eval=FALSE}",False,False,not_run
+v35,19,v35-oc-graphics.Rmd,463,"{r r09-35-grid-audit, eval=FALSE}",False,False,not_run
+v35,20,v35-oc-graphics.Rmd,483,"{r r09-35-failure-paths, eval=FALSE}",False,False,not_run
+v35,21,v35-oc-graphics.Rmd,501,"{r r09-35-levels, eval=FALSE}",False,False,not_run
+v35,22,v35-oc-graphics.Rmd,520,"{r r09-35-export, eval=FALSE}",False,False,not_run
+v35,23,v35-oc-graphics.Rmd,546,"{r r09-35-two-draws, eval=FALSE}",False,False,not_run
+v36,1,v36-interactive-3d.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v36,2,v36-interactive-3d.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v36,3,v36-interactive-3d.Rmd,45,"{r graphics-3d-07f, eval=FALSE}",False,False,not_run
+v36,4,v36-interactive-3d.Rmd,63,"{r, eval=FALSE}",False,False,not_run
+v36,5,v36-interactive-3d.Rmd,89,r,False,False,not_run
+v36,6,v36-interactive-3d.Rmd,120,"{r, eval=FALSE}",False,False,not_run
+v36,7,v36-interactive-3d.Rmd,134,r,False,False,not_run
+v36,8,v36-interactive-3d.Rmd,159,"{r, eval=FALSE}",False,False,not_run
+v36,9,v36-interactive-3d.Rmd,174,r,False,False,not_run
+v36,10,v36-interactive-3d.Rmd,195,"{r, eval=FALSE}",False,False,not_run
+v36,11,v36-interactive-3d.Rmd,241,"{r r10-36-case-a, eval=FALSE}",False,False,not_run
+v36,12,v36-interactive-3d.Rmd,255,"{r r10-36-case-a-render, eval=FALSE}",False,False,not_run
+v36,13,v36-interactive-3d.Rmd,283,"{r r10-36-case-b, eval=FALSE}",False,False,not_run
+v36,14,v36-interactive-3d.Rmd,303,"{r r10-36-case-b-metric, eval=FALSE}",False,False,not_run
+v36,15,v36-interactive-3d.Rmd,318,"{r r10-36-rank-rejection, eval=FALSE}",False,False,not_run
+v36,16,v36-interactive-3d.Rmd,333,"{r r10-36-case-c, eval=FALSE}",False,False,not_run
+v36,17,v36-interactive-3d.Rmd,351,"{r r10-36-export, eval=FALSE}",False,False,not_run
+v36,18,v36-interactive-3d.Rmd,404,"{r r10-36-biplot-audit, eval=FALSE}",False,False,not_run
+v36,19,v36-interactive-3d.Rmd,426,"{r r10-36-distance-audit, eval=FALSE}",False,False,not_run
+v36,20,v36-interactive-3d.Rmd,444,"{r r10-36-reorder, eval=FALSE}",False,False,not_run
+v36,21,v36-interactive-3d.Rmd,476,"{r r10-36-coordinates-export, eval=FALSE}",False,False,not_run
+v37,1,v37-editorial-export.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v37,2,v37-editorial-export.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v37,3,v37-editorial-export.Rmd,45,"{r editorial-presets, eval=FALSE}",False,False,not_run
+v37,4,v37-editorial-export.Rmd,63,"{r export-07g, eval=FALSE}",False,False,not_run
+v37,5,v37-editorial-export.Rmd,81,"{r, eval=FALSE}",False,False,not_run
+v37,6,v37-editorial-export.Rmd,105,r,False,False,not_run
+v37,7,v37-editorial-export.Rmd,132,"{r, eval=FALSE}",False,False,not_run
+v37,8,v37-editorial-export.Rmd,144,r,False,False,not_run
+v37,9,v37-editorial-export.Rmd,158,"{r, eval=FALSE}",False,False,not_run
+v37,10,v37-editorial-export.Rmd,170,r,False,False,not_run
+v37,11,v37-editorial-export.Rmd,189,"{r, eval=FALSE}",False,False,not_run
+v37,12,v37-editorial-export.Rmd,208,r,False,False,not_run
+v37,13,v37-editorial-export.Rmd,219,"{r, eval=FALSE}",False,False,not_run
+v37,14,v37-editorial-export.Rmd,233,r,False,False,not_run
+v37,15,v37-editorial-export.Rmd,253,"{r, eval=FALSE}",False,False,not_run
+v37,16,v37-editorial-export.Rmd,269,r,False,False,not_run
+v37,17,v37-editorial-export.Rmd,290,"{r, eval=FALSE}",False,False,not_run
+v37,18,v37-editorial-export.Rmd,305,r,False,False,not_run
+v37,19,v37-editorial-export.Rmd,324,"{r, eval=FALSE}",False,False,not_run
+v37,20,v37-editorial-export.Rmd,340,r,False,False,not_run
+v37,21,v37-editorial-export.Rmd,354,"{r, eval=FALSE}",False,False,not_run
+v37,22,v37-editorial-export.Rmd,374,r,False,False,not_run
+v37,23,v37-editorial-export.Rmd,433,"{r, eval=FALSE}",False,False,not_run
+v37,24,v37-editorial-export.Rmd,449,r,False,False,not_run
+v37,25,v37-editorial-export.Rmd,495,"{r, eval=FALSE}",False,False,not_run
+v37,26,v37-editorial-export.Rmd,516,r,False,False,not_run
+v37,27,v37-editorial-export.Rmd,533,"{r, eval=FALSE}",False,False,not_run
+v37,28,v37-editorial-export.Rmd,589,"{r r10-37-case-a, eval=FALSE}",False,False,not_run
+v37,29,v37-editorial-export.Rmd,623,"{r r10-37-case-b, eval=FALSE}",False,False,not_run
+v37,30,v37-editorial-export.Rmd,657,"{r r10-37-case-c, eval=FALSE}",False,False,not_run
+v37,31,v37-editorial-export.Rmd,676,"{r r10-37-pixel-guard, eval=FALSE}",False,False,not_run
+v37,32,v37-editorial-export.Rmd,733,"{r r10-37-category-map, eval=FALSE}",False,False,not_run
+v37,33,v37-editorial-export.Rmd,751,"{r r10-37-budget, eval=FALSE}",False,False,not_run
+v38,1,v38-explorer-and-teaching.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v38,2,v38-explorer-and-teaching.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v38,3,v38-explorer-and-teaching.Rmd,45,"{r, eval=FALSE}",True,False,not_run
+v38,4,v38-explorer-and-teaching.Rmd,63,"{r, eval=FALSE}",False,False,not_run
+v38,5,v38-explorer-and-teaching.Rmd,89,r,False,False,not_run
+v38,6,v38-explorer-and-teaching.Rmd,103,"{r, eval=FALSE}",False,False,not_run
+v38,7,v38-explorer-and-teaching.Rmd,116,r,True,False,not_run
+v38,8,v38-explorer-and-teaching.Rmd,130,"{r, eval=FALSE}",True,False,not_run
+v38,9,v38-explorer-and-teaching.Rmd,143,r,False,False,not_run
+v38,10,v38-explorer-and-teaching.Rmd,173,"{r, eval=FALSE}",False,False,not_run
+v38,11,v38-explorer-and-teaching.Rmd,188,r,True,False,not_run
+v38,12,v38-explorer-and-teaching.Rmd,202,"{r, eval=FALSE}",True,False,not_run
+v38,13,v38-explorer-and-teaching.Rmd,218,r,True,False,not_run
+v38,14,v38-explorer-and-teaching.Rmd,229,"{r, eval=FALSE}",True,False,not_run
+v38,15,v38-explorer-and-teaching.Rmd,255,"{r r10-38-case-a, eval=FALSE}",False,False,not_run
+v38,16,v38-explorer-and-teaching.Rmd,273,"{r r10-38-equivalence, eval=FALSE}",False,False,not_run
+v38,17,v38-explorer-and-teaching.Rmd,304,"{r r10-38-rayleigh, eval=FALSE}",False,False,not_run
+v38,18,v38-explorer-and-teaching.Rmd,318,"{r r10-38-reconstruction, eval=FALSE}",False,False,not_run
+v38,19,v38-explorer-and-teaching.Rmd,338,"{r r10-38-outlier, eval=FALSE}",False,False,not_run
+v38,20,v38-explorer-and-teaching.Rmd,360,"{r r10-38-case-c, eval=FALSE}",False,False,not_run
+v38,21,v38-explorer-and-teaching.Rmd,370,"{r r10-38-boot, eval=FALSE}",False,False,not_run
+v38,22,v38-explorer-and-teaching.Rmd,387,"{r r10-38-apps, eval=FALSE}",True,False,not_run
+v38,23,v38-explorer-and-teaching.Rmd,401,"{r r10-38-snapshot, eval=FALSE}",False,False,not_run
+v38,24,v38-explorer-and-teaching.Rmd,451,"{r r10-38-negative-controls, eval=FALSE}",False,False,not_run
+v38,25,v38-explorer-and-teaching.Rmd,476,"{r r10-38-adjusted, eval=FALSE}",False,False,not_run
+v39,1,v39-scientific-reports-benchmarks.Rmd,10,"{r setup, include=FALSE}",False,True,not_run
+v39,2,v39-scientific-reports-benchmarks.Rmd,16,"{r, eval=FALSE}",False,False,not_run
+v39,3,v39-scientific-reports-benchmarks.Rmd,45,"{r report-snapshot, eval=FALSE}",False,False,not_run
+v39,4,v39-scientific-reports-benchmarks.Rmd,61,"{r, eval=FALSE}",False,False,not_run
+v39,5,v39-scientific-reports-benchmarks.Rmd,105,r,False,False,not_run
+v39,6,v39-scientific-reports-benchmarks.Rmd,124,"{r, eval=FALSE}",False,False,not_run
+v39,7,v39-scientific-reports-benchmarks.Rmd,138,r,False,False,not_run
+v39,8,v39-scientific-reports-benchmarks.Rmd,166,"{r, eval=FALSE}",False,False,not_run
+v39,9,v39-scientific-reports-benchmarks.Rmd,182,r,False,False,not_run
+v39,10,v39-scientific-reports-benchmarks.Rmd,218,"{r, eval=FALSE}",False,False,not_run
+v39,11,v39-scientific-reports-benchmarks.Rmd,231,r,False,False,not_run
+v39,12,v39-scientific-reports-benchmarks.Rmd,275,"{r, eval=FALSE}",False,False,not_run
+v39,13,v39-scientific-reports-benchmarks.Rmd,287,r,False,False,not_run
+v39,14,v39-scientific-reports-benchmarks.Rmd,303,"{r, eval=FALSE}",False,False,not_run
+v39,15,v39-scientific-reports-benchmarks.Rmd,316,r,False,False,not_run
+v39,16,v39-scientific-reports-benchmarks.Rmd,344,"{r, eval=FALSE}",False,False,not_run
+v39,17,v39-scientific-reports-benchmarks.Rmd,355,r,False,False,not_run
+v39,18,v39-scientific-reports-benchmarks.Rmd,363,"{r, eval=FALSE}",False,False,not_run
+v39,19,v39-scientific-reports-benchmarks.Rmd,373,r,False,False,not_run
+v39,20,v39-scientific-reports-benchmarks.Rmd,417,"{r, eval=FALSE}",False,False,not_run
+v39,21,v39-scientific-reports-benchmarks.Rmd,434,r,False,False,not_run
+v39,22,v39-scientific-reports-benchmarks.Rmd,444,"{r, eval=FALSE}",False,False,not_run
+v39,23,v39-scientific-reports-benchmarks.Rmd,463,"{r r10-39-case-a, eval=FALSE}",False,False,not_run
+v39,24,v39-scientific-reports-benchmarks.Rmd,485,"{r r10-39-render, eval=FALSE}",False,False,not_run
+v39,25,v39-scientific-reports-benchmarks.Rmd,502,"{r r10-39-snapshot-check, eval=FALSE}",False,False,not_run
+v39,26,v39-scientific-reports-benchmarks.Rmd,530,"{r r10-39-geometry, eval=FALSE}",False,False,not_run
+v39,27,v39-scientific-reports-benchmarks.Rmd,558,"{r r10-39-stored-cluster, eval=FALSE}",False,False,not_run
+v39,28,v39-scientific-reports-benchmarks.Rmd,584,"{r r10-39-pilot, eval=FALSE}",False,False,not_run

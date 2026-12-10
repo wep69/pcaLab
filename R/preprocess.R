@@ -2,7 +2,7 @@
 #'
 #' Centers, scales, transforms, audits, and optionally retains missing values.
 #'
-#' @param data Numeric matrix or data frame.
+#' @param data Numeric matrix or data frame, or a validated `pca_data` object.
 #' @param center Logical; subtract column means.
 #' @param scale Scaling method: `FALSE`, `TRUE`, `"none"`, `"uv"`, `"pareto"`,
 #'   `"range"`, or `"vast"`.
@@ -13,29 +13,43 @@
 #' prep <- pca_preprocess(iris[, 1:4], center = TRUE, scale = "uv")
 #' head(prep$data)
 #' prep$audit
+#'
+#' # Preserve covariance units while centering.
+#' ex <- pca_example_agronomy(seed = 7)
+#' pca_preprocess(ex$data, scale = FALSE)$audit
+#' # Explicit nonlinear transformation and missing-row policy.
+#' x <- iris[, 1:4]; x[1, 1] <- NA_real_
+#' pca_preprocess(x, transform = "log1p", scale = TRUE, na_action = "omit")$audit
 #' @export
 pca_preprocess <- function(data, center = TRUE, scale = FALSE,
                            transform = c("none", "log1p", "sqrt"),
                            na_action = c("keep", "omit", "fail")) {
+  contract <- NULL
+  if (inherits(data, "pca_data")) {
+    pca_validate_data(data)
+    contract <- data
+    data <- data$data
+  }
   X <- .pca_as_numeric_matrix(data, allow_na = TRUE)
+  .pca_check_ids(colnames(X), ncol(X), "Variable identifiers")
+  if (length(center) != 1L || !is.logical(center) || is.na(center)) .pca_stop("center must be TRUE or FALSE.")
   transform <- match.arg(transform)
   na_action <- match.arg(na_action)
   raw <- X
   if (na_action == "fail" && anyNA(X)) .pca_stop("Missing values detected and na_action='fail'.")
-  if (na_action == "omit" && anyNA(X)) X <- X[stats::complete.cases(X), , drop = FALSE]
+  retained <- seq_len(nrow(X))
+  if (na_action == "omit" && anyNA(X)) {
+    retained <- which(stats::complete.cases(X))
+    X <- X[retained, , drop = FALSE]
+  }
+  if (nrow(X) < 2L) .pca_stop("At least two rows must remain after missing-value handling.")
   all_missing <- colSums(is.finite(X)) == 0L
   if (any(all_missing)) {
     .pca_stop("Variables containing only missing values cannot be analyzed: ",
               paste(colnames(X)[all_missing], collapse = ", "))
   }
 
-  if (transform == "log1p") {
-    if (any(X < -1, na.rm = TRUE)) .pca_stop("log1p transformation requires all values >= -1.")
-    X <- log1p(X)
-  } else if (transform == "sqrt") {
-    if (any(X < 0, na.rm = TRUE)) .pca_stop("sqrt transformation requires non-negative data.")
-    X <- sqrt(X)
-  }
+  X <- .pca_transform_values(X, transform)
 
   scale_method <- .pca_scale_label(scale)
   center_vector <- if (isTRUE(center)) colMeans(X, na.rm = TRUE) else rep(0, ncol(X))
@@ -58,6 +72,7 @@ pca_preprocess <- function(data, center = TRUE, scale = FALSE,
     scale_vector[bad] <- 1
   }
   Xp <- sweep(Xc, 2, scale_vector, "/")
+  if (any(is.infinite(Xp) | is.nan(Xp))) .pca_stop("Preprocessing produced non-finite values.")
   rownames(Xp) <- rownames(X)
   colnames(Xp) <- colnames(X)
 
@@ -73,7 +88,7 @@ pca_preprocess <- function(data, center = TRUE, scale = FALSE,
     stringsAsFactors = FALSE
   )
 
-  list(
+  result <- list(
     data = Xp,
     raw = raw,
     center = isTRUE(center),
@@ -86,6 +101,12 @@ pca_preprocess <- function(data, center = TRUE, scale = FALSE,
     observation_names = rownames(Xp),
     audit = audit
   )
+  if (!is.null(contract)) {
+    result$data_contract <- contract
+    result$retained_observation_ids <- rownames(Xp)
+    result$retained_metadata <- contract$metadata[retained, , drop = FALSE]
+  }
+  result
 }
 
 #' Diagnose whether standard PCA assumptions and data geometry are suitable
@@ -96,6 +117,13 @@ pca_preprocess <- function(data, center = TRUE, scale = FALSE,
 #' @return A structured diagnostic object with findings and suggested PCA families.
 #' @examples
 #' pca_doctor(iris[, 1:4])
+#'
+#' # Inspect missingness explicitly.
+#' x <- iris[, 1:4]; x[1, 2] <- NA_real_
+#' pca_doctor(x, nonlinear_check = FALSE)
+#' # Inspect covariance-scale geometry with heterogeneous units.
+#' x <- iris[, 1:4]; x[, 1] <- 100 * x[, 1]
+#' pca_doctor(x, scale = FALSE)
 #' @export
 pca_doctor <- function(data, scale = TRUE, nonlinear_check = TRUE) {
   X <- .pca_as_numeric_matrix(data, allow_na = TRUE)

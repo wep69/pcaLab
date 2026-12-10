@@ -2,148 +2,125 @@
 
 # Internal: extract scores from fit or raw data
 .pca_cluster_scores <- function(x, dims = NULL) {
-  sc <- if (inherits(x, "pca_fit")) x$scores else as.matrix(x)
-  if (!is.null(dims)) {
-    if (any(dims > ncol(sc))) .pca_stop("dims exceed the ", ncol(sc), " available score dimensions.")
-    sc <- sc[, dims, drop = FALSE]
-  }
-  sc
+  .pca_cluster_matrix(if (inherits(x, "pca_fit")) x$scores else x, dims, unique_ids = FALSE)
 }
 
-# Internal: silhouette wrapper
-.pca_cluster_silhouette <- function(partition, sc) {
-  if (!requireNamespace("cluster", quietly = TRUE)) return(rep(NA_real_, length(partition)))
-  partition <- as.integer(partition)
-  # Remove NAs from partition and sc
+# Silhouette uses the actual dissimilarity and preserves input order.
+.pca_cluster_silhouette <- function(partition, sc, d = NULL) {
+  result <- rep(NA_real_, nrow(sc))
+  if (!requireNamespace("cluster", quietly = TRUE)) return(result)
   valid <- !is.na(partition)
-  if (!any(valid)) return(rep(NA_real_, length(partition)))
-  sil <- tryCatch(cluster::silhouette(partition[valid], dist(sc[valid, , drop = FALSE]))[, 3], error = function(e) rep(NA_real_, sum(valid)))
-  result <- rep(NA_real_, length(partition))
-  result[valid] <- as.vector(sil)
+  if (length(partition) != nrow(sc)) .pca_stop("Partition length differs from rows.")
+  g <- as.integer(factor(partition[valid]))
+  if (length(unique(g)) < 2L || length(unique(g)) >= length(g)) return(result)
+  if (is.null(d)) d <- stats::dist(sc[valid, , drop = FALSE])
+  else if (!all(valid)) d <- stats::as.dist(as.matrix(d)[valid, valid, drop = FALSE])
+  result[valid] <- cluster::silhouette(g, d)[, "sil_width"]
   result
 }
 
-# Internal: Calinski-Harabasz index
-.pca_cluster_ch <- function(partition, sc) {
-  ng <- table(partition)
-  k <- length(ng)
-  if (k < 2 || any(ng < 2)) return(NA_real_)
-  grand <- colMeans(sc)
-  p <- ncol(sc)
-  between <- as.numeric(sum(ng * vapply(unique(partition), function(g) {
-    cm <- colMeans(sc[partition == g, , drop = FALSE])
-    sum((cm - grand)^2)
-  }, numeric(1))))
-  within <- sum(vapply(unique(partition), function(g) {
-    idx <- partition == g
-    sum((sc[idx, , drop = FALSE] - matrix(colMeans(sc[idx, , drop = FALSE]), nrow = sum(idx), ncol = p, byrow = TRUE))^2)
+.pca_cluster_wss <- function(partition, sc) {
+  if (length(partition) != nrow(sc) || anyNA(partition)) return(NA_real_)
+  sum(vapply(split(seq_len(nrow(sc)), partition), function(i) {
+    z <- sc[i, , drop = FALSE]
+    sum(sweep(z, 2L, colMeans(z), "-")^2)
   }, numeric(1)))
-  if (within <= 0) return(NA_real_)
-  ((nrow(sc) - k) / (k - 1)) * between / within
 }
 
+.pca_cluster_ch <- function(partition, sc) {
+  if (length(partition) != nrow(sc) || anyNA(partition)) return(NA_real_)
+  k <- length(unique(partition)); n <- nrow(sc)
+  if (k < 2L || k >= n) return(NA_real_)
+  w <- .pca_cluster_wss(partition, sc)
+  total <- sum(sweep(sc, 2L, colMeans(sc), "-")^2)
+  if (!is.finite(w) || w <= 0 || !is.finite(total)) return(NA_real_)
+  ((n-k)/(k-1)) * max(0, total-w)/w
+}
 
 #' Evaluate clustering across multiple values of k
-#'
-#' @description Computes internal validation indices for a range of k values
-#'   using a specified clustering method.
-#'
-#' @param x A \code{pca_fit} object or a numeric matrix of scores/data.
-#' @param method Clustering method: \code{"kmeans"}, \code{"pam"},
-#'   \code{"hclust"}, or \code{"mclust"}.
-#' @param k_range Integer vector of candidate k values.
-#' @param nstart Number of random starts for k-means.
-#' @param B Number of bootstrap replicates for the gap statistic.
-#' @param dims Integer vector of score/component indices to use.
-#' @param ... Additional arguments passed to the clustering method.
-#'
-#' @return A \code{pca_cluster_evaluate} object containing a data frame of
-#'   evaluation indices per k and the suggested best k.
+#' @param x For the print method, an object returned by `pca_cluster_evaluate()`. For the fitting function: A pca_fit or numeric matrix.
+#' @param method Fixed-k clustering method (density methods use pca_cluster_grid).
+#' @param k_range Candidate integers; one is supported for Gaussian mixtures only.
+#' @param nstart Random starts for k-means and fuzzy c-means.
+#' @param B Gap reference simulations; zero disables gap.
+#' @param dims Selected PC indices.
+#' @param ... Named engine options; space, seed, max_dist_bytes are common options.
+#' @return A pca_cluster_evaluate object with metrics, fitted candidates and recommendations.
+#' @details Gaussian BIC and ICL are maximized; fuzzy Xie-Beni is minimized.
+#'   Gap applies only to Euclidean k-means, PAM and hierarchical clustering,
+#'   with no fixed medoid initialization. It evaluates all k from one to max(k_range).
+#'   best_k uses the in-range gap recommendation, otherwise silhouette (CH if unavailable) for hard methods;
+#'   for mixtures it uses BIC and for fuzzy it uses Xie-Beni. No rounding before selection.
+#' @examples
+#' pca_cluster_evaluate(iris[,1:4], k_range=2:4, B=0, seed=7)
+#' pca_cluster_evaluate(iris[,1:4], method="hclust", k_range=c(2,4), B=0,
+#'   linkage="complete",distance="manhattan")
+#' if (requireNamespace("mclust",quietly=TRUE))
+#'   pca_cluster_evaluate(iris[,1:4], method="mclust", k_range=1:3,B=0)
 #' @export
 pca_cluster_evaluate <- function(x, method = c("kmeans", "pam", "hclust", "mclust"),
                                   k_range = 2:10, nstart = 25, B = 999,
                                   dims = NULL, ...) {
-  method <- match.arg(method)
-  sc <- .pca_cluster_scores(x, dims)
-  k_range <- sort(unique(k_range[k_range >= 2L & k_range <= nrow(sc) - 1L]))
-  if (!length(k_range)) .pca_stop("No valid k in k_range (need at least 2 and n-1).")
-
-  kvals <- numeric(length(k_range))
-  sil_vals <- numeric(length(k_range))
-  ch_vals  <- numeric(length(k_range))
-  wss_vals <- numeric(length(k_range))
-  bic_vals <- if (method == "mclust") numeric(length(k_range)) else NULL
-
-  d <- dist(sc)
-
-  for (i in seq_along(k_range)) {
-    k <- k_range[i]
-    grp <- switch(method,
-      kmeans  = kmeans(sc, k, nstart = nstart, ...)$cluster,
-      pam     = { .pca_require("cluster", "PAM"); cluster::pam(d, k = k, ...)$clustering },
-      hclust  = cutree(hclust(d, method = "ward.D2"), k = k),
-      mclust  = { .pca_require("mclust", "model-based clustering"); tryCatch(
-                    mclust::Mclust(sc, G = k, ...)$classification,
-                    error = function(e) rep(NA_integer_, nrow(sc))) }
-    )
-    grp <- as.integer(grp)
-
-    # WSS
-    ng <- table(grp)
-    ng <- ng[ng > 0L]
-    wss_vals[i] <- sum(vapply(names(ng), function(g) {
-      idx <- grp == as.integer(g)
-      if (sum(idx) < 2L) return(0)
-      sum((sc[idx, , drop = FALSE] - colMeans(sc[idx, , drop = FALSE]))^2)
-    }, numeric(1)))
-
-    # Silhouette
-    sil_vals[i] <- mean(.pca_cluster_silhouette(grp, sc), na.rm = TRUE)
-
-    # CH
-    ch_vals[i] <- .pca_cluster_ch(grp, sc)
-
-    # BIC for mclust
-    if (method == "mclust" && requireNamespace("mclust", quietly = TRUE)) {
-      mc <- try(mclust::Mclust(sc, G = k, ...), silent = TRUE)
-      bic_vals[i] <- if (!inherits(mc, "try-error")) mc$bic else NA_real_
+  if (missing(method)) method <- "kmeans"
+  method <- match.arg(method, c("kmeans","pam","hclust","mclust","clara","fuzzy"))
+  B <- .pca_cluster_int(B,"B",0); nstart <- .pca_cluster_int(nstart,"nstart")
+  opts <- list(...)
+  if (length(opts) && (is.null(names(opts)) || anyNA(names(opts)) || any(!nzchar(names(opts))) || anyDuplicated(names(opts)) || any(names(opts) %in% c("k","height","x","method","dims","nstart"))))
+    .pca_stop("Use named engine options; k and height are not allowed for k evaluation.")
+  space <- match.arg(if (is.null(opts$space)) "scores" else opts$space,c("scores","preprocessed"))
+  seed <- opts$seed; budget <- if (is.null(opts$max_dist_bytes)) 512*1024^2 else opts$max_dist_bytes
+  opts[c("space","seed","max_dist_bytes")] <- NULL
+  a <- .pca_hierarchy_input(x,dims,space); sc <- a$sc
+  if (!is.numeric(k_range) || is.complex(k_range) || any(!is.finite(k_range)) || any(k_range != floor(k_range))) .pca_stop("k_range must contain finite integers.")
+  lower <- if (method == "mclust") 1L else 2L
+  ks <- sort(unique(k_range[k_range >= lower & k_range < nrow(sc)]))
+  if (!length(ks)) .pca_stop("No valid k in k_range.")
+  .pca_cluster_rng(seed,function() {
+    candidates <- setNames(lapply(ks,function(k)c(list(method=method,k=k,nstart=nstart),opts)),as.character(ks))
+    grid <- pca_cluster_grid(x,candidates,dims,space,max_dist_bytes=budget)
+    tab <- grid$evaluation; tab$detected_k <- tab$k; tab$k <- ks
+    choose_k <- function(v, minimize=FALSE) {
+      ok <- which(is.finite(v)); if (!length(ok)) return(NA_integer_)
+      ks[ok[if (minimize) which.min(v[ok]) else which.max(v[ok])]]
     }
-  }
-
-  tab <- data.frame(k = k_range, wss = round(wss_vals, 2), silhouette = round(sil_vals, 4),
-                    ch = round(ch_vals, 2), stringsAsFactors = FALSE)
-  if (!is.null(bic_vals)) tab$bic <- round(bic_vals, 2)
-
-  # Gap statistic (always compute when cluster available)
-  k_gap <- NA_integer_
-  if (requireNamespace("cluster", quietly = TRUE)) {
-    gk <- try(cluster::clusGap(sc, FUN = if (method == "kmeans") kmeans else {
-      function(x, k) list(cluster = cluster::pam(x, k = k)$clustering)
-    }, K.max = max(k_range), B = B, nstart = nstart), silent = TRUE)
-    if (!inherits(gk, "try-error")) {
-      gdf <- as.data.frame(gk$Tab)
-      tab$gap <- round(gdf$gap[seq_along(k_range)], 4)
-      tab$gap_se <- round(gdf$SE.sim[seq_along(k_range)], 4)
-      if (nrow(gdf) > 1) {
-        diff_gap <- gdf$gap[-nrow(gdf)] - gdf$gap[-1]
-        diff_se  <- gdf$SE.sim[-nrow(gdf)]
-        if (length(diff_gap)) k_gap <- k_range[which.max(diff_gap - diff_se)]
+    rec <- c(silhouette=choose_k(tab$silhouette),ch=choose_k(tab$ch),dunn=choose_k(tab$dunn),
+      davies_bouldin=choose_k(tab$davies_bouldin,TRUE),bic=choose_k(tab$bic),icl=choose_k(tab$icl),
+      xie_beni=choose_k(tab$xie_beni,TRUE),modified_partition_coefficient=choose_k(tab$modified_partition_coefficient))
+    distance <- if (method=="hclust") opts$distance else opts$metric
+    if (is.null(distance)) distance <- "euclidean"
+    gap_status <- if (B==0) "disabled" else if (!method %in% c("hclust","kmeans","pam")) "not_supported_for_method" else
+      if (distance!="euclidean") "not_supported_for_distance" else if (!is.null(opts$medoids)) "fixed_initialization_not_supported" else
+      if (!requireNamespace("cluster",quietly=TRUE)) "optional_package_missing" else if (!.pca_cluster_budget(nrow(sc),budget)) "distance_budget_exceeded" else "computed"
+    gap_k <- NA_integer_; gap_table <- NULL
+    if (gap_status=="computed" && !length(grid$fits)) gap_status <- "no_successful_candidates"
+    if (gap_status=="computed") {
+      gap_fun <- function(z,k) {
+        if(k==1L) return(list(cluster=rep(1L,nrow(z))))
+        if(method=="hclust") {
+          link <- if(is.null(opts$linkage)) "ward.D2" else opts$linkage
+          return(list(cluster=stats::cutree(stats::hclust(stats::dist(z),method=link),k=k)))
+        }
+        oo <- opts; oo$silhouette <- NULL
+        cl <- do.call(pca_cluster,c(list(x=z,method=method,k=k,nstart=nstart,silhouette=FALSE,max_dist_bytes=budget),oo))
+        list(cluster=cl$cluster)
+      }
+      g <- tryCatch(cluster::clusGap(sc,FUNcluster=gap_fun,K.max=max(ks),B=B,d.power=2,verbose=FALSE),error=function(e)e)
+      if(inherits(g,"error")) gap_status <- paste("failed:",conditionMessage(g)) else {
+        gap_table <- g$Tab; tab$gap <- g$Tab[ks,"gap"]; tab$gap_se <- g$Tab[ks,"SE.sim"]
+        if(all(is.finite(g$Tab[,c("gap","SE.sim")]))) gap_k <- cluster::maxSE(g$Tab[,"gap"],g$Tab[,"SE.sim"],method="Tibs2001SEmax") else gap_status <- "nonfinite_gap"
       }
     }
-  }
-
-  # Recommended k: max silhouette
-  k_sil <- k_range[which.max(sil_vals)]
-  # If gap statistic available, prefer gap-maximizer
-  best_k <- if (!is.na(k_gap)) {
-    .pca_warn("Cluster gap statistic selected k=", k_gap, "; silhouette suggests k=", k_sil, ".")
-    k_gap
-  } else k_sil
-
-  structure(list(evaluation = tab, method = method, best_k = best_k,
-                 k_range = k_range), class = "pca_cluster_evaluate")
+    best <- if(method=="mclust") rec[["bic"]] else if(method=="fuzzy") rec[["xie_beni"]] else if (!is.na(gap_k) && gap_k %in% ks && tab$status[match(gap_k,ks)]=="ok") gap_k else if (!is.na(rec[["silhouette"]])) rec[["silhouette"]] else rec[["ch"]]
+    first <- if(length(grid$fits)) grid$fits[[1L]] else NULL
+    structure(list(evaluation=tab,method=method,best_k=best,k_range=ks,
+      recommendations=rec,best_silhouette=rec[["silhouette"]],gap_k=gap_k,gap_status=gap_status,gap_table=gap_table,
+      partitions=lapply(grid$fits,function(z)z$cluster),fits=grid$fits,errors=grid$errors,warnings=grid$warnings,
+      tree=first$tree,linkage=first$linkage,distance_method=distance,space=grid$space,level=grid$level,
+      observation_id=grid$observation_id,seed=seed),class="pca_cluster_evaluate")
+  })
 }
 
+#' @rdname pca_cluster_evaluate
 #' @export
 print.pca_cluster_evaluate <- function(x, ...) {
   cat("Cluster evaluation:", x$method, "
@@ -165,7 +142,9 @@ print.pca_cluster_evaluate <- function(x, ...) {
 #' @param k Number of clusters. If \code{NULL}, 3 is used.
 #' @param dims Integer vector of score/component indices to use.
 #' @param nstart Number of random starts for k-means.
-#' @param ... Additional arguments passed to the method.
+#' @param ... Additional arguments passed to the method. For hclust see
+#'   pca_cluster_hierarchical; for partition and density methods see
+#'   pca_cluster_partition and pca_cluster_density. Density methods require k=NULL.
 #' @return A \code{pca_cluster} object.
 #' @examples
 #' cl <- pca_cluster(iris[, 1:4], method = "kmeans", k = 3)
@@ -179,283 +158,154 @@ print.pca_cluster_evaluate <- function(x, ...) {
 #' @description Performs clustering on PCA scores (or any numeric matrix)
 #'   using a specified method and optional pre-determined k.
 #'
-#' @param x A \code{pca_fit} object or numeric matrix.
+#' @param x For the print method, an object returned by `pca_cluster()`. For the fitting function: A \code{pca_fit} object or numeric matrix.
 #' @param method Clustering method: \code{"kmeans"}, \code{"pam"},
-#'   \code{"hclust"}, \code{"mclust"}, or \code{"dbscan"}.
+#'   \code{"hclust"}, \code{"mclust"}, \code{"dbscan"}, \code{"clara"}, \code{"hdbscan"}, or \code{"fuzzy"}.
 #' @param k Number of clusters. If \code{NULL}, a default of 3 is used.
 #' @param dims Integer vector of score/component indices to use.
 #' @param nstart Number of random starts for k-means.
-#' @param ... Additional arguments passed to the method.
+#' @param ... Additional arguments passed to the method. For hclust see
+#'   pca_cluster_hierarchical; for partition and density methods see
+#'   pca_cluster_partition and pca_cluster_density. Density methods require k=NULL.
 #'
 #' @return A \code{pca_cluster} object containing the partition, scores used,
 #'   and reference to the PCA fit.
 #' @export
-pca_cluster <- function(x, method = c("kmeans", "pam", "hclust", "mclust", "dbscan"),
+pca_cluster <- function(x, method = c("kmeans", "pam", "hclust", "mclust", "dbscan", "clara", "hdbscan", "fuzzy"),
                          k = NULL, dims = NULL, nstart = 25, ...) {
   method <- match.arg(method)
-  fit <- if (inherits(x, "pca_fit")) x else NULL
-  sc <- .pca_cluster_scores(x, dims)
-
-  if (is.null(k) || length(k) == 0L || is.na(k)) k <- 3L
-  k <- as.integer(k)
-  n <- nrow(sc)
-
-  if (k >= n) .pca_stop("k must be less than the number of observations (", n, ").")
-
-  partition <- switch(method,
-    kmeans  = kmeans(sc, k, nstart = nstart, ...)$cluster,
-    pam     = { .pca_require("cluster", "PAM"); cluster::pam(sc, k = k, ...)$clustering },
-    hclust  = cutree(hclust(dist(sc), method = "ward.D2"), k = k),
-    mclust  = { .pca_require("mclust", "model-based clustering");
-                tryCatch(mclust::Mclust(sc, G = k, ...)$classification,
-                         error = function(e) .pca_stop("mclust failed: ", conditionMessage(e))) },
-    dbscan  = { .pca_require("dbscan", "density-based clustering");
-                dbscan::dbscan(sc, eps = ...)$cluster }
-  )
-  partition <- as.integer(partition)
-
-  # Silhouette per observation
-  sil_per_obs <- .pca_cluster_silhouette(partition, sc)
-
-  structure(list(
-    method = method, k = k, cluster = partition,
-    scores = sc, fit = fit, silhouette_per_obs = sil_per_obs,
-    n = n, dims = if (!is.null(dims)) dims else seq_len(ncol(sc))
-  ), class = "pca_cluster")
+  if (method == "hclust") return(pca_cluster_hierarchical(x, k = k, dims = dims, ...))
+  if (method %in% c("dbscan", "hdbscan")) {
+    if (!is.null(k)) .pca_stop("Density clustering detects k; omit k and specify density parameters.")
+    return(pca_cluster_density(x, method = method, dims = dims, ...))
+  }
+  if (is.null(k) || length(k) == 0L || (length(k) == 1L && is.na(k))) k <- 3L
+  if (method %in% c("kmeans", "pam", "clara"))
+    return(pca_cluster_partition(x, k = k, method = method, dims = dims, nstart = nstart, ...))
+  if (method == "fuzzy") return(pca_cluster_fuzzy(x, k = k, dims = dims, nstart = nstart, ...))
+  pca_cluster_probabilistic(x, k = k, dims = dims, ...)
 }
 
+#' @rdname pca_cluster
 #' @export
 print.pca_cluster <- function(x, ...) {
-  cat("PCA-based clustering:", x$method, "with k =", x$k, "
-")
-  cat("Observations:", x$n, "
-")
-  cat("Silhouette (mean):", round(mean(x$silhouette_per_obs, na.rm = TRUE), 4), "
-")
-  cat("Cluster sizes:", paste(table(x$cluster), collapse = ", "), "
-")
+  cat("PCA-based clustering:", x$method, "with k =", x$k, "\n")
+  cat("Observations:", x$n, "\n")
+  if (!is.null(x$model_k)) cat("Fitted components:", x$model_k, "| Membership:", x$membership_kind, "\n")
+  if (!is.null(x$n_noise)) cat("Noise:", x$n_noise, "| Coverage:", round(x$coverage, 4), "\n")
+  sw <- x$silhouette_per_obs
+  cat("Silhouette (mean):", if (all(is.na(sw))) NA_real_ else round(mean(sw, na.rm = TRUE), 4), "\n")
+  if (!is.null(x$silhouette_status)) cat("Silhouette status:", x$silhouette_status, "\n")
+  cat("Cluster sizes:", paste(table(x$cluster[x$cluster > 0L]), collapse = ", "), "\n")
   invisible(x)
 }
 
-#' Compare clustering methods on PCA scores
-#'
-#' @description Runs multiple clustering methods and returns a comparison table
-#'   of internal validation indices plus adjusted Rand index between pairs.
-#'
-#' @param x A \code{pca_fit} object or numeric matrix.
-#' @param methods Character vector of methods to compare.
-#' @param k Number of clusters.
-#' @param dims Integer vector of score/component indices.
-#' @param nstart Number of random starts for k-means.
-#' @param indices Character vector of indices to report.
-#' @param ... Additional arguments.
-#' @return A \code{pca_cluster_compare} object.
+#' Compare clustering methods in a common input space
+#' @param x For the print method, an object returned by `pca_cluster_compare()`. For the fitting function: A pca_fit or numeric matrix.
+#' @param methods Distinct supported method names.
+#' @param k Fixed k for non-density candidates; density methods detect k.
+#' @param dims Selected PC indices.
+#' @param nstart Random starts for k-means and fuzzy c-means.
+#' @param indices Metric columns to report, including dunn, davies_bouldin, bic,
+#'   icl and fuzzy indices (BIC is accepted as an alias).
+#' @param ... Common space, seed, max_dist_bytes, named engine options or
+#'   method_options (a named list of per-method argument lists).
+#' @return A pca_cluster_compare with metrics, fitted candidates, failure messages
+#'   and pairwise agreement on jointly grouped observations.
 #' @examples
-#' cmp <- pca_cluster_compare(iris[, 1:4], methods = c("kmeans", "pam", "hclust"), k = 3)
-#' cmp
-#' @export
-# Phase B: Compare methods ----
-
-#' Compare clustering methods on PCA scores
-#'
-#' @description Runs multiple clustering methods and returns a comparison table
-#'   of internal validation indices.
-#'
-#' @param x A \code{pca_fit} object or numeric matrix.
-#' @param methods Character vector of methods to compare.
-#' @param k Number of clusters (recycled to all methods).
-#' @param dims Integer vector of score/component indices.
-#' @param nstart Number of random starts for k-means.
-#' @param indices Character vector of validation indices:
-#'   \code{"silhouette"}, \code{"ch"}, \code{"dunn"}, \code{"wss"}, \code{"BIC"}.
-#' @param ... Additional arguments passed to methods.
-#'
-#' @return A \code{pca_cluster_compare} object with comparison table.
+#' pca_cluster_compare(iris[,1:4], methods=c("kmeans","hclust"), k=3, seed=7)
+#' pca_cluster_compare(iris[,1:4], methods="hclust", k=2, indices=c("dunn","davies_bouldin"))
+#' if (requireNamespace("dbscan",quietly=TRUE))
+#'   pca_cluster_compare(iris[,1:4], methods=c("kmeans","dbscan"),
+#'     method_options=list(dbscan=list(eps=.4,minPts=4)))
 #' @export
 pca_cluster_compare <- function(x,
                                  methods = c("kmeans", "pam", "hclust"),
                                  k = NULL, dims = NULL, nstart = 25,
                                  indices = c("silhouette", "ch", "wss"),
                                  ...) {
-  sc <- .pca_cluster_scores(x, dims)
-  if (is.null(k) || length(k) == 0L || is.na(k)) k <- 3L
-
-  results <- list()
-  for (m in methods) {
-    cl <- try(pca_cluster(sc, method = m, k = k, dims = NULL, nstart = nstart, ...),
-              silent = TRUE)
-    if (inherits(cl, "try-error")) {
-      results[[m]] <- data.frame(method = m, silhouette = NA, ch = NA, wss = NA, stringsAsFactors = FALSE)
-      next
-    }
-    sil <- mean(cl$silhouette_per_obs, na.rm = TRUE)
-    ch  <- .pca_cluster_ch(cl$cluster, sc)
-    wss <- sum(vapply(unique(cl$cluster), function(g) {
-      idx <- cl$cluster == g; if (sum(idx) < 2) return(0)
-      colSums((sc[idx, , drop = FALSE] - colMeans(sc[idx, , drop = FALSE]))^2)
-    }, numeric(ncol(sc))))
-    results[[m]] <- data.frame(method = m, silhouette = round(sil, 4), ch = round(ch, 2),
-                                wss = round(wss, 2), stringsAsFactors = FALSE)
-  }
-
-  tab <- do.call(rbind, results)
-  rownames(tab) <- NULL
-
-  # Rand index between pairs
-  rand_pairs <- list()
-  for (i in seq_along(methods)) {
-    for (j in seq(i + 1, length(methods))) {
-      ci <- try(pca_cluster(sc, method = methods[i], k = k, dims = NULL, nstart = nstart, ...), silent = TRUE)
-      cj <- try(pca_cluster(sc, method = methods[j], k = k, dims = NULL, nstart = nstart, ...), silent = TRUE)
-      if (!inherits(ci, "try-error") && !inherits(cj, "try-error")) {
-        n <- length(ci$cluster)
-        tab1 <- table(ci$cluster, cj$cluster)
-        p <- sum(tab1 * (tab1 - 1)) / 2
-        g <- sum(choose(tab1, 2))
-        i1 <- sum(choose(table(ci$cluster), 2))
-        i2 <- sum(choose(table(cj$cluster), 2))
-        n2 <- n * (n - 1) / 2
-        rand_pairs[[paste(methods[i], "vs", methods[j])]] <- round((p + n2 - i1 - i2) / n2, 4)
-      }
-    }
-  }
-
-  structure(list(comparison = tab, k = k, rand_index = rand_pairs,
-                 scores = sc), class = "pca_cluster_compare")
+  if (!is.character(methods) || !length(methods) || anyNA(methods) || anyDuplicated(methods) ||
+      any(!methods %in% c("kmeans","pam","clara","hclust","mclust","fuzzy","dbscan","hdbscan"))) .pca_stop("methods must contain distinct supported names.")
+  if (is.null(k) || length(k)==0L || (length(k)==1L && is.na(k))) k <- 3L
+  opts <- list(...)
+  if (length(opts) && (is.null(names(opts)) || anyNA(names(opts)) || any(!nzchar(names(opts))) || anyDuplicated(names(opts)))) .pca_stop("Use uniquely named options.")
+  if (!is.null(opts$height)) .pca_stop("Comparison requires fixed k for hierarchical candidates; use pca_cluster_grid for height cuts.")
+  space <- match.arg(if(is.null(opts$space)) "scores" else opts$space,c("scores","preprocessed"))
+  seed <- opts$seed; budget <- if(is.null(opts$max_dist_bytes)) 512*1024^2 else opts$max_dist_bytes
+  per <- opts$method_options; opts[c("space","seed","max_dist_bytes","method_options")] <- NULL
+  if (!is.null(per) && (!is.list(per) || is.null(names(per)) || anyDuplicated(names(per)) || any(!names(per)%in%methods))) .pca_stop("method_options must be a named list for selected methods.")
+  hnames <- c("linkage","distance","minkowski_p")
+  candidates <- setNames(lapply(methods,function(m) {
+    mo <- if(m!="hclust" && "hclust" %in% methods) opts[!names(opts)%in%hnames] else opts
+    extra <- per[[m]]
+    if(length(extra) && (!is.list(extra) || is.null(names(extra)) || anyDuplicated(names(extra)) || any(names(extra)%in%c("method","k","nstart")))) .pca_stop("Invalid method_options entry.")
+    for(nm in names(extra)) mo[nm] <- extra[nm]
+    if(any(names(mo)%in%c("method","k","nstart"))) .pca_stop("Use the explicit method, k and nstart arguments.")
+    c(list(method=m,nstart=nstart),if(!m%in%c("dbscan","hdbscan"))list(k=k),mo)
+  }),methods)
+  grid <- pca_cluster_grid(x,candidates,dims,space,seed,budget)
+  indices[indices=="BIC"] <- "bic"
+  valid_indices <- c("silhouette","ch","wss","dunn","davies_bouldin","bic","icl","partition_coefficient","modified_partition_coefficient","partition_entropy","xie_beni","mean_normalized_entropy","mean_ambiguity")
+  if(!is.character(indices) || anyNA(indices) || any(!indices%in%valid_indices)) .pca_stop("Unknown validation index.")
+  ag <- grid$agreement; ri <- ari <- list()
+  if(nrow(ag)) for(i in seq_len(nrow(ag))) {key <- paste(ag$candidate_a[i],ag$candidate_b[i],sep=" vs "); ri[[key]] <- ag$rand[i]; ari[[key]] <- ag$ari[i]}
+  structure(list(comparison=grid$evaluation[,unique(c("method","status","error","k","model_k","n_grouped","n_noise","coverage","distance_method",indices)),drop=FALSE],
+    k=k,rand_index=ri,adjusted_rand_index=ari,agreement=ag,scores=grid$scores,
+    partitions=lapply(grid$fits,function(z)z$cluster),fits=grid$fits,errors=grid$errors,warnings=grid$warnings,
+    observation_id=grid$observation_id),class="pca_cluster_compare")
 }
 
+#' @rdname pca_cluster_compare
 #' @export
 print.pca_cluster_compare <- function(x, ...) {
-  cat("Cluster comparison at k =", x$k, "
+  cat("Cluster comparison; requested k for fixed-k methods =", x$k, "
 
 ")
   print(x$comparison, row.names = FALSE)
   if (length(x$rand_index)) {
     cat("
-Adjusted Rand index between methods:
+Rand index between methods:
 ")
     for (nm in names(x$rand_index)) cat("  ", nm, ":", x$rand_index[[nm]], "
 ")
   }
+  if (length(x$adjusted_rand_index)) {
+    cat("Adjusted Rand index between methods (jointly grouped rows):\n")
+    for (nm in names(x$adjusted_rand_index)) cat("  ", nm, ":", x$adjusted_rand_index[[nm]], "\n")
+  }
+  if (!is.null(x$agreement) && nrow(x$agreement)) print(x$agreement, row.names=FALSE)
   invisible(x)
 }
 
-#' Bootstrap cluster stability assessment
-#'
-#' @description Assesses cluster stability by resampling observations and
-#'   re-clustering to build a consensus matrix and measure membership stability.
-#'
-#' @param x A \code{pca_fit} object or numeric matrix.
+#' Conditional clustering stability on fixed input geometry
+#' @param x For the print method, an object returned by `pca_cluster_stability()`. For the fitting function: A nonexperimental PCA fit or numeric matrix.
 #' @param method Clustering method.
-#' @param k Number of clusters.
-#' @param dims Integer vector of score/component indices.
-#' @param nboot Number of bootstrap resamples.
-#' @param seed Optional random seed.
-#' @param ... Additional arguments passed to clustering.
-#' @return A \code{pca_cluster_stability} object.
+#' @param k Fixed number of groups; omit for density or height cuts.
+#' @param dims Selected dimensions.
+#' @param nboot Number of iid row bootstrap attempts.
+#' @param seed Optional local RNG seed.
+#' @param ... Named engine options, plus space, min_pair_count and max_consensus_bytes.
+#' @param control Optional named execution settings from pca_boot_control.
+#' @return A pca_cluster_stability object. Experimental fits require pca_boot_cluster.
 #' @examples
-#' st <- pca_cluster_stability(iris[, 1:4], method = "kmeans", k = 3,
-#'                             nboot = 49, seed = 1)
-#' st
-#' @export
-# Phase C: Bootstrap stability ----
-
-#' Bootstrap cluster stability assessment
-#'
-#' @description Assesses cluster stability by resampling observations and
-#'   re-clustering to build a consensus matrix and measure membership stability.
-#'
-#' @param x A \code{pca_fit} object or numeric matrix.
-#' @param method Clustering method.
-#' @param k Number of clusters.
-#' @param dims Integer vector of score/component indices.
-#' @param nboot Number of bootstrap resamples.
-#' @param seed Optional random seed.
-#' @param ... Additional arguments passed to clustering.
-#'
-#' @return A \code{pca_cluster_stability} object with consensus matrix and
-#'   stability metrics.
+#' pca_cluster_stability(iris[,1:4],k=3,nboot=5,seed=1)
+#' pca_cluster_stability(iris[,1:4],method="hclust",k=2,nboot=5,seed=2)
+#' if(requireNamespace("dbscan",quietly=TRUE))
+#'   pca_cluster_stability(iris[,1:4],method="dbscan",eps=.5,nboot=5,seed=3)
 #' @export
 pca_cluster_stability <- function(x, method = "kmeans", k = NULL,
-                                   dims = NULL, nboot = 999, seed = NULL, ...) {
-  if (!is.null(seed)) set.seed(seed)
-  sc <- .pca_cluster_scores(x, dims)
-  if (is.null(k) || length(k) == 0L || is.na(k)) k <- 3L
-  n <- nrow(sc)
-  p <- ncol(sc)
-
-  # Reference clustering on full data
-  ref <- pca_cluster(sc, method = method, k = k, dims = NULL, nstart = 25, ...)$cluster
-
-  # Consensus matrix (n x n)
-  consensus <- matrix(0L, n, n)
-  boot_partitions <- matrix(NA_integer_, n, nboot)
-  for (b in seq_len(nboot)) {
-    idx <- sample.int(n, n, replace = TRUE)
-    sb <- sc[idx, , drop = FALSE]
-    cl_boot <- try(pca_cluster(sb, method = method, k = k, dims = NULL,
-                                nstart = 25, ...)$cluster, silent = TRUE)
-    if (inherits(cl_boot, "try-error")) next
-    # Map back to original observation indices
-    for (ii in seq_len(n)) {
-      match_pos <- which(idx == ii)
-      if (length(match_pos)) {
-        for (jj in match_pos) {
-          same <- which(idx == ii & cl_boot == cl_boot[jj])
-          consensus[ii, same] <- consensus[ii, same] + 1L
-        }
-      }
-    }
-    boot_partitions[idx, b] <- cl_boot
-  }
-
-  # Normalize consensus matrix
-  counts <- matrix(0L, n, n)
-  for (i in seq_len(n)) {
-    for (b in seq_len(nboot)) {
-      if (!is.na(boot_partitions[i, b])) {
-        matches <- which(boot_partitions[, b] == boot_partitions[i, b])
-        counts[i, matches] <- counts[i, matches] + 1L
-      }
-    }
-  }
-  counts[counts == 0L] <- 1L  # avoid division by zero
-  cons_norm <- consensus / counts
-  diag(cons_norm) <- 1
-
-  # Stability per observation: proportion of times in majority cluster
-  membership_stab <- numeric(n)
-  for (i in seq_len(n)) {
-    freqs <- table(boot_partitions[i, ])
-    membership_stab[i] <- max(freqs) / nboot
-  }
-
-  # Cophenetic correlation
-  d_orig <- dist(sc)
-  d_cons <- as.dist(1 - cons_norm)
-  cophen <- try(cor(as.vector(d_orig), as.vector(d_cons), use = "complete.obs"), silent = TRUE)
-  cophen <- if (inherits(cophen, "try-error")) NA_real_ else cophen
-
-  # Average silhouette across bootstraps
-  sil_means <- numeric(nboot)
-  for (b in seq_len(nboot)) {
-    valid <- !is.na(boot_partitions[, b])
-    if (sum(valid) >= k) {
-      sil_means[b] <- mean(.pca_cluster_silhouette(boot_partitions[valid, b], sc[valid, , drop = FALSE]))
-    }
-  }
-
-  structure(list(
-    method = method, k = k, n = n, nboot = nboot,
-    consensus_matrix = cons_norm,
-    membership_stability = membership_stab,
-    mean_stability = mean(membership_stab, na.rm = TRUE),
-    cophenetic_correlation = cophen,
-    mean_silhouette = mean(sil_means, na.rm = TRUE),
-    reference = ref
-  ), class = "pca_cluster_stability")
+                                   dims = NULL, nboot = 999, seed = NULL, ..., control = NULL) {
+  .pca_require_nonexperimental_resampling(x, "pca_cluster_stability()")
+  nboot <- .pca_boot_integer(nboot,"nboot"); opts <- list(...)
+  space <- match.arg(opts$space %||% "scores",c("scores","preprocessed"))
+  minimum <- opts$min_pair_count %||% 1L; budget <- opts$max_consensus_bytes %||% (512*1024^2)
+  opts[c("space","min_pair_count","max_consensus_bytes")] <- NULL
+  opts <- .pca_cluster_boot_options(opts)
+  sc <- .pca_hierarchy_input(x,dims,space)$sc
+  .pca_cluster_boot_run(sc,method,k,nboot,seed,opts,NULL,minimum,budget,"fixed_geometry_iid",control)
 }
 
+#' @rdname pca_cluster_stability
 #' @export
 print.pca_cluster_stability <- function(x, ...) {
   cat("Cluster stability:", x$method, "k =", x$k, "
@@ -464,7 +314,7 @@ print.pca_cluster_stability <- function(x, ...) {
 ")
   cat("Mean membership stability:", round(x$mean_stability, 4), "
 ")
-  cat("Cophenetic correlation:", round(x$cophenetic_correlation, 4), "
+  cat("Original/consensus distance correlation:", round(x$cophenetic_correlation, 4), "
 ")
   cat("Mean silhouette:", round(x$mean_silhouette, 4), "
 ")
@@ -485,9 +335,18 @@ print.pca_cluster_stability <- function(x, ...) {
 #' @param npoints Number of points per ellipse curve.
 #' @return A \code{pca_cluster_boundary} object.
 #' @examples
+#' set.seed(7)
 #' cl <- pca_cluster(iris[, 1:4], method = "kmeans", k = 3)
 #' bd <- pca_cluster_boundary(iris[, 1:4], cl$cluster, method = "ellipse")
 #' nrow(bd$boundaries)
+#'
+#' # Convex hulls rather than covariance ellipses.
+#' set.seed(7)
+#' cl <- pca_cluster(iris[, 1:4], method = "kmeans", k = 3)
+#' pca_cluster_boundary(iris[, 1:4], cl$cluster, method = "convex")
+#' # Change the descriptive ellipse coverage and number of vertices.
+#' pca_cluster_boundary(iris[, 1:4], cl$cluster, method = "ellipse",
+#'                      level = 0.80, npoints = 60)
 #' @export
 # Phase D: Cluster boundaries ----
 
@@ -513,6 +372,7 @@ pca_cluster_boundary <- function(x, clustering,
   sc <- .pca_cluster_scores(x, dims)
   if (length(clustering) != nrow(sc)) .pca_stop("clustering length must match number of observations.")
   if (ncol(sc) < 2) .pca_stop("At least 2 score dimensions required for boundaries (dims=", paste(dims, collapse = ","), ").")
+  if (any(as.character(clustering) == "0", na.rm = TRUE)) .pca_stop("Noise label 0 is not a cluster; subset non-noise rows before drawing boundaries.")
   clustering <- as.factor(clustering)
   lev <- levels(clustering)
   coords <- data.frame(x = sc[, 1], y = sc[, 2], cluster = as.character(clustering))
@@ -585,9 +445,14 @@ pca_cluster_boundary <- function(x, clustering,
 #' @param dims Integer vector of score/component indices.
 #' @return A character vector of labels.
 #' @examples
+#' set.seed(7)
 #' cl <- pca_cluster(iris[, 1:4], method = "kmeans", k = 3)
 #' pca_cluster_labels(iris[, 1:4], cl$cluster, type = "group")
 #' pca_cluster_labels(iris[, 1:4], cl$cluster, type = "mean")
+#'
+#' # External labels aligned to observations.
+#' pca_cluster_labels(iris[, 1:4], cl$cluster, type = "external",
+#'                    labels = as.character(iris$Species))
 #' @export
 # Phase E: Labels ----
 
@@ -639,98 +504,69 @@ pca_cluster_labels <- function(x, clustering, type = c("observation", "mean", "g
   out
 }
 
-#' Generate a comprehensive clustering report
-#'
-#' @description Produces a multi-part summary combining clustering results,
-#'   stability, boundaries, and comparison metrics.
-#'
-#' @param x A \code{pca_fit} object or numeric matrix.
-#' @param clustering Integer cluster membership vector (or NULL for default).
+#' Generate a descriptive clustering report
+#' @param x For the print method, an object returned by `pca_cluster_report()`. For the fitting function: A pca_fit or numeric matrix.
+#' @param clustering Optional fitted pca_cluster or legacy complete label vector.
 #' @param method Clustering method.
-#' @param k_range Range of k for evaluation panel.
-#' @param dims Integer vector of score/component indices.
-#' @param k_eval_only If TRUE, only show the evaluation table.
-#' @param ... Additional arguments.
-#' @return A \code{pca_cluster_report} object.
+#' @param k_range Candidate k values for fixed-k search.
+#' @param dims Selected PC indices.
+#' @param k_eval_only Legacy logical flag adding an evaluation note.
+#' @param ... Engine options and common B, space, seed, max_dist_bytes.
+#' @return A pca_cluster_report with evaluation and descriptive validation.
+#' @details Without a supplied fit, fixed-k methods report the selected candidate.
+#'   Supplied fitted objects and density methods do not run a k search.
+#'   A legacy label vector is accepted only for complete, default-geometry partitions.
+#'   No bootstrap stability is claimed.
 #' @examples
-#' rpt <- pca_cluster_report(iris[, 1:4], method = "kmeans", k_range = 2:3)
-#' rpt
-#' @export
-# Phase F: Full report ----
-
-#' Generate a comprehensive clustering report
-#'
-#' @description Produces a multi-part report combining clustering results,
-#'   stability, boundaries, and comparison metrics.
-#'
-#' @param x A \code{pca_fit} object or numeric matrix.
-#' @param clustering Integer cluster membership vector (if NULL, runs
-#'   \code{pca_cluster} with \code{method="kmeans"} and \code{k=3}).
-#' @param method Clustering method for comparison panel.
-#' @param k_range Range of k for evaluation panel.
-#' @param dims Integer vector of score/component indices.
-#' @param k_eval_only Logical. If TRUE, only show the evaluation table.
-#' @param ... Additional arguments.
-#'
-#' @return A \code{pca_cluster_report} object (list with table, metrics,
-#'   and summary text).
+#' pca_cluster_report(iris[,1:4], k_range=2:3, B=0, seed=7)
+#' pca_cluster_report(iris[,1:4], method="hclust", k_range=2:4, B=0, distance="manhattan",linkage="complete")
+#' if (requireNamespace("dbscan",quietly=TRUE))
+#'   pca_cluster_report(iris[,1:4],method="dbscan",eps=.4,minPts=4)
 #' @export
 pca_cluster_report <- function(x, clustering = NULL, method = "kmeans",
                                 k_range = 2:8, dims = NULL, k_eval_only = FALSE, ...) {
-  sc <- .pca_cluster_scores(x, dims)
-  fit <- if (inherits(x, "pca_fit")) x else NULL
-
-  # Run clustering if not provided
-  if (is.null(clustering)) clustering <- pca_cluster(x, method = method, k = 3, dims = dims, ...)$cluster
-  clustering <- as.factor(clustering)
-  k <- nlevels(clustering)
-  n <- nrow(sc)
-  p <- ncol(sc)
-
-  # Evaluation
-  eval <- pca_cluster_evaluate(x, method = method, k_range = k_range, dims = dims)
-  ev <- eval$evaluation
-
-  # Silhouette per observation
-  sil <- .pca_cluster_silhouette(as.integer(clustering), sc)
-  sil_by_cluster <- tapply(sil, clustering, mean, na.rm = TRUE)
-
-  # Cluster sizes
-  sizes <- as.integer(table(clustering))
-  pve <- if (!is.null(fit) && !is.null(fit$variance_explained))
-    round(sum(fit$variance_explained[seq_len(p)]) * 100, 2) else NA_real_
-
-  # Summary text
-  lines <- c(
-    paste0("PCA Clustering Report"),
-    paste0("---"),
-    paste0("Method: ", method, " | k = ", k, " | n = ", n, " | dimensions used: ", p),
-    paste0("Overall silhouette: ", round(mean(sil, na.rm = TRUE), 4)),
-    paste0("Cluster sizes: ", paste(sizes, collapse = ", ")),
-    paste0("Mean silhouette per cluster: ",
-           paste(round(sil_by_cluster, 4), collapse = ", ")),
-    paste0("PVE (used dimensions): ", pve, "%")
-  )
-
-  result <- list(
-    evaluation = ev,
-    best_k = eval$best_k,
-    k_range = k_range,
-    clustering = clustering,
-    silhouette = sil,
-    silhouette_by_cluster = sil_by_cluster,
-    cluster_sizes = sizes,
-    n = n,
-    p = p,
-    pve = pve,
-    method = method,
-    summary = lines
-  )
-  if (k_eval_only) result$summary <- c(lines, "
-Note: k evaluation only.")
-  structure(result, class = "pca_cluster_report")
+  opts <- list(...); B <- if(is.null(opts$B)) 999L else opts$B; opts$B <- NULL
+  seed <- opts$seed; space <- match.arg(if(is.null(opts$space)) "scores" else opts$space,c("scores","preprocessed"))
+  budget <- if(is.null(opts$max_dist_bytes)) 512*1024^2 else opts$max_dist_bytes
+  opts[c("seed","space","max_dist_bytes")] <- NULL
+  if(!is.null(opts$k) || !is.null(opts$height)) .pca_stop("Supply a fitted clustering for an explicit cut.")
+  if(!is.logical(k_eval_only) || length(k_eval_only)!=1L || is.na(k_eval_only)) .pca_stop("k_eval_only must be logical.")
+  density <- method %in% c("dbscan","hdbscan")
+  a <- .pca_hierarchy_input(x,dims,space)
+  ev <- NULL
+  if(!density && !inherits(clustering,"pca_cluster")) ev <- do.call(pca_cluster_evaluate,c(list(x=x,method=method,k_range=k_range,dims=dims,B=B,space=space,seed=seed,max_dist_bytes=budget),opts))
+  if(is.null(clustering)) {
+    if(density) cl <- do.call(pca_cluster,c(list(x=x,method=method,dims=dims,space=space,max_dist_bytes=budget),opts)) else {
+      if(is.na(ev$best_k)) .pca_stop("No eligible candidate selected; inspect pca_cluster_evaluate.")
+      cl <- ev$fits[[as.character(ev$best_k)]]
+    }
+  } else if(inherits(clustering,"pca_cluster")) {
+    cl <- clustering
+    if(!identical(cl$scores,a$sc) || !identical(cl$method,method)) .pca_stop("Fitted clustering differs from report geometry or method.")
+  } else {
+    if(density || length(opts)) .pca_stop("Supply fitted clustering object when using density or custom engine options.")
+    if(length(clustering)!=nrow(a$sc) || anyNA(clustering)) .pca_stop("Invalid supplied labels.")
+    if(any(as.character(clustering)=="0") || (is.numeric(clustering) && any(clustering<=0))) .pca_stop("Noise requires a fitted density clustering object.")
+    cl <- structure(list(scores=a$sc,cluster=as.integer(factor(clustering)),method=method,distance_method="euclidean",observation_id=rownames(a$sc)),class="pca_cluster")
+  }
+  v <- pca_cluster_validate(cl,budget); tab <- v$metrics; g <- cl$cluster
+  sc <- cl$scores; fit <- a$fit; k <- tab$k; p <- ncol(sc); n <- nrow(sc)
+  f <- factor(g[g>0]); sizes <- as.integer(table(f)); sw <- v$silhouette_per_obs
+  by <- if(length(f)) tapply(sw[g>0],f,function(z)if(all(is.na(z)))NA_real_ else mean(z)) else numeric()
+  pve <- if(!is.null(fit) && !is.null(fit$variance_explained) && space=="scores") round(sum(fit$variance_explained[if(is.null(dims))seq_len(p) else dims])*100,2) else NA_real_
+  lines <- c("PCA Clustering Report",paste0("Method: ",method," | k = ",k," | n = ",n),
+    paste0("Grouped rows: ",tab$n_grouped," | noise: ",tab$n_noise," | coverage: ",round(tab$coverage,4)),
+    paste0("Silhouette (conditional for density): ",round(tab$silhouette,4)),paste0("Cluster sizes: ",paste(sizes,collapse=", ")),
+    paste0("PVE (used dimensions): ",pve,"%"))
+  if(is.null(ev)) lines <- c(lines,"No candidate-k search; report describes the supplied or density fit.")
+  if(k_eval_only) lines <- c(lines,"Note: k evaluation only.")
+  structure(list(evaluation=if(is.null(ev))tab else ev$evaluation,best_k=if(is.null(ev))NA_integer_ else ev$best_k,
+    k_range=k_range,clustering=factor(g),silhouette=sw,silhouette_by_cluster=by,cluster_sizes=sizes,
+    n=n,p=p,pve=pve,method=method,distance_method=tab$distance_method,linkage=cl$linkage,summary=lines,
+    validation=tab,fit=cl,noise_count=tab$n_noise,coverage=tab$coverage),class="pca_cluster_report")
 }
 
+#' @rdname pca_cluster_report
 #' @export
 print.pca_cluster_report <- function(x, ...) {
   cat(paste(x$summary, collapse = "

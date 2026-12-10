@@ -6,21 +6,22 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Structured PCA: ASCA, Multiblock Integration, and Incremental Workflows • pcaLab</title>
-<script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Structured PCA: ASCA, Multiblock Integration, and Incremental Workflows">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
+<meta property="og:title" content="Structured PCA: ASCA, Multiblock Integration, and Incremental Workflows">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
-    <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
+    <nav class="navbar navbar-expand-lg fixed-top " aria-label="Site navigation"><div class="container">
 
     <a class="navbar-brand me-2" href="../index.html">pcaLab</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -29,22 +30,22 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../articles/v00-start-here-integrated-workflow.html">Start here</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="active nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/v00-start-here-integrated-workflow.html">Start Here: An Integrated pcaLab Workflow from Data Audit to Scientific Reporting</a></li>
-    <li><a class="dropdown-item" href="../articles/v01-foundations-eigen-svd-and-reconstruction.html">PCA Foundations: Rotation, Eigenvalues, Eigenvectors, SVD, and Reconstruction</a></li>
-    <li><a class="dropdown-item" href="../articles/v02-classical-preprocessing-interpretation.html">Classical PCA in Practice: Preprocessing, Scores, Loadings, Biplots, Prediction, and Supplementary Information</a></li>
-    <li><a class="dropdown-item" href="../articles/v03-dimension-inference-bootstrap-stability.html">How Many Components? Dimensionality, Permutation Inference, Bootstrap, and Stability</a></li>
-    <li><a class="dropdown-item" href="../articles/v04-diagnostics-robust-sparse-rpca.html">Difficult Observations: Diagnostics, ROBPCA, Cellwise PCA, Sparse PCA, and RPCA</a></li>
-    <li><a class="dropdown-item" href="../articles/v05-missing-probabilistic-high-dimensional.html">Incomplete and High-Dimensional Data: NIPALS, EM, PPCA, Bayesian, Shrinkage, and Randomized PCA</a></li>
-    <li><a class="dropdown-item" href="../articles/v06-nonlinear-generalized-special-geometries.html">Beyond Ordinary Euclidean PCA: Kernel, Nonlinear, Logistic, GLM, Compositional, Functional, Dynamic, and Multilevel PCA</a></li>
-    <li><a class="dropdown-item" href="../articles/v07-structured-experimental-streaming-pca.html">Structured PCA: ASCA, Multiblock Integration, and Incremental Workflows</a></li>
-    <li><a class="dropdown-item" href="../articles/v08-tours-publication-reporting.html">Exploration and Communication: Tours, Publication-Ready Figures, Tables, and Reproducible Reports</a></li>
-    <li><a class="dropdown-item" href="../articles/v09-method-choice-limitations-validation.html">Choosing the Right PCA: Method Comparison, Failure Modes, State of the Art, and Validation</a></li>
-    <li><a class="dropdown-item" href="../articles/v10-teaching-lab-course-sequence.html">Teaching PCA with pcaLab: From Visual Rotation to Advanced Component Reasoning</a></li>
-    <li><a class="dropdown-item" href="../articles/v11-clustering.html">Clustering on PCA Scores</a></li>
+<li class="active nav-item"><a class="nav-link" href="../articles/index.html">Articles</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-resources" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Resources</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-resources">
+<li><a class="dropdown-item" href="../resources/index.html">Documentation library</a></li>
+    <li><a class="dropdown-item" href="../validation/index.html">Local validation</a></li>
+    <li><a class="dropdown-item" href="../tutorial/index.html">Integrated scientific tutorial</a></li>
+    <li><a class="dropdown-item" href="../manual/pcaLab_reference_manual.html">Reference manual</a></li>
+    <li><a class="dropdown-item" href="../manual/pcaLab_contrasting_examples.html">Contrasting examples</a></li>
+    <li><a class="dropdown-item" href="../cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a class="dropdown-item" href="../atlas/index.html">Scientific atlas</a></li>
+    <li><a class="dropdown-item" href="../exercises/index.html">Worked exercises</a></li>
+    <li><a class="dropdown-item" href="../infographics/index.html">Teaching infographics</a></li>
+    <li><a class="dropdown-item" href="../reading/index.html">Reading edition and exercises</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -53,6 +54,15 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/wep69/pcaLab" aria-label="Source repository"><span class="fa fab fa-github"></span></a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-lightswitch" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" aria-label="Light switch"><span class="fa fa-sun"></span></button>
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdown-lightswitch">
+<li><button class="dropdown-item" data-bs-theme-value="light"><span class="fa fa-sun"></span> Light</button></li>
+    <li><button class="dropdown-item" data-bs-theme-value="dark"><span class="fa fa-moon"></span> Dark</button></li>
+    <li><button class="dropdown-item" data-bs-theme-value="auto"><span class="fa fa-adjust"></span> Auto</button></li>
+  </ul>
+</li>
       </ul>
 </div>
 
@@ -69,25 +79,56 @@
       <h1>Structured PCA: ASCA, Multiblock Integration, and Incremental Workflows</h1>
             
       
-
+      <small class="dont-index">Source: <a href="https://github.com/wep69/pcaLab/blob/HEAD/vignettes/v07-structured-experimental-streaming-pca.Rmd" class="external-link"><code>vignettes/v07-structured-experimental-streaming-pca.Rmd</code></a></small>
       <div class="d-none name"><code>v07-structured-experimental-streaming-pca.Rmd</code></div>
     </div>
 
     
     
+<blockquote>
+<p><strong>Execution status.</strong> This is an instructional source
+for pcaLab 0.8.0.9010. R examples are intentionally not evaluated during
+vignette rendering. Run each complete example locally after installing
+its dependencies. The HTML reading edition contains no computed R
+output; numerical illustrations are algebraic or identified independent
+references. All constructed agronomy data are synthetic, not evidence
+from a field trial.</p>
+</blockquote>
+<p><strong>Code conventions.</strong> The R code in this chapter is
+illustrative. Every chunk is declared <code>eval = FALSE</code>, so no
+output shown here was produced by the build, and some fragments use
+objects introduced in the narrative or in an earlier chapter. Run the
+code in the order presented, in a clean R session, after the
+initialization step.</p>
+<p>Run this initialization once in a clean local R session before
+following the examples.</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/wep69/pcaLab" class="external-link">pcaLab</a></span><span class="op">)</span></span></code></pre></div>
 <div class="section level2">
 <h2 id="structured-pca-asca-multiblock-integration-and-incremental-workflows">Structured PCA: ASCA, Multiblock Integration, and Incremental
 Workflows<a class="anchor" aria-label="anchor" href="#structured-pca-asca-multiblock-integration-and-incremental-workflows"></a>
 </h2>
-<p><strong>Package:</strong> <code>pcaLab</code><br><strong>Target version:</strong> <code>0.1.0</code><br><strong>Role in the vignette system:</strong> PCA extensions that
-explicitly preserve experimental design, measurement blocks, or
-streaming data structure.</p>
+<p><strong>Package:</strong> <code>pcaLab</code><br><strong>Target version:</strong> <code>0.8.0.9009</code> (source
+candidate; R execution pending) <strong>Role in the vignette
+system:</strong> PCA extensions that explicitly preserve experimental
+design, measurement blocks, or streaming data structure.</p>
 <blockquote>
 <p>This source is intentionally instructional. It is not precompiled
 here. Code that requires an optional backend is guarded in the examples
 or should be run only after <code><a href="../reference/pca_capabilities.html">pca_capabilities()</a></code> confirms
 availability.</p>
 </blockquote>
+<div class="section level3">
+<h3 id="visual-summary">Visual summary<a class="anchor" aria-label="anchor" href="#visual-summary"></a>
+</h3>
+<div class="float">
+<img src="figures09D/pcaLab_07.svg" alt="Structured, experimental and incremental PCA: scientific teaching infographic, diagram and interpretation guide."><div class="figcaption">Structured, experimental and incremental PCA:
+scientific teaching infographic, diagram and interpretation guide.</div>
+</div>
+<p>The numbered panels summarize this tutorial. Diagrams are schematic
+unless numerical values are stated. The independent benchmark example in
+vignette 39 is identified separately from R execution.</p>
+</div>
 <div class="section level3">
 <h3 id="learning-objectives">Learning objectives<a class="anchor" aria-label="anchor" href="#learning-objectives"></a>
 </h3>
@@ -116,10 +157,66 @@ structure.</p>
 <p><strong>Not developed here:</strong> General nonlinear geometry and
 robust contamination algorithms are not repeated here.</p>
 </div>
+<div class="section level3">
+<h3 id="r04-data-registry">R04 data registry<a class="anchor" aria-label="anchor" href="#r04-data-registry"></a>
+</h3>
+<p>Run the following once before the new recipes. All R chunks remain
+unevaluated in this reading edition. Historical recipes retained below
+may require additional setup or optional dependencies.</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/wep69/pcaLab" class="external-link">pcaLab</a></span><span class="op">)</span></span>
+<span><span class="va">root</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"validation"</span>, <span class="st">"editorial09BR01"</span>, package<span class="op">=</span><span class="st">"pcaLab"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nchar.html" class="external-link">nzchar</a></span><span class="op">(</span><span class="va">root</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">registry</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">root</span>,<span class="st">"dataset_registry.csv"</span><span class="op">)</span>, stringsAsFactors<span class="op">=</span><span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">get_case</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">id</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">r</span> <span class="op">&lt;-</span> <span class="va">registry</span><span class="op">[</span><span class="va">registry</span><span class="op">$</span><span class="va">dataset</span><span class="op">==</span><span class="va">id</span>,,drop<span class="op">=</span><span class="cn">FALSE</span><span class="op">]</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">r</span><span class="op">)</span><span class="op">==</span><span class="fl">1L</span><span class="op">)</span></span>
+<span>  <span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">root</span>,<span class="st">"datasets"</span>,<span class="va">r</span><span class="op">$</span><span class="va">file</span><span class="op">)</span>,stringsAsFactors<span class="op">=</span><span class="cn">FALSE</span><span class="op">)</span></span>
+<span>  <span class="va">vars</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/strsplit.html" class="external-link">strsplit</a></span><span class="op">(</span><span class="va">r</span><span class="op">$</span><span class="va">response_columns</span>,<span class="st">";"</span>,fixed<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">[[</span><span class="fl">1L</span><span class="op">]</span><span class="op">]</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>data<span class="op">=</span><span class="va">d</span>, x<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">d</span><span class="op">[</span>,<span class="va">vars</span>,drop<span class="op">=</span><span class="cn">FALSE</span><span class="op">]</span><span class="op">)</span>, registry<span class="op">=</span><span class="va">r</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+</div>
 </div>
 <div class="section level2">
-<h2 id="part-xi--structured-experimental-pca">Part XI. Structured experimental PCA<a class="anchor" aria-label="anchor" href="#part-xi--structured-experimental-pca"></a>
+<h2 id="part-i--structured-experimental-pca">Part I. Structured experimental PCA<a class="anchor" aria-label="anchor" href="#part-i--structured-experimental-pca"></a>
 </h2>
+<div class="section level3">
+<h3 id="individual-observations-versus-observed-treatment-means-03a03b">Individual observations versus observed treatment means
+(03A–03B)<a class="anchor" aria-label="anchor" href="#individual-observations-versus-observed-treatment-means-03a03b"></a>
+</h3>
+<p>These descriptive analyses address different questions: individual
+PCA summarizes total observed row variation; means PCA summarizes
+variation among observed treatment/time profiles. Neither adjusts for
+blocks or estimates a treatment effect. Each fitted profile has equal
+PCA weight, regardless of replication count. Mean aggregation precedes
+transformations and scaling; these operations generally do not
+commute.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>observation_id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">iris</span><span class="op">)</span>, treatment <span class="op">=</span> <span class="va">iris</span><span class="op">$</span><span class="va">Species</span>,</span>
+<span>                weight <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">iris</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_data.html">pca_data</a></span><span class="op">(</span><span class="va">iris</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, metadata <span class="op">=</span> <span class="va">m</span><span class="op">)</span></span>
+<span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_design.html">pca_design</a></span><span class="op">(</span><span class="va">d</span>, <span class="st">"treatment"</span><span class="op">)</span></span>
+<span><span class="va">f_rows</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_experiment.html">pca_experiment</a></span><span class="op">(</span><span class="va">d</span>, <span class="va">g</span>, ncomp <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">f_means</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_experiment.html">pca_experiment</a></span><span class="op">(</span><span class="va">d</span>, <span class="va">g</span>, level <span class="op">=</span> <span class="st">"means"</span>, ncomp <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">f_weighted</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_experiment.html">pca_experiment</a></span><span class="op">(</span><span class="va">d</span>, <span class="va">g</span>, level <span class="op">=</span> <span class="st">"weighted_means"</span>, weights <span class="op">=</span> <span class="st">"weight"</span>,</span>
+<span>                             ncomp <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/pca_experiment_scores.html">pca_experiment_scores</a></span><span class="op">(</span><span class="va">f_means</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">f_weighted</span><span class="op">$</span><span class="va">extra</span><span class="op">$</span><span class="va">aggregation</span><span class="op">$</span><span class="va">membership</span><span class="op">)</span></span></code></pre></div>
+<p>The weights above are arbitrary teaching weights, not recommended
+scientific weights for iris. Use defensible weights in practice; a
+weighted mean is not weighted PCA. For multiple rows in a unit and cell,
+choose explicitly between equal unit weighting
+(<code>unit_policy="equal_units"</code>) and row weighting
+(<code>unit_policy="equal_rows"</code>). Declared time is retained in
+the grouping to avoid pooling occasions silently. Absent cells are not
+imputed. Mean-fit rank cannot exceed the number of observed profiles
+minus one. For design-adjusted effects, use an appropriate fitted model
+rather than treating these descriptive means as adjusted means. The
+experimental fit interface blocks legacy row-wise resampling; use the
+design-aware bootstrap (06A–06E) after reviewing its assumptions. Group
+IDs are local to each aggregation, and must be joined through
+treatment/time labels when comparing separate fits.</p>
+</div>
 <div class="section level3">
 <h3 id="asca-for-factorial-multivariate-experiments">36. ASCA for factorial multivariate experiments<a class="anchor" aria-label="anchor" href="#asca-for-factorial-multivariate-experiments"></a>
 </h3>
@@ -128,7 +225,7 @@ treatment effects on a multivariate response, ANOVA-Simultaneous
 Component Analysis can decompose the response into effect matrices
 before applying PCA.</p>
 <p>Create a two-factor agronomic design:</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">6001</span><span class="op">)</span></span>
 <span><span class="va">design</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/expand.grid.html" class="external-link">expand.grid</a></span><span class="op">(</span></span>
 <span>  cultivar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"C1"</span>, <span class="st">"C2"</span>, <span class="st">"C3"</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -153,23 +250,27 @@ before applying PCA.</p>
 <span>  protein <span class="op">=</span> <span class="fl">11</span> <span class="op">+</span> <span class="fl">0.5</span> <span class="op">*</span> <span class="va">cv_eff</span> <span class="op">+</span> <span class="fl">0.9</span> <span class="op">*</span> <span class="va">n_eff</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">n_asca</span>, <span class="fl">0</span>, <span class="fl">0.5</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>Fit ASCA with permutation testing:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">asca</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_asca.html">pca_asca</a></span><span class="op">(</span></span>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Illustrative fragment: it relies on objects defined in the surrounding text.</span></span>
+<span><span class="va">asca</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_asca.html">pca_asca</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">Yasca</span>,</span>
 <span>  formula <span class="op">=</span> <span class="op">~</span> <span class="va">cultivar</span> <span class="op">*</span> <span class="va">nitrogen</span> <span class="op">+</span> <span class="va">block</span>,</span>
 <span>  design <span class="op">=</span> <span class="va">design</span>,</span>
 <span>  ncomp <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  scale <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  nperm <span class="op">=</span> <span class="fl">999</span>,</span>
-<span>  seed <span class="op">=</span> <span class="fl">6001</span></span>
+<span>  seed <span class="op">=</span> <span class="fl">6001</span>,</span>
+<span>  permutation_blocks <span class="op">=</span> <span class="st">"block"</span>,</span>
+<span>  exchangeable <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">asca</span><span class="op">$</span><span class="va">effect_ss</span></span>
 <span><span class="va">asca</span><span class="op">$</span><span class="va">residual_ss</span></span>
 <span><span class="va">asca</span><span class="op">$</span><span class="va">effect_p</span></span></code></pre></div>
 <p>Inspect the PCA of the nitrogen effect matrix:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">nitrogen_asca_pca</span> <span class="op">&lt;-</span> <span class="va">asca</span><span class="op">$</span><span class="va">pca</span><span class="op">[[</span><span class="st">"nitrogen"</span><span class="op">]</span><span class="op">]</span></span>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Illustrative fragment: it relies on objects defined in the surrounding text.</span></span>
+<span><span class="va">nitrogen_asca_pca</span> <span class="op">&lt;-</span> <span class="va">asca</span><span class="op">$</span><span class="va">pca</span><span class="op">[[</span><span class="st">"nitrogen"</span><span class="op">]</span><span class="op">]</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/pca_plot.html">pca_plot</a></span><span class="op">(</span></span>
 <span>  <span class="va">nitrogen_asca_pca</span>,</span>
@@ -195,7 +296,7 @@ implementation.</p>
 consensus space<a class="anchor" aria-label="anchor" href="#multiblock-pca-soil-plant-and-spectral-information-in-one-consensus-space"></a>
 </h3>
 <p>Suppose every plot has three measurement blocks.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">6002</span><span class="op">)</span></span>
 <span><span class="va">n_block</span> <span class="op">&lt;-</span> <span class="fl">90</span></span>
 <span><span class="va">latent_block</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">n_block</span><span class="op">)</span></span>
@@ -219,7 +320,7 @@ consensus space<a class="anchor" aria-label="anchor" href="#multiblock-pca-soil-
 <span>  red_edge <span class="op">=</span> <span class="fl">715</span> <span class="op">+</span> <span class="fl">5</span> <span class="op">*</span> <span class="va">latent_block</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">n_block</span>, <span class="fl">0</span>, <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>Fit block-scaled consensus PCA:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_mb</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_multiblock.html">pca_multiblock</a></span><span class="op">(</span></span>
 <span>  blocks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>    soil <span class="op">=</span> <span class="va">soil</span>,</span>
@@ -236,7 +337,7 @@ consensus space<a class="anchor" aria-label="anchor" href="#multiblock-pca-soil-
 <span><span class="va">fit_mb</span><span class="op">$</span><span class="va">extra</span><span class="op">$</span><span class="va">block_scaling</span></span>
 <span><span class="va">fit_mb</span><span class="op">$</span><span class="va">extra</span><span class="op">$</span><span class="va">block_contributions</span></span></code></pre></div>
 <p>Visualize consensus scores:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/pca_plot.html">pca_plot</a></span><span class="op">(</span></span>
 <span>  <span class="va">fit_mb</span>,</span>
 <span>  type <span class="op">=</span> <span class="st">"scores"</span>,</span>
@@ -259,7 +360,7 @@ scientific weighting of data sources.</p>
 </h3>
 <p>When all rows cannot be held or processed at once, the package can
 accumulate means and cross-products batch by batch.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">6003</span><span class="op">)</span></span>
 <span><span class="va">stream_sim</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_simulate.html">pca_simulate</a></span><span class="op">(</span></span>
 <span>  n <span class="op">=</span> <span class="fl">1000</span>,</span>
@@ -271,14 +372,14 @@ accumulate means and cross-products batch by batch.</p>
 <span></span>
 <span><span class="va">Xstream</span> <span class="op">&lt;-</span> <span class="va">stream_sim</span><span class="op">$</span><span class="va">data</span></span></code></pre></div>
 <p>Initialize:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">state</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_incremental_init.html">pca_incremental_init</a></span><span class="op">(</span></span>
 <span>  p <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">Xstream</span><span class="op">)</span>,</span>
 <span>  center <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  scale <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>Update in batches:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">batch_id</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/split.html" class="external-link">split</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">Xstream</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">ceiling</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">Xstream</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="fl">100</span><span class="op">)</span></span>
@@ -291,7 +392,7 @@ accumulate means and cross-products batch by batch.</p>
 <span>  <span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
 <p>Finalize:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_inc</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_incremental_finalize.html">pca_incremental_finalize</a></span><span class="op">(</span></span>
 <span>  <span class="va">state</span>,</span>
 <span>  ncomp <span class="op">=</span> <span class="fl">5</span></span>
@@ -311,7 +412,7 @@ observations.</p>
 <div class="section level4">
 <h4 id="validation-against-full-pca">Validation against full PCA<a class="anchor" aria-label="anchor" href="#validation-against-full-pca"></a>
 </h4>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_full_stream</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span></span>
 <span>  <span class="va">Xstream</span>,</span>
 <span>  method <span class="op">=</span> <span class="st">"classical"</span>,</span>
@@ -337,8 +438,8 @@ potential rotations within tied eigenspaces.</p>
 </div>
 </div>
 <div class="section level2">
-<h2 id="part-xii--supplementary-information-groups-prediction-and-projection">Part XII. Supplementary information, groups, prediction, and
-projection<a class="anchor" aria-label="anchor" href="#part-xii--supplementary-information-groups-prediction-and-projection"></a>
+<h2 id="part-ii--supplementary-information-groups-prediction-and-projection">Part II. Supplementary information, groups, prediction, and
+projection<a class="anchor" aria-label="anchor" href="#part-ii--supplementary-information-groups-prediction-and-projection"></a>
 </h2>
 <div class="section level3">
 <h3 id="connecting-structured-pca-to-experimental-questions">Connecting structured PCA to experimental questions<a class="anchor" aria-label="anchor" href="#connecting-structured-pca-to-experimental-questions"></a>
@@ -405,6 +506,1103 @@ evidence. For stochastic procedures, set and report a seed. For optional
 engines, record backend versions with <code><a href="https://rdrr.io/r/utils/sessionInfo.html" class="external-link">sessionInfo()</a></code> and
 preserve the preprocessing specification used to create the fitted
 object.</p>
+</div>
+<div class="section level3">
+<h3 id="model-adjusted-profiles-03c-candidate">Model-adjusted profiles (03C candidate)<a class="anchor" aria-label="anchor" href="#model-adjusted-profiles-03c-candidate"></a>
+</h3>
+<p>For an incomplete block experiment, raw treatment means and estimated
+marginal means answer different questions. Fit an explicit additive
+model when scientifically appropriate. The adjusted profiles have equal
+weight in PCA; the model-based marginal standard errors are recorded but
+are not PCA confidence intervals. This workflow is not ASCA.</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/expand.grid.html" class="external-link">expand.grid</a></span><span class="op">(</span>trt <span class="op">=</span> <span class="va">LETTERS</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span>, block <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">)</span></span>
+<span><span class="va">m</span> <span class="op">&lt;-</span> <span class="va">m</span><span class="op">[</span><span class="op">-</span><span class="fl">1</span>, <span class="op">]</span></span>
+<span><span class="va">m</span><span class="op">$</span><span class="va">observation_id</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"p"</span>, <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">m</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_data.html">pca_data</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span>y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">m</span><span class="op">)</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span>, z <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Trig.html" class="external-link">sin</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">m</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>              observation_id <span class="op">=</span> <span class="va">m</span><span class="op">$</span><span class="va">observation_id</span>, metadata <span class="op">=</span> <span class="va">m</span><span class="op">)</span></span>
+<span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_design.html">pca_design</a></span><span class="op">(</span><span class="va">d</span>, <span class="st">"trt"</span>, <span class="st">"block"</span>, <span class="st">"RCBD"</span><span class="op">)</span></span>
+<span><span class="va">f</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_experiment.html">pca_experiment</a></span><span class="op">(</span><span class="va">d</span>, <span class="va">g</span>, level <span class="op">=</span> <span class="st">"adjusted_means"</span>, formula <span class="op">=</span> <span class="op">~</span> <span class="va">trt</span> <span class="op">+</span> <span class="va">block</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/pca_experiment_scores.html">pca_experiment_scores</a></span><span class="op">(</span><span class="va">f</span><span class="op">)</span></span>
+<span><span class="va">f</span><span class="op">$</span><span class="va">extra</span><span class="op">$</span><span class="va">adjustment</span><span class="op">$</span><span class="va">means</span></span></code></pre></div>
+<p>For repeated occasions, declare the unit and time in the design and
+use a unit random intercept only when that covariance model is
+defensible. Other covariance structures are not implemented here. The
+model and grid must be assessed before interpreting the geometry. No
+inferential resampling is enabled.</p>
+</div>
+<div class="section level3">
+<h3 id="design-aware-effect-decomposition-03d">Design-aware effect decomposition (03D)<a class="anchor" aria-label="anchor" href="#design-aware-effect-decomposition-03d"></a>
+</h3>
+<p>The current ASCA fits simultaneous sum-coded effects. For
+nonorthogonal designs, effect norms and adjusted hypothesis sums of
+squares differ; do not force percentages to sum to 100.
+<code>engine="auto"</code> selects the fixed-model decomposition from
+orthogonality, or a random-intercept mixed-model candidate if
+<code>random</code> is supplied. Type I follows formula order, Type II
+omits higher-order containing terms and Type III uses full-model
+adjustment. Approximate Type III residual permutations require
+exchangeability; block-constant terms cannot be tested by within-block
+permutations. The random-intercept candidate returns no p-values. These
+are not general split-plot or longitudinal inference engines. See
+Camacho et al. (2026), DOI 10.1002/cem.70151.</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Keyed design and shared-scale within/between decomposition</span></span>
+<span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>observation_id<span class="op">=</span><span class="va">letters</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span>, trt<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span>,each<span class="op">=</span><span class="fl">3</span><span class="op">)</span>,</span>
+<span>                plot<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span>,each<span class="op">=</span><span class="fl">3</span><span class="op">)</span>, day<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span>,<span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_data.html">pca_data</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span>y<span class="op">=</span><span class="fl">1</span><span class="op">:</span><span class="fl">6</span>,z<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>,<span class="fl">2</span>,<span class="fl">7</span>,<span class="fl">5</span>,<span class="fl">8</span>,<span class="fl">9</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>              observation_id<span class="op">=</span><span class="va">m</span><span class="op">$</span><span class="va">observation_id</span>,metadata<span class="op">=</span><span class="va">m</span><span class="op">)</span></span>
+<span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_design.html">pca_design</a></span><span class="op">(</span><span class="va">d</span>,<span class="st">"trt"</span>,unit<span class="op">=</span><span class="st">"plot"</span>,time<span class="op">=</span><span class="st">"day"</span>,design<span class="op">=</span><span class="st">"repeated"</span><span class="op">)</span></span>
+<span><span class="va">w</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_within_between.html">pca_within_between</a></span><span class="op">(</span><span class="va">d</span>,<span class="va">g</span><span class="op">)</span></span>
+<span><span class="va">w</span><span class="op">$</span><span class="va">ss</span></span></code></pre></div>
+<p>Augmented scores use the same loadings and an explicit reference
+matrix. They are not confidence regions. Untested effects require
+<code>exploratory=TRUE</code>. <code>residual_Q</code> is a descriptive
+row diagnostic; inspect residual heterogeneity and dependence before
+inference, without automatic exclusion.</p>
+</div>
+<div class="section level3">
+<h3 id="frozen-projections-and-common-observation-comparisons-03e">Frozen projections and common-observation comparisons (03E)<a class="anchor" aria-label="anchor" href="#frozen-projections-and-common-observation-comparisons-03e"></a>
+</h3>
+<p>An individual-observation PCA and a PCA of treatment profiles
+estimate different geometries. Use the fitted mean axes to display the
+original repetitions as supplementary points, or use the fitted
+individual axes to display observed treatment centroids. The fitted
+axes, centering and scaling never change during projection. Active
+adjusted profiles represent the model estimates; supplementary raw
+observations are not adjusted residuals. The same observed
+treatment/time cell membership is retained for plotting.</p>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_data.html">pca_data</a></span><span class="op">(</span><span class="va">iris</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, metadata <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  observation_id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">iris</span><span class="op">)</span>, trt <span class="op">=</span> <span class="va">iris</span><span class="op">$</span><span class="va">Species</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_design.html">pca_design</a></span><span class="op">(</span><span class="va">d</span>, <span class="st">"trt"</span><span class="op">)</span></span>
+<span><span class="va">i</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_experiment.html">pca_experiment</a></span><span class="op">(</span><span class="va">d</span>, <span class="va">g</span>, ncomp <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_experiment.html">pca_experiment</a></span><span class="op">(</span><span class="va">d</span>, <span class="va">g</span>, level <span class="op">=</span> <span class="st">"means"</span>, ncomp <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_project_replicates.html">pca_project_replicates</a></span><span class="op">(</span><span class="va">m</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">p</span><span class="op">$</span><span class="va">observations</span><span class="op">)</span></span>
+<span><span class="va">p</span><span class="op">$</span><span class="va">profiles</span></span>
+<span><span class="fu"><a href="../reference/pca_project_centroids.html">pca_project_centroids</a></span><span class="op">(</span><span class="va">i</span><span class="op">)</span><span class="op">$</span><span class="va">profiles</span></span>
+<span><span class="fu"><a href="../reference/pca_compare_levels.html">pca_compare_levels</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>individual <span class="op">=</span> <span class="va">i</span>, means <span class="op">=</span> <span class="va">m</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="va">pairs</span></span></code></pre></div>
+<p>Projection of an original-scale mean and the mean of projected scores
+coincide for affine preprocessing with identical effective weights. They
+can differ after log or square-root transformations; both are returned
+for unadjusted profiles. For adjusted profiles, no weighted score
+centroid is presented as a model-adjusted estimate. The supplementary
+points do not estimate a confidence region.</p>
+<p>The comparison centers the scores of the same source observations in
+each fitted coordinate system, then calculates principal angles between
+their column spaces. Mean squared canonical cosine ranges from zero
+(orthogonal) to one (identical subspaces). Sign changes and rotations
+within the selected space do not affect this measure. If the retained
+boundary is near a tie, the chosen subspace may be unstable; inspect the
+gap and vary the retained dimension. Different fit-specific explained
+variance fractions have different denominators and must not be used to
+rank model quality. This is descriptive and not a predictive validation
+or a test of treatment effects.</p>
+</div>
+<div class="section level3">
+<h3 id="independent-benchmark-complete-and-incomplete-blocks">Independent benchmark: complete and incomplete blocks<a class="anchor" aria-label="anchor" href="#independent-benchmark-complete-and-incomplete-blocks"></a>
+</h3>
+<p>The 09A synthetic trial contains five treatments and six blocks with
+four responses. The incomplete version removes cells while preserving
+connectedness. The profiles were calculated independently, followed by
+centered standardized PCA. The table reports the actual NumPy reference
+values and the active row count.</p>
+<table class="table">
+<colgroup>
+<col width="16%">
+<col width="16%">
+<col width="22%">
+<col width="22%">
+<col width="22%">
+</colgroup>
+<thead><tr class="header">
+<th>Structure</th>
+<th>Active level</th>
+<th align="right">Active rows</th>
+<th align="right">First two PCs (%)</th>
+<th align="right">Relative reconstruction loss</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>balanced</td>
+<td>individual</td>
+<td align="right">30</td>
+<td align="right">74.50</td>
+<td align="right">0.2550</td>
+</tr>
+<tr class="even">
+<td>balanced</td>
+<td>means</td>
+<td align="right">5</td>
+<td align="right">92.37</td>
+<td align="right">0.0763</td>
+</tr>
+<tr class="odd">
+<td>balanced</td>
+<td>weighted_means</td>
+<td align="right">5</td>
+<td align="right">92.14</td>
+<td align="right">0.0786</td>
+</tr>
+<tr class="even">
+<td>balanced</td>
+<td>adjusted_means</td>
+<td align="right">5</td>
+<td align="right">92.37</td>
+<td align="right">0.0763</td>
+</tr>
+<tr class="odd">
+<td>unbalanced</td>
+<td>individual</td>
+<td align="right">25</td>
+<td align="right">76.17</td>
+<td align="right">0.2383</td>
+</tr>
+<tr class="even">
+<td>unbalanced</td>
+<td>means</td>
+<td align="right">5</td>
+<td align="right">91.96</td>
+<td align="right">0.0804</td>
+</tr>
+<tr class="odd">
+<td>unbalanced</td>
+<td>weighted_means</td>
+<td align="right">5</td>
+<td align="right">91.74</td>
+<td align="right">0.0826</td>
+</tr>
+<tr class="even">
+<td>unbalanced</td>
+<td>adjusted_means</td>
+<td align="right">5</td>
+<td align="right">92.34</td>
+<td align="right">0.0766</td>
+</tr>
+</tbody>
+</table>
+<div class="float">
+<img src="figures09B/experimental-levels.svg" alt="Reference variance fractions for individual and profile-level PCA."><div class="figcaption">Reference variance fractions for individual and
+profile-level PCA.</div>
+</div>
+<p>The balanced ordinary means and fixed-block adjusted means agree
+under the chosen additive model and equal marginal weighting. This
+agreement is an expected property of that particular design and model,
+not a general identity. In the incomplete design the observed profile
+samples a different mix of blocks, so adjusted predictions differ.
+Weighted means can differ even in a balanced trial when within-cell
+weights are unequal. The choice must be justified by the measurement
+target.</p>
+<p>Higher explained variance for means does not imply better prediction
+or stronger treatment effects. The denominator has changed because
+within-cell variation was removed before PCA. A researcher who wishes to
+compare the coordinates of individual plots against a mean-based
+solution should project them into the frozen mean geometry, not directly
+compare coordinates from unrelated fits.</p>
+</div>
+<div class="section level3">
+<h3 id="current-api-contracts-0-8-0-9010">Current API contracts (0.8.0.9010)<a class="anchor" aria-label="anchor" href="#current-api-contracts-0-8-0-9010"></a>
+</h3>
+<p>The following independent recipes supplement the existing tutorial.
+Run locally; the current manual takes precedence over historical
+examples.</p>
+<div class="section level4">
+<h4 id="pca_multiblock">
+<code>pca_multiblock()</code><a class="anchor" aria-label="anchor" href="#pca_multiblock"></a>
+</h4>
+<p>Multiblock PCA by block scaling and concatenation</p>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/pca_multiblock.html">pca_multiblock</a></span><span class="op">(</span></span>
+<span>  <span class="va">blocks</span>,</span>
+<span>  ncomp <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  block_scale <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"frobenius"</span>, <span class="st">"first_singular"</span>, <span class="st">"none"</span><span class="op">)</span>,</span>
+<span>  center <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  scale <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  transform <span class="op">=</span> <span class="st">"none"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<ul>
+<li><p><strong>blocks:</strong> Named list of numeric matrices sharing
+the same observations.</p></li>
+<li><p><strong>ncomp:</strong> Number of consensus components.</p></li>
+<li><p><strong>block_scale:</strong> “frobenius”, “first_singular”, or
+“none”.</p></li>
+<li><p><strong>center:</strong> Center each block.</p></li>
+<li><p><strong>scale:</strong> Variable scaling within each
+block.</p></li>
+<li><p><strong>transform:</strong> Optional element-wise transformation
+applied within each block.</p></li>
+</ul>
+<p><strong>Returns:</strong> A pca_fit object augmented with block
+scores and block contributions.</p>
+<p><strong>Manual recipe (run as a separate block).</strong></p>
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/wep69/pcaLab" class="external-link">pcaLab</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">soil</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">60</span> <span class="op">*</span> <span class="fl">4</span><span class="op">)</span>, <span class="fl">60</span>, <span class="fl">4</span><span class="op">)</span></span>
+<span><span class="va">climate</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">60</span> <span class="op">*</span> <span class="fl">3</span><span class="op">)</span>, <span class="fl">60</span>, <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="va">mb</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_multiblock.html">pca_multiblock</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>soil <span class="op">=</span> <span class="va">soil</span>, climate <span class="op">=</span> <span class="va">climate</span><span class="op">)</span>,</span>
+<span>                     block_scale <span class="op">=</span> <span class="st">"frobenius"</span>, ncomp <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">mb</span><span class="op">$</span><span class="va">extra</span><span class="op">$</span><span class="va">block_contributions</span></span></code></pre></div>
+</div>
+<div class="section level4">
+<h4 id="pca_incremental_init">
+<code>pca_incremental_init()</code><a class="anchor" aria-label="anchor" href="#pca_incremental_init"></a>
+</h4>
+<p>Initialize an incremental PCA state</p>
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/pca_incremental_init.html">pca_incremental_init</a></span><span class="op">(</span><span class="va">p</span>, center <span class="op">=</span> <span class="cn">TRUE</span>, scale <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<ul>
+<li><p><strong>p:</strong> Number of variables.</p></li>
+<li><p><strong>center:</strong> Center data in the final model.</p></li>
+<li><p><strong>scale:</strong> Scale data to unit variance in the final
+model.</p></li>
+</ul>
+<p><strong>Manual recipe (run as a separate block).</strong></p>
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/wep69/pcaLab" class="external-link">pcaLab</a></span><span class="op">)</span></span>
+<span><span class="co"># Streaming PCA over three chunks</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">9</span><span class="op">)</span></span>
+<span><span class="va">X</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">600</span><span class="op">)</span>, <span class="fl">150</span>, <span class="fl">4</span><span class="op">)</span></span>
+<span><span class="va">st</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_incremental_init.html">pca_incremental_init</a></span><span class="op">(</span><span class="fl">4</span>, center <span class="op">=</span> <span class="cn">TRUE</span>, scale <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">st</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_incremental_update.html">pca_incremental_update</a></span><span class="op">(</span><span class="va">st</span>, <span class="va">X</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">50</span>, <span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">st</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_incremental_update.html">pca_incremental_update</a></span><span class="op">(</span><span class="va">st</span>, <span class="va">X</span><span class="op">[</span><span class="fl">51</span><span class="op">:</span><span class="fl">100</span>, <span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">st</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_incremental_update.html">pca_incremental_update</a></span><span class="op">(</span><span class="va">st</span>, <span class="va">X</span><span class="op">[</span><span class="fl">101</span><span class="op">:</span><span class="fl">150</span>, <span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_incremental_finalize.html">pca_incremental_finalize</a></span><span class="op">(</span><span class="va">st</span>, ncomp <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">fit</span><span class="op">$</span><span class="va">eigenvalues</span></span></code></pre></div>
+</div>
+<div class="section level4">
+<h4 id="pca_incremental_update">
+<code>pca_incremental_update()</code><a class="anchor" aria-label="anchor" href="#pca_incremental_update"></a>
+</h4>
+<p>Update an incremental PCA state with a batch</p>
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/pca_incremental_update.html">pca_incremental_update</a></span><span class="op">(</span><span class="va">state</span>, <span class="va">batch</span><span class="op">)</span></span></code></pre></div>
+<ul>
+<li><p><strong>state:</strong> Incremental state.</p></li>
+<li><p><strong>batch:</strong> Numeric matrix with the same
+variables.</p></li>
+</ul>
+<p><strong>Manual recipe (run as a separate block).</strong></p>
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/wep69/pcaLab" class="external-link">pcaLab</a></span><span class="op">)</span></span>
+<span><span class="va">st</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_incremental_init.html">pca_incremental_init</a></span><span class="op">(</span><span class="fl">3</span>, center <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">st</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_incremental_update.html">pca_incremental_update</a></span><span class="op">(</span><span class="va">st</span>, <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">30</span><span class="op">)</span>, <span class="fl">10</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">st</span><span class="op">$</span><span class="va">n</span></span></code></pre></div>
+</div>
+<div class="section level4">
+<h4 id="pca_incremental_finalize">
+<code>pca_incremental_finalize()</code><a class="anchor" aria-label="anchor" href="#pca_incremental_finalize"></a>
+</h4>
+<p>Finalize an incremental PCA state</p>
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/pca_incremental_finalize.html">pca_incremental_finalize</a></span><span class="op">(</span><span class="va">state</span>, ncomp <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+<ul>
+<li><p><strong>state:</strong> Incremental state.</p></li>
+<li><p><strong>ncomp:</strong> Number of components.</p></li>
+</ul>
+<p><strong>Returns:</strong> A pca_fit object containing
+eigenvectors/eigenvalues; scores are not available without replaying
+observations.</p>
+<p><strong>Manual recipe (run as a separate block).</strong></p>
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/wep69/pcaLab" class="external-link">pcaLab</a></span><span class="op">)</span></span>
+<span><span class="va">st</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_incremental_init.html">pca_incremental_init</a></span><span class="op">(</span><span class="fl">3</span>, center <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">st</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_incremental_update.html">pca_incremental_update</a></span><span class="op">(</span><span class="va">st</span>, <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">60</span><span class="op">)</span>, <span class="fl">20</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_incremental_finalize.html">pca_incremental_finalize</a></span><span class="op">(</span><span class="va">st</span>, ncomp <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">fit</span><span class="op">$</span><span class="va">loadings</span></span></code></pre></div>
+</div>
+</div>
+</div>
+<div class="section level2">
+<h2 id="part-iii--experimental-effects-blocks-of-variables-and-streaming-covariance">Part III. Experimental effects, blocks of variables and streaming
+covariance<a class="anchor" aria-label="anchor" href="#part-iii--experimental-effects-blocks-of-variables-and-streaming-covariance"></a>
+</h2>
+<div class="section level3">
+<h3 id="distinguishing-three-kinds-of-structure">Distinguishing three kinds of structure<a class="anchor" aria-label="anchor" href="#distinguishing-three-kinds-of-structure"></a>
+</h3>
+<p>The word block can refer to experimental blocks, measurement blocks
+or batches of arriving data. An experimental block is a grouping of
+experimental units, often intended to control nuisance variation. A
+measurement block is a subset of columns, such as soil chemistry or
+spectral information, with a scientifically meaningful common modality.
+A computational batch is a subset of rows processed together because the
+full data stream cannot conveniently be stored in memory. These three
+structures require different mathematical operations. Adjusting for a
+field block is not achieved by rescaling a block of variables. Giving a
+measurement block equal total scatter is not the same as weighting
+experimental units. Processing batches separately is not equivalent to
+fitting a separate PCA to each batch and averaging the loading
+vectors.</p>
+<p>The distinction matters in agronomic applications where an experiment
+has spatially heterogeneous blocks and multiple sensor systems, with
+observations collected sequentially over the season. A scientific
+analysis may require all three structures at once. One might first
+specify a treatment estimand and nuisance adjustment, then define a
+common multivariate metric across measurement modalities, then use a
+streaming algorithm to accumulate sufficient statistics for a covariance
+summary. The order is part of the analysis. Applying each method
+independently and comparing the resulting PC1 columns without accounting
+for the metric, row identity and centering target is not meaningful.</p>
+</div>
+<div class="section level3">
+<h3 id="model-matrices-and-orthogonal-effect-decomposition">Model matrices and orthogonal effect decomposition<a class="anchor" aria-label="anchor" href="#model-matrices-and-orthogonal-effect-decomposition"></a>
+</h3>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>
+be an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">n\times p</annotation></semantics></math>
+matrix of responses, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+a model matrix with full column rank. The fixed-effects least squares
+estimator is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>B</mi><mo accent="true">̂</mo></mover><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>X</mi><mi>⊤</mi></msup><mi>X</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi>X</mi><mi>⊤</mi></msup><mi>Y</mi></mrow><annotation encoding="application/x-tex">\hat B=(X^\top X)^{-1}X^\top Y</annotation></semantics></math>,
+although a QR decomposition is preferable numerically. The fitted values
+are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>Y</mi><mo accent="true">̂</mo></mover><mo>=</mo><msub><mi>P</mi><mi>X</mi></msub><mi>Y</mi></mrow><annotation encoding="application/x-tex">\hat Y=P_XY</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>X</mi></msub><mo>=</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>X</mi><mi>⊤</mi></msup><mi>X</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi>X</mi><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">P_X=X(X^\top X)^{-1}X^\top</annotation></semantics></math>.
+The residual matrix is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><msub><mi>P</mi><mi>X</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">E=(I-P_X)Y</annotation></semantics></math>.
+When the model includes an intercept, the centered fitted matrix and
+residual matrix are orthogonal in the observation space. Hence their
+squared Frobenius norms sum to the centered total sum of squares.</p>
+<p>In a balanced two-factor design with factors A and B, define the
+grand mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>y</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar y</annotation></semantics></math>,
+the A-specific mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mrow><mi>a</mi><mo>⋅</mo></mrow></msub><annotation encoding="application/x-tex">\bar y_{a\cdot}</annotation></semantics></math>,
+the B-specific mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mrow><mi>⋅</mi><mi>b</mi></mrow></msub><annotation encoding="application/x-tex">\bar y_{\cdot b}</annotation></semantics></math>
+and the cell mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mrow><mi>a</mi><mi>b</mi></mrow></msub><annotation encoding="application/x-tex">\bar y_{ab}</annotation></semantics></math>.
+The effect matrix rows can be expressed as</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>a</mi><mi>b</mi><mi>r</mi></mrow></msub><mo>=</mo><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mrow><mi>a</mi><mo>⋅</mo></mrow></msub><mo>−</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>B</mi><mrow><mi>a</mi><mi>b</mi><mi>r</mi></mrow></msub><mo>=</mo><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mrow><mi>⋅</mi><mi>b</mi></mrow></msub><mo>−</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo>,</mo></mrow><annotation encoding="application/x-tex">A_{abr}=\bar y_{a\cdot}-\bar y,\quad B_{abr}=\bar y_{\cdot b}-\bar y,</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mi>B</mi><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>a</mi><mi>b</mi><mi>r</mi></mrow></msub><mo>=</mo><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mrow><mi>a</mi><mo>⋅</mo></mrow></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mrow><mi>⋅</mi><mi>b</mi></mrow></msub><mo>+</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo>,</mo></mrow><annotation encoding="application/x-tex">(AB)_{abr}=\bar y_{ab}-\bar y_{a\cdot}-\bar y_{\cdot b}+\bar y,</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>a</mi><mi>b</mi><mi>r</mi></mrow></msub><mo>=</mo><msub><mi>y</mi><mrow><mi>a</mi><mi>b</mi><mi>r</mi></mrow></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mrow><mi>a</mi><mi>b</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">E_{abr}=y_{abr}-\bar y_{ab}.</annotation></semantics></math></p>
+<p>Every expression is a row vector with the same
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+response columns. The model-based decomposition preserves the
+experimental unit, unlike a data table in which factor labels have been
+converted to numeric variables and appended to the response matrix. For
+a balanced design with complete cells and equal replication, summing
+over a factor’s levels gives zero for the appropriate contrast matrices.
+Consequently the cross-products of distinct effect matrices vanish in
+the Frobenius inner product. It follows that</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><msub><mi>S</mi><mi>T</mi></msub><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>A</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mi>F</mi><mn>2</mn></msubsup><mi>+</mi><mo stretchy="false" form="postfix">∥</mo><mi>B</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mi>F</mi><mn>2</mn></msubsup><mi>+</mi><mo stretchy="false" form="postfix">∥</mo><mi>A</mi><mi>B</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mi>F</mi><mn>2</mn></msubsup><mi>+</mi><mo stretchy="false" form="postfix">∥</mo><mi>E</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mi>F</mi><mn>2</mn></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">SS_T=\|A\|_F^2+\|B\|_F^2+\|AB\|_F^2+\|E\|_F^2.</annotation></semantics></math></p>
+<p>This is the multivariate counterpart of the orthogonal ANOVA
+partition, computed on the declared common response metric. Applying PCA
+to an effect matrix summarizes how the responses vary jointly in that
+effect. A rank-one effect matrix can only have one informative component
+regardless of the number of response columns. PCA of a two-level factor
+is such a case if the effect rows are just the two centered profiles. A
+three-level factor has rank at most two. An interaction between factors
+with three and two levels has at most two contrast dimensions under this
+balanced construction. A high first-component fraction within such a
+low-rank effect should not be interpreted as evidence of a large effect.
+The effect could explain a negligible proportion of total response
+scatter, while its own first axis explains nearly all of its tiny effect
+matrix. Report both denominators separately.</p>
+<p>The review by <span class="citation">Camacho et al. (<a href="#ref-Camacho2026">2026</a>)</span> places ANOVA-simultaneous
+component analysis in the wider setting of designed multivariate data.
+In pcaLab, the effect decomposition uses a common response
+preprocessing, sum contrasts and an explicit fixed or mixed model
+specification. The <code>asca</code> engine is reserved for an
+orthogonal design, while <code>asca_plus</code> handles nonorthogonal
+model decompositions. The type of sums of squares used for a hypothesis
+and the norm of a reconstructed effect matrix need not be the same
+quantity. This distinction should be visible in scientific
+reporting.</p>
+</div>
+<div class="section level3">
+<h3 id="case-a--a-balanced-nitrogen-by-water-factorial">Case A. A balanced nitrogen by water factorial<a class="anchor" aria-label="anchor" href="#case-a--a-balanced-nitrogen-by-water-factorial"></a>
+</h3>
+<p>The R01 registry dataset G04 contains 24 synthetic rows, with three
+nitrogen levels, two water levels and four observations per cell. Four
+quantitative response variables represent crop yield, height and two
+nutrient concentrations. The analysis below uses the sample standard
+deviation of every response computed across the whole dataset, rather
+than rescaling the factor effect matrices separately. On that metric,
+total scatter is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo stretchy="false" form="prefix">(</mo><mn>24</mn><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>92</mn></mrow><annotation encoding="application/x-tex">4(24-1)=92</annotation></semantics></math>
+because the four standardized columns each have sample variance one. The
+independent calculation partitions this scatter as follows.</p>
+<table class="table">
+<thead><tr class="header">
+<th>Matrix</th>
+<th align="right">Squared Frobenius norm</th>
+<th align="right">Fraction of total scatter</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Nitrogen</td>
+<td align="right">45.851289</td>
+<td align="right">49.8384%</td>
+</tr>
+<tr class="even">
+<td>Water</td>
+<td align="right">41.429101</td>
+<td align="right">45.0316%</td>
+</tr>
+<tr class="odd">
+<td>Interaction</td>
+<td align="right">0.762174</td>
+<td align="right">0.8285%</td>
+</tr>
+<tr class="even">
+<td>Residual</td>
+<td align="right">3.957436</td>
+<td align="right">4.3016%</td>
+</tr>
+<tr class="odd">
+<td>Total</td>
+<td align="right">92.000000</td>
+<td align="right">100%</td>
+</tr>
+</tbody>
+</table>
+<p>Values are rounded independently. This constructed dataset was not
+sampled from a field trial, so the large main-effect scatter should not
+be presented as an agronomic finding. The interaction is small on the
+shared response metric, but a scientist could still have a specific
+interest in it. Its own internal score display may appear well separated
+because the fitted profiles are repeated over replicates, not because a
+new inferential result has been obtained. Displaying the observations
+that contributed to those profiles, together with residual variation, is
+essential when presenting effect scores.</p>
+<div class="float">
+<img src="figuresR04/v07-01.svg" alt="Balanced factorial effect scatter. Orthogonal balanced fixed-factor decomposition on the same standardized scale. Independent Python reference; not executed in pcaLab."><div class="figcaption">Balanced factorial effect scatter. Orthogonal
+balanced fixed-factor decomposition on the same standardized scale.
+Independent Python reference; not executed in pcaLab.</div>
+</div>
+<div class="float">
+<img src="figuresR04/v07-02.svg" alt="Interaction-effect scores. PCA of the interaction effect matrix; repeated fitted profiles overlap. Independent Python reference; not executed in pcaLab."><div class="figcaption">Interaction-effect scores. PCA of the
+interaction effect matrix; repeated fitted profiles overlap. Independent
+Python reference; not executed in pcaLab.</div>
+</div>
+<p>The following base-R recipe reproduces the decomposition directly. A
+second step requests the package model fit using the keyed design
+contract. The two steps must be assessed independently: the first is an
+explicit mathematical reference, and the second requires a successful
+installation and the runtime behavior of pcaLab. The interaction scores
+from an independent decomposition need not share the sign convention of
+a package result. Test the matrix reconstruction or compare the subspace
+projector instead.</p>
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu">get_case</span><span class="op">(</span><span class="st">"G04"</span><span class="op">)</span></span>
+<span><span class="va">z</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/scale.html" class="external-link">scale</a></span><span class="op">(</span><span class="va">g</span><span class="op">$</span><span class="va">x</span><span class="op">)</span>; <span class="va">d</span> <span class="op">&lt;-</span> <span class="va">g</span><span class="op">$</span><span class="va">data</span></span>
+<span><span class="va">mean_rows</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>,<span class="va">id</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">mm</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rowsum.html" class="external-link">rowsum</a></span><span class="op">(</span><span class="va">x</span>,<span class="va">id</span><span class="op">)</span><span class="op">/</span><span class="fu"><a href="https://rdrr.io/r/base/vector.html" class="external-link">as.vector</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">id</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">mm</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/match.html" class="external-link">match</a></span><span class="op">(</span><span class="va">id</span>,<span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">mm</span><span class="op">)</span><span class="op">)</span>,,drop<span class="op">=</span><span class="cn">FALSE</span><span class="op">]</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu">mean_rows</span><span class="op">(</span><span class="va">z</span>,<span class="va">d</span><span class="op">$</span><span class="va">N_level</span><span class="op">)</span></span>
+<span><span class="va">b</span> <span class="op">&lt;-</span> <span class="fu">mean_rows</span><span class="op">(</span><span class="va">z</span>,<span class="va">d</span><span class="op">$</span><span class="va">water</span><span class="op">)</span></span>
+<span><span class="va">cell</span> <span class="op">&lt;-</span> <span class="fu">mean_rows</span><span class="op">(</span><span class="va">z</span>,<span class="fu"><a href="https://rdrr.io/r/base/interaction.html" class="external-link">interaction</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">N_level</span>,<span class="va">d</span><span class="op">$</span><span class="va">water</span>,drop<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">ab</span> <span class="op">&lt;-</span> <span class="va">cell</span><span class="op">-</span><span class="va">a</span><span class="op">-</span><span class="va">b</span></span>
+<span><span class="va">res</span> <span class="op">&lt;-</span> <span class="va">z</span><span class="op">-</span><span class="va">cell</span></span>
+<span><span class="va">s</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>N<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">a</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span>,Water<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">b</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span>,Interaction<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">ab</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span>,Residual<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">res</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">s</span>; <span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">s</span><span class="op">)</span><span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">z</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">&lt;</span><span class="fl">1e-9</span><span class="op">)</span></span>
+<span><span class="va">meta</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/transform.html" class="external-link">transform</a></span><span class="op">(</span><span class="va">d</span>,N_level<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">N_level</span><span class="op">)</span>,water<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">water</span><span class="op">)</span>,</span>
+<span>                  treatment<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/interaction.html" class="external-link">interaction</a></span><span class="op">(</span><span class="va">N_level</span>,<span class="va">water</span>,drop<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">obj</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_data.html">pca_data</a></span><span class="op">(</span><span class="va">g</span><span class="op">$</span><span class="va">x</span>,observation_id<span class="op">=</span><span class="va">d</span><span class="op">$</span><span class="va">observation_id</span>,metadata<span class="op">=</span><span class="va">meta</span><span class="op">)</span></span>
+<span><span class="va">contract</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_design.html">pca_design</a></span><span class="op">(</span><span class="va">obj</span>,<span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"N_level"</span>,<span class="st">"water"</span><span class="op">)</span>,design<span class="op">=</span><span class="st">"factorial"</span><span class="op">)</span></span>
+<span><span class="va">as</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_asca.html">pca_asca</a></span><span class="op">(</span><span class="va">obj</span>,<span class="op">~</span><span class="va">N_level</span><span class="op">*</span><span class="va">water</span>,<span class="va">contract</span>,scale<span class="op">=</span><span class="cn">TRUE</span>,ncomp<span class="op">=</span><span class="fl">2</span>,nperm<span class="op">=</span><span class="fl">0</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">as</span>,max.level<span class="op">=</span><span class="fl">1</span><span class="op">)</span></span></code></pre></div>
+<p>The factorial design contract identifies the factors and observed
+units; it does not turn a constructed dataset into a randomized
+experiment. This example intentionally sets <code>nperm=0</code>. For an
+actual factorial experiment, a test must respect which factor was
+randomized at which unit and what nuisance effects are included in the
+reduced model. The experimental design should define the resampling or
+randomization scheme. In a split-plot experiment, the water treatment
+may be assigned to a whole plot, while cultivar is assigned to subplots.
+Treating all subplots as independent exchangeable rows in a test of
+water can yield inappropriate uncertainty. A split-plot whole-plot
+effect has fewer independent assignment units than the number of
+measured response rows. The G05 registry encodes four blocks, two
+whole-plot water levels and three cultivars per whole plot. It provides
+a separate design-check exercise; it is not valid to apply the ordinary
+balanced factorial permutation recipe unchanged merely because the
+incidence table is rectangular.</p>
+<div class="section level4">
+<h4 id="incomplete-and-nonorthogonal-models">Incomplete and nonorthogonal models<a class="anchor" aria-label="anchor" href="#incomplete-and-nonorthogonal-models"></a>
+</h4>
+<p>Consider a missing cell or an unequal number of replications. The
+marginal means may now depend on the frequency of another factor. In the
+linear model, fitted terms can still be expressed using columns of the
+design matrix, but the terms may not be orthogonal. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mi>A</mi><mo>+</mo><mi>B</mi><mo>+</mo><mi>A</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">F=A+B+AB</annotation></semantics></math>,
+then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>F</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mi>F</mi><mn>2</mn></msubsup><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>A</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mi>F</mi><mn>2</mn></msubsup><mi>+</mi><mo stretchy="false" form="postfix">∥</mo><mi>B</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mi>F</mi><mn>2</mn></msubsup><mi>+</mi><mo stretchy="false" form="postfix">∥</mo><mi>A</mi><mi>B</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mi>F</mi><mn>2</mn></msubsup><mo>+</mo><mn>2</mn><mo stretchy="false" form="prefix">⟨</mo><mi>A</mi><mo>,</mo><mi>B</mi><msub><mo stretchy="false" form="postfix">⟩</mo><mi>F</mi></msub><mo>+</mo><mn>2</mn><mo stretchy="false" form="prefix">⟨</mo><mi>A</mi><mo>,</mo><mi>A</mi><mi>B</mi><msub><mo stretchy="false" form="postfix">⟩</mo><mi>F</mi></msub><mo>+</mo><mn>2</mn><mo stretchy="false" form="prefix">⟨</mo><mi>B</mi><mo>,</mo><mi>A</mi><mi>B</mi><msub><mo stretchy="false" form="postfix">⟩</mo><mi>F</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\|F\|_F^2=\|A\|_F^2+\|B\|_F^2+\|AB\|_F^2+2\langle A,B\rangle_F+2\langle A,AB\rangle_F+2\langle B,AB\rangle_F.</annotation></semantics></math></p>
+<p>Ignoring the cross-terms incorrectly suggests a unique additive
+variance partition. A sequential hypothesis compares nested models in a
+specified order; an adjusted hypothesis compares appropriate reduced and
+full models subject to estimability. Neither is generally equal to the
+squared norm of a particular reconstructed term. The implementation
+records the model convention and rejects unsupported configurations.
+Before choosing a type of sums of squares, ask which scientific contrast
+is meaningful and whether the corresponding model matrix is estimable.
+In a complete but unbalanced block experiment, the equal-block adjusted
+treatment profiles depend on the model’s additive assumptions and the
+reference distribution of blocks. In an incomplete connected design,
+adjustment may be possible but uncertainty differs across contrasts. A
+disconnected design may not support the desired contrast at all.</p>
+</div>
+</div>
+<div class="section level3">
+<h3 id="case-b--nutrient-measurement-blocks-and-consensus-pca">Case B. Nutrient measurement blocks and consensus PCA<a class="anchor" aria-label="anchor" href="#case-b--nutrient-measurement-blocks-and-consensus-pca"></a>
+</h3>
+<p>The G07 dataset contains five active nutrient concentrations, and a
+supplementary yield variable. For demonstration, group the first three
+active columns, N, P and K, into one measurement block and Ca and Mg
+into another. These names do not imply that the two sets are independent
+physiological processes. The block partition is a pedagogical decision
+used to explain scaling. Never choose the partition because a subsequent
+plot separates high-yield samples more clearly; that would use a
+supplementary outcome to tune the unsupervised analysis and would
+require independent validation.</p>
+<p>Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Z</mi><mi>b</mi></msub><annotation encoding="application/x-tex">Z_b</annotation></semantics></math>
+is the processed matrix for block
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>,
+with the same ordered row identifiers for every block. A simple
+consensus representation is the concatenation</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mo>*</mo></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>Z</mi><mn>1</mn></msub><mi>/</mi><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">|</mo><mspace width="0.278em"></mspace><msub><mi>Z</mi><mn>2</mn></msub><mi>/</mi><msub><mi>a</mi><mn>2</mn></msub><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">|</mo><mspace width="0.278em"></mspace><mi>⋯</mi><mspace width="0.278em"></mspace><mo stretchy="false" form="prefix">|</mo><mspace width="0.278em"></mspace><msub><mi>Z</mi><mi>B</mi></msub><mi>/</mi><msub><mi>a</mi><mi>B</mi></msub><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">Z_*=[Z_1/a_1\;|\;Z_2/a_2\;|\;\cdots\;|\;Z_B/a_B].</annotation></semantics></math></p>
+<p>Each positive
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>b</mi></msub><annotation encoding="application/x-tex">a_b</annotation></semantics></math>
+defines the contribution of the block to distances. The Frobenius choice
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>b</mi></msub><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><msub><mi>Z</mi><mi>b</mi></msub><msub><mo stretchy="false" form="postfix">∥</mo><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">a_b=\|Z_b\|_F</annotation></semantics></math>
+gives each nonconstant block unit total squared norm. The
+first-singular-value choice
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>b</mi></msub><mo>=</mo><msub><mi>d</mi><mrow><mi>b</mi><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">a_b=d_{b1}</annotation></semantics></math>
+gives each block leading singular value one. With unit-variance scaling
+within blocks and no block scaling, a block of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>b</mi></msub><annotation encoding="application/x-tex">p_b</annotation></semantics></math>
+active columns contributes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msub><mi>p</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">(n-1)p_b</annotation></semantics></math>
+total scatter if each column is nonconstant. Larger blocks may dominate
+solely because there are more measured features. Frobenius scaling
+counters this effect, whereas first-singular normalization responds to
+the strongest direction rather than total block scatter. The three
+choices encode different metrics and may change the consensus plane.
+None is universally correct.</p>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>h</mi></msub><annotation encoding="application/x-tex">v_h</annotation></semantics></math>
+is a unit loading vector of the concatenated matrix, its squared
+coefficient mass on a block is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mi>b</mi><mi>h</mi></mrow></msub><mo>=</mo><msub><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi>b</mi></mrow></msub><msubsup><mi>v</mi><mrow><mi>j</mi><mi>h</mi></mrow><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">c_{bh}=\sum_{j\in b}v_{jh}^2</annotation></semantics></math>.
+Because the blocks partition the coordinates,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>b</mi></msub><msub><mi>c</mi><mrow><mi>b</mi><mi>h</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum_b c_{bh}=1</annotation></semantics></math>.
+This identity is not a decomposition of causal importance or even
+necessarily a decomposition of variance due to each original modality.
+The cross-covariances between block score contributions affect the
+variance of their sum. In the independent G07 example, standardization
+within each block followed by Frobenius normalization gives PC1
+coefficient masses of 0.567759 for N/P/K and 0.432241 for Ca/Mg. Equal
+block total scatter does not force the masses on every direction to be
+equal. The direction maximizes consensus scatter across all the columns
+after scaling.</p>
+<div class="float">
+<img src="figuresR04/v07-03.svg" alt="Block coefficient mass. Two illustrative nutrient blocks, each Frobenius normalized; coefficient mass is not causal influence. Independent Python reference; not executed in pcaLab."><div class="figcaption">Block coefficient mass. Two illustrative
+nutrient blocks, each Frobenius normalized; coefficient mass is not
+causal influence. Independent Python reference; not executed in
+pcaLab.</div>
+</div>
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu">get_case</span><span class="op">(</span><span class="st">"G07"</span><span class="op">)</span>; <span class="va">x</span> <span class="op">&lt;-</span> <span class="va">g</span><span class="op">$</span><span class="va">x</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">g</span><span class="op">$</span><span class="va">data</span><span class="op">$</span><span class="va">observation_id</span></span>
+<span><span class="va">blocks</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>NPK<span class="op">=</span><span class="va">x</span><span class="op">[</span>,<span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span>,CaMg<span class="op">=</span><span class="va">x</span><span class="op">[</span>,<span class="fl">4</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">blocks</span><span class="op">$</span><span class="va">NPK</span><span class="op">)</span>,<span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">blocks</span><span class="op">$</span><span class="va">CaMg</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">mb</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_multiblock.html">pca_multiblock</a></span><span class="op">(</span><span class="va">blocks</span>,ncomp<span class="op">=</span><span class="fl">2</span>,block_scale<span class="op">=</span><span class="st">"frobenius"</span>,scale<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">mb</span><span class="op">$</span><span class="va">extra</span><span class="op">$</span><span class="va">block_contributions</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html" class="external-link">colSums</a></span><span class="op">(</span><span class="va">mb</span><span class="op">$</span><span class="va">extra</span><span class="op">$</span><span class="va">block_contributions</span><span class="op">)</span><span class="op">-</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">&lt;</span><span class="fl">1e-8</span><span class="op">)</span></span>
+<span><span class="va">mb_none</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_multiblock.html">pca_multiblock</a></span><span class="op">(</span><span class="va">blocks</span>,ncomp<span class="op">=</span><span class="fl">2</span>,block_scale<span class="op">=</span><span class="st">"none"</span>,scale<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">mb_none</span><span class="op">$</span><span class="va">extra</span><span class="op">$</span><span class="va">block_contributions</span></span></code></pre></div>
+<p>The current multiblock implementation requires equal row counts but
+does not itself guarantee that rows identify the same units. A row-order
+check is therefore mandatory before the fit. For data imported from
+instruments, join by observation ID, detect duplicate keys, verify
+sampling time and confirm that the two instruments measured the same
+unit. If one modality is absent for a sample, neither dropping it nor
+imputing it is a neutral preprocessing decision. Restrict the estimand
+to complete cases only with a documented missingness rationale, or use a
+method designed for incomplete multimodal data. A row-count match alone
+cannot detect the accidental reversal of one file. For prediction,
+calculate the block scales from training data and preserve them for new
+rows. Recomputing them in the test sample changes the meaning of
+distances. The package’s block-scaled concatenation is not a general
+multi-table latent model or a proof of a shared causal factor. Report it
+as the specific consensus representation that it implements.</p>
+</div>
+<div class="section level3">
+<h3 id="case-c--exact-online-covariance-without-retaining-the-observations">Case C. Exact online covariance without retaining the
+observations<a class="anchor" aria-label="anchor" href="#case-c--exact-online-covariance-without-retaining-the-observations"></a>
+</h3>
+<p>The incremental implementation accumulates the count, mean, centered
+scatter and raw cross-product for all batches. Let a stored group have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>a</mi></msub><annotation encoding="application/x-tex">n_a</annotation></semantics></math>
+rows, mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>a</mi></msub><annotation encoding="application/x-tex">\mu_a</annotation></semantics></math>
+and centered scatter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>a</mi></msub><annotation encoding="application/x-tex">M_a</annotation></semantics></math>,
+and a new batch have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>b</mi></msub><annotation encoding="application/x-tex">n_b</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>b</mi></msub><annotation encoding="application/x-tex">\mu_b</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>b</mi></msub><annotation encoding="application/x-tex">M_b</annotation></semantics></math>.
+Their joint mean is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><msub><mi>μ</mi><mi>a</mi></msub><mo>+</mo><mfrac><msub><mi>n</mi><mi>b</mi></msub><mrow><msub><mi>n</mi><mi>a</mi></msub><mo>+</mo><msub><mi>n</mi><mi>b</mi></msub></mrow></mfrac><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mi>b</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>a</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\mu=\mu_a+\frac{n_b}{n_a+n_b}(\mu_b-\mu_a).</annotation></semantics></math></p>
+<p>By writing each row’s deviation from the combined mean as its
+deviation from its group mean plus the group-mean shift, one obtains</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><msub><mi>M</mi><mi>a</mi></msub><mo>+</mo><msub><mi>M</mi><mi>b</mi></msub><mo>+</mo><mfrac><mrow><msub><mi>n</mi><mi>a</mi></msub><msub><mi>n</mi><mi>b</mi></msub></mrow><mrow><msub><mi>n</mi><mi>a</mi></msub><mo>+</mo><msub><mi>n</mi><mi>b</mi></msub></mrow></mfrac><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mi>b</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>a</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mi>b</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>a</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mi>⊤</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">M=M_a+M_b+\frac{n_an_b}{n_a+n_b}(\mu_b-\mu_a)(\mu_b-\mu_a)^\top.</annotation></semantics></math></p>
+<p>The cross-terms vanish within each group because the deviations sum
+to zero. Omitting the mean-shift correction yields only within-batch
+variation and misses differences among batches. Such an error could be
+severe if a sensor streams early-season measurements before late-season
+ones. The formula is a multivariate analogue of pairwise updating of
+sample variance <span class="citation">(<a href="#ref-Chan1983">Chan et
+al. 1983</a>)</span>. The covariance at the end of a centered stream is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M/(n-1)</annotation></semantics></math>.
+To form the correlation geometry, divide its entries by the product of
+the square roots of its diagonal elements. The current implementation
+also stores the raw sum of outer products for an uncentered target,
+using the corresponding second moment rather than treating uncentered
+and centered targets as identical.</p>
+<p>In the independent G07 reference, 72 rows are split into six batches
+of 12. The maximum absolute difference between the final accumulated
+covariance and the covariance computed from all rows is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.55</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.55\times10^{-15}</annotation></semantics></math>.
+The small discrepancy is expected from different floating-point
+summation orders. It does not imply that the two computations are
+bitwise identical. The eigenvalue curves overlap in the final figure. If
+the leading eigenvalues are nearly tied, individual loading vectors can
+differ despite equivalent covariance matrices. Compare invariant
+subspaces for a tied group of components.</p>
+<div class="float">
+<img src="figuresR04/v07-04.svg" alt="Streaming covariance versus batch covariance. Six batches; maximum absolute discrepancy at each prefix. Independent Python reference; not executed in pcaLab."><div class="figcaption">Streaming covariance versus batch covariance.
+Six batches; maximum absolute discrepancy at each prefix. Independent
+Python reference; not executed in pcaLab.</div>
+</div>
+<div class="float">
+<img src="figuresR04/v07-05.svg" alt="Streaming and batch eigenvalues. Full covariance scale; eigenvalues of final accumulated scatter versus full batch. Independent Python reference; not executed in pcaLab."><div class="figcaption">Streaming and batch eigenvalues. Full covariance
+scale; eigenvalues of final accumulated scatter versus full batch.
+Independent Python reference; not executed in pcaLab.</div>
+</div>
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu">get_case</span><span class="op">(</span><span class="st">"G07"</span><span class="op">)</span>; <span class="va">x</span> <span class="op">&lt;-</span> <span class="va">g</span><span class="op">$</span><span class="va">x</span></span>
+<span><span class="va">state</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_incremental_init.html">pca_incremental_init</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>,center<span class="op">=</span><span class="cn">TRUE</span>,scale<span class="op">=</span><span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="kw">for</span><span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/split.html" class="external-link">split</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span>,<span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">6</span>,each<span class="op">=</span><span class="fl">12</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">state</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_incremental_update.html">pca_incremental_update</a></span><span class="op">(</span><span class="va">state</span>,<span class="va">x</span><span class="op">[</span><span class="va">i</span>,,drop<span class="op">=</span><span class="cn">FALSE</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html" class="external-link">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unname.html" class="external-link">unname</a></span><span class="op">(</span><span class="va">state</span><span class="op">$</span><span class="va">M2</span><span class="op">/</span><span class="op">(</span><span class="va">state</span><span class="op">$</span><span class="va">n</span><span class="op">-</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span>,<span class="fu"><a href="https://rdrr.io/r/base/unname.html" class="external-link">unname</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cov</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span>,tolerance<span class="op">=</span><span class="fl">1e-10</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">f</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_incremental_finalize.html">pca_incremental_finalize</a></span><span class="op">(</span><span class="va">state</span>,ncomp<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html" class="external-link">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">f</span><span class="op">$</span><span class="va">eigenvalues</span><span class="op">)</span>,<span class="fu"><a href="https://rdrr.io/r/base/eigen.html" class="external-link">eigen</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cov</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>,symmetric<span class="op">=</span><span class="cn">TRUE</span>,only.values<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">$</span><span class="va">values</span>,tolerance<span class="op">=</span><span class="fl">1e-8</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">f</span><span class="op">$</span><span class="va">scores</span><span class="op">)</span><span class="op">==</span><span class="fl">0</span><span class="op">)</span></span></code></pre></div>
+<p>The last assertion encodes an important API contract. The incremental
+state is not a compressed archive of every row. Individual scores cannot
+be reconstructed without replaying the observations through the frozen
+mean, scale and loading matrix. A report requiring row-level
+diagnostics, scores, clustering or an individual biplot must retain or
+replay the input data. The state stores matrices whose size grows
+quadratically with the number of variables, not with the number of
+observations; this is not automatically an advantage for
+ultra-high-dimensional data. Neither the independent covariance
+calculation nor the package source inspection provides timing or
+peak-memory evidence for a particular workstation. Benchmark both the
+update and final eigendecomposition stages under the intended
+conditions.</p>
+</div>
+<div class="section level3">
+<h3 id="sensitivity-scientific-reporting-and-reproducibility">Sensitivity, scientific reporting and reproducibility<a class="anchor" aria-label="anchor" href="#sensitivity-scientific-reporting-and-reproducibility"></a>
+</h3>
+<p>A structured workflow must declare the meaning of each row, each
+column block and each computational batch. When comparing fixed effect
+matrices, use the same column scale for all effects; restandardizing the
+small interaction matrix independently could make its numerical spread
+look as large as a main effect. When comparing block weights, show how
+the change affects both the total metric and each direction, without
+calling one block biologically dominant from coefficient mass alone.
+When streaming, verify the variable order in every batch; the
+implementation checks column count, but a batch with permuted columns
+can still produce a formally valid yet scientifically wrong covariance
+matrix. Establish the schema once, validate it before updating, and
+store the ordered variable names and transformations.</p>
+<p>An auditable report includes the model formula and fixed-effect
+contrast convention, the independent unit, the preprocessing metric, the
+block definitions, the block normalization and the final accumulated
+count. It distinguishes the Frobenius norm of an effect from the
+denominator used to express its within-effect variance fraction. It also
+records any unsupported random effects, incomplete cells, optional
+backends and skipped computations. For a real agricultural experiment,
+uncertainty and claims about treatment effects depend on the
+experimental randomization and model, not on the overlap of points in a
+descriptive PCA display. For a sensor network, chronological drift can
+change the scientific meaning of a global covariance even when the
+online calculation is exact. An expanding state gives a cumulative
+historical summary, not automatically an adaptive estimator for a
+changing distribution.</p>
+</div>
+<div class="section level3">
+<h3 id="exercises-and-solutions">Exercises and solutions<a class="anchor" aria-label="anchor" href="#exercises-and-solutions"></a>
+</h3>
+<p><strong>Exercise 1 (conceptual).</strong> In a balanced two-level
+water factor, the fitted main effect explains 8% of total response
+scatter and PC1 explains 100% of the water-effect scatter. Is the main
+effect necessarily dominant?</p>
+<p><strong>Solution.</strong> No. The main-effect matrix has rank at
+most one because there is only one contrast between two water levels.
+Its internal variance fraction is therefore naturally 100% if nonzero.
+The amount relative to the total is 8%, with inferential interpretation
+requiring the appropriate design-based evidence.</p>
+<p><strong>Exercise 2 (conceptual).</strong> Two response blocks contain
+three and six unit-variance columns. Before block normalization, which
+contributes more total scatter?</p>
+<p><strong>Solution.</strong> The six-column block contributes twice as
+much because the total squared norm is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msub><mi>p</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">(n-1)p_b</annotation></semantics></math>.
+Frobenius normalization gives each nonconstant block unit total scatter,
+but the mass of a particular consensus loading depends on the combined
+covariance structure.</p>
+<p><strong>Exercise 3 (conceptual).</strong> Why does dropping the
+between-batch correction in incremental covariance fail for a seasonal
+sensor stream?</p>
+<p><strong>Solution.</strong> The omitted term is proportional to the
+outer product of the mean shift between batches. If the crop grows over
+time, batches may have markedly different means. The within-batch
+scatter alone misses that systematic variation, even when each batch
+covariance is calculated accurately.</p>
+<p><strong>Exercise 4 (computational).</strong> Reverse the rows of only
+the Ca/Mg measurement block while leaving their names in the reversed
+order. How should the pipeline react?</p>
+<p><strong>Solution.</strong>
+<code>identical(rownames(blocks$NPK),rownames(blocks$CaMg)[nrow(x):1])</code>
+is false for the unique registry IDs. Reject the concatenation or
+reorder by an exact verified ID match. Equal row counts are insufficient
+evidence of agreement.</p>
+<p><strong>Exercise 5 (computational).</strong> Repeat the stream
+example with reversed batch order. Compare the covariance and the
+eigenvalues, without requiring identical signed loading vectors.</p>
+<p><strong>Solution.</strong> Initialize a fresh state, loop over the
+reversed batch list and compare <code>state$M2/(state$n-1)</code> to
+<code>cov(x)</code> using a scale-appropriate numerical tolerance. The
+combined covariance should agree to rounding. For repeated eigenvalues
+compare the corresponding projectors. Do not demand bitwise identity
+from different summation orders.</p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="part-iv--identifiability-of-effects-block-weights-and-stream-integrity">Part IV. Identifiability of effects, block weights, and stream
+integrity<a class="anchor" aria-label="anchor" href="#part-iv--identifiability-of-effects-block-weights-and-stream-integrity"></a>
+</h2>
+<div class="section level3">
+<h3 id="constructing-a-contrast-as-a-scientific-estimand">Constructing a contrast as a scientific estimand<a class="anchor" aria-label="anchor" href="#constructing-a-contrast-as-a-scientific-estimand"></a>
+</h3>
+<p>Consider a fertilizer by irrigation factorial where a treatment
+combination is absent because of a failed planting. There are several
+scientific questions that might be asked of the remaining plots. The
+first is whether the observed combination means differ, without
+extrapolating to the missing combination. The second is whether the
+average difference between two fertilizer levels is estimable over a
+prespecified distribution of irrigation regimes. The third is whether
+the effect of fertilizer changes with irrigation. These are not
+interchangeable questions, and neither a full factorial analysis nor an
+unsupervised component fit automatically recovers the information from
+an absent combination. A missing combination can make a contrast
+involving the corresponding mean unidentifiable without a model
+restriction. The observation that software returned coefficients from a
+rank-deficient fit is not evidence that the original question is
+estimable.</p>
+<p>With model matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+and response matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>,
+a contrast of the coefficient matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mi>⊤</mi></msup><mi>B</mi></mrow><annotation encoding="application/x-tex">c^\top B</annotation></semantics></math>.
+If there exists a vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mi>⊤</mi></msup><mi>a</mi><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">D^\top a=c</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mi>⊤</mi></msup><mi>B</mi><mo>=</mo><msup><mi>a</mi><mi>⊤</mi></msup><mi>D</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">c^\top B=a^\top DB</annotation></semantics></math>
+and is determined by the fitted response mean under the model.
+Conversely, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+has a nonzero projection on the null space of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>,
+there exists a perturbation of coefficients leaving all observed fitted
+means unchanged but changing the contrast. This gives an algebraic
+criterion for estimability that is independent of which generalized
+inverse a numerical routine uses. A fitted coefficient that was set to
+zero by a software convention cannot restore a nonestimable contrast.
+The current fixed-effects ASCA implementation checks model rank and
+rejects rank-deficient models rather than silently substituting
+arbitrary estimates. A simpler, scientifically justified additive model
+can be evaluated, but assumes absence of interaction and is not a repair
+that preserves the original interaction question.</p>
+<p>The balanced G04 factorial can illustrate this distinction. Remove
+all rows corresponding to one nitrogen by water combination only in a
+temporary copy. The model matrix of the fully crossed factorial now
+lacks one independent direction. In the additive model, the remaining
+combinations may still connect all factor levels, so the main-effect
+parameters can be estimated under that restriction. If the absent
+combination reflects a biological failure, predicting its yield from the
+additive model may be inappropriate: the absence is not merely a
+mathematical inconvenience. The following local recipe examines the
+design, without modifying G04 or generating an unobserved treatment
+value.</p>
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu">get_case</span><span class="op">(</span><span class="st">"G04"</span><span class="op">)</span></span>
+<span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/transform.html" class="external-link">transform</a></span><span class="op">(</span><span class="va">g</span><span class="op">$</span><span class="va">data</span>, N_level<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">N_level</span><span class="op">)</span>, water<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">water</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">D</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/model.matrix.html" class="external-link">model.matrix</a></span><span class="op">(</span><span class="op">~</span><span class="va">N_level</span><span class="op">*</span><span class="va">water</span>,<span class="va">m</span><span class="op">)</span></span>
+<span><span class="va">keep</span> <span class="op">&lt;-</span> <span class="op">!</span><span class="op">(</span><span class="va">m</span><span class="op">$</span><span class="va">N_level</span><span class="op">==</span><span class="fu"><a href="https://rdrr.io/r/base/levels.html" class="external-link">levels</a></span><span class="op">(</span><span class="va">m</span><span class="op">$</span><span class="va">N_level</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">&amp;</span> <span class="va">m</span><span class="op">$</span><span class="va">water</span><span class="op">==</span><span class="fu"><a href="https://rdrr.io/r/base/levels.html" class="external-link">levels</a></span><span class="op">(</span><span class="va">m</span><span class="op">$</span><span class="va">water</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">m2</span> <span class="op">&lt;-</span> <span class="va">m</span><span class="op">[</span><span class="va">keep</span>,,drop<span class="op">=</span><span class="cn">FALSE</span><span class="op">]</span></span>
+<span><span class="va">D2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/model.matrix.html" class="external-link">model.matrix</a></span><span class="op">(</span><span class="op">~</span><span class="va">N_level</span><span class="op">*</span><span class="va">water</span>,<span class="va">m2</span><span class="op">)</span></span>
+<span><span class="va">Da</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/model.matrix.html" class="external-link">model.matrix</a></span><span class="op">(</span><span class="op">~</span><span class="va">N_level</span><span class="op">+</span><span class="va">water</span>,<span class="va">m2</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span>full<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>columns<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">D</span><span class="op">)</span>,rank<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/qr.html" class="external-link">qr</a></span><span class="op">(</span><span class="va">D</span><span class="op">)</span><span class="op">$</span><span class="va">rank</span><span class="op">)</span>,</span>
+<span>            missing_cell<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>columns<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">D2</span><span class="op">)</span>,rank<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/qr.html" class="external-link">qr</a></span><span class="op">(</span><span class="va">D2</span><span class="op">)</span><span class="op">$</span><span class="va">rank</span><span class="op">)</span>,</span>
+<span>            additive<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>columns<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">Da</span><span class="op">)</span>,rank<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/qr.html" class="external-link">qr</a></span><span class="op">(</span><span class="va">Da</span><span class="op">)</span><span class="op">$</span><span class="va">rank</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>With a complete balanced design, sum-coded model terms have
+orthogonal column spaces, provided the factors and interaction are
+specified consistently. After removing rows, this orthogonality is not
+guaranteed. Two effect matrices can have positive or negative inner
+product. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mn>1</mn></msub><annotation encoding="application/x-tex">E_1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mn>2</mn></msub><annotation encoding="application/x-tex">E_2</annotation></semantics></math>
+denote such effect matrices, the squared norm of their sum equals the
+sum of their squared norms plus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msubsup><mi>E</mi><mn>1</mn><mi>⊤</mi></msubsup><msub><mi>E</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2\operatorname{tr}(E_1^\top E_2)</annotation></semantics></math>.
+A negative cross-product means that the effects partly cancel in the
+joint fitted response. Reporting percentages computed from effect norms
+as if they partitioned the total variation would be wrong in that case.
+A scientifically interpretable report should give the effect norms and
+explicitly distinguish them from hypothesis sums of squares. In pcaLab
+the fixed-effects ASCA+ interface provides both types of output; a
+hypothesis comparison is not obtained merely by taking the norm of a
+fitted term’s contribution.</p>
+</div>
+<div class="section level3">
+<h3 id="sequential-and-marginal-hypotheses-in-a-nonorthogonal-design">Sequential and marginal hypotheses in a nonorthogonal design<a class="anchor" aria-label="anchor" href="#sequential-and-marginal-hypotheses-in-a-nonorthogonal-design"></a>
+</h3>
+<p>A sequential sum of squares measures improvement when a term is added
+to a specified preceding model. For nested column spaces with projectors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>0</mn></msub><annotation encoding="application/x-tex">P_0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>1</mn></msub><annotation encoding="application/x-tex">P_1</annotation></semantics></math>,
+the improvement is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mn>1</mn></msub><mo>−</mo><msub><mi>P</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>Y</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mi>F</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\|(P_1-P_0)Y\|_F^2</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>−</mo><msub><mi>P</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">P_1-P_0</annotation></semantics></math>
+is an orthogonal projector in the nested case, the expression also
+equals the difference between the two residual sums of squares. When a
+factor is entered earlier, it may capture shared fitted variation that
+would otherwise have been attributed to another term. Reversing terms
+does not change the full fitted matrix, but can alter sequential
+hypothesis sums of squares. This is not evidence that one factor
+biologically changes the effect of the other by being mentioned first in
+a formula. It is a mathematical consequence of nonorthogonal covariates
+and the choice of reference model.</p>
+<p>A reduced-model comparison for a particular term is conditional on
+other included terms. Type II and Type III rules define different
+reduced models, notably when an interaction is present. In the pcaLab
+fixed-effects implementation, Type III uses sum contrasts and tests each
+term in the full model against the model with its columns omitted; the
+Type II construction excludes higher-order terms containing the tested
+term from the comparison. For an interaction, the main-effect contrast
+is not equivalent to the simple effect at one irrigation level. A
+statement about the average fertilizer effect should specify the
+reference levels and weighting, and follow-up simple effects should be
+considered if interaction is scientifically important. None of these
+definitions resolves the randomization or sampling issue by itself. A
+trace-based pseudo-F statistic pools squared variation across the
+response coordinates, making its meaning conditional on the response
+scaling. If responses are standardized separately for each candidate
+comparison, their relative contribution to the statistic changes, and
+the tests no longer use the same multivariate metric.</p>
+<p>The experimental hierarchy must also govern the null reference. In
+G05, irrigation is assigned to whole plots within blocks, whereas
+cultivar is assigned to subplots. The subplots sharing a whole plot are
+not independent irrigation replicates. An unrestricted shuffle of rows
+would destroy the hierarchy. Even a shuffle within blocks that treats
+all subplots as interchangeable is not automatically valid for the
+whole-plot effect. The ASCA implementation limits permutation inference
+to specific fixed-model cases, with an explicit exchangeability
+confirmation and approximate reduced-model residual permutation. It does
+not offer a general exact test for a split-plot or repeated-measures
+model. The mixed random-intercept candidate is descriptive in this
+implementation. One should not infer a valid p-value for irrigation or
+cultivar merely from a displayed effect score plot. The appropriate
+inference may require a separate model or a restricted randomization
+procedure matching the actual assignment mechanism. Report which effects
+could be tested and which require a different method, rather than
+silently dropping an inconvenient term.</p>
+</div>
+<div class="section level3">
+<h3 id="the-meaning-of-consensus-weights-in-a-multiblock-representation">The meaning of consensus weights in a multiblock representation<a class="anchor" aria-label="anchor" href="#the-meaning-of-consensus-weights-in-a-multiblock-representation"></a>
+</h3>
+<p>Suppose plant traits and soil measurements are linked by exact
+observation identifiers. A consensus representation of two blocks is
+defined by the relative scale of the transformed blocks. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Z</mi><mn>1</mn></msub><annotation encoding="application/x-tex">Z_1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Z</mi><mn>2</mn></msub><annotation encoding="application/x-tex">Z_2</annotation></semantics></math>
+are preprocessed matrices and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><msub><mi>a</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">a_1,a_2</annotation></semantics></math>
+are positive weights, ordinary PCA of their concatenation has the row
+Gram matrix</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><msubsup><mi>a</mi><mn>1</mn><mn>2</mn></msubsup><msub><mi>Z</mi><mn>1</mn></msub><msubsup><mi>Z</mi><mn>1</mn><mi>⊤</mi></msubsup><mo>+</mo><msubsup><mi>a</mi><mn>2</mn><mn>2</mn></msubsup><msub><mi>Z</mi><mn>2</mn></msub><msubsup><mi>Z</mi><mn>2</mn><mi>⊤</mi></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">G=a_1^2 Z_1Z_1^\top+a_2^2 Z_2Z_2^\top.</annotation></semantics></math></p>
+<p>This formula makes the scientific decision explicit: changing a block
+weight changes the similarity between observations in the consensus
+representation. It also shows why comparing the total loading mass
+assigned to blocks is insufficient to identify which block contributes
+most to score dispersion. The component score is the sum of block
+partial scores. The covariance between the partial scores enters its
+variance. Two blocks can provide aligned, redundant information, or
+opposing information in the chosen direction. A percentage based on
+squared loading coefficients reflects the squared norm of the
+corresponding segment of a unit eigenvector, not the fraction of score
+variance uniquely explained by that block. The
+<code>block_contributions</code> field of the current engine uses this
+coefficient norm definition.</p>
+<p>Frobenius block scaling equalizes the sum of squared entries of each
+nonzero block. First-singular-value scaling equalizes its largest
+singular value. These are different forms of balancing. A block with one
+nearly deterministic gradient and a block with several independent
+gradients may have the same total sum of squares but very different
+maximum singular values. After first-singular-value scaling, the more
+multidimensional block can have a larger total squared norm. Thus
+equalizing the leading direction is not equivalent to giving each
+measurement domain equal total variation. Choosing neither normalization
+is legitimate when the block values have been calibrated to a meaningful
+shared physical metric. State that metric rather than claiming that an
+unscaled concatenation is neutral.</p>
+<p>An additional concern is duplication of measurements. If a spectral
+wavelength is copied into a second identical column, its squared
+contribution to ordinary distance doubles. The underlying physical
+information has not doubled. In a Frobenius-normalized block,
+duplicating every column of that block leaves its row Gram matrix
+unchanged: both numerator and denominator are multiplied by the
+duplication factor. Duplicating only one column changes the metric
+within the block even after total normalization. Hence block scaling
+mitigates whole-block size effects but does not automatically correct
+arbitrary within-block redundancy. Carefully chosen summaries,
+scientifically defined weights, or sensitivity analysis over feature
+sets may be needed for an instrument with dense correlated
+measurements.</p>
+<p>The G07 nutrient example permits an exact numerical demonstration
+without asserting that nutrients form separate experimental units.
+Construct two illustrative blocks, one with N, P and K and another with
+Ca and Mg. Standardize them on common rows. Duplicating the first block
+in its entirety gives an identical Frobenius-normalized row kernel.
+Duplicating just its first column changes that kernel. This is a metric
+check rather than a biological result. Also note that the multiblock
+function checks equal numbers of rows but the researcher must explicitly
+verify matching row identifiers and order before passing matrices.
+Accidental row permutation of only one block can preserve individual
+block covariance while destroying their cross-block relationships.</p>
+<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu">get_case</span><span class="op">(</span><span class="st">"G07"</span><span class="op">)</span><span class="op">$</span><span class="va">x</span></span>
+<span><span class="va">A</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/scale.html" class="external-link">scale</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span>,<span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span><span class="op">)</span>; <span class="va">B</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/scale.html" class="external-link">scale</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span>,<span class="fl">4</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">G</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">z</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/crossprod.html" class="external-link">tcrossprod</a></span><span class="op">(</span><span class="va">z</span><span class="op">)</span><span class="op">/</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">z</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="fu">G</span><span class="op">(</span><span class="va">A</span><span class="op">)</span><span class="op">-</span><span class="fu">G</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="va">A</span>,<span class="va">A</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">&lt;</span><span class="fl">1e-10</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="fu">G</span><span class="op">(</span><span class="va">A</span><span class="op">)</span><span class="op">-</span><span class="fu">G</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="va">A</span>,<span class="va">A</span><span class="op">[</span>,<span class="fl">1</span><span class="op">]</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/eigen.html" class="external-link">eigen</a></span><span class="op">(</span><span class="fu">G</span><span class="op">(</span><span class="va">A</span><span class="op">)</span><span class="op">+</span><span class="fu">G</span><span class="op">(</span><span class="va">B</span><span class="op">)</span>,symmetric<span class="op">=</span><span class="cn">TRUE</span>,only.values<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">$</span><span class="va">values</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="streaming-covariance-and-the-provenance-of-a-changing-instrument">Streaming covariance and the provenance of a changing
+instrument<a class="anchor" aria-label="anchor" href="#streaming-covariance-and-the-provenance-of-a-changing-instrument"></a>
+</h3>
+<p>The online covariance update has a compact algebraic state but still
+depends on data integrity. A soil sensor station may transmit batches
+sorted by date; the first file can contain conductivity followed by
+temperature, while a later file contains the same two variables in
+reverse order. Updating the covariance state by column position would
+merge physically different variables. In the current incremental update
+implementation, the column count is checked and the first batch
+establishes names, but subsequent names are not compared for equality.
+The caller should therefore verify each batch against an immutable
+variable schema before updating the state. This guard is important even
+when both columns have similar numerical ranges, because the resulting
+covariance can look perfectly reasonable. A validation routine can
+compare the ordered names, units, and instrument calibration metadata,
+and reject ambiguous or repeated identifiers. A new schema should start
+a new stream or undergo an explicit scientifically documented
+conversion.</p>
+<p>The state also does not store row IDs, so it cannot detect that a
+previously received batch has been delivered again. Duplicate deliveries
+change the estimand by assigning additional weight to those
+observations. Maintain a ledger outside the state with source
+identifiers, batch checksums, row counts, and cumulative counts. Do not
+treat a restart as an opportunity to merge the same records twice. An
+update should either be committed with its ledger entry or retried from
+a known checkpoint. This is particularly relevant to agricultural
+monitoring, where communication failures can result in repeated
+transmissions after a network outage.</p>
+<p>A state aggregating all measurements since the start of a season
+estimates a historical covariance across that entire period. It does not
+automatically implement a moving window or exponential forgetting. If
+the sensor response drifts after maintenance, the between-batch
+correction in the covariance formula will include the shift of batch
+means. That shift is a legitimate contribution to the global covariance
+but may be undesirable for a current-calibration target. Compare the
+covariances before and after a documented recalibration in a common
+reference geometry, or construct separate states for scientifically
+defined periods. In the latter case align the representations if their
+subspaces are comparable. Independently fitted signs and orientations
+can differ even in the absence of meaningful drift.</p>
+<p>The computational advantage of storing only sums, means and
+cross-products is strongest for a large number of rows and a moderate
+number of variables. The covariance state contains matrices with
+dimensions proportional to the square of the variable count. It is
+therefore not a memory-free solution for extremely high-dimensional
+spectral measurements. Storing a full covariance matrix for ten thousand
+variables requires about 800 million bytes for one double-precision
+matrix alone; the actual state contains more than one matrix, and an
+eigenanalysis may require additional working memory. This arithmetic
+estimate is not an observed memory benchmark. A low-rank sketch or
+randomized SVD may be more appropriate in such circumstances, but it is
+a different estimator with different approximation error. Finally, the
+stored incremental fit has no historical row scores. A score plot of the
+accumulated observations requires replay of the archived data through
+the frozen final geometry. If data retention is prohibited, report only
+summaries that can be derived from the state rather than reconstructing
+fictitious individual points. The scientific record must make clear
+which data can be replayed and which results are irrecoverable.</p>
+<p>When using the accumulated state as a calibration reference for
+subsequent batches, record the exact stopping date and do not update the
+reference during the evaluation period unless adaptive calibration is
+explicitly the object of study. The resulting prospective scores answer
+a different question from scores retrospectively computed after the new
+batches have entered the covariance estimate.</p>
+<p>In the independent complementary calculations for G04, the complete
+cell-means design has rank six, the design with one absent cell has rank
+five, and the additive design on the remaining cells has rank four. The
+G07 whole-block duplication identity agrees to numerical rounding, while
+duplicating one column changes the normalized kernel by a maximum
+absolute entry difference of approximately 0.01145. These values are
+illustrative reference calculations, not estimates of agricultural
+treatment effects.</p>
+</div>
+</div>
+<div class="section level2">
+<h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</h2>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-Camacho2026" class="csl-entry">
+Camacho, José, Jokin Ezenarro, Daniel Schorn-García, and Johan A.
+Westerhuis. 2026. <span>“From Design of Experiments to Analysis of
+Variance of Multivariate Data: A Tutorial Review on ANOVA Simultaneous
+Component Analysis.”</span> <em>Journal of Chemometrics</em> 40 (6):
+e70151. <a href="https://doi.org/10.1002/cem.70151" class="external-link">https://doi.org/10.1002/cem.70151</a>.
+</div>
+<div id="ref-Chan1983" class="csl-entry">
+Chan, Tony F., Gene H. Golub, and Randall J. LeVeque. 1983.
+<span>“Algorithms for Computing the Sample Variance: Analysis and
+Recommendations.”</span> <em>The American Statistician</em> 37 (3):
+242–47. <a href="https://www.jstor.org/stable/2683386" class="external-link">https://www.jstor.org/stable/2683386</a>.
+</div>
 </div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -1,0 +1,414 @@
+function,call,line_in_examples,expression,execution,runtime
+pca_fit,1,3,"pca_fit(iris[, 1:4], method = ""classical"", center = TRUE, scale = TRUE)",automatic_candidate,not_run
+pca_fit,2,8,"pca_fit(iris[, 1:4], method = ""weighted"", ncomp = 2,
+        weights = seq_len(nrow(iris)))",automatic_candidate,not_run
+pca_fit,3,13,"pca_fit(parts, method = ""compositional"", coordinate = ""ilr"", ncomp = 2)",automatic_candidate,not_run
+pca_fit,4,17,"pca_fit(ex$data, scale = TRUE, ncomp = 2)",automatic_candidate,not_run
+pca_preprocess,1,2,"pca_preprocess(iris[, 1:4], center = TRUE, scale = ""uv"")",automatic_candidate,not_run
+pca_preprocess,2,8,"pca_preprocess(ex$data, scale = FALSE)",automatic_candidate,not_run
+pca_preprocess,3,11,"pca_preprocess(x, transform = ""log1p"", scale = TRUE, na_action = ""omit"")",automatic_candidate,not_run
+pca_reconstruct,1,3,"pca_reconstruct(fit, ncomp = 2, original_scale = TRUE)",automatic_candidate,not_run
+pca_reconstruct,2,6,"pca_reconstruct(fit, 2, FALSE)",automatic_candidate,not_run
+pca_reconstruct,3,10,pca_reconstruct(full),automatic_candidate,not_run
+pca_doctor,1,2,"pca_doctor(iris[, 1:4])",automatic_candidate,not_run
+pca_doctor,2,6,"pca_doctor(x, nonlinear_check = FALSE)",automatic_candidate,not_run
+pca_doctor,3,9,"pca_doctor(x, scale = FALSE)",automatic_candidate,not_run
+pca_ncomp,1,3,"pca_ncomp(fit, methods = c(""scree"", ""cumulative"", ""broken_stick""),
+                 nperm = 19, nboot = 20, seed = 1)",automatic_candidate,not_run
+pca_ncomp,2,9,"pca_ncomp(fit, methods = ""cumulative"", cumulative_threshold = 0.80)",automatic_candidate,not_run
+pca_ncomp,3,12,"pca_ncomp(s$data, methods = ""parallel"", nperm = 19, seed = 7)",automatic_candidate,not_run
+pca_parallel,1,3,"pca_parallel(iris[, 1:4], nperm = 49, null = ""normal"", seed = 1)",automatic_candidate,not_run
+pca_parallel,2,6,"pca_parallel(iris[, 1:4], nperm = 49, null = ""permutation"", seed = 1)",automatic_candidate,not_run
+pca_parallel,3,11,"pca_parallel(s$data, nperm = 49, quantile = 0.90, seed = 7)",automatic_candidate,not_run
+pca_cv,1,2,"pca_cv(iris[, 1:4], kmax = 4, repeats = 5, seed = 1)",automatic_candidate,not_run
+pca_cv,2,7,"pca_cv(iris[, 1:4], kmax = 2, repeats = 5, holdout = 0.20, seed = 2)",automatic_candidate,not_run
+pca_cv,3,10,"pca_cv(s$data, kmax = 3, repeats = 5, seed = 4)",automatic_candidate,not_run
+pca_broken_stick,1,2,pca_broken_stick(8),automatic_candidate,not_run
+pca_broken_stick,2,7,pca_broken_stick(2),automatic_candidate,not_run
+pca_broken_stick,3,9,pca_broken_stick(20),automatic_candidate,not_run
+pca_broken_stick,4,14,pca_broken_stick(4),automatic_candidate,not_run
+pca_cluster,1,2,"pca_cluster(iris[, 1:4], method = ""kmeans"", k = 3)",automatic_candidate,not_run
+pca_cluster,2,5,"pca_cluster(iris[, 1:4], method = ""hclust"", k = 3, linkage = ""average"", distance = ""manhattan"")",automatic_candidate,not_run
+pca_cluster,3,6,"pca_cluster(matrix(c(0, 1, 5, 7), ncol = 1), method = ""hclust"", linkage = ""single"", height = 2)",automatic_candidate,not_run
+pca_cluster_boundary,1,4,"pca_cluster_boundary(iris[, 1:4], cl$cluster, method = ""ellipse"")",automatic_candidate,not_run
+pca_cluster_boundary,2,10,"pca_cluster_boundary(iris[, 1:4], cl$cluster, method = ""convex"")",automatic_candidate,not_run
+pca_cluster_boundary,3,12,"pca_cluster_boundary(iris[, 1:4], cl$cluster, method = ""ellipse"",
+                     level = 0.80, npoints = 60)",automatic_candidate,not_run
+pca_cluster_compare,1,2,"pca_cluster_compare(iris[,1:4], methods=c(""kmeans"",""hclust""), k=3, seed=7)",automatic_candidate,not_run
+pca_cluster_compare,2,3,"pca_cluster_compare(iris[,1:4], methods=""hclust"", k=2, indices=c(""dunn"",""davies_bouldin""))",automatic_candidate,not_run
+pca_cluster_compare,3,5,"pca_cluster_compare(iris[,1:4], methods=c(""kmeans"",""dbscan""),
+    method_options=list(dbscan=list(eps=.4,minPts=4)))",automatic_candidate,not_run
+pca_cluster_evaluate,1,2,"pca_cluster_evaluate(iris[,1:4], k_range=2:4, B=0, seed=7)",automatic_candidate,not_run
+pca_cluster_evaluate,2,3,"pca_cluster_evaluate(iris[,1:4], method=""hclust"", k_range=c(2,4), B=0,
+  linkage=""complete"",distance=""manhattan"")",automatic_candidate,not_run
+pca_cluster_evaluate,3,6,"pca_cluster_evaluate(iris[,1:4], method=""mclust"", k_range=1:3,B=0)",automatic_candidate,not_run
+pca_cluster_labels,1,4,"pca_cluster_labels(iris[, 1:4], cl$cluster, type = ""group"")",automatic_candidate,not_run
+pca_cluster_labels,2,5,"pca_cluster_labels(iris[, 1:4], cl$cluster, type = ""mean"")",automatic_candidate,not_run
+pca_cluster_labels,3,8,"pca_cluster_labels(iris[, 1:4], cl$cluster, type = ""external"",
+                   labels = as.character(iris$Species))",automatic_candidate,not_run
+pca_cluster_report,1,2,"pca_cluster_report(iris[,1:4], k_range=2:3, B=0, seed=7)",automatic_candidate,not_run
+pca_cluster_report,2,3,"pca_cluster_report(iris[,1:4], method=""hclust"", k_range=2:4, B=0,
+  distance=""manhattan"",linkage=""complete"")",automatic_candidate,not_run
+pca_cluster_report,3,6,"pca_cluster_report(iris[,1:4],method=""dbscan"",eps=.4,minPts=4)",automatic_candidate,not_run
+pca_cluster_stability,1,2,"pca_cluster_stability(iris[,1:4],k=3,nboot=5,seed=1)",automatic_candidate,not_run
+pca_cluster_stability,2,3,"pca_cluster_stability(iris[,1:4],method=""hclust"",k=2,nboot=5,seed=2)",automatic_candidate,not_run
+pca_cluster_stability,3,5,"pca_cluster_stability(iris[,1:4],method=""dbscan"",eps=.5,nboot=5,seed=3)",automatic_candidate,not_run
+pca_test,1,3,"pca_test(fit, nperm = 49, seed = 1)",automatic_candidate,not_run
+pca_test,2,8,"pca_test(fit, nperm = 19, variable_tests = FALSE, seed = 7)",automatic_candidate,not_run
+pca_test,3,10,"pca_test(fit, nperm = 19, adjust = ""holm"", seed = 7)",automatic_candidate,not_run
+pca_boot,1,3,"pca_boot(fit, nboot = 50, seed = 1)",automatic_candidate,not_run
+pca_boot,2,8,"pca_boot(fit, nboot = 30, conf = 0.90, seed = 2)",automatic_candidate,not_run
+pca_boot,3,11,"pca_boot(f2, nboot = 30, refit = ""classical"", seed = 3)",automatic_candidate,not_run
+pca_stability,1,3,"pca_stability(fit, nboot = 40, seed = 1)",automatic_candidate,not_run
+pca_stability,2,7,"pca_stability(fit, kmax = 1, nboot = 30, seed = 7)",automatic_candidate,not_run
+pca_stability,3,10,"pca_stability(f2, nboot = 30, refit = ""classical"", seed = 7)",automatic_candidate,not_run
+pca_associate,1,4,"pca_associate(fit, boot = bt)",automatic_candidate,not_run
+pca_associate,2,7,pca_associate(fit),automatic_candidate,not_run
+pca_associate,3,10,"pca_associate(fit, test = tst, alpha = 0.10)",automatic_candidate,not_run
+pca_diagnose,1,3,pca_diagnose(fit),automatic_candidate,not_run
+pca_diagnose,2,6,"pca_diagnose(fit, level = 0.90)",automatic_candidate,not_run
+pca_diagnose,3,10,"pca_diagnose(pca_fit(x, scale = TRUE, ncomp = 2))",automatic_candidate,not_run
+pca_diagnose,4,15,pca_diagnose(f),automatic_candidate,not_run
+pca_compare,1,3,"pca_compare(iris[, 1:4], methods = c(""classical"", ""weighted""))",automatic_candidate,not_run
+pca_compare,2,8,"pca_compare(list(rank2 = a, rank3 = b))",automatic_candidate,not_run
+pca_compare,3,11,"pca_compare(iris[, 1:4], methods = c(""classical"", ""randomized""), ncomp = 2)",automatic_candidate,not_run
+pca_group,1,3,"pca_group(fit, iris$Species, region = ""data_chisq"")",automatic_candidate,not_run
+pca_group,2,11,"pca_group(f_ag, ex$metadata$treatment, region = ""none"")",automatic_candidate,not_run
+pca_group,3,13,"pca_group(fit, iris$Species, dims = c(1, 3), region = ""data_chisq"",
+          level = 0.80)",automatic_candidate,not_run
+pca_supplementary,1,3,"pca_supplementary(fit,
+        observations = iris[1:3, 1:4],
+        variables = cbind(ratio = iris$Petal.Length / iris$Petal.Width))",automatic_candidate,not_run
+pca_supplementary,2,10,"pca_supplementary(fit, observations = iris[51:55, 1:4])",automatic_candidate,not_run
+pca_supplementary,3,12,"pca_supplementary(fit, variables = cbind(area = iris$Sepal.Length *
+                    iris$Sepal.Width))",automatic_candidate,not_run
+pca_plot,1,4,"pca_plot(fit, type = ""scree"")",automatic_candidate,not_run
+pca_plot,2,5,"pca_plot(fit, type = ""scores"", group = iris$Species)",automatic_candidate,not_run
+pca_plot,3,6,"pca_plot(fit, type = ""loadings"", component = 1)",automatic_candidate,not_run
+pca_plot,4,7,"pca_plot(fit, type = ""correlation_circle"")",automatic_candidate,not_run
+pca_export_plot,1,5,"pca_export_plot(pca_plot(fit, type = ""scree""), f,
+                  width = 5, height = 4, dpi = 150)",automatic_candidate,not_run
+pca_export_plot,2,14,"pca_export_plot(pca_plot(fit, ""scores""), f, width = 5, height = 4)",automatic_candidate,not_run
+pca_export_plot,3,19,"pca_export_plot(pca_plot(fit, ""scree""), f, width = 4, height = 3, dpi = 300)",automatic_candidate,not_run
+pca_theme_publication,1,5,pca_theme_publication(12),automatic_candidate,not_run
+pca_theme_publication,2,12,pca_theme_publication(base_size = 9),automatic_candidate,not_run
+pca_theme_publication,3,14,"pca_theme_publication(base_size = 16, base_family = ""sans"")",automatic_candidate,not_run
+pca_table,1,3,"pca_table(fit, type = ""eigenvalues"")",automatic_candidate,not_run
+pca_table,2,4,"pca_table(fit, type = ""variables"", component = 1)",automatic_candidate,not_run
+pca_table,3,7,"pca_table(fit, type = ""scores"")",automatic_candidate,not_run
+pca_report,1,4,"pca_report(fit, f)",automatic_candidate,not_run
+pca_report,2,8,"pca_report(fit, include_diagnostics = FALSE, include_variable_table = FALSE)",automatic_candidate,not_run
+pca_report,3,11,"pca_report(fit, selection = sel)",automatic_candidate,not_run
+pca_teach_app,1,3,pca_teach_app(launch.browser = FALSE),manual_only_or_donttest,not_run
+pca_teach_app,2,8,pca_teach_app(launch.browser = TRUE),manual_only_or_donttest,not_run
+pca_teach_app,3,10,"pca_teach_app(launch.browser = FALSE, host = ""127.0.0.1"", port = 8765)",manual_only_or_donttest,not_run
+pca_export_table,1,4,"pca_export_table(pca_table(fit, type = ""eigenvalues""), f)",automatic_candidate,not_run
+pca_export_table,2,9,"pca_export_table(pca_table(fit, ""scores""), f)",automatic_candidate,not_run
+pca_export_table,3,13,"pca_export_table(pca_table(fit, ""eigenvalues""), f, digits = 3)",automatic_candidate,not_run
+pca_tour,1,5,"pca_tour(fit, type = ""grand"", max_frames = 20, save_history = TRUE)",automatic_candidate,not_run
+pca_tour,2,7,"pca_tour(fit, type = ""local"", max_frames = 20, save_history = TRUE)",automatic_candidate,not_run
+pca_tour,3,10,"pca_tour(fit, type = ""guided"")",manual_only_or_donttest,not_run
+pca_tour_compare,1,5,"pca_tour_compare(fit, max_bases = 10)",automatic_candidate,not_run
+pca_tour_compare,2,14,"pca_tour_compare(fit, dims = c(1, 3), max_bases = 5)",automatic_candidate,not_run
+pca_tour_compare,3,16,"pca_tour_compare(fit, max_bases = 5, angle = pi/16)",automatic_candidate,not_run
+pca_teach_rotation,1,2,pca_teach_rotation(angle = 37),automatic_candidate,not_run
+pca_teach_rotation,2,9,"pca_teach_rotation(iris[, 1:2], angle = 0)",automatic_candidate,not_run
+pca_teach_rotation,3,11,"pca_teach_rotation(iris[, 1:2], angle = 90)",automatic_candidate,not_run
+pca_teach_variance,1,2,pca_teach_variance(),automatic_candidate,not_run
+pca_teach_variance,2,7,"pca_teach_variance(angles = seq(0, 180, by = 30))",automatic_candidate,not_run
+pca_teach_variance,3,9,"pca_teach_variance(iris[, 1:2], angles = seq(0, 180, by = 5))",automatic_candidate,not_run
+pca_teach_eigen,1,2,"pca_teach_eigen(iris[, 1:4], scale = TRUE)",automatic_candidate,not_run
+pca_teach_eigen,2,7,pca_teach_eigen(),automatic_candidate,not_run
+pca_teach_eigen,3,9,"pca_teach_eigen(iris[, 1:4], scale = FALSE)",automatic_candidate,not_run
+pca_teach_svd,1,2,"pca_teach_svd(iris[, 1:4], scale = TRUE)",automatic_candidate,not_run
+pca_teach_svd,2,7,pca_teach_svd(),automatic_candidate,not_run
+pca_teach_svd,3,9,"pca_teach_svd(iris[, 1:4], scale = FALSE)",automatic_candidate,not_run
+pca_teach_scores,1,2,pca_teach_scores(),automatic_candidate,not_run
+pca_teach_scores,2,7,pca_teach_scores(f),automatic_candidate,not_run
+pca_teach_scores,3,11,pca_teach_scores(f),automatic_candidate,not_run
+pca_teach_loadings,1,2,pca_teach_loadings(),automatic_candidate,not_run
+pca_teach_loadings,2,8,pca_teach_loadings(f),automatic_candidate,not_run
+pca_teach_loadings,3,11,pca_teach_loadings(f),automatic_candidate,not_run
+pca_teach_reconstruction,1,2,pca_teach_reconstruction(),automatic_candidate,not_run
+pca_teach_reconstruction,2,7,pca_teach_reconstruction(f),automatic_candidate,not_run
+pca_teach_reconstruction,3,10,pca_teach_reconstruction(f),automatic_candidate,not_run
+pca_teach_scaling,1,2,pca_teach_scaling(),automatic_candidate,not_run
+pca_teach_scaling,2,7,"pca_teach_scaling(iris[, 1:4])",automatic_candidate,not_run
+pca_teach_scaling,3,10,pca_teach_scaling(x),automatic_candidate,not_run
+pca_teach_ncomp,1,2,pca_teach_ncomp(nperm = 19),automatic_candidate,not_run
+pca_teach_ncomp,2,7,"pca_teach_ncomp(s$data, nperm = 19)",automatic_candidate,not_run
+pca_teach_ncomp,3,9,"pca_teach_ncomp(iris[, 1:4], nperm = 29)",automatic_candidate,not_run
+pca_teach_biplot,1,2,pca_teach_biplot(),automatic_candidate,not_run
+pca_teach_biplot,2,8,"pca_teach_biplot(f, dims = c(1, 3))",automatic_candidate,not_run
+pca_teach_biplot,3,11,pca_teach_biplot(f),automatic_candidate,not_run
+pca_asca,1,6,"pca_asca(Y, ~ A * B, m, ncomp = 2)",automatic_candidate,not_run
+pca_asca,2,10,"pca_asca(Y[k, ], ~ A * B, m[k, ], engine = ""asca_plus"")",automatic_candidate,not_run
+pca_asca,3,17,"pca_asca(Y, ~ trt + block, m, nperm = 19, seed = 3,
+              permutation_blocks = ""block"", exchangeable = TRUE)",automatic_candidate,not_run
+pca_multiblock,1,5,"pca_multiblock(list(soil = soil, climate = climate),
+                     block_scale = ""frobenius"", ncomp = 2)",automatic_candidate,not_run
+pca_multiblock,2,10,"pca_multiblock(list(soil = soil, climate = climate),
+               block_scale = ""first_singular"", ncomp = 2)",automatic_candidate,not_run
+pca_multiblock,3,13,"pca_multiblock(list(soil = soil, climate = climate),
+               block_scale = ""none"", ncomp = 2)",automatic_candidate,not_run
+pca_incremental_init,1,5,"pca_incremental_init(4, center = TRUE, scale = TRUE)",automatic_candidate,not_run
+pca_incremental_init,2,13,"pca_incremental_init(3, scale = FALSE)",automatic_candidate,not_run
+pca_incremental_init,3,17,"pca_incremental_init(2, center = TRUE, scale = TRUE)",automatic_candidate,not_run
+pca_incremental_update,1,4,"pca_incremental_update(st, matrix(rnorm(30), 10, 3))",automatic_candidate,not_run
+pca_incremental_update,2,9,"pca_incremental_update(st, matrix(rnorm(45), 15, 3))",automatic_candidate,not_run
+pca_incremental_update,3,13,"pca_incremental_update(a, matrix(rnorm(40), 20, 2))",automatic_candidate,not_run
+pca_incremental_finalize,1,5,"pca_incremental_finalize(st, ncomp = 2)",automatic_candidate,not_run
+pca_incremental_finalize,2,12,"pca_incremental_finalize(a, ncomp = 1)",automatic_candidate,not_run
+pca_incremental_finalize,3,14,"pca_incremental_finalize(a, ncomp = 3)",automatic_candidate,not_run
+pca_simulate,1,2,"pca_simulate(n = 150, p = 8, rank = 3,
+                   eigenvalues = c(6, 4, 2), noise = 0.2, seed = 1)",automatic_candidate,not_run
+pca_simulate,2,11,"pca_simulate(n = 80, p = 6, rank = 2, casewise = 0.05, seed = 7)",automatic_candidate,not_run
+pca_simulate,3,14,"pca_simulate(n = 80, p = 6, rank = 2, noise = 1, seed = 7)",automatic_candidate,not_run
+pca_example_agronomy,1,2,pca_example_agronomy(seed = 1),automatic_candidate,not_run
+pca_example_agronomy,2,7,pca_example_agronomy(seed = 12),automatic_candidate,not_run
+pca_example_agronomy,3,8,pca_example_agronomy(seed = 12),automatic_candidate,not_run
+pca_example_agronomy,4,10,pca_example_agronomy(seed = 22),automatic_candidate,not_run
+pca_example_agronomy,5,14,pca_example_agronomy(seed = 7),automatic_candidate,not_run
+pca_capabilities,1,2,pca_capabilities(),automatic_candidate,not_run
+pca_capabilities,2,5,pca_capabilities(),automatic_candidate,not_run
+pca_capabilities,3,7,pca_capabilities(),automatic_candidate,not_run
+pca_capabilities,4,10,pca_capabilities(),automatic_candidate,not_run
+pca_data,1,2,"pca_data(iris[, 1:4])",automatic_candidate,not_run
+pca_data,2,8,"pca_data(X, metadata = m)",automatic_candidate,not_run
+pca_data,3,11,"pca_data(X, missing = ""keep"")",automatic_candidate,not_run
+pca_validate_data,1,2,"pca_validate_data(pca_data(iris[, 1:4]))",automatic_candidate,not_run
+pca_validate_data,2,5,"pca_validate_data(pca_data(X, observation_id = letters[1:4]))",automatic_candidate,not_run
+pca_validate_data,3,8,"pca_validate_data(pca_data(X, missing = ""keep""))",automatic_candidate,not_run
+pca_validate_data,4,14,pca_validate_data(d),automatic_candidate,not_run
+pca_design,1,4,"pca_design(m, ""trt"", block = ""block"", design = ""RCBD"")",automatic_candidate,not_run
+pca_design,2,9,"pca_design(m, ""trt"", unit = ""plot"", time = ""day"", design = ""repeated"")",automatic_candidate,not_run
+pca_design,3,13,"pca_design(m[-1, ], c(""A"", ""B""), design = ""factorial"",
+  crossed = list(c(""A"", ""B"")))",automatic_candidate,not_run
+pca_validate_design,1,4,pca_validate_design(d),automatic_candidate,not_run
+pca_validate_design,2,5,"pca_validate_design(d, m[4:1, ])",automatic_candidate,not_run
+pca_validate_design,3,7,"pca_validate_design(d, x)",automatic_candidate,not_run
+pca_validate_design,4,12,"pca_validate_design(d, m[-1, ])",automatic_candidate,not_run
+pca_design_audit,1,3,"pca_design_audit(pca_design(m, ""trt""))",automatic_candidate,not_run
+pca_design_audit,2,5,"pca_design_audit(pca_design(m[-1, ], ""trt"", ""block"", ""RCBD""))",automatic_candidate,not_run
+pca_design_audit,3,7,"pca_design_audit(pca_design(m, ""trt"", unit = ""plot""))",automatic_candidate,not_run
+pca_object_audit,1,2,"pca_object_audit(pca_fit(iris[, 1:4], ncomp = 2))",automatic_candidate,not_run
+pca_object_audit,2,4,pca_object_audit(f),automatic_candidate,not_run
+pca_object_audit,3,5,"pca_object_audit(pca_fit(iris[, 1:4], method = ""incremental"", ncomp = 2))",automatic_candidate,not_run
+pca_upgrade_fit,1,3,pca_upgrade_fit(f),automatic_candidate,not_run
+pca_upgrade_fit,2,5,pca_upgrade_fit(f),automatic_candidate,not_run
+pca_upgrade_fit,3,7,pca_upgrade_fit(h),automatic_candidate,not_run
+pca_attach_design,1,5,"pca_attach_design(f, pca_design(d, ""trt""))",automatic_candidate,not_run
+pca_attach_design,2,6,"pca_attach_design(pca_fit(d$data, ncomp = 2), pca_design(d, ""trt""), d)",automatic_candidate,not_run
+pca_attach_design,3,7,"pca_attach_design(f, pca_design(m, ""trt""))",automatic_candidate,not_run
+pca_experiment,1,4,"pca_experiment(d, pca_design(d, ""trt""), ncomp = 2)",automatic_candidate,not_run
+pca_experiment,2,11,"pca_experiment(d, pca_design(m[9:1, ], ""trt"", ""block"", ""RCBD""))",automatic_candidate,not_run
+pca_experiment,3,17,"pca_experiment(d, pca_design(d, ""trt"", unit = ""plot"", time = ""day"",
+                                 design = ""repeated""))",automatic_candidate,not_run
+pca_experiment,4,24,"pca_experiment(d, pca_design(d, ""trt""), level = ""means"")",automatic_candidate,not_run
+pca_experiment,5,28,"pca_experiment(d, pca_design(d, ""trt""), level = ""weighted_means"", weights = w)",automatic_candidate,not_run
+pca_experiment,6,31,"pca_experiment(d, pca_design(d, ""trt""), level = ""adjusted_means"",
+                 formula = ~ trt)",automatic_candidate,not_run
+pca_experiment_scores,1,5,pca_experiment_scores(f),automatic_candidate,not_run
+pca_experiment_scores,2,12,pca_experiment_scores(f),automatic_candidate,not_run
+pca_experiment_scores,3,19,pca_experiment_scores(f),automatic_candidate,not_run
+pca_experiment_scores,4,24,"pca_experiment_scores(pca_experiment(d, pca_design(d, ""trt""), level = ""means""))",automatic_candidate,not_run
+pca_aggregate,1,4,"pca_aggregate(d, pca_design(d, ""trt""))",automatic_candidate,not_run
+pca_aggregate,2,10,"pca_aggregate(d, pca_design(d,""trt""), weights=""w"")",automatic_candidate,not_run
+pca_aggregate,3,14,"pca_aggregate(d, pca_design(d,""trt"",unit=""unit""), unit_policy=""equal_units"")",automatic_candidate,not_run
+pca_adjusted_means,1,5,"pca_adjusted_means(d, pca_design(d,""trt""), ~trt)",automatic_candidate,not_run
+pca_adjusted_means,2,8,"pca_adjusted_means(d,pca_design(d,""trt""),~trt+cov,at=list(cov=25))",automatic_candidate,not_run
+pca_adjusted_means,3,13,"pca_adjusted_means(d,pca_design(d,""trt"",""block"",""RCBD""),~trt+block)",automatic_candidate,not_run
+pca_within_between,1,7,"pca_within_between(d,g)",automatic_candidate,not_run
+pca_within_between,2,12,"pca_within_between(d,g,scale=FALSE)",automatic_candidate,not_run
+pca_within_between,3,19,"pca_within_between(d,g)",automatic_candidate,not_run
+pca_asca_scores,1,5,"pca_asca_scores(f,""A"",exploratory=TRUE)",automatic_candidate,not_run
+pca_asca_scores,2,6,"pca_asca_scores(f,""A"",reference=""B"",exploratory=TRUE)",automatic_candidate,not_run
+pca_asca_scores,3,9,"pca_asca_scores(f,""B"",exploratory=TRUE)",automatic_candidate,not_run
+pca_project_replicates,1,5,"pca_project_replicates(pca_experiment(d, g, level = ""means""))",automatic_candidate,not_run
+pca_project_replicates,2,7,"pca_project_replicates(pca_experiment(d, g, level = ""weighted_means"",
+weights = w), ncomp = 1)",automatic_candidate,not_run
+pca_project_replicates,3,9,"pca_project_replicates(pca_experiment(d, g, level = ""means"",
+transform = ""log1p""))",automatic_candidate,not_run
+pca_project_centroids,1,5,"pca_project_centroids(pca_experiment(d, g, ncomp = 2))",automatic_candidate,not_run
+pca_project_centroids,2,7,"pca_project_centroids(pca_experiment(d, g, ncomp = 2), weights = w)",automatic_candidate,not_run
+pca_project_centroids,3,8,"pca_project_centroids(pca_experiment(d, g, transform = ""sqrt""),
+ncomp = 1)",automatic_candidate,not_run
+pca_compare_levels,1,7,"pca_compare_levels(list(individual = i, means = m))",automatic_candidate,not_run
+pca_compare_levels,2,10,"pca_compare_levels(list(means = m, weighted = b), ncomp = 1)",automatic_candidate,not_run
+pca_compare_levels,3,11,"pca_compare_levels(list(raw = i, transformed = pca_experiment(d, g,
+transform = ""log1p"", ncomp = 2)))",automatic_candidate,not_run
+pca_cluster_hierarchical,1,3,"pca_cluster_hierarchical(f, k = 3)",automatic_candidate,not_run
+pca_cluster_hierarchical,2,4,"pca_cluster_hierarchical(iris[, 1:4], k = 3,
+  linkage = ""average"", distance = ""manhattan"")",automatic_candidate,not_run
+pca_cluster_hierarchical,3,7,"pca_cluster_hierarchical(z, height = 2, linkage = ""single"")",automatic_candidate,not_run
+pca_cluster_hierarchical,4,16,"pca_cluster_hierarchical(i, k = 3)",automatic_candidate,not_run
+pca_cluster_hierarchical,5,17,"pca_cluster_hierarchical(m, k = 3)",automatic_candidate,not_run
+pca_cluster_partition,1,2,"pca_cluster_partition(iris[, 1:4], k = 3, seed = 7)",automatic_candidate,not_run
+pca_cluster_partition,2,4,"pca_cluster_partition(iris[, 1:4], 3, ""pam"", metric = ""manhattan"")",automatic_candidate,not_run
+pca_cluster_partition,3,6,"pca_cluster_partition(iris[, 1:4], 3, ""clara"", seed = 7, samples = 8)",automatic_candidate,not_run
+pca_cluster_partition,4,14,"pca_cluster_partition(m, k = 2, seed = 42)",automatic_candidate,not_run
+pca_cluster_density,1,4,"pca_cluster_density(z, eps = 0.3, minPts = 3)",automatic_candidate,not_run
+pca_cluster_density,2,5,"pca_cluster_density(z, eps = 0.001, minPts = 3)",automatic_candidate,not_run
+pca_cluster_density,3,6,"pca_cluster_density(z, method = ""hdbscan"", minPts = 3)",automatic_candidate,not_run
+pca_cluster_probabilistic,1,4,"pca_cluster_probabilistic(iris[, 1:4], 3, modelNames = ""EEE"")",automatic_candidate,not_run
+pca_cluster_probabilistic,2,6,"pca_cluster_probabilistic(f, 2, dims = 1:2, modelNames = ""EII"")",automatic_candidate,not_run
+pca_cluster_probabilistic,3,7,"pca_cluster_probabilistic(iris[, 1:4], 1, modelNames = ""EEE"")",automatic_candidate,not_run
+pca_cluster_fuzzy,1,4,"pca_cluster_fuzzy(iris[, 1:4], 3, seed = 7)",automatic_candidate,not_run
+pca_cluster_fuzzy,2,6,"pca_cluster_fuzzy(f, 2, m = 1.5, seed = 8)",automatic_candidate,not_run
+pca_cluster_fuzzy,3,7,"pca_cluster_fuzzy(iris[, 1:4], 3, m = 2.5, seed = 9)",automatic_candidate,not_run
+pca_cluster_validate,1,2,"pca_cluster_validate(pca_cluster(iris[,1:4], k=3))",automatic_candidate,not_run
+pca_cluster_validate,2,3,"pca_cluster_validate(pca_cluster_hierarchical(iris[,1:4], k=3,
+  linkage=""average"", distance=""manhattan""))",automatic_candidate,not_run
+pca_cluster_validate,3,6,"pca_cluster_validate(pca_cluster_density(iris[,1:4], eps=.4))",automatic_candidate,not_run
+pca_cluster_grid,1,2,"pca_cluster_grid(iris[,1:4], list(a=list(method=""kmeans"",k=2),
+  b=list(method=""hclust"",k=3)), seed=7)",automatic_candidate,not_run
+pca_cluster_grid,2,4,"pca_cluster_grid(iris[,1:4], list(a=list(method=""hclust"",k=2),
+  b=list(method=""hclust"",k=3,linkage=""average"")))",automatic_candidate,not_run
+pca_cluster_grid,3,7,"pca_cluster_grid(iris[,1:4], list(a=list(method=""dbscan"",eps=.3),
+    b=list(method=""dbscan"",eps=.6)))",automatic_candidate,not_run
+pca_variable_metrics,1,3,"pca_variable_metrics(f, c(1,2))",automatic_candidate,not_run
+pca_variable_metrics,2,5,"pca_variable_metrics(f, c(1,3))",automatic_candidate,not_run
+pca_variable_metrics,3,7,"pca_variable_metrics(f, 1)",automatic_candidate,not_run
+pca_ovalles_collins,1,3,"pca_ovalles_collins(f, 1:2)",automatic_candidate,not_run
+pca_ovalles_collins,2,4,"pca_ovalles_collins(f, 1:3, cutoff=0.70)",automatic_candidate,not_run
+pca_ovalles_collins,3,8,"pca_ovalles_collins(e, 1, cutoff=0.60)",automatic_candidate,not_run
+pca_oc_sensitivity,1,3,"pca_oc_sensitivity(f, 1:3)",automatic_candidate,not_run
+pca_oc_sensitivity,2,4,"pca_oc_sensitivity(f, c(1,3), step=0.03)",automatic_candidate,not_run
+pca_oc_sensitivity,3,5,"pca_oc_sensitivity(f, 1:2, cutoffs=c(.51,.59,.68))",automatic_candidate,not_run
+pca_variable_rank,1,3,"pca_variable_rank(f, 1:2)",automatic_candidate,not_run
+pca_variable_rank,2,4,"pca_variable_rank(f, c(1,3), ""persistence"")",automatic_candidate,not_run
+pca_variable_rank,3,6,"pca_variable_rank(f2, 1:2, ""communality"")",automatic_candidate,not_run
+pca_variable_redundancy,1,3,"pca_variable_redundancy(f, 1:2)",automatic_candidate,not_run
+pca_variable_redundancy,2,4,"pca_variable_redundancy(f, 1:3, threshold=.6, criterion=""persistence"")",automatic_candidate,not_run
+pca_variable_redundancy,3,7,"pca_variable_redundancy(f2, 1, threshold=.99)",automatic_candidate,not_run
+pca_variable_consensus,1,3,"pca_variable_consensus(list(raw=f), 1:2)",automatic_candidate,not_run
+pca_variable_consensus,2,9,"pca_variable_consensus(list(individual=i, means=m), 1:2)",automatic_candidate,not_run
+pca_variable_consensus,3,10,"pca_variable_consensus(list(individual=i, means=m), 1, cutoff=.70)",automatic_candidate,not_run
+pca_boot_plan,1,4,"pca_boot_plan(f, ""iid"", confirm=TRUE)",automatic_candidate,not_run
+pca_boot_plan,2,7,"pca_boot_plan(f,""stratified"",confirm=TRUE)",automatic_candidate,not_run
+pca_boot_plan,3,11,"pca_boot_plan(f,""block"",confirm=TRUE)",automatic_candidate,not_run
+pca_boot_plan,4,15,"pca_boot_plan(f, ""iid"", confirm = FALSE)",automatic_candidate,not_run
+pca_boot_sample,1,4,"pca_boot_sample(pca_boot_plan(f,""iid"",TRUE),seed=1)",automatic_candidate,not_run
+pca_boot_sample,2,7,"pca_boot_sample(pca_boot_plan(f,""stratified"",TRUE),seed=2)",automatic_candidate,not_run
+pca_boot_sample,3,12,"pca_boot_sample(pca_boot_plan(f,""unit"",TRUE),seed=3)",automatic_candidate,not_run
+pca_boot_design,1,4,"pca_boot_design(pca_boot_plan(f,""iid"",TRUE),nboot=5,seed=1)",automatic_candidate,not_run
+pca_boot_design,2,7,"pca_boot_design(pca_boot_plan(f,""stratified"",TRUE),nboot=5,seed=2)",automatic_candidate,not_run
+pca_boot_design,3,11,"pca_boot_design(pca_boot_plan(f,""block"",TRUE),nboot=5,seed=3)",automatic_candidate,not_run
+pca_align_draw,1,4,"pca_align_draw(f,b$draws[[which(b$ledger$status==""valid"")[1]]])",automatic_candidate,not_run
+pca_align_draw,2,7,"pca_align_draw(f,b$draws[[which(b$ledger$status==""valid"")[1]]],gap_tol=.1)",automatic_candidate,not_run
+pca_align_draw,3,10,"pca_align_draw(f,b$draws[[which(b$ledger$status==""valid"")[1]]],min_similarity=.9)",automatic_candidate,not_run
+pca_boot_align,1,3,"pca_boot_align(pca_boot_design(pca_boot_plan(f,""iid"",TRUE),5,seed=1))",automatic_candidate,not_run
+pca_boot_align,2,5,"pca_boot_align(pca_boot_design(pca_boot_plan(f,""iid"",TRUE),5,seed=2))",automatic_candidate,not_run
+pca_boot_align,3,8,"pca_boot_align(pca_boot_design(pca_boot_plan(f,""stratified"",TRUE),5,seed=3))",automatic_candidate,not_run
+pca_boot_variable_metrics,1,4,"pca_boot_variable_metrics(a,min_valid=2,min_fraction=0)",automatic_candidate,not_run
+pca_boot_variable_metrics,2,7,"pca_boot_variable_metrics(a,c(1,3),min_valid=2,min_fraction=0)",automatic_candidate,not_run
+pca_boot_variable_metrics,3,11,"pca_boot_variable_metrics(a,conf=.90,min_valid=2,min_fraction=0)",automatic_candidate,not_run
+pca_boot_oc,1,4,"pca_boot_oc(a,min_valid=2,min_fraction=0)",automatic_candidate,not_run
+pca_boot_oc,2,5,"pca_boot_oc(a,components=1,cutoffs=c(.55,.65),min_valid=2,min_fraction=0)",automatic_candidate,not_run
+pca_boot_oc,3,9,"pca_boot_oc(a,step=.05,min_valid=2,min_fraction=0)",automatic_candidate,not_run
+pca_boot_cluster,1,4,"pca_boot_cluster(b,""kmeans"",k=3,seed=2)",automatic_candidate,not_run
+pca_boot_cluster,2,5,"pca_boot_cluster(b,""hclust"",k=3,linkage=""average"")",automatic_candidate,not_run
+pca_boot_cluster,3,7,"pca_boot_cluster(b,""dbscan"",eps=.5,minPts=4)",automatic_candidate,not_run
+pca_cluster_consensus,1,3,"pca_cluster_consensus(p,c(1,1,2))",automatic_candidate,not_run
+pca_cluster_consensus,2,4,"pca_cluster_consensus(cbind(c(1,0,2),c(1,1,NA)))",automatic_candidate,not_run
+pca_cluster_consensus,3,5,"pca_cluster_consensus(cbind(c(1,NA),c(NA,1)))",automatic_candidate,not_run
+pca_cluster_consensus,4,10,"pca_cluster_consensus(p, present = present, min_pair_count = 2)",automatic_candidate,not_run
+pca_boot_control,1,2,pca_boot_control(),automatic_candidate,not_run
+pca_boot_control,2,3,"pca_boot_control(workers=2, batch_size=20)",automatic_candidate,not_run
+pca_boot_control,3,4,"pca_boot_control(keep_projections=FALSE, max_result_bytes=128*1024^2)",automatic_candidate,not_run
+pca_boot_control,4,8,"pca_boot_control(workers = 1, batch_size = 2)",automatic_candidate,not_run
+pca_plot_style,1,2,"pca_plot_style(""single_column"")",automatic_candidate,not_run
+pca_plot_style,2,3,"pca_plot_style(""double_column"", palette = ""grayscale"", dpi = 300)",automatic_candidate,not_run
+pca_plot_style,3,4,"pca_plot_style(""presentation"", legend_position = ""bottom"")",automatic_candidate,not_run
+pca_plot_palette,1,2,"pca_plot_palette(c(""Control"", ""Treatment""))",automatic_candidate,not_run
+pca_plot_palette,2,3,"pca_plot_palette(letters[1:4], ""grayscale"")",automatic_candidate,not_run
+pca_plot_palette,3,4,"pca_plot_palette(c(""A"", ""B"", ""C""))",automatic_candidate,not_run
+pca_style_plot,1,4,"pca_style_plot(p, pca_plot_style(""single_column""))",automatic_candidate,not_run
+pca_style_plot,2,6,"pca_style_plot(g, pca_plot_style(palette = ""grayscale""), levels(iris$Species), ""colour"")",automatic_candidate,not_run
+pca_style_plot,3,10,"pca_style_plot(p, pca_plot_style(""presentation""))",automatic_candidate,not_run
+pca_experiment_plot_data,1,7,"pca_experiment_plot_data(i, region = ""hull"")",automatic_candidate,not_run
+pca_experiment_plot_data,2,8,"pca_experiment_plot_data(m, view = ""combined"", links = TRUE)",automatic_candidate,not_run
+pca_experiment_plot_data,3,9,"pca_experiment_plot_data(i, view = ""profiles"", profile = ""score_centroid"")",automatic_candidate,not_run
+pca_plot_experiment,1,8,"pca_plot_experiment(i, region = ""ellipse"")",automatic_candidate,not_run
+pca_plot_experiment,2,9,"pca_plot_experiment(m, view = ""combined"", links = TRUE, labels = ""profiles"")",automatic_candidate,not_run
+pca_plot_experiment,3,10,"pca_plot_experiment(i, view = ""profiles"", style = pca_plot_style(""single_column""))",automatic_candidate,not_run
+pca_plot_experiment_compare,1,8,"pca_plot_experiment_compare(list(individual = i, means = m))",automatic_candidate,not_run
+pca_plot_experiment_compare,2,9,"pca_plot_experiment_compare(list(individual = i, means = m), view = ""combined"")",automatic_candidate,not_run
+pca_plot_experiment_compare,3,10,"pca_plot_experiment_compare(list(individual = i, means = m), dims = c(2, 1),
+    style = pca_plot_style(palette = ""grayscale""))",automatic_candidate,not_run
+pca_cluster_plot_data,1,4,"pca_cluster_plot_data(cl, region = ""hull"")",automatic_candidate,not_run
+pca_cluster_plot_data,2,5,"pca_cluster_plot_data(cl, type = ""dendrogram"")",automatic_candidate,not_run
+pca_cluster_plot_data,3,7,"pca_cluster_plot_data(pca_cluster_consensus(p), type = ""consensus"")",automatic_candidate,not_run
+pca_plot_cluster,1,4,"pca_plot_cluster(cl, region=""ellipse"")",automatic_candidate,not_run
+pca_plot_cluster,2,5,"pca_plot_cluster(cl, ""dendrogram"")",automatic_candidate,not_run
+pca_plot_cluster,3,6,"pca_plot_cluster(pca_cluster_consensus(cbind(c(1,1,2),c(1,2,2))), ""support"")",automatic_candidate,not_run
+pca_plot_cluster_compare,1,6,"pca_plot_cluster_compare(list(two=a,three=b))",automatic_candidate,not_run
+pca_plot_cluster_compare,2,7,"pca_plot_cluster_compare(list(two=a,three=b),type=""dendrogram"")",automatic_candidate,not_run
+pca_plot_cluster_compare,3,8,"pca_plot_cluster_compare(list(two=a,three=b),type=""distance"",order=""tree"")",automatic_candidate,not_run
+pca_variable_plot_data,1,3,"pca_variable_plot_data(f, ""pareto"", components=1)",automatic_candidate,not_run
+pca_variable_plot_data,2,4,"pca_variable_plot_data(f, ""heatmap"", metric=""cos2"")",automatic_candidate,not_run
+pca_variable_plot_data,3,5,"pca_variable_plot_data(f, ""redundancy"", threshold=.8)",automatic_candidate,not_run
+pca_variable_plot_data,4,12,"pca_variable_plot_data(b, ""dot"", metric = ""contribution_pct"")",automatic_candidate,not_run
+pca_variable_plot_data,5,13,"pca_variable_plot_data(b, ""eligibility"")",automatic_candidate,not_run
+pca_plot_variable,1,4,"pca_plot_variable(f,""dot"")",automatic_candidate,not_run
+pca_plot_variable,2,5,"pca_plot_variable(f,""pareto"",components=1)",automatic_candidate,not_run
+pca_plot_variable,3,6,"pca_plot_variable(f,""heatmap"",metric=""correlation_loading"")",automatic_candidate,not_run
+pca_plot_variable,4,15,"pca_plot_variable(b, ""dot"", metric = ""contribution_pct"")",automatic_candidate,not_run
+pca_plot_variable_compare,1,5,"pca_plot_variable_compare(list(scaled=a,raw=b))",automatic_candidate,not_run
+pca_plot_variable_compare,2,6,"pca_plot_variable_compare(list(scaled=a,raw=b),type=""heatmap"",metric=""cos2"")",automatic_candidate,not_run
+pca_plot_variable_compare,3,7,"pca_plot_variable_compare(list(scaled=a,raw=b),scope=""subspace"",components=2)",automatic_candidate,not_run
+pca_oc_plot_data,1,3,"pca_oc_plot_data(f,""threshold"",metric=""contribution_pct"")",automatic_candidate,not_run
+pca_oc_plot_data,2,4,"pca_oc_plot_data(f,""persistence"",scope=""variable"")",automatic_candidate,not_run
+pca_oc_plot_data,3,5,"pca_oc_plot_data(f,""trajectory"",step=.05)",automatic_candidate,not_run
+pca_oc_plot_data,4,12,"pca_oc_plot_data(o, ""frequency"")",automatic_candidate,not_run
+pca_oc_plot_data,5,13,"pca_oc_plot_data(o, ""eligibility"", cutoff = .60)",automatic_candidate,not_run
+pca_plot_oc,1,4,"pca_plot_oc(f,""threshold"",cutoff=.6)",automatic_candidate,not_run
+pca_plot_oc,2,5,"pca_plot_oc(f,""trajectory"")",automatic_candidate,not_run
+pca_plot_oc,3,6,"pca_plot_oc(f,""persistence"")",automatic_candidate,not_run
+pca_plot_oc,4,15,"pca_plot_oc(o, ""frequency"")",automatic_candidate,not_run
+pca_plot_oc_compare,1,5,"pca_plot_oc_compare(list(full=f,subset=g))",automatic_candidate,not_run
+pca_plot_oc_compare,2,6,"pca_plot_oc_compare(list(full=f,subset=g),type=""margin"")",automatic_candidate,not_run
+pca_plot_oc_compare,3,7,"pca_plot_oc_compare(list(full=f,subset=g),type=""persistence"")",automatic_candidate,not_run
+pca_3d_data,1,3,"pca_3d_data(f,group=iris$Species)",automatic_candidate,not_run
+pca_3d_data,2,4,"pca_3d_data(f,""biplot"",vector_scale=3)",automatic_candidate,not_run
+pca_3d_data,3,6,"pca_3d_data(cl,""clusters"")",automatic_candidate,not_run
+pca_3d_data,4,14,"pca_3d_data(m, ""experimental"", view = ""combined"", links = TRUE)",automatic_candidate,not_run
+pca_plot_3d,1,4,"pca_plot_3d(f,group=iris$Species)",automatic_candidate,not_run
+pca_plot_3d,2,5,"pca_plot_3d(f,""biplot"",vector_scale=3)",automatic_candidate,not_run
+pca_plot_3d,3,6,"pca_plot_3d(f,""loadings"",metric=""contribution_pct"",labels=TRUE)",automatic_candidate,not_run
+pca_plot_3d,4,16,"pca_plot_3d(m, ""experimental"", view = ""combined"", links = TRUE)",automatic_candidate,not_run
+pca_plot_3d_static,1,4,"pca_plot_3d_static(f,group=iris$Species)",automatic_candidate,not_run
+pca_plot_3d_static,2,5,"pca_plot_3d_static(f,""biplot"",vector_scale=3)",automatic_candidate,not_run
+pca_plot_3d_static,3,6,"pca_plot_3d_static(f,""loadings"",metric=""correlation_loading"")",automatic_candidate,not_run
+pca_plot_3d_static,4,16,"pca_plot_3d_static(m, ""experimental"", view = ""combined"", links = TRUE)",automatic_candidate,not_run
+pca_export_figure,1,4,"pca_export_figure(p, tempfile(fileext="".pdf""))",automatic_candidate,not_run
+pca_export_figure,2,5,"pca_export_figure(list(p,p), tempfile(fileext="".pdf""), ncol=2)",automatic_candidate,not_run
+pca_export_figure,3,6,"pca_export_figure(p, tempfile(fileext="".png""), pca_plot_style(dpi=100))",automatic_candidate,not_run
+pca_export_batch,1,5,"pca_export_batch(list(""scree.pdf""=p), d)",automatic_candidate,not_run
+pca_export_batch,2,6,"pca_export_batch(list(""panel.pdf""=list(p,p)), d)",automatic_candidate,not_run
+pca_export_batch,3,7,"pca_export_batch(list(""second.pdf""=p,""third.pdf""=p), d)",automatic_candidate,not_run
+pca_export_batch,4,14,"pca_export_batch(list(""existing.pdf"" = p), d)",automatic_candidate,not_run
+pca_export_batch,5,15,"pca_export_batch(list(""existing.pdf"" = p, ""new.pdf"" = p), d)",automatic_candidate,not_run
+pca_graphic_audit,1,5,pca_graphic_audit(f),automatic_candidate,not_run
+pca_graphic_audit,2,8,"pca_graphic_audit(g,s)",automatic_candidate,not_run
+pca_graphic_audit,3,11,pca_graphic_audit(h),automatic_candidate,not_run
+pca_graphic_audit,4,17,pca_graphic_audit(f),automatic_candidate,not_run
+pca_explorer_analyze,1,2,"pca_explorer_analyze(iris, list(variables=names(iris)[1:4]))",automatic_candidate,not_run
+pca_explorer_analyze,2,3,"pca_explorer_analyze(iris, list(variables=names(iris)[1:4], cluster=""kmeans""))",automatic_candidate,not_run
+pca_explorer_analyze,3,4,"pca_explorer_analyze(iris, list(variables=names(iris)[1:4],
+  design=""CRD"", treatment=""Species"", level=""means""))",automatic_candidate,not_run
+pca_explorer_app,1,5,pca_explorer_app(run = FALSE),automatic_candidate,not_run
+pca_explorer_app,2,10,pca_explorer_app(),manual_only_or_donttest,not_run
+pca_explorer_app,3,12,"pca_explorer_app(launch.browser = FALSE, host = ""127.0.0.1"")",manual_only_or_donttest,not_run
+pca_teach_lab_data,1,2,"pca_teach_lab_data(angle=90, rank=1)",automatic_candidate,not_run
+pca_teach_lab_data,2,4,"pca_teach_lab_data(""mixed_units"", standardize=FALSE, rank=2)",automatic_candidate,not_run
+pca_teach_lab_data,3,6,"pca_teach_lab_data(""outlier"", cutoff=.65, k=4)",automatic_candidate,not_run
+pca_teach_lab_app,1,5,pca_teach_lab_app(run = FALSE),automatic_candidate,not_run
+pca_teach_lab_app,2,10,pca_teach_lab_app(),manual_only_or_donttest,not_run
+pca_teach_lab_app,3,12,"pca_teach_lab_app(launch.browser = FALSE, host = ""127.0.0.1"")",manual_only_or_donttest,not_run
+pca_report_data,1,3,pca_report_data(f),automatic_candidate,not_run
+pca_report_data,2,4,"pca_report_data(f, profile=""teaching"", include_observations=TRUE)",automatic_candidate,not_run
+pca_report_data,3,6,"pca_report_data(e, title=""Iris analysis"")",automatic_candidate,not_run
+pca_report_render,1,4,"pca_report_render(a, tempfile(fileext="".md""), figures=FALSE)",automatic_candidate,not_run
+pca_report_render,2,6,"pca_report_render(a, tempfile(fileext="".html""), figures=FALSE)",automatic_candidate,not_run
+pca_report_render,3,7,"pca_report_render(a, tempfile(fileext="".docx""), figures=FALSE)",automatic_candidate,not_run

@@ -1,0 +1,14 @@
+{
+  "hand_trace": true,
+  "hand_sse": true,
+  "G07 trace": true,
+  "G07 orthonormal": true,
+  "weighted centered": true,
+  "weighted trace": true,
+  "contamination fixture changed row": true,
+  "G12 rank ceiling": true,
+  "G12 trace": true,
+  "randomized loss lower bound": true,
+  "all figures generated": true,
+  "all numeric finite": true
+}

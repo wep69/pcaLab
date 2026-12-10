@@ -54,7 +54,11 @@ climate <- matrix(rnorm(60 * 3), 60, 3)
 mb <- pca_multiblock(list(soil = soil, climate = climate),
                      block_scale = "frobenius", ncomp = 2)
 mb$extra$block_contributions
-#>               PC1       PC2
-#> soil    0.1207441 0.2523923
-#> climate 0.8792559 0.7476077
+
+# Equalize the leading singular value of each block.
+pca_multiblock(list(soil = soil, climate = climate),
+               block_scale = "first_singular", ncomp = 2)$eigenvalues
+# Keep block scales unchanged; compare the resulting geometry.
+pca_multiblock(list(soil = soil, climate = climate),
+               block_scale = "none", ncomp = 2)$extra$block_contributions
 ```

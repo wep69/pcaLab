@@ -1,0 +1,16 @@
+{
+  "training kernel centering": true,
+  "new row batch invariance": true,
+  "full factorial rank": true,
+  "missing cell rank": true,
+  "additive rank": true,
+  "whole-block duplication invariance": true,
+  "single-column duplication changes metric": true,
+  "distance weighted fraction equals PVE": true,
+  "pair fractions bounded": true,
+  "plot split disjoint": true,
+  "correlation identity": true,
+  "contributions sum 100": true,
+  "whitening covariance": true,
+  "Ward merge identity": true
+}

@@ -1,0 +1,21 @@
+chapter,figure,file,title,source
+36,1,R10_36_1.svg,Three score directions (display aspect adjusted),scores.csv
+36,2,R10_36_2.svg,Orthogonal panels of the same coordinates,scores.csv
+36,3,R10_36_3.svg,Supplementary group centroids on observation geometry,scores.csv; centroids.csv
+36,4,R10_36_4.svg,"Ray scaling changes the drawing, not the reconstruction",scores.csv; loadings.csv
+36,5,R10_36_5.svg,Centered profile PCA has rank at most n − 1,profile_rank.csv
+37,1,R10_37_1.svg,Physical width determines raster dimensions,export_dimensions.csv
+37,2,R10_37_2.svg,Pixel buffer size grows quadratically with dpi,export_dimensions.csv
+37,3,R10_37_3.svg,Redundant group encoding survives grayscale,scores.csv
+37,4,R10_37_4.svg,Axis scaling can change apparent cluster shape,scores.csv
+37,5,R10_37_5.svg,"Point size is a physical specification, not a legibility guarantee",font_units.csv
+38,1,R10_38_1.svg,Unit conversion affects covariance but not correlation PCA,lab_spectra.csv
+38,2,R10_38_2.svg,Rayleigh variance in the first two processed variables,lab_projection.csv
+38,3,R10_38_3.svg,Optimal reconstruction error decreases with rank,lab_reconstruction.csv
+38,4,R10_38_4.svg,Injected extreme row remains in the analysis,lab_residuals.csv
+38,5,R10_38_5.svg,Near ties amplify directional sensitivity,lab_tied_axes.csv
+39,1,R10_39_1.svg,Independent geometry oracles: contrasting spectra,oracle_geometry.csv
+39,2,R10_39_2.svg,Clustering quality must be interpreted with coverage,oracle_clustering.csv
+39,3,R10_39_3.svg,Pilot uncertainty: report all three denominators,pilot_summary.csv
+39,4,R10_39_4.svg,Pilot interval widths among emitted intervals,pilot_replicates.csv
+39,5,R10_39_5.svg,"Planning Monte Carlo precision, not bootstrap B",mcse_planning.csv

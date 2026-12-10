@@ -2,7 +2,8 @@
 #'
 #' A unified interface for classical and advanced PCA engines.
 #'
-#' @param data Numeric matrix/data frame, except where an engine documents a specialized input.
+#' @param data Numeric matrix/data frame, or a `pca_data` object for ordinary
+#'   matrix engines. Specialized engines use their documented input.
 #' @param method PCA engine. See `pca_capabilities()`.
 #' @param center Logical; center variables before fitting.
 #' @param scale Scaling method accepted by `pca_preprocess()`.
@@ -24,6 +25,11 @@
 #' # Compositional PCA on a small parts matrix
 #' parts <- matrix(c(1, 2, 3, 2, 5, 4, 4, 3, 2), nrow = 3, byrow = TRUE)
 #' pca_fit(parts, method = "compositional", coordinate = "ilr", ncomp = 2)
+#'
+#' # Synthetic agronomy with heterogeneous physical units.
+#' ex <- pca_example_agronomy(seed = 7)
+#' fa <- pca_fit(ex$data, scale = TRUE, ncomp = 2)
+#' summary(fa)
 #' @export
 pca_fit <- function(data,
                     method = c("classical", "weighted", "nipals", "em", "ppca", "bayesian",
@@ -36,6 +42,11 @@ pca_fit <- function(data,
   transform <- match.arg(transform)
   call <- match.call()
   dots <- list(...)
+  if (inherits(data, "pca_data")) {
+    pca_validate_data(data)
+    if (method %in% c("multiblock", "incremental", "functional", "multilevel", "dynamic", "compositional", "logistic", "glmpca"))
+      .pca_stop("This specialized engine requires its documented input; use the matrix from pca_data explicitly if appropriate.")
+  }
   specialized_no_transform <- c("compositional", "functional", "logistic", "glmpca", "multilevel", "incremental")
   if (method %in% specialized_no_transform && transform != "none") {
     .pca_stop("method='", method, "' uses its own data geometry and currently requires transform='none'.")

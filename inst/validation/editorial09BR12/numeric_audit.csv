@@ -1,0 +1,51 @@
+chapter,exercise,quantity,computed,reference,tolerance,pass_
+v00,2,means rank ceiling,2.0,2.0,1e-09,True
+v00,2,individual rank ceiling,7.0,7.0,1e-09,True
+v00,3,absolute correlation,0.6,0.6,1e-09,True
+v00,3,contribution (%),25.0,25.0,1e-09,True
+v01,4,small eigenvalue,0.6006536576048102,0.6006536576048105,1e-09,True
+v02,5,weighted/unweighted scaling,0.9666666666666667,0.9666666666666667,1e-09,True
+v03,4,corrected permutation p,0.025,0.025,1e-09,True
+v03,4,minimum p,0.005,0.005,1e-09,True
+v04,4,score distance,3.605551275463989,3.605551275463989,1e-09,True
+v05,4,posterior variance,0.2,0.2,1e-09,True
+v06,3,clr distance,1.1102230246251565e-16,0.0,1e-09,True
+v07,2,block scatter ratio,2.0,2.0,1e-09,True
+v08,4,pixel count,3082280.0,3082280.0,1e-09,True
+v09,5,conditional coverage,0.9912280701754386,0.9912280701754386,1e-09,True
+v10,4,rank-one residual loss,1.801960972814431,1.80196,1e-05,True
+v11,2,Ward increment,22.5,22.5,1e-09,True
+v12,2,complete rows,21.0,21.0,1e-09,True
+v13,3,design effect,3.4,3.4,1e-09,True
+v13,3,effective independent-row count,17.647058823529413,17.65,0.005,True
+v14,1,leading variance fraction,0.8,0.8,1e-09,True
+v14,3,weighted mean,6.5,6.5,1e-09,True
+v15,3,SE contrast,0.3,0.3,1e-09,True
+v16,3,combined squared norm,26.0,26.0,1e-09,True
+v17,3,mean transformed minus transform mean,-0.2938933324510593,-0.29389,1e-05,True
+v17,4,mean squared canonical cosine,0.8200000000000001,0.82,1e-09,True
+v18,1,strict Kaiser rank,1.0,1.0,1e-09,True
+v19,1,Psi,0.31999999999999995,0.32,1e-09,True
+v20,identity (chapter topic),correlation-loading identity,0.6,0.6,1e-09,True
+v21,identity (chapter topic),original OC threshold,0.47988269261721095,0.4799,5e-05,True
+v22,1,weighted subspace share,20.0,20.0,1e-09,True
+v23,2,variance of mean,0.525,0.525,1e-09,True
+v24,3,mean squared cosine,0.875,0.875,1e-09,True
+v25,2,lower percentile endpoint,10.2,10.2,1e-09,True
+v25,2,upper percentile endpoint,23.6,23.6,1e-09,True
+v26,3,any selection frequency,0.9,0.9,1e-09,True
+v26,3,all selection frequency,0.3,0.3,1e-09,True
+v27,3,UPGMA update,6.0,6.0,1e-09,True
+v28,5,rare group omission probability,0.7733725339739158,0.77,0.01,True
+v29,1,responsibility,0.4827586206896552,0.483,0.001,True
+v30,2,Calinski-Harabasz,34.0,34.0,1e-09,True
+v30,3,ARI crossing partitions,-0.5,-0.5,1e-09,True
+v31,1,coassociation AB,0.6666666666666666,0.6666666666666666,1e-09,True
+v32,5,observed trajectory segments,7.0,7.0,1e-09,True
+v33,3,coverage percent,86.25,86.25,1e-09,True
+v34,1,contribution percent,16.000000000000004,16.0,1e-09,True
+v35,3,strict cutoff grid count,14.0,14.0,1e-09,True
+v36,3,processed reconstruction,0.6000000000000001,0.6,1e-09,True
+v37,1,1200 dpi pixel count,12333136.0,12333136.0,1e-09,True
+v38,3,largest Rayleigh quotient,1.6,1.6,1e-09,True
+v39,2,MC sample size,1900.0,1900.0,1e-09,True

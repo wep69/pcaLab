@@ -1,0 +1,119 @@
+group,function,Rd,preview,runtime
+Package overview,pcaLab-package,pcaLab-package.Rd,reference/pcaLab-package.html,not_run
+Core PCA and data contracts,pca_fit,pca_fit.Rd,reference/pca_fit.html,not_run
+Core PCA and data contracts,pca_preprocess,pca_preprocess.Rd,reference/pca_preprocess.html,not_run
+Core PCA and data contracts,pca_reconstruct,pca_reconstruct.Rd,reference/pca_reconstruct.html,not_run
+Core PCA and data contracts,pca_data,pca_data.Rd,reference/pca_data.html,not_run
+Core PCA and data contracts,pca_validate_data,pca_validate_data.Rd,reference/pca_validate_data.html,not_run
+Core PCA and data contracts,pca_object_audit,pca_object_audit.Rd,reference/pca_object_audit.html,not_run
+Core PCA and data contracts,pca_upgrade_fit,pca_upgrade_fit.Rd,reference/pca_upgrade_fit.html,not_run
+Core PCA and data contracts,pca_doctor,pca_doctor.Rd,reference/pca_doctor.html,not_run
+Core PCA and data contracts,pca_capabilities,pca_capabilities.Rd,reference/pca_capabilities.html,not_run
+Core PCA and data contracts,pca_simulate,pca_simulate.Rd,reference/pca_simulate.html,not_run
+Core PCA and data contracts,pca_example_agronomy,pca_example_agronomy.Rd,reference/pca_example_agronomy.html,not_run
+Experimental designs and supplementary profiles,pca_design,pca_design.Rd,reference/pca_design.html,not_run
+Experimental designs and supplementary profiles,pca_validate_design,pca_validate_design.Rd,reference/pca_validate_design.html,not_run
+Experimental designs and supplementary profiles,pca_design_audit,pca_design_audit.Rd,reference/pca_design_audit.html,not_run
+Experimental designs and supplementary profiles,pca_attach_design,pca_attach_design.Rd,reference/pca_attach_design.html,not_run
+Experimental designs and supplementary profiles,pca_experiment,pca_experiment.Rd,reference/pca_experiment.html,not_run
+Experimental designs and supplementary profiles,pca_experiment_scores,pca_experiment_scores.Rd,reference/pca_experiment_scores.html,not_run
+Experimental designs and supplementary profiles,pca_aggregate,pca_aggregate.Rd,reference/pca_aggregate.html,not_run
+Experimental designs and supplementary profiles,pca_adjusted_means,pca_adjusted_means.Rd,reference/pca_adjusted_means.html,not_run
+Experimental designs and supplementary profiles,pca_project_replicates,pca_project_replicates.Rd,reference/pca_project_replicates.html,not_run
+Experimental designs and supplementary profiles,pca_project_centroids,pca_project_centroids.Rd,reference/pca_project_centroids.html,not_run
+Experimental designs and supplementary profiles,pca_compare_levels,pca_compare_levels.Rd,reference/pca_compare_levels.html,not_run
+Experimental designs and supplementary profiles,pca_supplementary,pca_supplementary.Rd,reference/pca_supplementary.html,not_run
+Experimental designs and supplementary profiles,pca_group,pca_group.Rd,reference/pca_group.html,not_run
+Structured and incremental PCA,pca_asca,pca_asca.Rd,reference/pca_asca.html,not_run
+Structured and incremental PCA,pca_asca_scores,pca_asca_scores.Rd,reference/pca_asca_scores.html,not_run
+Structured and incremental PCA,pca_within_between,pca_within_between.Rd,reference/pca_within_between.html,not_run
+Structured and incremental PCA,pca_multiblock,pca_multiblock.Rd,reference/pca_multiblock.html,not_run
+Structured and incremental PCA,pca_incremental_init,pca_incremental_init.Rd,reference/pca_incremental_init.html,not_run
+Structured and incremental PCA,pca_incremental_update,pca_incremental_update.Rd,reference/pca_incremental_update.html,not_run
+Structured and incremental PCA,pca_incremental_finalize,pca_incremental_finalize.Rd,reference/pca_incremental_finalize.html,not_run
+"Dimensionality, diagnostics and inference",pca_ncomp,pca_ncomp.Rd,reference/pca_ncomp.html,not_run
+"Dimensionality, diagnostics and inference",pca_parallel,pca_parallel.Rd,reference/pca_parallel.html,not_run
+"Dimensionality, diagnostics and inference",pca_cv,pca_cv.Rd,reference/pca_cv.html,not_run
+"Dimensionality, diagnostics and inference",pca_broken_stick,pca_broken_stick.Rd,reference/pca_broken_stick.html,not_run
+"Dimensionality, diagnostics and inference",pca_test,pca_test.Rd,reference/pca_test.html,not_run
+"Dimensionality, diagnostics and inference",pca_associate,pca_associate.Rd,reference/pca_associate.html,not_run
+"Dimensionality, diagnostics and inference",pca_diagnose,pca_diagnose.Rd,reference/pca_diagnose.html,not_run
+"Dimensionality, diagnostics and inference",pca_compare,pca_compare.Rd,reference/pca_compare.html,not_run
+Variable metrics and Ovalles-Collins,pca_variable_metrics,pca_variable_metrics.Rd,reference/pca_variable_metrics.html,not_run
+Variable metrics and Ovalles-Collins,pca_ovalles_collins,pca_ovalles_collins.Rd,reference/pca_ovalles_collins.html,not_run
+Variable metrics and Ovalles-Collins,pca_oc_sensitivity,pca_oc_sensitivity.Rd,reference/pca_oc_sensitivity.html,not_run
+Variable metrics and Ovalles-Collins,pca_variable_rank,pca_variable_rank.Rd,reference/pca_variable_rank.html,not_run
+Variable metrics and Ovalles-Collins,pca_variable_redundancy,pca_variable_redundancy.Rd,reference/pca_variable_redundancy.html,not_run
+Variable metrics and Ovalles-Collins,pca_variable_consensus,pca_variable_consensus.Rd,reference/pca_variable_consensus.html,not_run
+"Bootstrap, alignment and stability",pca_boot,pca_boot.Rd,reference/pca_boot.html,not_run
+"Bootstrap, alignment and stability",pca_boot_plan,pca_boot_plan.Rd,reference/pca_boot_plan.html,not_run
+"Bootstrap, alignment and stability",pca_boot_control,pca_boot_control.Rd,reference/pca_boot_control.html,not_run
+"Bootstrap, alignment and stability",pca_boot_sample,pca_boot_sample.Rd,reference/pca_boot_sample.html,not_run
+"Bootstrap, alignment and stability",pca_boot_design,pca_boot_design.Rd,reference/pca_boot_design.html,not_run
+"Bootstrap, alignment and stability",pca_align_draw,pca_align_draw.Rd,reference/pca_align_draw.html,not_run
+"Bootstrap, alignment and stability",pca_boot_align,pca_boot_align.Rd,reference/pca_boot_align.html,not_run
+"Bootstrap, alignment and stability",pca_boot_variable_metrics,pca_boot_variable_metrics.Rd,reference/pca_boot_variable_metrics.html,not_run
+"Bootstrap, alignment and stability",pca_boot_oc,pca_boot_oc.Rd,reference/pca_boot_oc.html,not_run
+"Bootstrap, alignment and stability",pca_stability,pca_stability.Rd,reference/pca_stability.html,not_run
+Clustering and consensus,pca_cluster,pca_cluster.Rd,reference/pca_cluster.html,not_run
+Clustering and consensus,pca_cluster_hierarchical,pca_cluster_hierarchical.Rd,reference/pca_cluster_hierarchical.html,not_run
+Clustering and consensus,pca_cluster_partition,pca_cluster_partition.Rd,reference/pca_cluster_partition.html,not_run
+Clustering and consensus,pca_cluster_density,pca_cluster_density.Rd,reference/pca_cluster_density.html,not_run
+Clustering and consensus,pca_cluster_probabilistic,pca_cluster_probabilistic.Rd,reference/pca_cluster_probabilistic.html,not_run
+Clustering and consensus,pca_cluster_fuzzy,pca_cluster_fuzzy.Rd,reference/pca_cluster_fuzzy.html,not_run
+Clustering and consensus,pca_cluster_validate,pca_cluster_validate.Rd,reference/pca_cluster_validate.html,not_run
+Clustering and consensus,pca_cluster_grid,pca_cluster_grid.Rd,reference/pca_cluster_grid.html,not_run
+Clustering and consensus,pca_cluster_evaluate,pca_cluster_evaluate.Rd,reference/pca_cluster_evaluate.html,not_run
+Clustering and consensus,pca_cluster_compare,pca_cluster_compare.Rd,reference/pca_cluster_compare.html,not_run
+Clustering and consensus,pca_cluster_stability,pca_cluster_stability.Rd,reference/pca_cluster_stability.html,not_run
+Clustering and consensus,pca_boot_cluster,pca_boot_cluster.Rd,reference/pca_boot_cluster.html,not_run
+Clustering and consensus,pca_cluster_consensus,pca_cluster_consensus.Rd,reference/pca_cluster_consensus.html,not_run
+Clustering and consensus,pca_cluster_boundary,pca_cluster_boundary.Rd,reference/pca_cluster_boundary.html,not_run
+Clustering and consensus,pca_cluster_labels,pca_cluster_labels.Rd,reference/pca_cluster_labels.html,not_run
+Clustering and consensus,pca_cluster_report,pca_cluster_report.Rd,reference/pca_cluster_report.html,not_run
+Scientific graphics and interactive geometry,pca_plot,pca_plot.Rd,reference/pca_plot.html,not_run
+Scientific graphics and interactive geometry,pca_theme_publication,pca_theme_publication.Rd,reference/pca_theme_publication.html,not_run
+Scientific graphics and interactive geometry,pca_plot_style,pca_plot_style.Rd,reference/pca_plot_style.html,not_run
+Scientific graphics and interactive geometry,pca_plot_palette,pca_plot_palette.Rd,reference/pca_plot_palette.html,not_run
+Scientific graphics and interactive geometry,pca_style_plot,pca_style_plot.Rd,reference/pca_style_plot.html,not_run
+Scientific graphics and interactive geometry,pca_experiment_plot_data,pca_experiment_plot_data.Rd,reference/pca_experiment_plot_data.html,not_run
+Scientific graphics and interactive geometry,pca_plot_experiment,pca_plot_experiment.Rd,reference/pca_plot_experiment.html,not_run
+Scientific graphics and interactive geometry,pca_plot_experiment_compare,pca_plot_experiment_compare.Rd,reference/pca_plot_experiment_compare.html,not_run
+Scientific graphics and interactive geometry,pca_cluster_plot_data,pca_cluster_plot_data.Rd,reference/pca_cluster_plot_data.html,not_run
+Scientific graphics and interactive geometry,pca_plot_cluster,pca_plot_cluster.Rd,reference/pca_plot_cluster.html,not_run
+Scientific graphics and interactive geometry,pca_plot_cluster_compare,pca_plot_cluster_compare.Rd,reference/pca_plot_cluster_compare.html,not_run
+Scientific graphics and interactive geometry,pca_variable_plot_data,pca_variable_plot_data.Rd,reference/pca_variable_plot_data.html,not_run
+Scientific graphics and interactive geometry,pca_plot_variable,pca_plot_variable.Rd,reference/pca_plot_variable.html,not_run
+Scientific graphics and interactive geometry,pca_plot_variable_compare,pca_plot_variable_compare.Rd,reference/pca_plot_variable_compare.html,not_run
+Scientific graphics and interactive geometry,pca_oc_plot_data,pca_oc_plot_data.Rd,reference/pca_oc_plot_data.html,not_run
+Scientific graphics and interactive geometry,pca_plot_oc,pca_plot_oc.Rd,reference/pca_plot_oc.html,not_run
+Scientific graphics and interactive geometry,pca_plot_oc_compare,pca_plot_oc_compare.Rd,reference/pca_plot_oc_compare.html,not_run
+Scientific graphics and interactive geometry,pca_3d_data,pca_3d_data.Rd,reference/pca_3d_data.html,not_run
+Scientific graphics and interactive geometry,pca_plot_3d,pca_plot_3d.Rd,reference/pca_plot_3d.html,not_run
+Scientific graphics and interactive geometry,pca_plot_3d_static,pca_plot_3d_static.Rd,reference/pca_plot_3d_static.html,not_run
+Scientific graphics and interactive geometry,pca_tour,pca_tour.Rd,reference/pca_tour.html,not_run
+Scientific graphics and interactive geometry,pca_tour_compare,pca_tour_compare.Rd,reference/pca_tour_compare.html,not_run
+Export and reproducible reporting,pca_export_plot,pca_export_plot.Rd,reference/pca_export_plot.html,not_run
+Export and reproducible reporting,pca_export_figure,pca_export_figure.Rd,reference/pca_export_figure.html,not_run
+Export and reproducible reporting,pca_export_batch,pca_export_batch.Rd,reference/pca_export_batch.html,not_run
+Export and reproducible reporting,pca_graphic_audit,pca_graphic_audit.Rd,reference/pca_graphic_audit.html,not_run
+Export and reproducible reporting,pca_table,pca_table.Rd,reference/pca_table.html,not_run
+Export and reproducible reporting,pca_export_table,pca_export_table.Rd,reference/pca_export_table.html,not_run
+Export and reproducible reporting,pca_report,pca_report.Rd,reference/pca_report.html,not_run
+Export and reproducible reporting,pca_report_data,pca_report_data.Rd,reference/pca_report_data.html,not_run
+Export and reproducible reporting,pca_report_render,pca_report_render.Rd,reference/pca_report_render.html,not_run
+Explorer and teaching,pca_teach_app,pca_teach_app.Rd,reference/pca_teach_app.html,not_run
+Explorer and teaching,pca_teach_rotation,pca_teach_rotation.Rd,reference/pca_teach_rotation.html,not_run
+Explorer and teaching,pca_teach_variance,pca_teach_variance.Rd,reference/pca_teach_variance.html,not_run
+Explorer and teaching,pca_teach_eigen,pca_teach_eigen.Rd,reference/pca_teach_eigen.html,not_run
+Explorer and teaching,pca_teach_svd,pca_teach_svd.Rd,reference/pca_teach_svd.html,not_run
+Explorer and teaching,pca_teach_scores,pca_teach_scores.Rd,reference/pca_teach_scores.html,not_run
+Explorer and teaching,pca_teach_loadings,pca_teach_loadings.Rd,reference/pca_teach_loadings.html,not_run
+Explorer and teaching,pca_teach_reconstruction,pca_teach_reconstruction.Rd,reference/pca_teach_reconstruction.html,not_run
+Explorer and teaching,pca_teach_scaling,pca_teach_scaling.Rd,reference/pca_teach_scaling.html,not_run
+Explorer and teaching,pca_teach_ncomp,pca_teach_ncomp.Rd,reference/pca_teach_ncomp.html,not_run
+Explorer and teaching,pca_teach_biplot,pca_teach_biplot.Rd,reference/pca_teach_biplot.html,not_run
+Explorer and teaching,pca_explorer_analyze,pca_explorer_analyze.Rd,reference/pca_explorer_analyze.html,not_run
+Explorer and teaching,pca_explorer_app,pca_explorer_app.Rd,reference/pca_explorer_app.html,not_run
+Explorer and teaching,pca_teach_lab_data,pca_teach_lab_data.Rd,reference/pca_teach_lab_data.html,not_run
+Explorer and teaching,pca_teach_lab_app,pca_teach_lab_app.Rd,reference/pca_teach_lab_app.html,not_run

@@ -1,0 +1,24 @@
+number,file,dataset,description,provenance
+1,01-raw-traits.svg,G01,"Observed synthetic yield and height, stratified by treatment.",Independent Python; synthetic data or explicit algebraic illustration
+2,02-projection.svg,G01,Orthogonal projection of two standardized traits; signs fixed for illustration.,Independent Python; synthetic data or explicit algebraic illustration
+3,03-rayleigh.svg,G01,Rayleigh quotient across a grid of directions.,Independent Python; synthetic data or explicit algebraic illustration
+4,04-scree.svg,G07,Full eigenvalue spectrum; one is a descriptive reference.,Independent Python; synthetic data or explicit algebraic illustration
+5,05-reconstruction.svg,G07,Relative squared Frobenius error in standardized training coordinates.,Independent Python; synthetic data or explicit algebraic illustration
+6,06-scaling.svg,G01,A positive unit conversion changes covariance PCA but not standardized PCA.,Independent Python; synthetic data or explicit algebraic illustration
+7,07-soil-correlation.svg,G08,"Marginal correlations, not causal relations.",Independent Python; synthetic data or explicit algebraic illustration
+8,08-diagnostics.svg,G10,Distances from standardized classical fit; no deletion rule.,Independent Python; synthetic data or explicit algebraic illustration
+9,09-high-dimensional.svg,G12,"32 rows, 80 columns, centered rank at most 31.",Independent Python; synthetic data or explicit algebraic illustration
+10,10-incidence.svg,G02/G03,Treatment-by-block incidence; zero means absent plot.,Independent Python; synthetic data or explicit algebraic illustration
+11,11-individual-scores.svg,G02,Individual standardized PCA; treatments are supplementary labels.,Independent Python; synthetic data or explicit algebraic illustration
+12,12-means-projection.svg,G02,"Mean-trained preprocessing and directions, applied unchanged to repetitions.",Independent Python; synthetic data or explicit algebraic illustration
+13,13-adjustment.svg,G03,"OLS additive treatment and block model, equally weighted block predictions.",Independent Python; synthetic data or explicit algebraic illustration
+14,14-trajectories.svg,G06,Successive observed occasions within each plot; no links between plots.,Independent Python; synthetic data or explicit algebraic illustration
+15,15-contribution.svg,G07,Percentage squared unit eigenvector coefficient; equal share is 20%.,Independent Python; synthetic data or explicit algebraic illustration
+16,16-correlations.svg,G07,Correlation loadings are bounded by the unit circle for the displayed plane.,Independent Python; synthetic data or explicit algebraic illustration
+17,17-oc-cutoffs.svg,G07,"Strict screening, computed independently from correlation loadings; no refitting.",Independent Python; synthetic data or explicit algebraic illustration
+18,18-near-tie.svg,algebraic,"Two-by-two symmetric block; perturbation 0.05, plane unchanged in an embedded block.",Independent Python; synthetic data or explicit algebraic illustration
+19,19-coverage.svg,09A pilot,"Independent pilot results, 120 samples per scenario; not coverage of the R package.",Independent Python; synthetic data or explicit algebraic illustration
+20,20-ward-scores.svg,G09,Independent Ward clustering on two standardized PCA scores; k=3.,Independent Python; synthetic data or explicit algebraic illustration
+21,21-ward-tree.svg,G09,"Hierarchy of merges, no calibrated significance of branch height.",Independent Python; synthetic data or explicit algebraic illustration
+22,22-silhouette.svg,G09,Independent silhouette in the same geometry as clustering.,Independent Python; synthetic data or explicit algebraic illustration
+23,23-three-projections.svg,G09,All pairwise projections of the same three coordinates; labels from the two-axis Ward partition.,Independent Python; synthetic data or explicit algebraic illustration

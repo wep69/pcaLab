@@ -1,0 +1,5 @@
+id,file,title,baseline_R08_words,narrative_words,added_words,ratio_to_main,word_gate,new_figures,new_cases,new_exercises,new_R_blocks
+32,v32-experimental-graphics.Rmd,Scientific figures for experimental scores,1079,6626,5547,0.533408,PASS,5,3,5,9
+33,v33-cluster-graphics.Rmd,"Cluster figures, membership and consensus maps",1145,6559,5414,0.528015,PASS,5,3,5,11
+34,v34-variable-graphics.Rmd,"Contribution, communality and ranking figures",921,6629,5708,0.53365,PASS,5,3,5,11
+35,v35-oc-graphics.Rmd,Ovalles-Collins graphics and selection trajectories,1138,6506,5368,0.523748,PASS,5,3,5,12

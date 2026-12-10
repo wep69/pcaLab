@@ -1,0 +1,56 @@
+from pathlib import Path
+import csv, math, numpy as np
+from sklearn.metrics import adjusted_rand_score
+import sys
+O=Path(sys.argv[1]); rows=[]
+def check(ch,ex,quantity,value,expected,tol=1e-9):
+ v=float(value); e=float(expected); rows.append(dict(chapter=ch,exercise=ex,quantity=quantity,computed=v,reference=e,tolerance=tol,pass_=abs(v-e)<=tol))
+# Independently recalculate explicit values in the R11 source exercise corpus.
+check('v00',2,'means rank ceiling',min(3-1,7),2);check('v00',2,'individual rank ceiling',min(15-1,7),7)
+check('v00',3,'absolute correlation',np.sqrt(1.44)*.5,.6);check('v00',3,'contribution (%)',100*.5**2,25)
+check('v01',4,'small eigenvalue',np.min(np.roots([1,-8,40/9])),4-np.sqrt(104)/3)
+check('v02',5,'weighted/unweighted scaling',29/30,.9666666666666667)
+check('v03',4,'corrected permutation p',5/200,.025);check('v03',4,'minimum p',1/200,.005)
+check('v04',4,'score distance',np.sqrt(6**2/4+2**2),np.sqrt(13))
+check('v05',4,'posterior variance',1/(2**2+1),.2)
+check('v06',3,'clr distance',np.linalg.norm(np.log([2,3,5])-np.log([2,3,5]).mean()-(np.log([20,30,50])-np.log([20,30,50]).mean())),0)
+check('v07',2,'block scatter ratio',6/3,2)
+check('v08',4,'pixel count',round(85*600/25.4)*round(65*600/25.4),3082280)
+check('v09',5,'conditional coverage',113/114,.9912280701754386)
+check('v10',4,'rank-one residual loss',12-np.sqrt(104),1.80196,1e-5)
+check('v11',2,'Ward increment',5*5/10*3**2,22.5)
+check('v12',2,'complete rows',24-3,21)
+check('v13',3,'design effect',1+4*.6,3.4);check('v13',3,'effective independent-row count',60/3.4,17.65,.005)
+check('v14',1,'leading variance fraction',np.linalg.eigvalsh(np.cov(np.array([[0,0],[0,4],[2,0],[2,4]]).T))[-1]/np.trace(np.cov(np.array([[0,0],[0,4],[2,0],[2,4]]).T)),.8)
+check('v14',3,'weighted mean',np.average([2,5,9],weights=[1,2,3]),6.5)
+check('v15',3,'SE contrast',np.sqrt(.2**2+.3**2-2*.02),.3)
+check('v16',3,'combined squared norm',12+8+2*3,26)
+check('v17',3,'mean transformed minus transform mean',np.log1p([1,9]).mean()-np.log1p(np.mean([1,9])),-.29389,1e-5)
+check('v17',4,'mean squared canonical cosine',np.mean(np.array([1,.8])**2),.82)
+check('v18',1,'strict Kaiser rank',sum(np.array([2.2,1,.6,.2])>1),1)
+check('v19',1,'Psi',np.sum((np.linalg.eigvalsh([[1,-.4],[-.4,1]])-1)**2),.32)
+check('v20',1,'correlation-loading identity',np.sqrt(1.44)*.5,.6) # chapter-wide identity; exercise-specific record clarified below
+rows[-1]['exercise']='identity (chapter topic)'
+check('v21','identity (chapter topic)','original OC threshold',.5/np.sqrt(1.0856),.4799,5e-5)
+check('v22',1,'weighted subspace share',100*.7/3.5,20)
+check('v23',2,'variance of mean',4/8+1/40,.525)
+check('v24',3,'mean squared cosine',np.mean(np.cos(np.deg2rad([0,30]))**2),.875)
+check('v25',2,'lower percentile endpoint',np.quantile([10,12,14,20,24],.025),10.2);check('v25',2,'upper percentile endpoint',np.quantile([10,12,14,20,24],.975),23.6)
+check('v26',3,'any selection frequency',(20+40+30)/100,.9);check('v26',3,'all selection frequency',30/100,.3)
+check('v27',3,'UPGMA update',(2*3+6*7)/8,6)
+check('v28',5,'rare group omission probability',math.comb(995,50)/math.comb(1000,50),.77,.01)
+check('v29',1,'responsibility',.014/(.014+.015),.483,.001)
+check('v30',2,'Calinski-Harabasz',(60-12)/(3-1)/(12/(20-3)),34)
+check('v30',3,'ARI crossing partitions',adjusted_rand_score([1,1,2,2],[1,2,1,2]),-.5)
+check('v31',1,'coassociation AB',np.mean(np.array([1,1,2])==np.array([1,2,2])),2/3)
+check('v32',5,'observed trajectory segments',3*2+1,7)
+check('v33',3,'coverage percent',100*69/80,86.25)
+check('v34',1,'contribution percent',100*(-.4)**2,16)
+check('v35',3,'strict cutoff grid count',sum(i<64 for i in range(50,71)),14)
+check('v36',3,'processed reconstruction',np.dot([2,-1,.5],[.4,.1,-.2]),.6)
+check('v37',1,'1200 dpi pixel count',round(85*1200/25.4)*round(65*1200/25.4),12333136)
+check('v38',3,'largest Rayleigh quotient',np.array([1,1])@np.array([[1,.6],[.6,1]])@np.array([1,1])/2,1.6)
+check('v39',2,'MC sample size',math.ceil(.95*.05/.005**2-1e-10),1900)
+with (O/'numeric_audit.csv').open('w',newline='') as f:
+ w=csv.DictWriter(f,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
+print(len(rows),sum(r['pass_'] for r in rows));print([r for r in rows if not r['pass_']])

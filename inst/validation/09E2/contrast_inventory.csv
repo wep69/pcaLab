@@ -1,0 +1,118 @@
+function,case_1,case_2,case_3,before_calls,after_calls,added_calls,manual_only_calls,optional_guards,contrast_type,documentation_review,extra_case
+pca_fit,classical standardized,weighted rows,compositional ILR,3,4,1,0,,method/input/output or diagnostic contrast,static; runtime pending,Synthetic agronomy with heterogeneous physical units.
+pca_preprocess,unit variance,agronomy covariance,transform and omit missing,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_reconstruct,original scale truncation,processed-scale residual,full rank recovery,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_doctor,ordinary data,missingness,heterogeneous units,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_ncomp,multiple criteria,cumulative target,parallel analysis simulation,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_parallel,Gaussian null,permutation null,different quantile on simulated data,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_cv,candidate ranks,held-out fraction sensitivity,planted rank simulation,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_broken_stick,eight-dimensional reference,two-dimensional reference,larger variable space,3,4,1,0,,method/input/output or diagnostic contrast,static; runtime pending,Compare observed proportions with the reference at the same dimension.
+pca_cluster,k-means,average Manhattan hierarchy,height cut,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_cluster_boundary,descriptive covariance ellipse,convex hull,ellipse coverage sensitivity,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_cluster_compare,compare k-means and hierarchy,alternative indices,density comparison,3,3,0,0,dbscan,method/input/output or diagnostic contrast,static; runtime pending,
+pca_cluster_evaluate,candidate k-means,nonconsecutive hierarchical k,mixture candidate counts,3,3,0,0,mclust,method/input/output or diagnostic contrast,static; runtime pending,
+pca_cluster_labels,group labels,mean labels,supplementary external labels,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_cluster_report,k-means candidates,hierarchy candidates,density report,3,3,0,0,dbscan,method/input/output or diagnostic contrast,static; runtime pending,
+pca_cluster_stability,fixed k-means geometry,fixed hierarchy,density with noise,3,3,0,0,dbscan,method/input/output or diagnostic contrast,static; runtime pending,
+pca_test,global axes and variables,disable variable tests,Holm variable adjustment,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_boot,legacy interval and signs,nominal interval sensitivity,covariance refit,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_stability,nested subspaces,leading direction only,covariance sensitivity,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_associate,legacy bootstrap summary,descriptive association,permutation inference,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_diagnose,reference diagnostics,reference probability sensitivity,synthetic extreme case,3,4,1,0,,method/input/output or diagnostic contrast,static; runtime pending,Synthetic agronomy: inspect diagnostic extremes without deleting plots.
+pca_compare,classical vs weighted,stored rank comparison,classical vs randomized,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_group,descriptive regions,agronomy centroids only,nonleading plane,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_supplementary,observations and variables,new observations,new variable associations,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_plot,scree,grouped scores,loading plot,4,4,0,0,ggplot2,method/input/output or diagnostic contrast,static; runtime pending,
+pca_export_plot,PNG,PDF,TIFF,3,3,0,0,ggplot2,method/input/output or diagnostic contrast,static; runtime pending,
+pca_theme_publication,default publication font,compact figure,presentation typography,3,3,0,0,ggplot2,configuration/workflow,static; runtime pending,
+pca_table,eigenvalues,variable table,scores,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_report,Markdown output,minimal report,component selection report,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_teach_app,server without browser,browser launch,explicit local port,3,3,0,3,,configuration/workflow,static; runtime pending,
+pca_export_table,CSV,TSV,Markdown,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_tour,grand history,local history,interactive guided tour,3,3,0,1,tourr,method/input/output or diagnostic contrast,static; runtime pending,
+pca_tour_compare,compare histories,nonleading reference plane,smaller local rotations,3,3,0,0,tourr,method/input/output or diagnostic contrast,static; runtime pending,
+pca_teach_rotation,arbitrary rotation,identity,right angle,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_teach_variance,default variance grid,coarse grid,fine grid on measured data,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_teach_eigen,correlation eigenproblem,default two-variable data,covariance eigenproblem,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_teach_svd,standardized iris,default simulation,covariance SVD,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_teach_scores,default scores,standardized scores,agronomy rank one,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_teach_loadings,default data,standardized contributions,covariance correlations,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_teach_reconstruction,default error curve,complete correlation geometry,truncated covariance,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_teach_scaling,default comparison,measured variables,unit conversion,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_teach_ncomp,default simulation,planted rank,measured iris data,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_teach_biplot,default example,nonleading plane,covariance geometry,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_asca,balanced factorial,unbalanced ASCA+,restricted block permutation,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_multiblock,Frobenius weighting,leading singular value weighting,no block normalization,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_incremental_init,multi-chunk standardized stream,covariance stream,two-variable instrument,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_incremental_update,first batch,subsequent batch,standardized stream,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_incremental_finalize,centered streaming fit,standardized rank one,full standardized spectrum,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_simulate,planted eigenspectrum,case contamination,higher residual noise,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_example_agronomy,inspect synthetic experiment,reproduce seeded experiment,different synthetic draw,4,5,1,0,,configuration/workflow,static; runtime pending,Use synthetic treatment means; metadata are supplementary.
+pca_capabilities,inventory all engines,filter available engines,identify missing backends,3,4,1,0,,configuration/workflow,static; runtime pending,Select an available engine before dispatching an analysis.
+pca_data,ordinary observations,keyed metadata,missing-value preservation,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_validate_data,standard contract,explicit observation keys,missing data retained,3,4,1,0,,method/input/output or diagnostic contrast,static; runtime pending,Reject a duplicated observation key rather than silently merging rows.
+pca_design,randomized blocks,repeated observations,incomplete factorial,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_validate_design,validate contract,reordered metadata,data contract validation,3,4,1,0,,method/input/output or diagnostic contrast,static; runtime pending,Negative control: a metadata table omitting one known observation.
+pca_design_audit,treatment cells,missing block cells,pseudoreplication screening,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_object_audit,current fit,legacy metadata,incremental fit,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_upgrade_fit,current object,legacy schema,incremental object,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_attach_design,contract-based fit,attach with explicit original data,reordered metadata,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_experiment,individual profiles,reordered block metadata,repeated-measures profiles,6,6,0,0,emmeans,method/input/output or diagnostic contrast,static; runtime pending,
+pca_experiment_scores,ordinary individual scores,block metadata,repeated unit identity,4,4,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_aggregate,arithmetic means,weighted observations,equal experimental units,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_adjusted_means,one-way adjusted profiles,covariate adjustment,incomplete block adjustment,3,3,0,0,emmeans,method/input/output or diagnostic contrast,static; runtime pending,
+pca_within_between,repeated units,unequal occasions,no between-unit variation,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_asca_scores,default reference,alternative reference term,unbalanced effect,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_project_replicates,simple mean fit,weighted mean fit,transformed mean fit,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_project_centroids,arithmetic centroid,weighted centroid,nonlinear geometry,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_compare_levels,individual vs means,weighted vs simple means,transformed vs original,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_cluster_hierarchical,Ward score geometry,UPGMA Manhattan,single-linkage height,3,5,2,0,,method/input/output or diagnostic contrast,static; runtime pending,"Synthetic agronomy: different active units, not equivalent partitions."
+pca_cluster_partition,k-means,PAM Manhattan,CLARA,3,4,1,0,cluster,method/input/output or diagnostic contrast,static; runtime pending,Cluster treatment means rather than plots; keep the two targets separate.
+pca_cluster_density,ordinary DBSCAN,very small radius / noise,HDBSCAN,3,3,0,0,dbscan,method/input/output or diagnostic contrast,static; runtime pending,
+pca_cluster_probabilistic,three-component mixture,two-component score mixture,one-component baseline,3,3,0,0,mclust,method/input/output or diagnostic contrast,static; runtime pending,
+pca_cluster_fuzzy,baseline membership,PCA score geometry and low fuzzifier,higher fuzzifier,3,3,0,0,e1071,method/input/output or diagnostic contrast,static; runtime pending,
+pca_cluster_validate,partitional metrics,hierarchical distance metrics,density coverage,3,3,0,0,dbscan,method/input/output or diagnostic contrast,static; runtime pending,
+pca_cluster_grid,partitional candidates,hierarchy candidates,density candidates,3,3,0,0,dbscan,method/input/output or diagnostic contrast,static; runtime pending,
+pca_variable_metrics,correlation geometry,covariance nonleading axes,constant variable,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_ovalles_collins,original cutoff,stricter cutoff,experimental means,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_oc_sensitivity,default grid,nonconsecutive components,custom cutoffs,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_variable_rank,contribution,persistence,covariance communality,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_variable_redundancy,default groups,persistence representative,negative correlation,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_variable_consensus,single-fit ranking,individual versus means,stricter cutoff,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_boot_plan,iid observations,stratified means,whole-block sampling,3,4,1,0,,method/input/output or diagnostic contrast,static; runtime pending,Negative control: a sampling design must be explicitly confirmed.
+pca_boot_sample,iid identity map,stratified metadata,repeated-unit preservation,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_boot_design,iid refit,stratified mean refit,block refit,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_align_draw,correlation-axis match,covariance subspaces,stricter axis-similarity screening,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_boot_align,correlation axes,covariance subspace,stratified mean refit,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_boot_variable_metrics,correlation axes,covariance nonconsecutive axes,stratified mean uncertainty,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_boot_oc,axis summary,custom cutoff grid and joint variable summary,stratified means,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_boot_cluster,k-means refit,hierarchical refit,density refit,3,3,0,0,dbscan,method/input/output or diagnostic contrast,static; runtime pending,
+pca_cluster_consensus,label invariance and reference,noise versus unavailable,unsupported pairs,3,4,1,0,,method/input/output or diagnostic contrast,static; runtime pending,Explicit presence differs from available assignments; retain pair support.
+pca_boot_control,default controls,parallel/batch settings,compact storage budget,3,4,1,0,,configuration/workflow,static; runtime pending,Apply a sequential memory-saving specification to a small refit job.
+pca_plot_style,single column,double-column grayscale,presentation legend,3,3,0,0,,configuration/workflow,static; runtime pending,
+pca_plot_palette,accessible categories,grayscale,consistent subset mapping,3,3,0,0,,configuration/workflow,static; runtime pending,
+pca_style_plot,single column,grayscale groups,presentation,3,3,0,0,ggplot2;plotly,method/input/output or diagnostic contrast,static; runtime pending,
+pca_experiment_plot_data,individual hull,combined means/repetitions,score centroid,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_plot_experiment,individual ellipse,combined mean and plot links,profile graphic,3,3,0,0,ggplot2,method/input/output or diagnostic contrast,static; runtime pending,
+pca_plot_experiment_compare,separate levels,combined views,reordered plane,3,3,0,0,ggplot2,method/input/output or diagnostic contrast,static; runtime pending,
+pca_cluster_plot_data,score hull,tree coordinates,consensus table,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_plot_cluster,descriptive ellipse,dendrogram,support matrix,3,3,0,0,ggplot2,method/input/output or diagnostic contrast,static; runtime pending,
+pca_plot_cluster_compare,partition panels,tree panels,distance panels,3,3,0,0,ggplot2,method/input/output or diagnostic contrast,static; runtime pending,
+pca_variable_plot_data,Pareto contributions,cos2 heatmap,redundancy,3,5,2,0,,method/input/output or diagnostic contrast,static; runtime pending,"Conditional interval and eligibility views, using a small demonstration B."
+pca_plot_variable,dot contributions,Pareto,signed loadings heatmap,3,4,1,0,ggplot2,method/input/output or diagnostic contrast,static; runtime pending,Original contributions plus conditional bootstrap intervals.
+pca_plot_variable_compare,scaled and raw fits,cos2 heatmap,subspace metrics,3,3,0,0,ggplot2,method/input/output or diagnostic contrast,static; runtime pending,
+pca_oc_plot_data,threshold in contribution units,joint persistence,trajectory grid,3,5,2,0,,method/input/output or diagnostic contrast,static; runtime pending,Bootstrap support and selection frequency; tiny B is only a smoke example.
+pca_plot_oc,deterministic threshold,trajectory,persistence,3,4,1,0,ggplot2,method/input/output or diagnostic contrast,static; runtime pending,"Conditional selection frequency, not a p-value or posterior probability."
+pca_plot_oc_compare,selection comparison,margin comparison,persistence comparison,3,3,0,0,ggplot2,method/input/output or diagnostic contrast,static; runtime pending,
+pca_3d_data,grouped scores,biplot vectors,cluster membership,3,4,1,0,,method/input/output or diagnostic contrast,static; runtime pending,Three retained axes of six synthetic treatment profiles.
+pca_plot_3d,grouped scores,biplot,contribution vectors,3,4,1,0,plotly,method/input/output or diagnostic contrast,static; runtime pending,Supplementary plot-level points on the treatment-mean geometry.
+pca_plot_3d_static,score projections,biplot projections,correlation loadings,3,4,1,0,ggplot2,method/input/output or diagnostic contrast,static; runtime pending,"Same geometry, static alternatives for print without WebGL."
+pca_export_figure,vector PDF,multi-panel PDF,raster PNG,3,3,0,0,ggplot2,method/input/output or diagnostic contrast,static; runtime pending,
+pca_export_batch,single figure,multi-panel figure,multiple destinations,3,5,2,0,ggplot2,method/input/output or diagnostic contrast,static; runtime pending,Collision is logged; a subsequent valid item is still attempted.
+pca_graphic_audit,PDF header,PNG pixel dimensions,HTML header,3,4,1,0,ggplot2,method/input/output or diagnostic contrast,static; runtime pending,"Header-level negative control, independent of a graphics backend."
+pca_explorer_analyze,ordinary analysis,clustering stage,experimental treatment means,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_explorer_app,construct without launching,interactive browser session,local headless browser launch,3,3,0,2,ggplot2;shiny,configuration/workflow,static; runtime pending,
+pca_teach_lab_data,rotation and rank,mixed units,outliers and cutoff,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_teach_lab_app,construct app,interactive browser launch,explicit local host,3,3,0,2,ggplot2;shiny,configuration/workflow,static; runtime pending,
+pca_report_data,scientific snapshot,teaching profile with rows,Explorer snapshot,3,3,0,0,,method/input/output or diagnostic contrast,static; runtime pending,
+pca_report_render,Markdown,HTML,editable DOCX tables,3,3,0,0,rmarkdown,method/input/output or diagnostic contrast,static; runtime pending,

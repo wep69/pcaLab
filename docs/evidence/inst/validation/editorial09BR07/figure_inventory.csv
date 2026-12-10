@@ -1,0 +1,21 @@
+file,vignette,title,caption
+v23_01.svg,23,Repeated source blocks are expected,999 independent draws of six block IDs with replacement; number of sampled copies is always six.
+v23_02.svg,23,Incomplete blocks change the row count,Six block copies in each G03 draw; a draw need not contain 25 rows.
+v23_03.svg,23,Support and estimability are distinct,"Full rank refers to intercept, four treatment contrasts and five copy-block contrasts."
+v23_04.svg,23,The sampling unit changes uncertainty,A scalar mean illustrates dependence; row IID is not recommended for this design.
+v23_05.svg,23,All visits travel with each sampled unit,Identical numeric values can occur in distinct resampled unit copies; their new identities differ.
+v24_01.svg,24,Reference spectral separation,Separated and near-tied four-variable matrices have prescribed sample eigenvalues; G07 is a different five-variable matrix.
+v24_02.svg,24,Matching does not identify an ambiguous direction,499 draws per fixed matrix; angles use absolute matched inner products.
+v24_03.svg,24,A leading plane can remain stable,"Principal angles compare original leading spectral prefixes, not matched axes."
+v24_04.svg,24,Eligibility depends on the estimand,Reference and draw gap must exceed 0.05; matched axis similarity must be at least 0.7.
+v24_05.svg,24,Procrustes coordinates are not eigenaxes,Analytic rotation with eigenvalues 2 and 1; nonzero off-diagonal covariance is expected.
+v25_01.svg,25,Conditional contribution percentiles,Type-7 equivalent empirical quantiles on eligible G07 draws; reference markers are not necessarily interval centers.
+v25_02.svg,25,Joint captured variance is a separate target,"G07 leading spectral prefix, conditioned on its boundary gap."
+v25_03.svg,25,Variable contributions are dependent,Eligible G07 PC1 contributions share a fixed total of 100%; plotted points are bootstrap draws.
+v25_04.svg,25,Communality remains defined under internal ties,"Fixed-matrix reference; conditional draws, not coverage of a population parameter."
+v25_05.svg,25,Interval precision needs its denominator,"G07 reference, no rejected draw is replaced."
+v26_01.svg,26,Cutoff sensitivity for one nutrient,"G07 P, separate axis denominators and jointly eligible any/all rules."
+v26_02.svg,26,Margins preserve distance from the decision boundary,"Positive margins indicate strict selection, except for numerical boundary precision."
+v26_03.svg,26,The threshold is recomputed in every draw,"At cutoff 0.60, larger eigenvalues imply smaller eigenvector thresholds."
+v26_04.svg,26,Any/all are joint events,G07 P at cutoff 0.60; common denominator for the four mutually exclusive outcomes.
+v26_05.svg,26,No eligible draws means no selection estimate,An undefined frequency must not be converted to zero selection.

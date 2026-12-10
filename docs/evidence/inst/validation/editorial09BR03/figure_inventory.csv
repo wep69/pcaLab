@@ -1,0 +1,26 @@
+chapter,file,caption,source
+v01,01-01-projection.svg,Orthogonal projections of four centered rows; dashed segments are reconstruction residuals.,Exact four-row teaching matrix
+v01,01-02-rayleigh.svg,The Rayleigh quotient reaches the largest eigenvalue at the leading axis.,Four-row teaching matrix
+v01,01-03-g01-spectrum.svg,The four ordered eigenvalues of standardized synthetic crop traits.,"G01, sample correlation PCA"
+v01,01-04-rank-loss.svg,Exact truncated-SVD training loss for G01; not prediction error.,G01
+v01,01-05-near-tie.svg,An internal planar perturbation rotates PC1 while leaving the two-dimensional projector unchanged.,"Exact matrix diag(1.6,1.58,0.4) plus symmetric off-diagonal perturbation"
+v02,02-01-trait-scales.svg,"Marginal standard deviations in original, heterogeneous units; not directly comparable physical magnitudes.",G01
+v02,02-02-scaling-spectrum.svg,Different variance shares after covariance and correlation PCA on five nutrient concentrations.,G07
+v02,02-03-scores.svg,Treatment labels are overlaid after fitting standardized G01 traits.,G01
+v02,02-04-circle.svg,"Correlations between active nutrient variables and scores, not unit eigenvectors.",G07
+v02,02-05-weighted-spectrum.svg,Observation weights with unit variable weights; the scale is estimated before weighted recentering.,"G02, illustrative weights"
+v03,03-01-parallel.svg,"499 independent column permutations, fixed seed; descriptive independent reference, not pca_test.",G01 synthetic rows; exchangeability only for illustration
+v03,03-02-broken-stick.svg,Broken-stick expectations versus observed variance shares; not a significance test.,G01
+v03,03-03-masked-cv.svg,Common random masks; preprocessing uses observed cells only. Thirty attempts; accepted masks have no fully absent row or column.,"G07, independent iterative SVD baseline"
+v03,03-04-bootstrap-angles.svg,250 iid row bootstrap samples per fixture. Axis sign is ignored; plane uses the largest principal angle.,09A separated covariance fixture and G11
+v03,03-05-coverage.svg,Previously executed 09A pilot: conditional coverage and joint emission/coverage have different denominators.,09A pilot_summary.csv
+v04,04-01-diagnostics.svg,"Projection into clean reference, preserving the injected row; dashed chi-square reference is heuristic.",G10 and its matched clean 09A fixture
+v04,04-02-spectrum-contamination.svg,Independent classical covariance PCA before and after injection; both fits use their own means.,G10 and matched clean fixture
+v04,04-03-residuals.svg,Cellwise residuals from the frozen clean rank-two fit; signs and magnitude retained.,G10
+v04,04-04-threshold.svg,Soft-thresholded and renormalized PC1 only; not a sparse PCA fit or a pcaLab output.,G07
+v04,04-05-influence.svg,Deletion used only for sensitivity measurement; no row is removed from the dataset.,G10
+v05,05-01-missing-pattern.svg,"Artificial random masking of 45 known cells; red indicates held-out, not natural missingness.",G07
+v05,05-02-heldout.svg,Only artificially masked known cells are scored; training-only means and scales.,G07 independent rank-two iterative SVD
+v05,05-03-highdim-rank.svg,"G12 has n=32, p=80; the sample correlation matrix has at most 31 nonzero eigenvalues.",G12
+v05,05-04-shrinkage.svg,Illustrative isotropic target; not corpcor output. Full covariance rank does not increase centered score rank.,G12
+v05,05-05-randomized.svg,"Ten independent random sketches per parameter combination; reorthogonalized range finder, not pcaLab timing.",G12

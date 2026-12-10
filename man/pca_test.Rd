@@ -39,4 +39,11 @@ fit <- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 3)
 tst <- pca_test(fit, nperm = 49, seed = 1)
 tst$global
 tst$axes
+
+# Global and axis tests only; no variable-level tests.
+pca_test(fit, nperm = 19, variable_tests = FALSE, seed = 7)$global
+# Alternative multiplicity adjustment for the same variable geometry.
+pca_test(fit, nperm = 19, adjust = "holm", seed = 7)$variable_correlation_q
 }
+
+\note{Individual experimental fits are rejected until design-aware inference or resampling is implemented.}

@@ -1,0 +1,12 @@
+id,status,detail,location
+B01,corrigido,Média dos logaritmos menos logaritmo da média: explicitar sentido da diferença,v17 exercício 3
+B02,corrigido,Errata coletiva de 2017: metadados e autoria da publicação coletiva,Fisher2016Correction
+B03,corrigido,Metadados de volume e artigo,Camacho2025
+B04,corrigido,"Volume, número, páginas e nome",Meila2007
+B05,corrigido,Número da edição,Saccenti2024
+P01,pendente,Verificação externa integral dos 31 registros restantes e todas as citações autor-data,09E/10C
+P02,pendente,Revisão matemática integral das expressões inventariadas; verificações numéricas R12 são amostrais,10A/10C
+P03,pendente,"Executar chamadas, exemplos, testes, motores opcionais e 40 vinhetas em R",10A
+P04,pendente,Calibrar inferência e benchmarks; verificar desempenho,10A
+P05,pendente,"Inspeção visual integral das páginas, figuras e WebGL",09E/10A
+P06,pendente,"Revisar site pkgdown, manual, exclusões e tamanho do pacote",09E

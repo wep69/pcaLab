@@ -1,0 +1,11 @@
+{
+  "offline_load": true,
+  "decoded_images": 40,
+  "matching_embedded_svg_hashes": 40,
+  "matching_download_hashes": 40,
+  "search_pca_boot_oc_count": 1,
+  "bootstrap_theme_count": 4,
+  "reset_count": 40,
+  "page_errors": [],
+  "broken_internal_anchors": 0
+}

@@ -1,0 +1,41 @@
+group,article,source,preview,runtime
+Start here,v00-start-here-integrated-workflow,v00-start-here-integrated-workflow.Rmd,articles/v00-start-here-integrated-workflow.html,not_run
+Foundations and methods,v01-foundations-eigen-svd-and-reconstruction,v01-foundations-eigen-svd-and-reconstruction.Rmd,articles/v01-foundations-eigen-svd-and-reconstruction.html,not_run
+Foundations and methods,v02-classical-preprocessing-interpretation,v02-classical-preprocessing-interpretation.Rmd,articles/v02-classical-preprocessing-interpretation.html,not_run
+Foundations and methods,v03-dimension-inference-bootstrap-stability,v03-dimension-inference-bootstrap-stability.Rmd,articles/v03-dimension-inference-bootstrap-stability.html,not_run
+Foundations and methods,v04-diagnostics-robust-sparse-rpca,v04-diagnostics-robust-sparse-rpca.Rmd,articles/v04-diagnostics-robust-sparse-rpca.html,not_run
+Foundations and methods,v05-missing-probabilistic-high-dimensional,v05-missing-probabilistic-high-dimensional.Rmd,articles/v05-missing-probabilistic-high-dimensional.html,not_run
+Foundations and methods,v06-nonlinear-generalized-special-geometries,v06-nonlinear-generalized-special-geometries.Rmd,articles/v06-nonlinear-generalized-special-geometries.html,not_run
+Foundations and methods,v07-structured-experimental-streaming-pca,v07-structured-experimental-streaming-pca.Rmd,articles/v07-structured-experimental-streaming-pca.html,not_run
+Foundations and methods,v08-tours-publication-reporting,v08-tours-publication-reporting.Rmd,articles/v08-tours-publication-reporting.html,not_run
+Foundations and methods,v09-method-choice-limitations-validation,v09-method-choice-limitations-validation.Rmd,articles/v09-method-choice-limitations-validation.html,not_run
+Foundations and methods,v10-teaching-lab-course-sequence,v10-teaching-lab-course-sequence.Rmd,articles/v10-teaching-lab-course-sequence.html,not_run
+Foundations and methods,v11-clustering,v11-clustering.Rmd,articles/v11-clustering.html,not_run
+Data and experimental designs,v12-data-contracts,v12-data-contracts.Rmd,articles/v12-data-contracts.html,not_run
+Data and experimental designs,v13-design-contracts,v13-design-contracts.Rmd,articles/v13-design-contracts.html,not_run
+Data and experimental designs,v14-observations-and-means,v14-observations-and-means.Rmd,articles/v14-observations-and-means.html,not_run
+Data and experimental designs,v15-adjusted-profiles,v15-adjusted-profiles.Rmd,articles/v15-adjusted-profiles.html,not_run
+Data and experimental designs,v16-effect-decomposition,v16-effect-decomposition.Rmd,articles/v16-effect-decomposition.html,not_run
+Data and experimental designs,v17-supplementary-projections,v17-supplementary-projections.Rmd,articles/v17-supplementary-projections.html,not_run
+Dimensionality and variable interpretation,v18-dimension-selection,v18-dimension-selection.Rmd,articles/v18-dimension-selection.html,not_run
+Dimensionality and variable interpretation,v19-permutation-inference,v19-permutation-inference.Rmd,articles/v19-permutation-inference.html,not_run
+Dimensionality and variable interpretation,v20-variable-geometry,v20-variable-geometry.Rmd,articles/v20-variable-geometry.html,not_run
+Dimensionality and variable interpretation,v21-ovalles-collins,v21-ovalles-collins.Rmd,articles/v21-ovalles-collins.html,not_run
+Dimensionality and variable interpretation,v22-ranking-and-redundancy,v22-ranking-and-redundancy.Rmd,articles/v22-ranking-and-redundancy.html,not_run
+Bootstrap and uncertainty,v23-design-bootstrap,v23-design-bootstrap.Rmd,articles/v23-design-bootstrap.html,not_run
+Bootstrap and uncertainty,v24-alignment-and-subspaces,v24-alignment-and-subspaces.Rmd,articles/v24-alignment-and-subspaces.html,not_run
+Bootstrap and uncertainty,v25-bootstrap-variable-uncertainty,v25-bootstrap-variable-uncertainty.Rmd,articles/v25-bootstrap-variable-uncertainty.html,not_run
+Bootstrap and uncertainty,v26-bootstrap-oc,v26-bootstrap-oc.Rmd,articles/v26-bootstrap-oc.html,not_run
+Clustering,v27-hierarchical-clustering,v27-hierarchical-clustering.Rmd,articles/v27-hierarchical-clustering.html,not_run
+Clustering,v28-partition-density-clustering,v28-partition-density-clustering.Rmd,articles/v28-partition-density-clustering.html,not_run
+Clustering,v29-soft-clustering,v29-soft-clustering.Rmd,articles/v29-soft-clustering.html,not_run
+Clustering,v30-cluster-validation,v30-cluster-validation.Rmd,articles/v30-cluster-validation.html,not_run
+Clustering,v31-cluster-bootstrap-consensus,v31-cluster-bootstrap-consensus.Rmd,articles/v31-cluster-bootstrap-consensus.html,not_run
+Scientific graphics and applications,v32-experimental-graphics,v32-experimental-graphics.Rmd,articles/v32-experimental-graphics.html,not_run
+Scientific graphics and applications,v33-cluster-graphics,v33-cluster-graphics.Rmd,articles/v33-cluster-graphics.html,not_run
+Scientific graphics and applications,v34-variable-graphics,v34-variable-graphics.Rmd,articles/v34-variable-graphics.html,not_run
+Scientific graphics and applications,v35-oc-graphics,v35-oc-graphics.Rmd,articles/v35-oc-graphics.html,not_run
+Scientific graphics and applications,v36-interactive-3d,v36-interactive-3d.Rmd,articles/v36-interactive-3d.html,not_run
+Scientific graphics and applications,v37-editorial-export,v37-editorial-export.Rmd,articles/v37-editorial-export.html,not_run
+Scientific graphics and applications,v38-explorer-and-teaching,v38-explorer-and-teaching.Rmd,articles/v38-explorer-and-teaching.html,not_run
+Scientific graphics and applications,v39-scientific-reports-benchmarks,v39-scientific-reports-benchmarks.Rmd,articles/v39-scientific-reports-benchmarks.html,not_run

@@ -1,0 +1,40 @@
+chapter,title,portal_file
+01,"PCA Foundations: Rotation, Eigenvalues, Eigenvectors, SVD, and Reconstruction",v01-foundations-eigen-svd-and-reconstruction.html
+02,"Classical PCA in Practice: Preprocessing, Scores, Loadings, Biplots, Prediction, and Supplementary Information",v02-classical-preprocessing-interpretation.html
+03,"How Many Components? Dimensionality, Permutation Inference, Bootstrap, and Stability",v03-dimension-inference-bootstrap-stability.html
+04,"Difficult Observations: Diagnostics, ROBPCA, Cellwise PCA, Sparse PCA, and RPCA",v04-diagnostics-robust-sparse-rpca.html
+05,"Incomplete and High-Dimensional Data: NIPALS, EM, PPCA, Bayesian, Shrinkage, and Randomized PCA",v05-missing-probabilistic-high-dimensional.html
+06,"Beyond Ordinary Euclidean PCA: Kernel, Nonlinear, Logistic, GLM, Compositional, Functional, Dynamic, and Multilevel PCA",v06-nonlinear-generalized-special-geometries.html
+07,"Structured PCA: ASCA, Multiblock Integration, and Incremental Workflows",v07-structured-experimental-streaming-pca.html
+08,"Exploration and Communication: Tours, Publication-Ready Figures, Tables, and Reproducible Reports",v08-tours-publication-reporting.html
+09,"Choosing the Right PCA: Method Comparison, Failure Modes, State of the Art, and Validation",v09-method-choice-limitations-validation.html
+10,Teaching PCA with pcaLab: From Visual Rotation to Advanced Component Reasoning,v10-teaching-lab-course-sequence.html
+11,Clustering on PCA Scores,v11-clustering.html
+12,"Data contracts, identifiers and experimental metadata",v12-data-contracts.html
+13,"Experimental design, units and exchangeability",v13-design-contracts.html
+14,Individual PCA and observed treatment profiles,v14-observations-and-means.html
+15,Model-adjusted means and incomplete blocks,v15-adjusted-profiles.html
+16,ASCA and within-between experimental decomposition,v16-effect-decomposition.html
+17,"Frozen projections, centroids and comparable levels",v17-supplementary-projections.html
+18,Dimensionality selection and validation leakage,v18-dimension-selection.html
+19,Permutation inference and variable associations,v19-permutation-inference.html
+20,"Eigenvectors, correlations and contribution geometry",v20-variable-geometry.html
+21,Ovalles-Collins screening and cutoff sensitivity,v21-ovalles-collins.html
+22,"Variable ranking, redundancy and consensus",v22-ranking-and-redundancy.html
+23,Design-aware bootstrap plans and sampling maps,v23-design-bootstrap.html
+24,"Optimal alignment, Procrustes and spectral ambiguity",v24-alignment-and-subspaces.html
+25,Bootstrap intervals for contributions and communalities,v25-bootstrap-variable-uncertainty.html
+26,Bootstrap Ovalles-Collins frequencies and margins,v26-bootstrap-oc.html
+27,Hierarchical clustering and geometry of distances,v27-hierarchical-clustering.html
+28,Partition and density clustering with noise,v28-partition-density-clustering.html
+29,Gaussian mixtures and fuzzy membership,v29-soft-clustering.html
+30,Cluster validation and candidate comparison,v30-cluster-validation.html
+31,Bootstrap clustering stability and coassociation,v31-cluster-bootstrap-consensus.html
+32,Scientific figures for experimental scores,v32-experimental-graphics.html
+33,"Cluster figures, membership and consensus maps",v33-cluster-graphics.html
+34,"Contribution, communality and ranking figures",v34-variable-graphics.html
+35,Ovalles-Collins graphics and selection trajectories,v35-oc-graphics.html
+36,Interactive three-dimensional PCA and projections,v36-interactive-3d.html
+37,"Editorial styles, export and graphical audit",v37-editorial-export.html
+38,Explorer and interactive agronomy laboratory,v38-explorer-and-teaching.html
+39,Reproducible reports and benchmark evidence,v39-scientific-reports-benchmarks.html

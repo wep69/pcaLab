@@ -1,8 +1,8 @@
 Package: pcaLab
 Type: Package
 Title: Teaching, Inference, Robustness, and Advanced Principal Component Analysis
-Version: 0.1.0
-Date: 2026-08-14
+Version: 0.9.4
+Date: 2026-12-10
 Authors@R: c(
     person(given = c("Walter", "Esfrain"), family = "Pereira",
            email = "walterufpb@yahoo.com.br", role = c("aut", "cre", "cph"),
@@ -20,25 +20,33 @@ Description: A unified framework for teaching, fitting, validating, interpreting
     reproducible reporting. Advanced engines are connected through optional
     packages and are accessed through a common 'pca_fit' object.
 License: GPL-3
+URL: https://github.com/wep69/pcaLab,
+    https://wep69.github.io/pcaLab/
+BugReports: https://github.com/wep69/pcaLab/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Depends: R (>= 4.2.0)
 Imports:
     grDevices,
     grid,
+    parallel,
     stats,
     tools,
     utils
 Suggests:
+    base64enc,
     cellWise,
     cluster,
     corpcor,
     dbscan,
     e1071,
+    emmeans,
+    lme4,
     elasticnet,
     glmpca,
     ggplot2,
     gt,
+    htmlwidgets,
     gifski,
     irlba,
     flextable,

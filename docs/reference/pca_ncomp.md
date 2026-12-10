@@ -53,6 +53,11 @@ pca_ncomp(
 
 A consensus object with all recommendations and explicit disagreements.
 
+## Note
+
+Individual experimental fits currently support only scree and cumulative
+descriptive criteria.
+
 ## Examples
 
 ``` r
@@ -60,10 +65,11 @@ fit <- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE)
 sel <- pca_ncomp(fit, methods = c("scree", "cumulative", "broken_stick"),
                  nperm = 19, nboot = 20, seed = 1)
 sel$recommendations
-#>         method suggested_k
-#> 1        scree           2
-#> 2   cumulative           2
-#> 3 broken_stick           1
 sel$consensus
-#> [1] 2
+
+# Sensitivity to the cumulative variance target.
+pca_ncomp(fit, methods = "cumulative", cumulative_threshold = 0.80)$recommendations
+# Parallel analysis on a simulated low-rank example.
+s <- pca_simulate(n = 60, p = 5, rank = 2, seed = 7)
+pca_ncomp(s$data, methods = "parallel", nperm = 19, seed = 7)$recommendations
 ```

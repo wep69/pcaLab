@@ -47,19 +47,21 @@ pca_test(
 
 A structured permutation-inference object.
 
+## Note
+
+Individual experimental fits are rejected until design-aware inference
+or resampling is implemented.
+
 ## Examples
 
 ``` r
 fit <- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 3)
 tst <- pca_test(fit, nperm = 49, seed = 1)
 tst$global
-#>   statistic  observed p_value significant
-#> 1       Psi 5.3750479    0.02        TRUE
-#> 2       Phi 0.6692687    0.02        TRUE
 tst$axes
-#>   component eigenvalue         pve p_value significant
-#> 1       PC1 2.91849782 0.729624454    0.02        TRUE
-#> 2       PC2 0.91403047 0.228507618    1.00       FALSE
-#> 3       PC3 0.14675688 0.036689219    1.00       FALSE
-#> 4       PC4 0.02071484 0.005178709    1.00       FALSE
+
+# Global and axis tests only; no variable-level tests.
+pca_test(fit, nperm = 19, variable_tests = FALSE, seed = 7)$global
+# Alternative multiplicity adjustment for the same variable geometry.
+pca_test(fit, nperm = 19, adjust = "holm", seed = 7)$variable_correlation_q
 ```

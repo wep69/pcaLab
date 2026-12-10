@@ -1,0 +1,2048 @@
+chapter,expression,kind
+v00,v,inline
+v00,z_i^\top,inline
+v00,v\in\mathbb R^p,inline
+v00,t_i=z_i^\top v,inline
+v00,v t_i,inline
+v00,\|v\|_2=1,inline
+v00,z_i-vt_i,inline
+v00,v^\top,inline
+v00,"v^\top z_i-v^\top v\,t_i=t_i-t_i=0",inline
+v00,"(-2,-1)",inline
+v00,"(-1,-2)",inline
+v00,"(1,2)",inline
+v00,"(2,1)",inline
+v00,S=\frac{1}{3}\begin{pmatrix}10&8\\8&10\end{pmatrix}.,display
+v00,"(1,0)^\top",inline
+v00,"-2,-1,1,2",inline
+v00,10/3,inline
+v00,"v_+=(1,1)^\top/\sqrt{2}",inline
+v00,-3/\sqrt{2},inline
+v00,3/\sqrt{2},inline
+v00,6,inline
+v00,"v_-=(1,-1)^\top/\sqrt{2}",inline
+v00,"-1/\sqrt{2},1/\sqrt{2},-1/\sqrt{2},1/\sqrt{2}",inline
+v00,2/3,inline
+v00,20/3,inline
+v00,V_2,inline
+v00,P_2=V_2V_2^\top,inline
+v00,P_2^2=P_2,inline
+v00,z_i^\top P_2,inline
+v00,z_i^\top(I-P_2),inline
+v00,Q,inline
+v00,V_2QQ^\top V_2^\top=V_2V_2^\top,inline
+v00,X,inline
+v00,n,inline
+v00,p,inline
+v00,Z,inline
+v00,n>1,inline
+v00,S=\frac{1}{n-1}Z^\top Z.,display
+v00,a,inline
+v00,a^\top Sa=\|Za\|_2^2/(n-1)\geq 0,inline
+v00,v,inline
+v00,v^\top Sv,inline
+v00,v,inline
+v00,v^\top v=1,inline
+v00,"\mathcal L(v,\lambda)=v^\top Sv-\lambda(v^\top v-1).",display
+v00,v,inline
+v00,2Sv-2\lambda v,inline
+v00,Sv=\lambda v,inline
+v00,v^\top,inline
+v00,v=\sum_h a_h v_h,inline
+v00,v_h,inline
+v00,"v^\top Sv=\sum_h \lambda_h a_h^2,\qquad \sum_h a_h^2=1.",display
+v00,a_1=1,inline
+v00,S=V\Lambda V^\top,inline
+v00,V,inline
+v00,\Lambda,inline
+v00,T=ZV,inline
+v00,\frac{T^\top T}{n-1}=V^\top SV=\Lambda.,display
+v00,Z=UDV^\top,inline
+v00,U^\top U=I,inline
+v00,D,inline
+v00,d_h,inline
+v00,V,inline
+v00,S,inline
+v00,"S=V\frac{D^2}{n-1}V^\top,\qquad \lambda_h=\frac{d_h^2}{n-1},\qquad T=UD.",display
+v00,Z^\top Z,inline
+v00,"\min(n-1,p)",inline
+v00,k,inline
+v00,k,inline
+v00,\widehat Z_k=U_kD_kV_k^\top=T_kV_k^\top,inline
+v00,Z,inline
+v00,k,inline
+v00,\|Z-\widehat Z_k\|_F^2=\sum_{h>k} d_h^2=(n-1)\sum_{h>k}\lambda_h.,display
+v00,\|Z\|_F^2,inline
+v00,k,inline
+v00,"A=\operatorname{diag}(s_1,\ldots,s_p)",inline
+v00,\mu^\top,inline
+v00,Z=(X-\mathbf1\mu^\top)A^{-1},inline
+v00,\widehat X=\widehat ZA+\mathbf1\mu^\top,inline
+v00,V_k,inline
+v00,B,inline
+v00,b,inline
+v00,(b+1)/(B+1),inline
+v00,"SD_i=\left(\sum_{h=1}^k\frac{t_{ih}^2}{\lambda_h}\right)^{1/2},",display
+v00,OD_i=\|z_i^\top-t_i^\top V_k^\top\|_2,inline
+v00,x_{gi},inline
+v00,i,inline
+v00,g,inline
+v00,n_g,inline
+v00,\bar x_g,inline
+v00,\bar x,inline
+v00,N=\sum_g n_g,inline
+v00,x_{gi}-\bar x=(x_{gi}-\bar x_g)+(\bar x_g-\bar x).,display
+v00,"\begin{aligned}
+\sum_g\sum_i(x_{gi}-\bar x)(x_{gi}-\bar x)^\top
+&=\sum_g\sum_i(x_{gi}-\bar x_g)(x_{gi}-\bar x_g)^\top\\
+&\quad+\sum_g n_g(\bar x_g-\bar x)(\bar x_g-\bar x)^\top.
+\end{aligned}",display
+v00,W,inline
+v00,B,inline
+v00,W+B,inline
+v00,B,inline
+v00,B,inline
+v00,n_g,inline
+v00,L(x)=A(x-\mu),inline
+v00,A,inline
+v00,\mu,inline
+v00,\sum_i w_i L(x_i)/\sum_i w_i=L(\sum_i w_ix_i/\sum_iw_i),inline
+v00,\sqrt{10},inline
+v00,\widetilde x_g=\sum_i w_{gi}x_{gi}/\sum_iw_{gi},inline
+v00,j,inline
+v00,x_{gbj}=\mu_j+\tau_{gj}+\beta_{bj}+\varepsilon_{gbj},inline
+v00,j,inline
+v00,h,inline
+v00,v_{jh},inline
+v00,\sum_j v_{jh}^2=1,inline
+v00,C_{jh}=100v_{jh}^2.,display
+v00,t_h=Zv_h,inline
+v00,"\operatorname{cov}(Z,t_h)=Sv_h=\lambda_h v_h",inline
+v00,\sqrt{\lambda_h},inline
+v00,"\operatorname{cov}(Z_j,t_h/\sqrt{\lambda_h})=\sqrt{\lambda_h}v_{jh}.",display
+v00,s_j,inline
+v00,r_{jh}=\frac{\sqrt{\lambda_h}v_{jh}}{s_j}.,display
+v00,s_j=0,inline
+v00,\lambda_h=0,inline
+v00,H,inline
+v00,j,inline
+v00,a_{jH}=\sum_{h\in H}\lambda_h v_{jh}^2,inline
+v00,\sum_{h\in H}\lambda_h,inline
+v00,j,inline
+v00,j,inline
+v00,"\operatorname{cor}(Z_j,Z_l)=\sum_h r_{jh}r_{lh}",inline
+v00,h,inline
+v00,\lambda_h>0,inline
+v00,c,inline
+v00,"SC_h(c)=\frac{c}{\sqrt{\lambda_h}},\qquad \text{select }j\text{ if } |v_{jh}|>SC_h(c).",display
+v00,c=0.50,inline
+v00,|r_{jh}|>c,inline
+v00,r_{jh}=\sqrt{\lambda_h}v_{jh},inline
+v00,v_{jh}^2>c^2/\lambda_h,inline
+v00,C_{jh}>\frac{100c^2}{\lambda_h}.,display
+v00,\sqrt{2}(0.40)\approx0.5657,inline
+v00,c^*=0.5657,inline
+v00,a>b,inline
+v00,\epsilon,inline
+v00,\theta,inline
+v00,\tan(2\theta)=\frac{2\epsilon}{a-b}.,display
+v00,k,inline
+v00,V,inline
+v00,W,inline
+v00,\sigma_i,inline
+v00,V^\top W,inline
+v00,\theta_i,inline
+v00,k^{-1}\sum_i\sigma_i^2,inline
+v00,2k-2\sum_i\sigma_i^2,inline
+v00,W^\top V=A\Sigma B^\top,inline
+v00,Q=AB^\top,inline
+v00,B,inline
+v00,V,inline
+v00,E_h,inline
+v00,h,inline
+v00,E_h,inline
+v00,120/150=0.8,inline
+v00,150/199\approx0.754,inline
+v00,120/199\approx0.603,inline
+v00,z_i,inline
+v00,z_j,inline
+v00,\sum_{h=1}^k(t_{ih}-t_{jh})^2,inline
+v00,a_i,inline
+v00,b_i,inline
+v00,"s_i=\frac{b_i-a_i}{\max(a_i,b_i)}.",display
+v00,I_{ijb},inline
+v00,i,inline
+v00,j,inline
+v00,b,inline
+v00,A_{ijb},inline
+v00,\widehat p_{ij}=\frac{\sum_b I_{ijb}A_{ijb}}{\sum_b I_{ijb}},display
+v00,Z\approx U_kD_kV_k^\top,inline
+v00,U_kD_k^\alpha,inline
+v00,V_kD_k^{1-\alpha},inline
+v00,\alpha,inline
+v00,n,inline
+v00,n-1,inline
+v00,10/3,inline
+v00,8/3,inline
+v00,(10+8)/3=6,inline
+v00,(10-8)/3=2/3,inline
+v00,6/(20/3)=0.90,inline
+v00,-3/\sqrt{2},inline
+v00,"(-1.5,-1.5)",inline
+v00,"(-0.5,0.5)",inline
+v00,\sqrt{1.44}(0.50)=0.60,inline
+v00,100(0.50)^2=25,inline
+v00,0.50/1.20\approx0.4167,inline
+v00,300/375=0.80,inline
+v00,375/500=0.75,inline
+v00,375/450\approx0.8333,inline
+v00,84/90\approx0.9333,inline
+v00,84/100=0.84,inline
+v00,3/4=0.75,inline
+v01,n,inline
+v01,p,inline
+v01,\mathbf x_i,inline
+v01,i,inline
+v01,\mathbf z_i=\mathbf x_i-\overline{\mathbf x},inline
+v01,R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}.,display
+v01,R,inline
+v01,x'_1=x_1\cos\theta+x_2\sin\theta,inline
+v01,x'_2=-x_1\sin\theta+x_2\cos\theta,inline
+v01,R^\top R=RR^\top=I,inline
+v01,v,inline
+v01,t_i=v^\top z_i,inline
+v01,v,inline
+v01,\widehat z_i=vt_i,inline
+v01,z_i,inline
+v01,av,inline
+v01,\|z_i-av\|^2=\|z_i\|^2-2a(v^\top z_i)+a^2.,display
+v01,a,inline
+v01,-2v^\top z_i+2a,inline
+v01,a=v^\top z_i,inline
+v01,z_i-vv^\top z_i,inline
+v01,v,inline
+v01,\|z_i\|^2=t_i^2+\|z_i-vt_i\|^2.,display
+v01,Z,inline
+v01,n\times p,inline
+v01,S=Z^\top Z/(n-1),inline
+v01,t=Zv,inline
+v01,Z,inline
+v01,t,inline
+v01,\operatorname{Var}(t)=\frac{t^\top t}{n-1}=\frac{v^\top Z^\top Zv}{n-1}=v^\top Sv.,display
+v01,v,inline
+v01,v^\top Sv,inline
+v01,v^\top v=1,inline
+v01,"\mathcal L(v,\lambda)=v^\top Sv-\lambda(v^\top v-1)",inline
+v01,v,inline
+v01,S,inline
+v01,2Sv-2\lambda v=0,inline
+v01,v^\top,inline
+v01,v^\top Sv=\lambda,inline
+v01,"V=(v_1,\ldots,v_p)",inline
+v01,\lambda_1\geq\cdots\geq\lambda_p,inline
+v01,v=Va,inline
+v01,a^\top a=1,inline
+v01,\sum_h\lambda_h a_h^2,inline
+v01,\lambda_1,inline
+v01,T=ZV,inline
+v01,n\times p,inline
+v01,"\frac{T^\top T}{n-1}=V^\top S V=\operatorname{diag}(\lambda_1,\ldots,\lambda_p).",display
+v01,S,inline
+v01,h,inline
+v01,\lambda_h/\operatorname{tr}(S),inline
+v01,p,inline
+v01,Z=UDV^\top,inline
+v01,d_h,inline
+v01,U,inline
+v01,V,inline
+v01,Z^\top,inline
+v01,Z^\top Z=VD^2V^\top,inline
+v01,d_h^2/(n-1),inline
+v01,ZV=UD,inline
+v01,\mathbf 1^\top Z=0,inline
+v01,"\min(n-1,p)",inline
+v01,Z=\begin{pmatrix}-2&-1\\-1&-2\\1&0\\2&3\end{pmatrix}.,display
+v01,S=\frac13\begin{pmatrix}10&10\\10&14\end{pmatrix}.,display
+v01,40/9,inline
+v01,\lambda^2-8\lambda+40/9,inline
+v01,4\pm\sqrt{104}/3,inline
+v01,(10/3-\lambda_1)v_1+(10/3)v_2=0,inline
+v01,v_2=(3\lambda_1-10)v_1/10,inline
+v01,3\lambda_2=1.801961,inline
+v01,k,inline
+v01,\widehat Z_k=ZV_kV_k^\top,inline
+v01,Z(I-V_kV_k^\top),inline
+v01,\sum_{h>k}d_h^2=(n-1)\sum_{h>k}\lambda_h,inline
+v01,k,inline
+v01,23\times4=92,inline
+v01,2\times2,inline
+v01,\epsilon,inline
+v01,"\theta=\tfrac12\operatorname{atan2}(2\epsilon,0.02).",display
+v01,V_k,inline
+v01,W_k,inline
+v01,V_k^\top W_k,inline
+v01,2k-2\|V_k^\top W_k\|_F^2,inline
+v01,\|SV-V\Lambda\|_F,inline
+v01,\|S\|_F,inline
+v01,V^\top V,inline
+v01,G=ZZ^\top/(n-1),inline
+v01,n,inline
+v01,S,inline
+v01,Gu_h=\lambda_hu_h,inline
+v01,\lambda_h>0,inline
+v01,\|u_h\|=1,inline
+v01,v_h=Z^\top u_h/\sqrt{(n-1)\lambda_h},inline
+v01,Sv_h=\lambda_hv_h,inline
+v01,v_h^\top v_h=1,inline
+v01,"Zv_h=\sqrt{(n-1)\lambda_h}\,u_h",inline
+v01,a,inline
+v01,a^\top RR^\top a=a^\top a,inline
+v01,40/9,inline
+v01,4\pm\sqrt{104}/3,inline
+v01,Q,inline
+v01,k,inline
+v01,B,inline
+v01,Z-BQ^\top,inline
+v01,Q,inline
+v01,\|Z-BQ^\top\|_F^2=\|Z(I-QQ^\top)\|_F^2+\|ZQ-B\|_F^2.,display
+v01,B=ZQ,inline
+v01,\operatorname{tr}(Q^\top S Q),inline
+v01,V,inline
+v01,A=V^\top Q,inline
+v01,A,inline
+v01,"\operatorname{tr}(Q^\top S Q)=\sum_{j=1}^{p}\lambda_j a_j,\qquad a_j=\sum_{h=1}^k A_{jh}^2,\quad 0\leq a_j\leq 1,\quad \sum_j a_j=k.",display
+v01,k,inline
+v01,k,inline
+v01,G=ZZ^\top/(n-1).,display
+v01,G u=\lambda u,inline
+v01,Z^\top,inline
+v01,Z^\top u,inline
+v01,(n-1)\lambda,inline
+v01,"v=\frac{Z^\top u}{\sqrt{(n-1)\lambda}},\qquad Zv=\sqrt{(n-1)\lambda}\,u.",display
+v01,\|z_i\|^2=\sum_{h\leq k}t_{ih}^2+\|(I-V_kV_k^\top)z_i\|^2.,display
+v01,T=ZV_k=U_kD_k,inline
+v01,H_k=T(T^\top T)^{-1}T^\top=U_kU_k^\top.,display
+v01,h_{ii}=\sum_{h\leq k}t_{ih}^2/d_h^2,inline
+v01,k,inline
+v01,(n-1)h_{ii},inline
+v02,X,inline
+v02,\mu,inline
+v02,"Z_{ij}=\frac{g_j(X_{ij})-\mu_j}{s_j},",display
+v02,g_j,inline
+v02,s_j,inline
+v02,s_j=1,inline
+v02,"D=\operatorname{diag}(s_1,\ldots,s_p)",inline
+v02,Z=(X-\mathbf 1\mu^\top)D^{-1},inline
+v02,(x_i-x_l)^\top D^{-2}(x_i-x_l),inline
+v02,S=Z^\top Z/(n-1),inline
+v02,Sv_h=\lambda_hv_h,inline
+v02,i,inline
+v02,h,inline
+v02,t_{ih}=z_i^\top v_h,inline
+v02,h,inline
+v02,\lambda_h,inline
+v02,v_{jh},inline
+v02,r_{jh},inline
+v02,j,inline
+v02,t_h,inline
+v02,"\operatorname{Cov}(Z_j,t_h)=(Sv_h)_j=\lambda_hv_{jh}.",display
+v02,j,inline
+v02,"s_{Z,j}>0",inline
+v02,"r_{jh}=\frac{\sqrt{\lambda_h}v_{jh}}{s_{Z,j}}.",display
+v02,r_{jh}=\sqrt{\lambda_h}v_{jh},inline
+v02,v_{jh}=0.8,inline
+v02,\lambda_h=0.1,inline
+v02,h,inline
+v02,100v_{jh}^2=64\%,inline
+v02,C_{jh}=100v_{jh}^2,inline
+v02,j,inline
+v02,h,inline
+v02,r_{jh}^2,inline
+v02,j,inline
+v02,H,inline
+v02,\sum_{h\in H}r_{jh}^2,inline
+v02,t_{ih}^2/\|z_i\|^2,inline
+v02,Z=UDV^\top,inline
+v02,0\leq\alpha\leq1,inline
+v02,A=U_kD_k^\alpha,inline
+v02,B=V_kD_k^{1-\alpha},inline
+v02,AB^\top=\widehat Z_k,inline
+v02,\alpha=1/2,inline
+v02,\alpha=1,inline
+v02,\hat z=tV_k^\top,inline
+v02,w_i=a_i/\sum_i a_i,inline
+v02,\mu_w=\sum_iw_ix_i,inline
+v02,"S_w=\sum_iw_i(z_i-\mu_{w,z})(z_i-\mu_{w,z})^\top.",display
+v02,Z^\top Z/n,inline
+v02,Z^\top Z/(n-1),inline
+v02,(n-1)/n,inline
+v02,g,inline
+v02,\bar t_g=\sum_{i\in g}t_i/n_g,inline
+v02,r^2=\lambda_3v^2,inline
+v02,\lambda_3,inline
+v02,1/30,inline
+v02,S_w=Z^\top Z/30=(29/30)S,inline
+v02,29/30,inline
+v02,j,inline
+v02,l,inline
+v02,R_{jl}=\sum_{h=1}^p r_{jh}r_{lh}.,display
+v02,\left|R_{jl}-\sum_{h\leq k}r_{jh}r_{lh}\right|\leq\sqrt{(1-h_j^2)(1-h_l^2)}.,display
+v02,h_j^2,inline
+v02,U_kD_kV_k^\top,inline
+v02,a,inline
+v02,"A=U_kD_k^a,\qquad B=V_kD_k^{1-a}.",display
+v02,AB^\top,inline
+v02,y,inline
+v02,y,inline
+v03,\lambda_1\geq\cdots\geq\lambda_r>0,inline
+v03,k,inline
+v03,\frac{\sum_{h=1}^{k}\lambda_h}{\sum_{h=1}^{r}\lambda_h}\geq\tau.,display
+v03,\tau,inline
+v03,\tau=0.80,inline
+v03,\tau=0.95,inline
+v03,n\times p,inline
+v03,p>n,inline
+v03,n-1,inline
+v03,p-1,inline
+v03,p,inline
+v03,h,inline
+v03,b_h=\frac1p\sum_{j=h}^{p}\frac1j.,display
+v03,B,inline
+v03,b,inline
+v03,B,inline
+v03,\widehat p=\frac{b+1}{B+1}.,display
+v03,n,inline
+v03,\theta_1=\arccos\left(|v_1^\top v_1^*|\right).,display
+v03,V_2^\top V_2^*,inline
+v03,\sigma_1\geq\sigma_2,inline
+v03,\arccos(\sigma_2),inline
+v03,"[0,\pi/2]",inline
+v03,M,inline
+v03,m,inline
+v03,c,inline
+v03,c/m,inline
+v03,m/M,inline
+v03,c/M,inline
+v03,c/M=(m/M)(c/m),inline
+v03,m>0,inline
+v03,\sigma^2(1+\sqrt{\gamma})^2,inline
+v03,p/n\to\gamma,inline
+v03,R,inline
+v03,\sum_{h=1}^{p}(\lambda_h-1)^2,inline
+v03,\operatorname{tr}((R-I)^2),inline
+v03,R-I,inline
+v03,(\sum\lambda_h^2-p)/(p(p-1)),inline
+v03,v_{jh}^2\lambda_h^2,inline
+v03,|\sqrt{\lambda_h}v_{jh}|,inline
+v03,100v_{jh}^2,inline
+v03,(4+1)/(199+1)=0.025,inline
+v03,1/200=0.005,inline
+v03,114/120=95\%,inline
+v03,113/114\approx99.12\%,inline
+v03,113/120\approx94.17\%,inline
+v04,Z,inline
+v04,k,inline
+v04,V_k,inline
+v04,i,inline
+v04,t_i=V_k^\top z_i,inline
+v04,\widehat z_i=V_kt_i,inline
+v04,(I-V_kV_k^\top)z_i,inline
+v04,SD_i^2=t_i^\top\Lambda_k^{-1}t_i=\sum_{h=1}^k\frac{t_{ih}^2}{\lambda_h}.,display
+v04,OD_i=\|(I-V_kV_k^\top)z_i\|_2.,display
+v04,k,inline
+v04,\alpha,inline
+v04,\delta,inline
+v04,\mu,inline
+v04,n-1,inline
+v04,\delta,inline
+v04,x_a,inline
+v04,x_a+\delta,inline
+v04,\delta/n,inline
+v04,"(x_a-\mu)\delta^\top+\delta(x_a-\mu)^\top+
+\left(1-\frac1n\right)\delta\delta^\top.",display
+v04,\epsilon,inline
+v04,p,inline
+v04,1-(1-\epsilon)^p,inline
+v04,p=80,inline
+v04,\epsilon=0.02,inline
+v04,v^\top Sv,inline
+v04,\|v\|_2=1,inline
+v04,\|v\|_1,inline
+v04,a,inline
+v04,"\operatorname{sign}(v_j)\max(|v_j|-a,0)",inline
+v04,B,inline
+v04,B(B^\top B)^{-1}B^\top,inline
+v04,BB^\top,inline
+v04,X=L+S,inline
+v04,"\min_{L,S}\ \|L\|_*+\lambda\|S\|_1\quad\text{subject to}\quad X=L+S.",display
+v04,\|L\|_*,inline
+v04,\ell_1,inline
+v04,S,inline
+v04,L,inline
+v04,S,inline
+v04,1-.98^{80}\approx0.8014,inline
+v04,6^2/4+2^2/1=9+4=13,inline
+v04,\sqrt{13}\approx3.606,inline
+v04,\mu,inline
+v04,M=\sum_{i=1}^n(x_i-\mu)(x_i-\mu)^\top.,display
+v04,x_i,inline
+v04,z_i=x_i-\mu,inline
+v04,\mu_{-i}=\mu-z_i/(n-1),inline
+v04,M_{-i}=M-\frac{n}{n-1}z_i z_i^\top.,display
+v04,n-2,inline
+v04,n-1,inline
+v04,Q,inline
+v04,P=Q(Q^\top Q)^{-1}Q^\top.,display
+v04,QQ^\top,inline
+v05,M_{ij}=1,inline
+v05,"(i,j)",inline
+v05,\sum M_{ij}/(np),inline
+v05,q,inline
+v05,p,inline
+v05,(1-q)^p,inline
+v05,q=0.05,inline
+v05,p=80,inline
+v05,t,inline
+v05,v,inline
+v05,"L(t,v)=\sum_{i=1}^{n}\sum_{j=1}^{p}M_{ij}(z_{ij}-t_iv_j)^2.",display
+v05,t,inline
+v05,v_j,inline
+v05,"v_j=\frac{\sum_i M_{ij}t_iz_{ij}}{\sum_i M_{ij}t_i^2},",display
+v05,t_i,inline
+v05,t_i=\frac{\sum_j M_{ij}v_jz_{ij}}{\sum_j M_{ij}v_j^2}.,display
+v05,k,inline
+v05,k,inline
+v05,P_M,inline
+v05,P_{1-M},inline
+v05,A^{(l)},inline
+v05,H_k(A),inline
+v05,k,inline
+v05,A^{(l+1)}=P_M(Z)+P_{1-M}(H_k(A^{(l)})).,display
+v05,"x_i=\mu+Wz_i+\varepsilon_i,\qquad
+z_i\sim N_q(0,I),\qquad
+\varepsilon_i\sim N_p(0,\sigma^2 I),",display
+v05,C=WW^\top+\sigma^2I,inline
+v05,n,inline
+v05,U_q,inline
+v05,q,inline
+v05,\Lambda_q,inline
+v05,"W=U_q(\Lambda_q-\sigma^2I)^{1/2}R,",display
+v05,R,inline
+v05,W,inline
+v05,WR_0,inline
+v05,R_0,inline
+v05,q<p,inline
+v05,n-1,inline
+v05,W,inline
+v05,x,inline
+v05,A=W^\top W+\sigma^2I,inline
+v05,"E[z\mid x]=A^{-1}W^\top(x-\mu),\qquad
+\operatorname{Var}(z\mid x)=\sigma^2 A^{-1}.",display
+v05,(x-\mu)^\top U_q,inline
+v05,x,inline
+v05,W,inline
+v05,p=3,inline
+v05,q=1,inline
+v05,"W=(2,1,0)^\top",inline
+v05,\sigma^2=1,inline
+v05,C=\begin{pmatrix}5&2&0\\2&2&0\\0&0&1\end{pmatrix}.,display
+v05,"(2,1,0)^\top",inline
+v05,"x=(3,2,1)^\top",inline
+v05,(2\cdot3+1\cdot2)/(4+1+1)=4/3,inline
+v05,1/6,inline
+v05,8/\sqrt5,inline
+v05,6/(4+1)=1.2,inline
+v05,1/5,inline
+v05,80\times80,inline
+v05,\sigma^2(1+\sqrt{\gamma})^2,inline
+v05,\gamma,inline
+v05,"S_\alpha=(1-\alpha)S+\alpha\tau I,",display
+v05,0\leq\alpha\leq1,inline
+v05,\tau=\operatorname{tr}(S)/p,inline
+v05,\alpha>0,inline
+v05,S,inline
+v05,S,inline
+v05,(1-\alpha)\lambda_h+\alpha\tau,inline
+v05,\tau=1,inline
+v05,\alpha=0.2,inline
+v05,\Omega,inline
+v05,k+l,inline
+v05,Y=Z\Omega,inline
+v05,Q,inline
+v05,B=Q^\top Z,inline
+v05,Q,inline
+v05,Z,inline
+v05,B,inline
+v05,Z,inline
+v05,V_a,inline
+v05,\|Z-ZV_aV_a^\top\|_F^2,inline
+v05,C,inline
+v05,n,inline
+v05,"\ell(C)=-\frac n2\left[\log|C|+\operatorname{tr}(S_nC^{-1})\right],",display
+v05,S_n=Z^\top Z/n,inline
+v05,C,inline
+v05,-2\ell+m\log n,inline
+v05,m,inline
+v05,q,inline
+v05,q(q-1)/2,inline
+v05,"(2,0)^\top",inline
+v05,A_o=4+1=5,inline
+v05,"(3,1)^\top",inline
+v05,6/5=1.2,inline
+v05,1/5=0.2,inline
+v05,1/6,inline
+v05,0.8\cdot0+0.2\cdot1=0.2,inline
+v05,a,inline
+v05,\begin{pmatrix}1&a\\1/a&1\end{pmatrix},display
+v05,O,inline
+v05,W_O,inline
+v05,\sigma^2>0,inline
+v05,"C_O=(I+W_O^\top W_O/\sigma^2)^{-1},\qquad
+m_O=C_O W_O^\top(x_O-\mu_O)/\sigma^2.",display
+v05,a,inline
+v05,"S_a=(1-a)S+a\tau I,\qquad \tau=\operatorname{tr}(S)/p.",display
+v05,\lambda_j(a)=(1-a)\lambda_j+a\tau,inline
+v05,a\tau,inline
+v05,a\tau,inline
+v06,x_i,inline
+v06,g(x_i),inline
+v06,g(x_i)=D^{-1}(x_i-\bar x),inline
+v06,D,inline
+v06,\phi(x_i),inline
+v06,"k(x,y)=\langle\phi(x),\phi(y)\rangle",inline
+v06,"K_{ij}=k(x_i,x_j)",inline
+v06,H=I_n-\mathbf 1\mathbf 1^\top/n,inline
+v06,K_c=HKH.,display
+v06,\phi(x_i)-\bar\phi,inline
+v06,\phi(x_j)-\bar\phi,inline
+v06,K_c\mathbf 1=0,inline
+v06,K_c u_h=\eta_hu_h,inline
+v06,u_h^\top u_h=1,inline
+v06,\eta_h>0,inline
+v06,v_h=\eta_h^{-1/2}\sum_{i=1}^n u_{ih}(\phi(x_i)-\bar\phi).,display
+v06,u_h^\top K_cu_h/\eta_h=1,inline
+v06,K_cu_h/\sqrt{\eta_h}=\sqrt{\eta_h}u_h,inline
+v06,\eta_h/(n-1),inline
+v06,x_*,inline
+v06,"k_{*i}=k(x_*,x_i)",inline
+v06,"k_{*i}^{c}=k_{*i}-\frac1n\sum_j k_{ji}-\frac1n\sum_j k_{*j}+\frac1{n^2}\sum_{j,l}k_{jl}.",display
+v06,t_{*h}=\sum_i k_{*i}^{c}u_{ih}/\sqrt{\eta_h},inline
+v06,\exp(-\sigma\|x-y\|^2),inline
+v06,\exp(-\|x-y\|^2/(2\ell^2)),inline
+v06,\ell,inline
+v06,\sigma=1/(2\ell^2),inline
+v06,\theta_i=2\pi(i-1)/90,inline
+v06,"(\cos\theta_i,\sin\theta_i,0.4\cos(2\theta_i))",inline
+v06,3.5\times10^{-15},inline
+v06,p_{ij}=\{1+\exp(-\eta_{ij})\}^{-1},inline
+v06,\eta_{ij}=\mu_j+a_i^\top b_j,inline
+v06,"D_B=-2\sum_{i,j}\{x_{ij}\log p_{ij}+(1-x_{ij})\log(1-p_{ij})\},",display
+v06,"(1,0,1,0)",inline
+v06,"(.8,.2,.6,.4)",inline
+v06,-2\log(.8\times.8\times.6\times.6),inline
+v06,-8\log(.5),inline
+v06,\mu_{ij}=\exp(\eta_{ij}),inline
+v06,"D_P=2\sum_{i,j}\{x_{ij}\log(x_{ij}/\mu_{ij})-(x_{ij}-\mu_{ij})\}.",display
+v06,p,inline
+v06,g(x)=(\prod_j x_j)^{1/p},inline
+v06,"\operatorname{clr}(x)_j=\log(x_j/g(x)),\qquad \sum_j\operatorname{clr}(x)_j=0.",display
+v06,(p-1),inline
+v06,Q,inline
+v06,p-1,inline
+v06,Q^\top\operatorname{clr}(x),inline
+v06,"x,y",inline
+v06,\|Q^\top[\operatorname{clr}(x)-\operatorname{clr}(y)]\|^2=\|\operatorname{clr}(x)-\operatorname{clr}(y)\|^2.,display
+v06,Q,inline
+v06,p-1,inline
+v06,3.4\times10^{-16},inline
+v06,x_{it},inline
+v06,t,inline
+v06,i,inline
+v06,\bar x_i,inline
+v06,w_{it}=x_{it}-\bar x_i,inline
+v06,b_i=\bar x_i-\bar x,inline
+v06,"\sum_{i,t}(x_{it}-\bar x)(x_{it}-\bar x)^\top =\sum_{i,t}w_{it}w_{it}^\top+\sum_i n_i b_ib_i^\top.",display
+v06,t,inline
+v06,"(x_t^\top,x_{t-1}^\top,\ldots,x_{t-L}^\top)^\top",inline
+v06,L,inline
+v06,t_1<\cdots<t_p,inline
+v06,w_j,inline
+v06,F,inline
+v06,F W^{1/2},inline
+v06,W=\operatorname{diag}(w_j),inline
+v06,V,inline
+v06,W^{-1/2}V,inline
+v06,\Phi^\top W\Phi=I,inline
+v06,"(0,1,2,4,7)",inline
+v06,"(0.5,1,1.5,2.5,1.5)",inline
+v06,ZZ^\top,inline
+v06,Z^\top Z,inline
+v06,"(2,3,5)",inline
+v06,"(20,30,50)",inline
+v06,\phi(x_i),inline
+v06,\bar\phi,inline
+v06,"k(x,y)=\langle\phi(x),\phi(y)\rangle",inline
+v06,x_*,inline
+v06,i,inline
+v06,"k_c(x_*,x_i)=k(x_*,x_i)-\frac1n\sum_j k(x_*,x_j)-\frac1n\sum_j k(x_j,x_i)+\frac1{n^2}\sum_{j,l}k(x_j,x_l).",display
+v06,"(\theta_h,u_h)",inline
+v06,u_{ih}/\sqrt{\theta_h},inline
+v06,\sqrt{\theta_h}u_h,inline
+v06,\theta_h/(n-1),inline
+v06,\exp(-\sigma\|x-y\|^2),inline
+v06,"k(x_*,x_*)",inline
+v06,"k(x_*,x_*)-2\bar k_*+\bar K",inline
+v06,\eta_{ij},inline
+v06,\log(1+\exp(\eta_{ij}))-y_{ij}\eta_{ij},inline
+v06,\eta_{ij},inline
+v06,\exp(\eta_{ij})-y_{ij}\eta_{ij}+\log(y_{ij}!),inline
+v06,\pi(1-\pi),inline
+v06,\mu,inline
+v06,e_i,inline
+v06,\eta_{ij}=\log(e_i)+a_j+\sum_h t_{ih}v_{jh},inline
+v06,A,inline
+v06,TV^\top,inline
+v06,(TA)(VA^{-\top})^\top,inline
+v06,"(0,2,8)",inline
+v06,"(0.1,2,8)",inline
+v06,"(0,1,4)",inline
+v06,"(0.5,2,1.5)",inline
+v06,"(1,0,0)",inline
+v06,"(0,1,0)",inline
+v07,Y,inline
+v07,n\times p,inline
+v07,X,inline
+v07,\hat B=(X^\top X)^{-1}X^\top Y,inline
+v07,\hat Y=P_XY,inline
+v07,P_X=X(X^\top X)^{-1}X^\top,inline
+v07,E=(I-P_X)Y,inline
+v07,\bar y,inline
+v07,\bar y_{a\cdot},inline
+v07,\bar y_{\cdot b},inline
+v07,\bar y_{ab},inline
+v07,"A_{abr}=\bar y_{a\cdot}-\bar y,\quad B_{abr}=\bar y_{\cdot b}-\bar y,",display
+v07,"(AB)_{abr}=\bar y_{ab}-\bar y_{a\cdot}-\bar y_{\cdot b}+\bar y,",display
+v07,E_{abr}=y_{abr}-\bar y_{ab}.,display
+v07,p,inline
+v07,SS_T=\|A\|_F^2+\|B\|_F^2+\|AB\|_F^2+\|E\|_F^2.,display
+v07,4(24-1)=92,inline
+v07,F=A+B+AB,inline
+v07,"\|F\|_F^2=\|A\|_F^2+\|B\|_F^2+\|AB\|_F^2+2\langle A,B\rangle_F+2\langle A,AB\rangle_F+2\langle B,AB\rangle_F.",display
+v07,Z_b,inline
+v07,b,inline
+v07,Z_*=[Z_1/a_1\;|\;Z_2/a_2\;|\;\cdots\;|\;Z_B/a_B].,display
+v07,a_b,inline
+v07,a_b=\|Z_b\|_F,inline
+v07,a_b=d_{b1},inline
+v07,p_b,inline
+v07,(n-1)p_b,inline
+v07,v_h,inline
+v07,c_{bh}=\sum_{j\in b}v_{jh}^2,inline
+v07,\sum_b c_{bh}=1,inline
+v07,n_a,inline
+v07,\mu_a,inline
+v07,M_a,inline
+v07,n_b,inline
+v07,\mu_b,inline
+v07,M_b,inline
+v07,\mu=\mu_a+\frac{n_b}{n_a+n_b}(\mu_b-\mu_a).,display
+v07,M=M_a+M_b+\frac{n_an_b}{n_a+n_b}(\mu_b-\mu_a)(\mu_b-\mu_a)^\top.,display
+v07,M/(n-1),inline
+v07,3.55\times10^{-15},inline
+v07,(n-1)p_b,inline
+v07,"NPK),rownames(blocks",inline
+v07,M2/(state,inline
+v07,D,inline
+v07,Y,inline
+v07,B,inline
+v07,c^\top B,inline
+v07,a,inline
+v07,D^\top a=c,inline
+v07,c^\top B=a^\top DB,inline
+v07,c,inline
+v07,D,inline
+v07,E_1,inline
+v07,E_2,inline
+v07,2\operatorname{tr}(E_1^\top E_2),inline
+v07,P_0,inline
+v07,P_1,inline
+v07,\|(P_1-P_0)Y\|_F^2,inline
+v07,P_1-P_0,inline
+v07,Z_1,inline
+v07,Z_2,inline
+v07,"a_1,a_2",inline
+v07,G=a_1^2 Z_1Z_1^\top+a_2^2 Z_2Z_2^\top.,display
+v08,Z,inline
+v08,A,inline
+v08,p\times 2,inline
+v08,A^\top A=I_2,inline
+v08,T_A=ZA,inline
+v08,i,inline
+v08,j,inline
+v08,"d_A^2(i,j)=(z_i-z_j)^\top AA^\top(z_i-z_j).",display
+v08,AA^\top,inline
+v08,I-AA^\top,inline
+v08,"\|z_i-z_j\|^2=d_A^2(i,j)+\|(z_i-z_j)(I-AA^\top)\|^2.",display
+v08,S,inline
+v08,\operatorname{tr}(A^\top SA),inline
+v08,V_{1:2},inline
+v08,A^\top B,inline
+v08,s_h,inline
+v08,\arccos(s_h),inline
+v08,2\sum_h\sin^2(\theta_h),inline
+v08,Z=UDV^\top,inline
+v08,k,inline
+v08,Z_k=U_kD_kV_k^\top,inline
+v08,a,inline
+v08,A=U_kD_k^a,inline
+v08,B=V_kD_k^{1-a},inline
+v08,AB^\top=Z_k,inline
+v08,D_k,inline
+v08,a,inline
+v08,m v_j,inline
+v08,v_j,inline
+v08,m,inline
+v08,j,inline
+v08,r_{jh}=\sqrt{\lambda_h}v_{jh},inline
+v08,w,inline
+v08,h,inline
+v08,d,inline
+v08,"N_x=\operatorname{round}(wd/25.4),\qquad N_y=\operatorname{round}(hd/25.4).",display
+v08,Q,inline
+v08,Z,inline
+v08,ZQ,inline
+v08,QR,inline
+v08,R,inline
+v08,QQ^\top,inline
+v08,i,inline
+v08,j,inline
+v08,"f_{ij}=\frac{\sum_{h\in A}(t_{ih}-t_{jh})^2}{\sum_{h=1}^r(t_{ih}-t_{jh})^2},",display
+v08,A,inline
+v08,r,inline
+v08,\Sigma,inline
+v08,m,inline
+v08,\Sigma/m,inline
+v08,1/\sqrt{m},inline
+v09,\lambda_k = \operatorname{Var}(PC_k),display
+v09,\lambda_k = d_k^2/(n-1).,display
+v09,n/(n-1),inline
+v09,k,inline
+v09,k,inline
+v09,A,inline
+v09,\|Z-A\|_F^2,inline
+v09,k,inline
+v09,P_A=V_AV_A^\top,inline
+v09,P_B=V_BV_B^\top,inline
+v09,\|P_A-P_B\|_F,inline
+v09,n,inline
+v09,n-1,inline
+v09,(n-1)/n,inline
+v09,Y=X\hat B+E,inline
+v09,t,inline
+v09,l_t^\top,inline
+v09,l_t^\top\hat B,inline
+v09,V_k,inline
+v09,\sqrt{\sum_{h\leq k}t_{ih}^2/\lambda_h},inline
+v09,\|z_i-z_iV_kV_k^\top\|,inline
+v09,"\min(n-1,p)=31",inline
+v09,\mu,inline
+v09,D,inline
+v09,V,inline
+v09,x_*,inline
+v09,z_*=(x_*-\mu)D^{-1},inline
+v09,z_*V_kV_k^\top,inline
+v09,k,inline
+v09,"x; c(bound=min(nrow(x)-1,ncol(x)),observed=qr(scale(x))",inline
+v10,"x' = x\cos(\theta) + y\sin(\theta),",display
+v10,y' = -x\sin(\theta) + y\cos(\theta).,display
+v10,\max_{\mathbf v} \; \mathbf v^\top \mathbf S\mathbf v,display
+v10,\mathbf v^\top\mathbf v = 1.,display
+v10,\mathbf S = \frac{1}{n-1}\mathbf X_c^\top\mathbf X_c.,display
+v10,\mathbf t = \mathbf X_c\mathbf v.,display
+v10,"\operatorname{Var}(\mathbf t)
+= \mathbf v^\top\mathbf S\mathbf v.",display
+v10,"\mathcal L(\mathbf v,\lambda)
+= \mathbf v^\top\mathbf S\mathbf v
+- \lambda(\mathbf v^\top\mathbf v - 1).",display
+v10,"2\mathbf S\mathbf v - 2\lambda\mathbf v = 0,",display
+v10,\mathbf S\mathbf v = \lambda\mathbf v.,display
+v10,\mathbf S\mathbf v_k - \lambda_k\mathbf v_k.,display
+v10,\lambda_k = \operatorname{Var}(PC_k).,display
+v10,"\mathrm{PVE}_k
+= \frac{\lambda_k}{\sum_j \lambda_j}.",display
+v10,"\mathrm{CPVE}_K
+= \sum_{k=1}^{K}\mathrm{PVE}_k.",display
+v10,"\mathbf S\mathbf v = \lambda\mathbf v,",display
+v10,\mathbf S(-\mathbf v) = \lambda(-\mathbf v).,display
+v10,\mathbf X_c = \mathbf U\mathbf D\mathbf V^\top.,display
+v10,\mathbf T = \mathbf U\mathbf D = \mathbf X_c\mathbf V,display
+v10,\mathbf V,display
+v10,\lambda_k = \frac{d_k^2}{n-1}.,display
+v10,Z=\begin{pmatrix}-2&-1\\-1&-2\\1&0\\2&3\end{pmatrix}.,display
+v10,S=\frac{1}{3}\begin{pmatrix}10&10\\10&14\end{pmatrix}.,display
+v10,"u(\theta)=(\cos\theta,\sin\theta)^\top",inline
+v10,Zu(\theta),inline
+v10,u(\theta)^\top S u(\theta),inline
+v10,S,inline
+v10,q(\theta)=\tfrac{10}{3}\cos^2\theta+\tfrac{20}{3}\cos\theta\sin\theta+\tfrac{14}{3}\sin^2\theta.,display
+v10,S,inline
+v10,u^\top S u,inline
+v10,u^\top u=1,inline
+v10,L=u^\top S u-\lambda(u^\top u-1),inline
+v10,2Su-2\lambda u=0,inline
+v10,Su=\lambda u,inline
+v10,u^\top,inline
+v10,u^\top Su=\lambda,inline
+v10,\det(S-\lambda I)=\lambda^2-8\lambda+40/9=0.,display
+v10,"\lambda_{1,2}=4\pm\sqrt{104}/3",inline
+v10,7.399346/8,inline
+v10,D,inline
+v10,S,inline
+v10,DSD,inline
+v10,V_k,inline
+v10,k,inline
+v10,\hat Z_k=ZV_kV_k^\top,inline
+v10,(n-1)\sum_{h>k}\lambda_h,inline
+v10,4(24-1)=92,inline
+v10,"(1+\delta,1,0.2)",inline
+v10,\delta>0,inline
+v10,\epsilon,inline
+v10,"\theta=\tfrac12\arctan(2\epsilon/\delta),",display
+v10,\delta,inline
+v10,\epsilon,inline
+v10,\delta=0.02,inline
+v10,\epsilon=0.05,inline
+v10,vv^\top,inline
+v10,DSD,inline
+v10,(4-1)\lambda_2=3(4-\sqrt{104}/3)=12-\sqrt{104},inline
+v10,"vectors[,1,drop=FALSE]%*%t(ee",inline
+v10,\theta,inline
+v10,9\cos^2(\theta)+\sin^2(\theta),inline
+v11,Z,inline
+v11,n\times p,inline
+v11,V_k,inline
+v11,p\times k,inline
+v11,T_k=ZV_k,inline
+v11,i,inline
+v11,j,inline
+v11,"d_k^2(i,j)=\sum_{h=1}^{k}[(z_i-z_j)^\top v_h]^2.",display
+v11,k,inline
+v11,"d_{\mathrm{white}}^2(i,j)=\sum_{h=1}^k\frac{(t_{ih}-t_{jh})^2}{\lambda_h},",display
+v11,2.66\times10^{-15},inline
+v11,"n_A,n_B",inline
+v11,"\bar t_A,\bar t_B",inline
+v11,"\Delta(A,B)=\frac{n_An_B}{n_A+n_B}\|\bar t_A-\bar t_B\|^2.",display
+v11,i,inline
+v11,a_i,inline
+v11,b_i,inline
+v11,"s_i=\frac{b_i-a_i}{\max(a_i,b_i)}.",display
+v11,n_{ab},inline
+v11,n_{a\cdot},inline
+v11,n_{\cdot b},inline
+v11,n,inline
+v11,I=\sum_{ab}\binom{n_{ab}}{2},inline
+v11,A=\sum_a\binom{n_{a\cdot}}2,inline
+v11,B=\sum_b\binom{n_{\cdot b}}2,inline
+v11,M=\binom n2,inline
+v11,\operatorname{ARI}=\frac{I-AB/M}{(A+B)/2-AB/M}.,display
+v11,"(1,1,2,2)",inline
+v11,"(7,7,3,3)",inline
+v11,N_{ij},inline
+v11,A_{ij},inline
+v11,C_{ij}=A_{ij}/N_{ij},inline
+v11,N_{ij}>0,inline
+v11,5\times5/(5+5)\times3^2=22.5,inline
+v11,\bar t_g,inline
+v11,\sum_{i\in g}\|t_i-\bar t_g\|^2,inline
+v11,A,inline
+v11,B,inline
+v11,"\Delta(A,B)=\frac{n_A n_B}{n_A+n_B}\|\bar t_A-\bar t_B\|^2.",display
+v12,X\in\mathbb R^{n\times p},inline
+v12,"a=(a_1,\ldots,a_n)",inline
+v12,"b=(b_1,\ldots,b_p)",inline
+v12,M,inline
+v12,D,inline
+v12,"(X,a,b,M,D)",inline
+v12,a,inline
+v12,M,inline
+v12,b,inline
+v12,D,inline
+v12,P,inline
+v12,M,inline
+v12,PM,inline
+v12,X_c^\top X_c/(n-1),inline
+v12,X,inline
+v12,(PX_c)^\top(PX_c)=X_c^\top X_c,inline
+v12,i(a_j),inline
+v12,a_j,inline
+v12,M^*_j=M_{i(a_j)},inline
+v12,"z_1,\ldots,z_p",inline
+v12,z_j,inline
+v12,(z_{ij}-z_{kj})^2,inline
+v12,j,inline
+v12,m_j=\sum_i I(x_{ij}\text{ is missing}),inline
+v12,i,inline
+v12,q_i=\sum_j I(x_{ij}\text{ is missing}),inline
+v12,\sum_i I(q_i=0),inline
+v12,S=X_c^\top X_c/(n-1),inline
+v12,Z=X_cD_s^{-1},inline
+v12,R=Z^\top Z/(n-1),inline
+v12,D_s,inline
+v12,\operatorname{tr}(R)=p,inline
+v12,x>-1,inline
+v12,d^2=\sum_j(z_{ij}-z_{kj})^2,inline
+v12,\sqrt{d^2+(z_{ih}-z_{kh})^2},inline
+v12,\sqrt 2,inline
+v12,observation_id[2] <- bad,inline
+v13,Y,inline
+v13,n\times p,inline
+v13,H,inline
+v13,"Y=HB+E,",display
+v13,B,inline
+v13,E,inline
+v13,Y,inline
+v13,H,inline
+v13,B,inline
+v13,H,inline
+v13,E,inline
+v13,\Sigma,inline
+v13,\operatorname{Cov}(\operatorname{vec}(E))=\Sigma\otimes I_n,inline
+v13,\Sigma\otimes K,inline
+v13,K,inline
+v13,n,inline
+v13,K,inline
+v13,P,inline
+v13,PE\overset{d}=E,inline
+v13,m,inline
+v13,r,inline
+v13,y_{ij}=\mu+u_i+e_{ij},inline
+v13,u_i,inline
+v13,\sigma_u^2,inline
+v13,e_{ij},inline
+v13,\sigma_e^2,inline
+v13,\sigma_u^2+\sigma_e^2/r,inline
+v13,mr,inline
+v13,\operatorname{Var}(\bar y)=\frac{\sigma_u^2}{m}+\frac{\sigma_e^2}{mr}.,display
+v13,(\sigma_u^2+\sigma_e^2)/(mr),inline
+v13,1+(r-1)\rho,inline
+v13,\rho=\sigma_u^2/(\sigma_u^2+\sigma_e^2),inline
+v13,m=12,inline
+v13,r=5,inline
+v13,\rho=0.6,inline
+v13,1+4(0.6)=3.4,inline
+v13,\sqrt{3.4}\approx1.84,inline
+v13,\Sigma_u,inline
+v13,\Sigma_e,inline
+v13,\Sigma_u/m+\Sigma_e/(mr),inline
+v13,v,inline
+v13,b=4,inline
+v13,a=2,inline
+v13,c=3,inline
+v13,bac-1=23,inline
+v13,a(b-1)(c-1)=12,inline
+v13,(4-1)(2-1)=3,inline
+v13,1+(5-1)0.6=3.4,inline
+v13,60/3.4\approx17.65,inline
+v14,extra,inline
+v14,extra,inline
+v14,x_{ig}\in\mathbb R^p,inline
+v14,i,inline
+v14,g,inline
+v14,n_g,inline
+v14,"g=1,\ldots,G",inline
+v14,N=\sum_g n_g,inline
+v14,"m_g=\frac{1}{n_g}\sum_{i=1}^{n_g}x_{ig},\qquad \bar x=\frac{1}{N}\sum_g n_gm_g.",display
+v14,x_{ig}-\bar x=(x_{ig}-m_g)+(m_g-\bar x).,display
+v14,T=\sum_g\sum_i(x_{ig}-\bar x)(x_{ig}-\bar x)^\top.,display
+v14,W,inline
+v14,B,inline
+v14,\sum_i(x_{ig}-m_g)=0,inline
+v14,"T=W+B,\quad W=\sum_g\sum_i(x_{ig}-m_g)(x_{ig}-m_g)^\top,\quad B=\sum_g n_g(m_g-\bar x)(m_g-\bar x)^\top.",display
+v14,B,inline
+v14,\operatorname{tr}(T)=\operatorname{tr}(W)+\operatorname{tr}(B),inline
+v14,v,inline
+v14,v^\top T v=v^\top Wv+v^\top Bv,inline
+v14,\bar m=G^{-1}\sum_gm_g,inline
+v14,S_M=\frac{1}{G-1}\sum_g(m_g-\bar m)(m_g-\bar m)^\top.,display
+v14,n_g=r,inline
+v14,B=r(G-1)S_M,inline
+v14,B,inline
+v14,n_g,inline
+v14,S_M,inline
+v14,"(0,0)",inline
+v14,"(0,4)",inline
+v14,"(2,0)",inline
+v14,"(2,4)",inline
+v14,"(1,2)",inline
+v14,"T=\operatorname{diag}(4,16)",inline
+v14,"-1,-1,1,1",inline
+v14,"-2,2,-2,2",inline
+v14,16/3,inline
+v14,20/3,inline
+v14,"(0,2)",inline
+v14,"(2,2)",inline
+v14,"(0,2)",inline
+v14,"(2,2.2)",inline
+v14,w_{ig},inline
+v14,a_{ig}=w_{ig}/\sum_iw_{ig},inline
+v14,m_g^{(w)}=\sum_i a_{ig}x_{ig},inline
+v14,"x_{A1},x_{A2}",inline
+v14,x_{B1},inline
+v14,(x_{A1}+x_{A2}+x_{B1})/3,inline
+v14,[(x_{A1}+x_{A2})/2+x_{B1}]/2,inline
+v14,16/3\approx5.33,inline
+v14,(3+10)/2=6.5,inline
+v14,f,inline
+v14,f(\sum_i a_ix_i)\geq\sum_i a_if(x_i),inline
+v14,\log(6)\approx1.792,inline
+v14,(\log2+\log10)/2\approx1.498,inline
+v14,f(x)=Ax+b,inline
+v14,f,inline
+v14,m,inline
+v14,\sum_i a_if(x_i)\approx f(m)+\frac12f''(m)\sum_i a_i(x_i-m)^2,inline
+v14,G-1,inline
+v14,M,inline
+v14,G\times p,inline
+v14,C_G=I_G-\mathbf 1\mathbf 1^\top/G,inline
+v14,C_GM,inline
+v14,"\min(G-1,p)",inline
+v14,G-1,inline
+v14,g,inline
+v14,\Sigma_g,inline
+v14,\Sigma_g/n_g,inline
+v14,\Sigma_g,inline
+v14,a_i,inline
+v14,\Sigma_g\sum_i a_i^2,inline
+v14,n_{\mathrm{eff}}=1/\sum_i a_i^2,inline
+v14,n_{\mathrm{eff}}=n_g,inline
+v14,"(0,0),(0,4)",inline
+v14,"(2,0),(2,4)",inline
+v14,16/(4+16)=0.8,inline
+v14,16/3\approx5.333,inline
+v14,(2+10+27)/(1+2+3)=39/6=6.5,inline
+v14,16/3\approx5.333,inline
+v14,[(2+4)/2+10]/2=6.5,inline
+v14,\log 6\approx1.79176,inline
+v14,(\log2+\log10)/2\approx1.49787,inline
+v14,\pi_g=n_g/N,inline
+v14,\sum_g\pi_g(m_g-\bar x)(m_g-\bar x)^\top=B/N,inline
+v14,1/G,inline
+v15,extra,inline
+v15,extra,inline
+v15,t,inline
+v15,b,inline
+v15,y_{tb}=\mu+\tau_t+\beta_b+e_{tb},inline
+v15,p,inline
+v15,H,inline
+v15,n\times q,inline
+v15,B\in\mathbb R^{q\times p},inline
+v15,Y,inline
+v15,\widehat B=(H^\top H)^{-1}H^\top Y.,display
+v15,\widehat B,inline
+v15,\widehat Y=H\widehat B,inline
+v15,E=Y-\widehat Y,inline
+v15,H^\top E=0,inline
+v15,t,inline
+v15,B_0,inline
+v15,"h(t,b)^\top",inline
+v15,t,inline
+v15,b,inline
+v15,"l_t^\top=\frac{1}{B_0}\sum_{b=1}^{B_0}h(t,b)^\top.",display
+v15,\widehat m_t=l_t^\top\widehat B,inline
+v15,l_t^\top,inline
+v15,L,inline
+v15,\widehat M=L\widehat B,inline
+v15,H,inline
+v15,c^\top L\widehat B,inline
+v15,c,inline
+v15,\sum_t\tau_t=0,inline
+v15,\sum_b\beta_b=0,inline
+v15,e_{tb}=y_{tb}-\widehat\mu-\widehat\tau_t-\widehat\beta_b,inline
+v15,\widehat\mu+\widehat\tau_t+B_0^{-1}\sum_b\widehat\beta_b=\widehat\mu+\widehat\tau_t,inline
+v15,H,inline
+v15,a,inline
+v15,Ha=0,inline
+v15,b,inline
+v15,b+a,inline
+v15,l^\top b,inline
+v15,l^\top a=0,inline
+v15,l,inline
+v15,H,inline
+v15,T,inline
+v15,B,inline
+v15,c,inline
+v15,T+B-c,inline
+v15,T+B-1,inline
+v15,c=1,inline
+v15,c-1,inline
+v15,j,inline
+v15,\sigma_j^2,inline
+v15,\sigma_j^2(H^\top H)^{-1},inline
+v15,\operatorname{Cov}(\widehat M_{\cdot j})=\sigma_j^2 L(H^\top H)^{-1}L^\top.,display
+v15,s_j^2=\|E_{\cdot j}\|^2/(n-q),inline
+v15,c,inline
+v15,s_j^2 c^\top L(H^\top H)^{-1}L^\top c,inline
+v15,\Sigma,inline
+v15,\operatorname{vec}(\widehat M),inline
+v15,\Sigma\otimes L(H^\top H)^{-1}L^\top,inline
+v15,\widehat M,inline
+v15,9.77\times10^{-15},inline
+v15,5+6-2=9,inline
+v15,5+6-1=10,inline
+v15,0.20^2+0.30^2-2(0.02)=0.09,inline
+v15,\sqrt{0.13}\approx0.361,inline
+v15,P_H=H(H^\top H)^{-1}H^\top,inline
+v16,Y_{abr},inline
+v16,p,inline
+v16,a,inline
+v16,b,inline
+v16,r,inline
+v16,I,inline
+v16,J,inline
+v16,R,inline
+v16,\bar y_{\cdot\cdot\cdot},inline
+v16,\bar y_{a\cdot\cdot},inline
+v16,\bar y_{\cdot b\cdot},inline
+v16,\bar y_{ab\cdot},inline
+v16,"A_a=\bar y_{a\cdot\cdot}-\bar y_{\cdot\cdot\cdot},\qquad B_b=\bar y_{\cdot b\cdot}-\bar y_{\cdot\cdot\cdot},",display
+v16,"AB_{ab}=\bar y_{ab\cdot}-\bar y_{a\cdot\cdot}-\bar y_{\cdot b\cdot}+\bar y_{\cdot\cdot\cdot},\qquad E_{abr}=y_{abr}-\bar y_{ab\cdot}.",display
+v16,A_a,inline
+v16,a,inline
+v16,X_A,inline
+v16,X_B,inline
+v16,X_{AB},inline
+v16,E,inline
+v16,Y=\mathbf 1\bar y^\top+X_A+X_B+X_{AB}+E.,display
+v16,Z,inline
+v16,"\sum_{a,b,r} A_a^\top B_b=R(\sum_a A_a)^\top(\sum_b B_b)=0",inline
+v16,\sum_b AB_{ab}=0,inline
+v16,"\sum_{a,b,r} A_a^\top AB_{ab}=0",inline
+v16,Z,inline
+v16,p,inline
+v16,\|Z\|_F^2=(n-1)p,inline
+v16,\|X_A\|_F^2/\|Z\|_F^2,inline
+v16,X_e,inline
+v16,X_e=U_eD_eV_e^\top,inline
+v16,k,inline
+v16,"T_e=X_eV_{e,k}=U_{e,k}D_{e,k}",inline
+v16,"T_eV_{e,k}^\top",inline
+v16,\sum_h d_{eh}^2,inline
+v16,d_{eh}^2/\sum_h d_{eh}^2,inline
+v16,d_{e1}^2/\|Z\|_F^2,inline
+v16,I-1,inline
+v16,"\min(I-1,p)",inline
+v16,"\min(J-1,p)",inline
+v16,"\min((I-1)(J-1),p)",inline
+v16,H,inline
+v16,\widehat Y=H\widehat B,inline
+v16,E=Y-\widehat Y,inline
+v16,H,inline
+v16,\widehat B,inline
+v16,H_e\widehat B_e,inline
+v16,"\|A+B\|_F^2=\|A\|_F^2+\|B\|_F^2+2\langle A,B\rangle_F",inline
+v16,P_H,inline
+v16,P_R,inline
+v16,\|(P_H-P_R)Z\|_F^2,inline
+v16,B,inline
+v16,b,inline
+v16,(b+1)/(B+1),inline
+v16,V_e,inline
+v16,X_eV_e,inline
+v16,(X_e+E)V_e=X_eV_e+EV_e,inline
+v16,(24-1)4=92,inline
+v16,z_{it},inline
+v16,i,inline
+v16,t,inline
+v16,\bar z_i,inline
+v16,\bar z_i,inline
+v16,i,inline
+v16,w_{it}=z_{it}-\bar z_i,inline
+v16,Z=B+W,inline
+v16,B^\top W,inline
+v16,Z^\top Z=B^\top B+W^\top W,inline
+v16,3\times2\times4=24,inline
+v16,(24-1)4=92,inline
+v16,(3-1)(2-1)=2,inline
+v16,15/20=75\%,inline
+v16,15/80=18.75\%,inline
+v16,20/80=25\%,inline
+v16,12+8+2(3)=26,inline
+v16,"(0,0),(0,1),(1,1)",inline
+v16,"(-1/3,-1/3,2/3)",inline
+v16,"(-2/3,1/3,1/3)",inline
+v16,1/3,inline
+v16,(\mu_{11}-\mu_{01})-(\mu_{10}-\mu_{00}),inline
+v17,X\in\mathbb R^{n\times p},inline
+v17,\mu,inline
+v17,D_s,inline
+v17,Z=(X-\mathbf 1\mu^\top)D_s^{-1},inline
+v17,V_k,inline
+v17,p\times k,inline
+v17,V_k^\top V_k=I_k,inline
+v17,T=ZV_k,inline
+v17,x^\top,inline
+v17,t^\top=(x^\top-\mu^\top)D_s^{-1}V_k.,display
+v17,z^\top,inline
+v17,P=V_kV_k^\top,inline
+v17,z^\top P=t^\top V_k^\top,inline
+v17,e^\top=z^\top(I-P),inline
+v17,P,inline
+v17,\|z\|^2=\|t\|^2+\|e\|^2,inline
+v17,Q=\|e\|^2,inline
+v17,"x_a,x_b",inline
+v17,d=(x_a-x_b)D_s^{-1},inline
+v17,\|dV_k\|^2,inline
+v17,\|dV_k\|^2+\|d(I-P)\|^2,inline
+v17,"(1,2,0)",inline
+v17,"(1,2,5)",inline
+v17,x_i^\top,inline
+v17,a_i,inline
+v17,m^\top=\sum_i a_i x_i^\top,inline
+v17,F(x)=(x-\mu)^\top D_s^{-1}V_k,inline
+v17,\sum_i a_i F(x_i)=\left(\sum_i a_ix_i-\mu\right)^\top D_s^{-1}V_k=F(m).,display
+v17,\widehat m_g,inline
+v17,m_g,inline
+v17,F(m_g)-F(\widehat m_g),inline
+v17,g,inline
+v17,F_g(x)=(g(x)-\mu_g)^\top D_g^{-1}V_k,inline
+v17,\sum_i a_iF_g(x_i)-F_g(m)=\left(\sum_i a_i g(x_i)-g(m)\right)^\top D_g^{-1}V_k.,display
+v17,\log 6\approx1.79176,inline
+v17,(\log2+\log10)/2\approx1.49787,inline
+v17,"T_A,T_B\in\mathbb R^{n\times k}",inline
+v17,k,inline
+v17,"Q_A,Q_B",inline
+v17,\sigma_j,inline
+v17,Q_A^\top Q_B,inline
+v17,\theta_j=\arccos(\sigma_j),inline
+v17,k^{-1}\sum_j\sigma_j^2,inline
+v17,Q_A,inline
+v17,Q_A R_A,inline
+v17,Q_B,inline
+v17,Q_B R_B,inline
+v17,k\times k,inline
+v17,R_A^\top(Q_A^\top Q_B)R_B,inline
+v17,P_A=Q_AQ_A^\top,inline
+v17,P_B=Q_BQ_B^\top,inline
+v17,\operatorname{tr}(P_AP_B)=\|Q_A^\top Q_B\|_F^2=\sum_j\sigma_j^2,inline
+v17,\|P_A\|_F^2=\|P_B\|_F^2=k,inline
+v17,2k-2\sum_j\sigma_j^2,inline
+v17,6.66\times10^{-16},inline
+v17,\lambda_h,inline
+v17,j,inline
+v17,\sqrt{\lambda_h}v_{jh},inline
+v17,\log6\approx1.79176,inline
+v17,\arccos(0.8)\approx36.87^\circ,inline
+v17,(1^2+0.8^2)/2=0.82,inline
+v17,\sum_{h=1}^k t_h^2/\lambda_h,inline
+v18,"\lambda_+ = \left(1+\sqrt{q}\right)^2,
+\qquad
+q = \frac{p}{n_{\mathrm{eff}}}.",display
+v18,X\in\mathbb{R}^{n\times p},inline
+v18,Z=(X-\mathbf{1}\bar x^\top)D^{-1},inline
+v18,D,inline
+v18,D=I,inline
+v18,Z=U\Delta V^\top,inline
+v18,"S=\frac{Z^\top Z}{n-1}=V\Lambda V^\top,\qquad\lambda_h=\frac{\delta_h^2}{n-1}.",display
+v18,k,inline
+v18,P_k=V_kV_k^\top,inline
+v18,Z(I-P_k),inline
+v18,V^\top V=I,inline
+v18,\|Z-ZP_k\|_F^2=\sum_{h>k}\delta_h^2=(n-1)\sum_{h>k}\lambda_h.,display
+v18,A(k)=\sum_{h\le k}\lambda_h/\operatorname{tr}(S),inline
+v18,k,inline
+v18,A(k)\ge\tau,inline
+v18,"\min(n-1,p)",inline
+v18,n-1,inline
+v18,"2.2,1.0,0.6,0.2",inline
+v18,"b_h=\frac1r\sum_{j=h}^{r}\frac1j,\qquad h=1,\ldots,r.",display
+v18,1/j,inline
+v18,j,inline
+v18,\sum_h b_h=1,inline
+v18,\lambda_h^{(b)},inline
+v18,h,inline
+v18,b,inline
+v18,"q_h=Q_{0.95}(\lambda_h^{(1)},\ldots,\lambda_h^{(B)})",inline
+v18,\lambda_h>q_h,inline
+v18,W,inline
+v18,W_o,inline
+v18,W,inline
+v18,W_m,inline
+v18,"\hat t=\arg\min_t\|z_o-W_ot\|_2^2=W_o^+z_o,",display
+v18,\hat z_m=W_m\hat t,inline
+v18,W_o,inline
+v18,\hat z=P_kz,inline
+v18,k,inline
+v18,p/(n-1),inline
+v18,(1+\sqrt{p/(n-1)})^2,inline
+v18,p,inline
+v18,p,inline
+v18,V_k,inline
+v18,\widetilde V_k,inline
+v18,V_k^\top\widetilde V_k,inline
+v18,"(2.2,1.0,0.6,0.2)",inline
+v19,Z,inline
+v19,R=Z^\top Z/(n-1),inline
+v19,p,inline
+v19,p,inline
+v19,\Psi=\sum_{h=1}^{p}(\lambda_h-1)^2.,display
+v19,R=V\Lambda V^\top,inline
+v19,V^\top V=I,inline
+v19,\Psi=\|R-I\|_F^2=\operatorname{tr}(R^2)-2\operatorname{tr}(R)+p=\operatorname{tr}(R^2)-p.,display
+v19,R,inline
+v19,R-I,inline
+v19,\Phi=\sqrt{\frac{\operatorname{tr}(R^2)-p}{p(p-1)}}.,display
+v19,p=2,inline
+v19,p=1,inline
+v19,R=\begin{pmatrix}1&0.6\\0.6&1\end{pmatrix},inline
+v19,1.6,inline
+v19,0.4,inline
+v19,"(1,1)^\top",inline
+v19,"(1,-1)^\top",inline
+v19,(0.6)^2+(-0.6)^2=0.72,inline
+v19,\sqrt{0.72/2}=0.6,inline
+v19,p<n,inline
+v19,p,inline
+v19,p\ge n,inline
+v19,p,inline
+v19,r<p,inline
+v19,\sum_{h=1}^r(\lambda_h-1)^2,inline
+v19,p-r,inline
+v19,p-r,inline
+v19,t_0,inline
+v19,b,inline
+v19,B,inline
+v19,\hat p=\frac{b+1}{B+1}.,display
+v19,1/(B+1),inline
+v19,p_0,inline
+v19,\sqrt{p_0(1-p_0)/B},inline
+v19,B,inline
+v19,B,inline
+v19,I_{jh}=\lambda_h^2v_{jh}^2,inline
+v19,|r_{jh}|=\sqrt{\lambda_h}|v_{jh}|,inline
+v19,\lambda_hr_{jh}^2,inline
+v19,100v_{jh}^2,inline
+v19,1/p,inline
+v19,0.16+0.16=0.32,inline
+v19,\sqrt{0.32/2}=0.4,inline
+v19,(1+1)/(199+1)=0.01,inline
+v20,Z,inline
+v20,S=Z^\top Z/(n-1),inline
+v20,v_h,inline
+v20,\lambda_h,inline
+v20,r_{jh}=\sqrt{\lambda_h}v_{jh}/s_j,inline
+v20,s_j,inline
+v20,\sqrt{\lambda_h}v_{jh},inline
+v20,s_j=1,inline
+v20,100v_{jh}^2,inline
+v20,r_{jh}^2,inline
+v20,H,inline
+v20,\sum_{h\in H}r_{jh}^2,inline
+v20,100\sum_{h\in H}\lambda_h v_{jh}^2/\sum_{h\in H}\lambda_h,inline
+v20,Z,inline
+v20,n,inline
+v20,p,inline
+v20,S=Z^\top Z/(n-1),inline
+v20,v_h,inline
+v20,\lambda_h,inline
+v20,t_h=Zv_h,inline
+v20,\operatorname{var}(t_h)=\frac{v_h^\top Z^\top Zv_h}{n-1}=v_h^\top S v_h=\lambda_h.,display
+v20,j,inline
+v20,j,inline
+v20,Sv_h,inline
+v20,\lambda_hv_{jh},inline
+v20,s_j,inline
+v20,\sqrt{\lambda_h},inline
+v20,"r_{jh}=\operatorname{cor}(z_j,t_h)=\frac{\sqrt{\lambda_h}v_{jh}}{s_j}.",display
+v20,\sqrt{\lambda_h}v_{jh},inline
+v20,j,inline
+v20,\lambda_hv_{jh},inline
+v20,s_j,inline
+v20,C_{jh}=100v_{jh}^2.,display
+v20,t_hv_h^\top,inline
+v20,j,inline
+v20,\lambda_hv_{jh}^2,inline
+v20,\lambda_h,inline
+v20,v_{jh}^2,inline
+v20,q_{jh}=r_{jh}^2=\frac{\lambda_hv_{jh}^2}{s_j^2}.,display
+v20,\lambda_h,inline
+v20,s_j=1,inline
+v20,1/\sqrt{2},inline
+v20,\sqrt{1.8/2}=\sqrt{0.9}\approx0.94868,inline
+v20,\sqrt{0.2/2}=\sqrt{0.1}\approx0.31623,inline
+v20,H,inline
+v20,k,inline
+v20,j,inline
+v20,a_j(H)=\sum_{h\in H}\lambda_hv_{jh}^2.,display
+v20,Z,inline
+v20,Z_H=\sum_{h\in H}t_hv_h^\top,inline
+v20,h_j^2(H)=\frac{a_j(H)}{s_j^2}=\sum_{h\in H}r_{jh}^2.,display
+v20,C_j(H)=100\frac{a_j(H)}{\sum_{h\in H}\lambda_h}.,display
+v20,j,inline
+v20,\bar C_j(H)=100|H|^{-1}\sum_{h\in H}v_{jh}^2,inline
+v20,a_j(H)=h_j^2(H),inline
+v20,C_j(H)=100h_j^2(H)/\sum_{h\in H}\lambda_h,inline
+v20,Q,inline
+v20,|H|,inline
+v20,V_HQ,inline
+v20,P_H=V_HV_H^\top,inline
+v20,e_j,inline
+v20,e_j^\top P_He_j=\sum_{h\in H}v_{jh}^2,inline
+v20,j,inline
+v20,P_HSP_H,inline
+v20,a_j(H),inline
+v20,R_{\text{traits}}=LL^\top,inline
+v20,L=V\Lambda^{1/2},inline
+v20,j,inline
+v20,l,inline
+v20,\left|R_{jl}-\sum_{h\in H}r_{jh}r_{lh}\right|\le\sqrt{(1-h_j^2)(1-h_l^2)}.,display
+v20,n,inline
+v20,n-1,inline
+v20,100(0.4)^2=16,inline
+v20,\sqrt{2.5}(0.4)\approx0.63246,inline
+v20,\sqrt4(0.3)=0.6,inline
+v20,0.64+0.09=0.73,inline
+v20,100(0.73)/4=18.25,inline
+v20,\sqrt{0.1\cdot0.1}=0.1,inline
+v20,\sqrt{0.1\cdot0.8}\approx0.28284,inline
+v21,0.5/\sqrt{\lambda_h},inline
+v21,|r_{jh}|>0.5,inline
+v21,c,inline
+v21,100c^2/\lambda_h,inline
+v21,100c^2,inline
+v21,c/\sqrt{\lambda_h},inline
+v21,|r_{jh}|>c,inline
+v21,\sqrt{\lambda_h}|v_{jh}|-c,inline
+v21,c^* = \sqrt{\lambda_h}|v_{jh}|,inline
+v21,Z,inline
+v21,p,inline
+v21,R=Z^\top Z/(n-1),inline
+v21,\lambda_h,inline
+v21,v_h,inline
+v21,t_h=Zv_h,inline
+v21,\lambda_h,inline
+v21,j,inline
+v21,r_{jh}=\sqrt{\lambda_h}v_{jh}.,display
+v21,SC_h(0.50)=0.50/\sqrt{\lambda_h},inline
+v21,c,inline
+v21,"[0.50,0.70]",inline
+v21,D_{jh}(c)=\mathbf{1}\left\{|v_{jh}|>\frac{c}{\sqrt{\lambda_h}}\right\}.,display
+v21,\lambda_h>0,inline
+v21,D_{jh}(c)=\mathbf{1}\{|r_{jh}|>c\}.,display
+v21,r_{jh}^2>c^2,inline
+v21,C_{jh}=100v_{jh}^2,inline
+v21,D_{jh}(c)=\mathbf{1}\left\{C_{jh}>\frac{100c^2}{\lambda_h}\right\}.,display
+v21,c,inline
+v21,\sqrt{\lambda_h}v_{jh}/s_j,inline
+v21,cs_j/\sqrt{\lambda_h},inline
+v21,\sqrt2(0.40)\approx0.56569,inline
+v21,100/p,inline
+v21,\sum_{j=1}^{p}r_{jh}^2=\lambda_h.,display
+v21,m_h,inline
+v21,c^2,inline
+v21,m_h>0,inline
+v21,m_hc^2<\sum_{j:D_{jh}=1}r_{jh}^2\le\lambda_h,inline
+v21,m_h<\lambda_h/c^2,inline
+v21,"m_h\le\min(p,\lceil\lambda_h/c^2\rceil-1)",inline
+v21,\lambda_h\le c^2,inline
+v21,a_{jh}=\sqrt{\lambda_h}|v_{jh}|=|r_{jh}|,inline
+v21,c_1<c_2,inline
+v21,c_2,inline
+v21,c_1,inline
+v21,"F_{jh}=\min\{1,\max[0,(a_{jh}-0.50)/0.20]\}.",display
+v21,a_j^{\max}=\max_{h\in H}a_{jh},inline
+v21,a_j^{\max}>c,inline
+v21,a_j^{\max},inline
+v21,a_j^{\min},inline
+v21,|v_{jh}|-c/\sqrt{\lambda_h},inline
+v21,a_{jh}-c,inline
+v21,I_2,inline
+v21,1/\sqrt2\approx0.70711,inline
+v21,0.38\sqrt{2.5}\approx0.60083,inline
+v21,100(0.38)^2=14.44,inline
+v21,(0.63-0.50)/0.20=0.65,inline
+v22,H,inline
+v22,s_j,inline
+v22,\lambda_h,inline
+v22,v_{jh},inline
+v22,100v_{jh}^2,inline
+v22,a_j(H)=\sum_{h\in H}\lambda_hv_{jh}^2.,display
+v22,100a_j(H)/\sum_{h\in H}\lambda_h,inline
+v22,a_j(H),inline
+v22,100|H|^{-1}\sum_{h\in H}v_{jh}^2,inline
+v22,h_j^2=a_j(H)/s_j^2,inline
+v22,s_j=1,inline
+v22,a_j(H)=h_j^2,inline
+v22,2(0.30)+0.5(0.05)=0.625,inline
+v22,2(0.10)+0.5(0.40)=0.40,inline
+v22,H,inline
+v22,"F_j=\min\{1,\max[0,(\max_{h\in H}\sqrt{\lambda_h}|v_{jh}|-0.50)/0.20]\}.",display
+v22,"(0.8,0.8,0.4,0.2,0.2)",inline
+v22,"(1.5,1.5,3,4.5,4.5)",inline
+v22,R_j^{(a)},inline
+v22,R_j^{(F)},inline
+v22,B_j=\tfrac12(R_j^{(a)}+R_j^{(F)}).,display
+v22,ranking` is the same as the row order of `rmn,inline
+v22,d_{jl}=1-|r_{jl}|,inline
+v22,1-\tau,inline
+v22,\tau,inline
+v22,d_{jl}\le 1-\tau,inline
+v22,|r_{jl}|\ge\tau,inline
+v22,R=\begin{pmatrix}1&0.8&0.3\\0.8&1&0.8\\0.3&0.8&1\end{pmatrix}.,display
+v22,L,inline
+v22,j,inline
+v22,l,inline
+v22,R_{jl},inline
+v22,\bar R_j=L^{-1}\sum_l R_{jl},inline
+v22,G_j(c)=\frac1L\sum_{l=1}^{L}\mathbf{1}\{a_{jl}^{\max}>c\}.,display
+v22,100(0.7)/3.5=20,inline
+v23,"\widehat\theta=F(D;g,k)",inline
+v23,D,inline
+v23,g,inline
+v23,k,inline
+v23,F,inline
+v23,"F(D^*;g^*,k)",inline
+v23,"U_1,\dots,U_m",inline
+v23,m,inline
+v23,"N_1,\dots,N_m",inline
+v23,m,inline
+v23,1/m,inline
+v23,1-1/m,inline
+v23,-1/m,inline
+v23,\bar y^*=m^{-1}\sum_i N_i y_i,inline
+v23,\bar y,inline
+v23,m^{-2}\sum_i(y_i-\bar y)^2,inline
+v23,(m-1)s^2/m^2,inline
+v23,(1-1/m)^m,inline
+v23,m[1-(1-1/m)^m],inline
+v23,m=6,inline
+v23,h,inline
+v23,m_h,inline
+v23,m_h,inline
+v23,Y_{it}=\mu_t+B_i+E_{it},inline
+v23,B_i,inline
+v23,\sigma_B^2,inline
+v23,\sigma_E^2,inline
+v23,q,inline
+v23,m,inline
+v23,q,inline
+v23,\sigma_B^2/m+\sigma_E^2/(mq),inline
+v23,(\sigma_B^2+\sigma_E^2)/(mq),inline
+v23,(q-1)\sigma_B^2/(mq),inline
+v23,\rho=\sigma_B^2/(\sigma_B^2+\sigma_E^2),inline
+v23,1+(q-1)\rho,inline
+v23,Z^*,inline
+v23,T^*=Z^*V,inline
+v23,V^*,inline
+v23,(1/6)^6,inline
+v23,5/6^6,inline
+v23,q_i,inline
+v23,\sum_i N_i q_i\bar y_i/\sum_i N_iq_i,inline
+v23,(5/6)^6,inline
+v23,1-(5/6)^6,inline
+v23,4/8=0.5,inline
+v23,1/40=0.025,inline
+v23,5/40=0.125,inline
+v23,1+(5-1)0.8,inline
+v23,5/6^6,inline
+v24,A,inline
+v24,p\times k,inline
+v24,B,inline
+v24,j,inline
+v24,j,inline
+v24,j,inline
+v24,D,inline
+v24,D^{-1}v,inline
+v24,M=A^\top B,inline
+v24,\pi,inline
+v24,"\sum_{h=1}^k |M_{h,\pi(h)}|.",display
+v24,"s_h=\operatorname{sign}(M_{h,\pi(h)})",inline
+v24,H,inline
+v24,B H,inline
+v24,T^*H,inline
+v24,(T^*H)(BH)^\top=T^*HH^\top B^\top=T^*B^\top.,display
+v24,H^\top\Lambda^*H,inline
+v24,-e_2,inline
+v24,e_1,inline
+v24,"e_1,e_2",inline
+v24,e_2,inline
+v24,\lambda_1\ge\cdots\ge\lambda_p,inline
+v24,g_h=(\lambda_h-\lambda_{h+1})/\lambda_h,inline
+v24,\lambda_h,inline
+v24,h<p,inline
+v24,j,inline
+v24,j,inline
+v24,S,inline
+v24,E,inline
+v24,v_h+\delta v_h,inline
+v24,v_h^\top\delta v_h=0,inline
+v24,v_l,inline
+v24,"v_l^\top\delta v_h\approx\frac{v_l^\top E v_h}{\lambda_h-\lambda_l},\qquad l\ne h.",display
+v24,A_j,inline
+v24,B_j,inline
+v24,j,inline
+v24,Q,inline
+v24,\|B_j Q-A_j\|_F^2,inline
+v24,\|B_jQ-A_j\|_F^2=2j-2\operatorname{tr}(Q^\top B_j^\top A_j).,display
+v24,B_j^\top A_j=U D W^\top,inline
+v24,d_i,inline
+v24,M=U^\top QW,inline
+v24,\sum_i d_i M_{ii},inline
+v24,M_{ii}\le1,inline
+v24,\sum_i d_i,inline
+v24,M=I,inline
+v24,Q=UW^\top,inline
+v24,\theta_i=\arccos(d_i),inline
+v24,P_A=A_j A_j^\top,inline
+v24,P_B=B_j B_j^\top,inline
+v24,j,inline
+v24,\|P_A-P_B\|_F^2=2j-2\operatorname{tr}(A_j^\top B_jB_j^\top A_j)=2\sum_i(1-d_i^2).,display
+v24,"\Lambda=\operatorname{diag}(2,1)",inline
+v24,B=A R,inline
+v24,R,inline
+v24,Q=R^\top,inline
+v24,Q^\top\Lambda Q,inline
+v24,Q,inline
+v24,"[-e_2,e_1]",inline
+v24,"[e_1,e_2]",inline
+v25,Z,inline
+v25,S=Z^\top Z/(n-1)=V\Lambda V^\top,inline
+v25,\lambda_h,inline
+v25,t_h/\sqrt{\lambda_h},inline
+v25,t_h=Zv_h,inline
+v25,Z_j,inline
+v25,\sqrt{\lambda_h}v_{jh},inline
+v25,s_j,inline
+v25,r_{jh}=\frac{\sqrt{\lambda_h}v_{jh}}{s_j}.,display
+v25,100v_{jh}^2,inline
+v25,r_{jh}^2,inline
+v25,S,inline
+v25,k,inline
+v25,a_{jk}=\sum_{h=1}^k\lambda_h v_{jh}^2,inline
+v25,h^2_{jk}=a_{jk}/s_j^2,inline
+v25,100a_{jk}/\sum_{h=1}^k\lambda_h,inline
+v25,(100/k)\sum_{h=1}^k v_{jh}^2,inline
+v25,v_{11}=1/\sqrt{2},inline
+v25,v_{12}=0,inline
+v25,v_{21}=1/\sqrt{2},inline
+v25,v_{22}=0,inline
+v25,P_k=V_kV_k^\top,inline
+v25,V_k\Lambda_k V_k^\top,inline
+v25,Q,inline
+v25,(V_kQ)(Q^\top\Lambda_kQ)(V_kQ)^\top,inline
+v25,B,inline
+v25,M_j,inline
+v25,E_{bj},inline
+v25,b,inline
+v25,M_{bj},inline
+v25,E_{bj}=1,inline
+v25,m_j,inline
+v25,B,inline
+v25,m,inline
+v25,"x_{(1)},\ldots,x_{(m)}",inline
+v25,q,inline
+v25,h=1+(m-1)q,inline
+v25,l=\lfloor h\rfloor,inline
+v25,\gamma=h-l,inline
+v25,(1-\gamma)x_{(l)}+\gamma x_{(l+1)},inline
+v25,0.95(1-0.95)/800,inline
+v25,100(v_{jh}^{*2}-v_{lh}^{*2}),inline
+v25,"(1/\sqrt{2},1/\sqrt{2},0)",inline
+v25,"(0,0,1)",inline
+v26,Z,inline
+v26,R=Z^\top Z/(n-1),inline
+v26,Rv_h=\lambda_hv_h,inline
+v26,Zv_h,inline
+v26,j,inline
+v26,h,inline
+v26,L_{jh}=\sqrt{\lambda_h}|v_{jh}|.,display
+v26,c,inline
+v26,|v_{jh}|>\frac{c}{\sqrt{\lambda_h}}.,display
+v26,L_{jh}>c,inline
+v26,L_{jh}-c,inline
+v26,C_{jh}=100v_{jh}^2,inline
+v26,C_{jh}>\frac{100c^2}{\lambda_h}.,display
+v26,25/\lambda_h,inline
+v26,49/\lambda_h,inline
+v26,\lambda_h\le c^2,inline
+v26,s,inline
+v26,c^2/\lambda_h,inline
+v26,"s\,c^2/\lambda_h<1,",display
+v26,B,inline
+v26,E_{bh},inline
+v26,h,inline
+v26,j,inline
+v26,I_{bjh}(c)=\mathbf{1}\left\{|v_{bjh}^*|>\frac{c}{\sqrt{\lambda_{bh}^*}}\right\}.,display
+v26,"\widehat f_{jh}(c)=\frac{\sum_{b:E_{bh}=1}I_{bjh}(c)}{m_h},\qquad m_h=\sum_b E_{bh},",display
+v26,\widehat{\mathrm{SE}}_{MC}=\sqrt{\widehat f(1-\widehat f)/m_h}.,display
+v26,1/(2\sqrt{m_h}),inline
+v26,c/\sqrt{\lambda_{bh}^*},inline
+v26,\sqrt{\lambda_{bh}^*}|v_{bjh}^*|-c,inline
+v26,"E_{b,\mathcal H}=\prod_{h\in\mathcal H}E_{bh}",inline
+v26,1/\sqrt{2},inline
+v26,k,inline
+v26,kc^2,inline
+v27,Z,inline
+v27,V_q,inline
+v27,q,inline
+v27,T_q=ZV_q,inline
+v27,i,inline
+v27,j,inline
+v27,"d_q(i,j)^2=\sum_{a=1}^{q}(t_{ia}-t_{ja})^2.",display
+v27,A,inline
+v27,B,inline
+v27,W(A)=\sum_{i\in A}\|z_i-\bar z_A\|^2,inline
+v27,A,inline
+v27,B,inline
+v27,"\Delta(A,B)=W(A\cup B)-W(A)-W(B)=\frac{n_A n_B}{n_A+n_B}\|\bar z_A-\bar z_B\|^2.",display
+v27,n(n-1)/2,inline
+v27,4n(n-1),inline
+v27,"(3,4,12)",inline
+v27,9+16+144=169,inline
+v27,2(3)/(2+3)=6/5,inline
+v27,\sqrt{2(30)}\approx7.746,inline
+v27,(2\cdot3+6\cdot7)/8=6,inline
+v27,(3+7)/2=5,inline
+v27,"(1,1,2,2,3,3)",inline
+v27,"(7,7,4,4,9,9)",inline
+v27,1200\cdot1199/2=719400,inline
+v28,"C_1,\dots,C_k",inline
+v28,z_i,inline
+v28,W=\sum_{g=1}^k\sum_{i\in C_g}\|z_i-\bar z_g\|^2.,display
+v28,a,inline
+v28,\bar z_g+(a-\bar z_g),inline
+v28,n_g\|a-\bar z_g\|^2,inline
+v28,d,inline
+v28,\varepsilon,inline
+v28,15/4=3.75,inline
+v28,14.0625+7.5625+3.0625+68.0625=92.75,inline
+v28,\binom{995}{50}/\binom{1000}{50},inline
+v29,K,inline
+v29,\pi_g,inline
+v29,\mu_g,inline
+v29,\Sigma_g,inline
+v29,"f(z_i)=\sum_{g=1}^K\pi_g\phi(z_i;\mu_g,\Sigma_g).",display
+v29,"u_{ig}=\frac{\pi_g\phi(z_i;\mu_g,\Sigma_g)}{\sum_h\pi_h\phi(z_i;\mu_h,\Sigma_h)}.",display
+v29,q(q+1)/2,inline
+v29,2\ell-d\log n,inline
+v29,d,inline
+v29,m>1,inline
+v29,"J_m=\sum_i\sum_g u_{ig}^{m}\|z_i-c_g\|^2,\quad u_{ig}\geq0,\quad\sum_g u_{ig}=1.",display
+v29,c_g=\sum_i u_{ig}^{m}z_i/\sum_i u_{ig}^{m},inline
+v29,d_{ig}^{-2/(m-1)},inline
+v29,J_{1.5},inline
+v29,J_3,inline
+v29,"PC=n^{-1}\sum_{i,g}u_{ig}^2",inline
+v29,1/K,inline
+v29,"(K\,PC-1)/(K-1)",inline
+v29,H_i=-\sum_g u_{ig}\log u_{ig},inline
+v29,\log K,inline
+v29,"(0.5,0.49,0.01)",inline
+v29,"(0.5,0.25,0.25)",inline
+v29,1^{-2}=1,inline
+v29,3^{-2}=1/9,inline
+v29,0\log0=0,inline
+v29,\log3,inline
+v29,-600-8\log100\approx-636.84,inline
+v29,-580-16\log100\approx-653.68,inline
+v29,Kq(q+1)/2,inline
+v30,"s(i)=\frac{b(i)-a(i)}{\max\{a(i),b(i)\}}.",display
+v30,\bar z,inline
+v30,\bar z_g,inline
+v30,"T=\sum_i\|z_i-\bar z\|^2=W+B,",display
+v30,B=\sum_g n_g\|\bar z_g-\bar z\|^2,inline
+v30,"CH=\frac{B/(k-1)}{W/(n-k)},",display
+v30,Gap(k)=\overline{\log W_k^*}-\log W_k,inline
+v30,Gap(k)\geq Gap(k+1)-s_{k+1},inline
+v30,\sqrt{1+1/B},inline
+v30,n_{gh},inline
+v30,A=\sum_g\binom{n_{g+}}2,inline
+v30,B=\sum_h\binom{n_{+h}}2,inline
+v30,"C=\sum_{g,h}\binom{n_{gh}}2",inline
+v30,M=\binom n2,inline
+v30,ARI=\frac{C-AB/M}{(A+B)/2-AB/M}.,display
+v30,VI=H(U)+H(V)-2I(U;V),inline
+v30,(3-2)/3=1/3,inline
+v30,(3-4)/4=-0.25,inline
+v30,(-2/3)/(4/3)=-0.5,inline
+v30,\log2,inline
+v30,\log4,inline
+v30,\log2,inline
+v30,\log4-\log2=\log2,inline
+v30,0.50-0.06=0.44,inline
+v30,0.54-0.08=0.46,inline
+v31,P_{ib},inline
+v31,A_{ib},inline
+v31,G_{ib},inline
+v31,N^P_{ij}=\sum_bP_{ib}P_{jb},inline
+v31,N^A_{ij}=\sum_bA_{ib}A_{jb},inline
+v31,N^G_{ij}=\sum_bG_{ib}G_{jb},inline
+v31,"N^C_{ij}=\sum_bG_{ib}G_{jb}\,\mathbf{1}\{L_{ib}=L_{jb}\}.",display
+v31,0\leq N^C\leq N^G\leq N^A\leq N^P,inline
+v31,C_{ij}=N^C_{ij}/N^G_{ij},inline
+v31,1-(1-1/n)^n,inline
+v31,1-2(1-1/n)^n+(1-2/n)^n,inline
+v31,(1-e^{-1})^2\approx0.40,inline
+v31,1-C,inline
+v31,1-2(99/100)^{100}+(98/100)^{100},inline
+v31,(9+2)/(10+20)=11/30\approx0.367,inline
+v31,1-1/n,inline
+v31,(1-1/n)^n,inline
+v31,(1-2/n)^n,inline
+v32,X,inline
+v32,g(i),inline
+v32,i,inline
+v32,M,inline
+v32,X,inline
+v32,V_X,inline
+v32,((M-\mu_X)/s_X)V_X,inline
+v32,M,inline
+v32,((X-\mu_M)/s_M)V_M,inline
+v32,"(2,4)",inline
+v32,"(6,8)",inline
+v32,"(1,2)",inline
+v32,"(2,2)",inline
+v32,"(1,1)/\sqrt{2}",inline
+v32,"(0.5,1)",inline
+v32,"(2.5,3)",inline
+v32,1.5/\sqrt{2},inline
+v32,5.5/\sqrt{2},inline
+v32,3.5/\sqrt{2},inline
+v32,"(4,6)",inline
+v32,"(1.5,2)",inline
+v32,"(0,0)",inline
+v32,"(1,1)",inline
+v32,"(2,2)",inline
+v32,g,inline
+v32,x_i,inline
+v32,w_i,inline
+v33,i,inline
+v33,a_i,inline
+v33,b_i,inline
+v33,"(b_i-a_i)/\max(a_i,b_i)",inline
+v33,(0.9-1.2)/1.2=-0.25,inline
+v33,18/30=0.60,inline
+v34,Z,inline
+v34,v_j,inline
+v34,j,inline
+v34,\lambda_j,inline
+v34,t_j=Zv_j,inline
+v34,Z^TZ/(n-1)=R,inline
+v34,i,inline
+v34,t_j,inline
+v34,\lambda_j v_{ij},inline
+v34,t_j,inline
+v34,\sqrt{\lambda_j},inline
+v34,r_{ij}=\sqrt{\lambda_j}v_{ij},inline
+v34,100v_{ij}^2,inline
+v34,\lambda_jv_{ij}^2,inline
+v34,1-|r|,inline
+v34,1.5(-0.40)=-0.60,inline
+v34,100(0.40)^2=16\%,inline
+v34,0.36,inline
+v34,0.36+0.49=0.85,inline
+v34,0.64,inline
+v35,0.5/\sqrt{\lambda_j},inline
+v35,j,inline
+v35,r_{ij}=\sqrt{\lambda_j}v_{ij},inline
+v35,|r_{ij}|>c,inline
+v35,v_{ij},inline
+v35,c,inline
+v35,100c^2/\lambda_j,inline
+v35,c,inline
+v35,c=0.60,inline
+v35,|r_{ij}|-c,inline
+v35,(0.63-0.50)/(0.70-0.50)=0.65,inline
+v35,c=0.50,inline
+v35,0.50/2=0.25,inline
+v35,100(0.25)^2=6.25\%,inline
+v35,c=0.60,inline
+v35,(0.64-0.50)/0.20=0.70,inline
+v35,255/300=0.85,inline
+v35,300/500=0.60,inline
+v35,0.4225+0.4356+0.4624=1.3205,inline
+v35,p,inline
+v35,m,inline
+v35,\sqrt{p(1-p)/m},inline
+v36,Z,inline
+v36,Z=UDV^\top,inline
+v36,T=ZV=UD,inline
+v36,Z,inline
+v36,d_j^2/(n-1),inline
+v36,J,inline
+v36,T_J,inline
+v36,a,inline
+v36,b,inline
+v36,\sum_{j\in J}(t_{aj}-t_{bj})^2,inline
+v36,q,inline
+v36,"qv_{j,J}",inline
+v36,q,inline
+v36,j,inline
+v36,j,inline
+v36,k,inline
+v36,r_{jk}=\sqrt{\lambda_k}v_{jk},inline
+v36,100v_{jk}^2,inline
+v36,3.43\times10^{-30},inline
+v36,3-1=2,inline
+v36,"(1,2,0)",inline
+v36,"(1,2,4)",inline
+v36,"(2,-1,0.5)",inline
+v36,"(0.4,0.1,-0.2)",inline
+v36,2(0.4)-0.1-0.5(0.2)=0.6,inline
+v36,"(1.2,0.3,-0.6)",inline
+v36,A=T_J,inline
+v36,B=qV_J,inline
+v36,AB^\top/q,inline
+v37,\operatorname{round}(w_{mm}d/25.4),inline
+v37,\operatorname{round}(h_{mm}d/25.4),inline
+v37,d,inline
+v37,25.4/72,inline
+v37,\operatorname{round}(85\times600/25.4)=2008,inline
+v37,\operatorname{round}(65\times600/25.4)=1535,inline
+v37,90/180=0.5,inline
+v38,"v(\theta)=(\cos\theta,\sin\theta)^\top",inline
+v38,v(\theta)^\top S_2v(\theta),inline
+v38,S_2,inline
+v38,S_2,inline
+v38,K,inline
+v38,ZV_KV_K^\top,inline
+v38,K,inline
+v38,1+g,inline
+v38,1,inline
+v38,0.2,inline
+v38,\epsilon,inline
+v38,2\epsilon/g,inline
+v38,g,inline
+v38,y'=1000y,inline
+v38,"(1,1)/\sqrt{2}",inline
+v38,"(1,-1)/\sqrt{2}",inline
+v38,(1+1+2(0.6))/2=1.6,inline
+v38,(1+1-2(0.6))/2=0.4,inline
+v39,n-1,inline
+v39,n,inline
+v39,n/(n-1),inline
+v39,M,inline
+v39,E,inline
+v39,C,inline
+v39,E/M,inline
+v39,C/E,inline
+v39,E>0,inline
+v39,C/M,inline
+v39,C/M=(E/M)(C/E),inline
+v39,m,inline
+v39,\sqrt{\hat p(1-\hat p)/m},inline
+v39,B,inline
+v39,M,inline
+v39,B,inline
+v39,M,inline
+v39,114/120=0.95,inline
+v39,113/114\approx0.99123,inline
+v39,113/120\approx0.94167,inline
+v39,\sqrt{0.95(0.05)/M}\leq0.005,inline
+v39,M\geq0.0475/0.000025=1900,inline
+v39,M,inline
+v39,100/120=0.8333,inline
+v39,10^{-7},inline
+v39,10^{-6},inline
+v39,B=199,inline
+v39,\sqrt{0.25/199}\approx0.0354,inline
+v39,B=999,inline

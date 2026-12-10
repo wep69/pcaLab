@@ -1,0 +1,19 @@
+{
+  "G12 rank ceiling": true,
+  "full row projection monotonic": true,
+  "broken stick normalization": true,
+  "Psi correlation identity": true,
+  "BH monotone versus raw": true,
+  "positive Monte Carlo p": true,
+  "axis contributions sum": true,
+  "standardized communality proportional": true,
+  "covariance correlation identity": true,
+  "omitted correlation Cauchy": true,
+  "OC strict equivalent": true,
+  "OC nested selection": true,
+  "OC per axis bound": true,
+  "chain PSD": true,
+  "rank weighted equals communality UV": true,
+  "consensus fractions bounded": true,
+  "loo dimensions": true
+}

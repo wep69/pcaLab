@@ -3,11 +3,21 @@
 #' Publication theme used by pcaLab
 #' @param base_size Base font size.
 #' @param base_family Font family; empty uses the graphics-device default.
+#' @return A ggplot2 theme object for use with ggplot2 graphics.
 #' @examples
 #' if (requireNamespace("ggplot2", quietly = TRUE)) {
 #'   ggplot2::ggplot(iris, ggplot2::aes(Sepal.Length, Sepal.Width)) +
 #'     ggplot2::geom_point() +
 #'     pca_theme_publication(12)
+#' }
+#'
+#' if (requireNamespace("ggplot2", quietly = TRUE)) {
+#'   # Compact figure for a single-column layout.
+#'   p <- ggplot2::ggplot(iris, ggplot2::aes(Sepal.Length, Sepal.Width)) +
+#'     ggplot2::geom_point()
+#'   p + pca_theme_publication(base_size = 9)
+#'   # Larger typography for a presentation.
+#'   p + pca_theme_publication(base_size = 16, base_family = "sans")
 #' }
 #' @export
 pca_theme_publication <- function(base_size=11,base_family="") {
@@ -49,7 +59,8 @@ pca_theme_publication <- function(base_size=11,base_family="") {
 #' @param selection Optional result from `pca_ncomp()` for dimensionality-selection plots.
 #' @param inference Optional result from `pca_test()` for inferential plots.
 #' @param base_size Publication-theme base font size.
-#' @return A ggplot object.
+#' @param style Optional local specification from `pca_plot_style()`; overrides base_size.
+#' @return A ggplot object, or a Plotly object for scores3d.
 #' @examples
 #' if (requireNamespace("ggplot2", quietly = TRUE)) {
 #'   fit <- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 3)
@@ -63,25 +74,47 @@ pca_plot <- function(fit,type=c("scree","cumulative","scores","loadings","correl
                                 "contributions","cos2","biplot","diagnostics","bootstrap_loadings","eigen_ci",
                                 "inference_axes","dimension_selection","trajectory","eigenfunctions",
                                 "reconstruction","scores3d"),dims=c(1,2),component=1L,group=NULL,labels=FALSE,
-                     group_region=NULL,bootstrap=NULL,selection=NULL,inference=NULL,base_size=11) {
+                     group_region=NULL,bootstrap=NULL,selection=NULL,inference=NULL,base_size=11,style=NULL) {
   stopifnot(inherits(fit,"pca_fit"));type<-match.arg(type)
+  if (!is.null(style)) style <- .pca_check_plot_style(style)
   dims<-as.integer(dims);component<-as.integer(component)
+  local_palette <- function(lev) if (is.null(style) || !length(lev)) stats::setNames(.pca_palette(length(lev)), lev) else pca_plot_palette(lev, style$palette)
+  finish_3d <- function(p) if (is.null(style)) p else pca_style_plot(p, style)
   if (type == "scores3d") {
     .pca_require("plotly", "3D PCA score plots")
     if (length(dims) != 3L) dims <- c(1L,2L,3L)
-    if (any(dims > fit$ncomp)) .pca_stop("scores3d needs three retained components.")
+    if (anyNA(dims) || any(dims < 1L | dims > fit$ncomp) || anyDuplicated(dims)) .pca_stop("scores3d needs three retained components.")
     d <- data.frame(x=fit$scores[,dims[1]], y=fit$scores[,dims[2]], z=fit$scores[,dims[3]],
                     observation=rownames(fit$scores) %||% paste0("Obs",seq_len(nrow(fit$scores))))
     if (!is.null(group)) { if(length(group)!=nrow(d)).pca_stop("group length mismatch."); d$group<-as.factor(group) }
     if (is.null(group)) {
       pp <- plotly::plot_ly(d,x=~x,y=~y,z=~z,type="scatter3d",mode="markers",text=~observation,marker=list(size=4))
-      return(plotly::layout(pp,scene=list(xaxis=list(title=.pca_pc_label(fit,dims[1])),yaxis=list(title=.pca_pc_label(fit,dims[2])),zaxis=list(title=.pca_pc_label(fit,dims[3])))))
+      return(finish_3d(plotly::layout(pp,scene=list(xaxis=list(title=.pca_pc_label(fit,dims[1])),yaxis=list(title=.pca_pc_label(fit,dims[2])),zaxis=list(title=.pca_pc_label(fit,dims[3]))))))
     }
-    pp <- plotly::plot_ly(d,x=~x,y=~y,z=~z,type="scatter3d",mode="markers",text=~observation,symbol=~group,marker=list(size=4))
-    return(plotly::layout(pp,scene=list(xaxis=list(title=.pca_pc_label(fit,dims[1])),yaxis=list(title=.pca_pc_label(fit,dims[2])),zaxis=list(title=.pca_pc_label(fit,dims[3])))))
+    if (is.null(style)) {
+      pp <- plotly::plot_ly(d,x=~x,y=~y,z=~z,type="scatter3d",mode="markers",text=~observation,symbol=~group,marker=list(size=4))
+    } else {
+      lev <- levels(d$group)
+      pal <- if (length(lev)) local_palette(lev) else character()
+      shapes <- .pca_plot_shapes(lev, interactive=TRUE)
+      pp <- plotly::plot_ly()
+      for (g in lev) {
+        dd <- d[!is.na(d$group) & d$group == g,,drop=FALSE]
+        if (nrow(dd)) pp <- plotly::add_trace(pp, data=dd, x=~x,y=~y,z=~z,
+          type="scatter3d",mode="markers",text=~observation,name=g,inherit=FALSE,
+          marker=list(size=4,color=unname(pal[g]),symbol=unname(shapes[g])))
+      }
+      if (anyNA(d$group)) {
+        dd <- d[is.na(d$group),,drop=FALSE]
+        pp <- plotly::add_trace(pp, data=dd, x=~x,y=~y,z=~z,type="scatter3d",
+          mode="markers",text=~observation,name="Missing group",inherit=FALSE,
+          marker=list(size=4,color="#888888",symbol="x"))
+      }
+    }
+    return(finish_3d(plotly::layout(pp,scene=list(xaxis=list(title=.pca_pc_label(fit,dims[1])),yaxis=list(title=.pca_pc_label(fit,dims[2])),zaxis=list(title=.pca_pc_label(fit,dims[3]))))))
   }
   .pca_require("ggplot2","pca_plot")
-  theme<-pca_theme_publication(base_size)
+  theme<-if (is.null(style)) pca_theme_publication(base_size) else .pca_editorial_theme(style)
   if(type=="scree") {
     d<-data.frame(PC=seq_along(fit$eigenvalues),eigenvalue=fit$eigenvalues,pve=fit$variance_explained)
     return(ggplot2::ggplot(d,ggplot2::aes(PC,eigenvalue))+ggplot2::geom_line(linewidth=.5)+
@@ -102,15 +135,20 @@ pca_plot <- function(fit,type=c("scree","cumulative","scores","loadings","correl
     if(!is.null(group)){if(length(group)!=nrow(d)).pca_stop("group length mismatch.");d$group<-as.factor(group)}
     p<-ggplot2::ggplot(d,ggplot2::aes(x,y))
     if(is.null(group)) p<-p+ggplot2::geom_point(size=2,alpha=.85) else {
-      pal <- .pca_palette(nlevels(d$group))
+      lev <- levels(d$group)
+      if (!is.null(group_region) && !is.null(group_region$regions))
+        lev <- union(lev, as.character(stats::na.omit(group_region$regions$group)))
+      pal <- local_palette(lev)
       p<-p+ggplot2::geom_point(ggplot2::aes(shape=group,color=group),size=2.4,alpha=.85)+
         ggplot2::scale_color_manual(values=pal)
+      if (!is.null(style) || length(lev) > 6L)
+        p <- p + ggplot2::scale_shape_manual(values=.pca_plot_shapes(lev), na.value=4L)
     }
     if(isTRUE(labels)) p<-p+ggplot2::geom_text(ggplot2::aes(label=observation),check_overlap=TRUE,vjust=-.5,size=3)
     if(!is.null(group_region)&&!is.null(group_region$regions)) {
       rr <- group_region$regions; rr$group <- as.factor(rr$group)
       p<-p+ggplot2::geom_path(data=rr,ggplot2::aes(x,y,group=group,color=group),inherit.aes=FALSE,linewidth=.6)
-      if (is.null(group)) p<-p+ggplot2::scale_color_manual(values=.pca_palette(nlevels(rr$group)))
+      if (is.null(group)) p<-p+ggplot2::scale_color_manual(values=local_palette(levels(rr$group)))
     }
     p<-p+ggplot2::geom_hline(yintercept=0,linewidth=.3)+ggplot2::geom_vline(xintercept=0,linewidth=.3)+
       ggplot2::labs(x=.pca_pc_label(fit,dims[1]),y=.pca_pc_label(fit,dims[2]))
@@ -207,7 +245,7 @@ pca_plot <- function(fit,type=c("scree","cumulative","scores","loadings","correl
     d <- data.frame(index=seq_len(nrow(fit$scores)),x=fit$scores[,dims[1]],y=fit$scores[,dims[2]])
     if(!is.null(group)){if(length(group)!=nrow(d)).pca_stop("group length mismatch.");d$group<-as.factor(group)}
     p <- ggplot2::ggplot(d,ggplot2::aes(x,y))+ggplot2::geom_path(ggplot2::aes(group=1),linewidth=.45,alpha=.7)+ggplot2::geom_point(size=1.7)
-    if(!is.null(group)) p <- ggplot2::ggplot(d,ggplot2::aes(x,y,color=group))+ggplot2::geom_path(ggplot2::aes(group=1),linewidth=.45,alpha=.6)+ggplot2::geom_point(size=1.8)+ggplot2::scale_color_manual(values=.pca_palette(nlevels(d$group)))
+    if(!is.null(group)) p <- ggplot2::ggplot(d,ggplot2::aes(x,y,color=group))+ggplot2::geom_path(ggplot2::aes(group=1),linewidth=.45,alpha=.6)+ggplot2::geom_point(size=1.8)+ggplot2::scale_color_manual(values=local_palette(levels(d$group)))
     return(p+ggplot2::labs(x=.pca_pc_label(fit,dims[1]),y=.pca_pc_label(fit,dims[2]),color="Group")+theme)
   }
   if(type=="eigenfunctions") {
@@ -234,6 +272,7 @@ pca_plot <- function(fit,type=c("scree","cumulative","scores","loadings","correl
 #' @param width Width in inches.
 #' @param height Height in inches.
 #' @param dpi Resolution for raster formats.
+#' @return Invisibly returns the normalized path to the saved figure. File creation is a side effect of ggplot2::ggsave.
 #' @examples
 #' if (requireNamespace("ggplot2", quietly = TRUE)) {
 #'   fit <- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 3)
@@ -241,6 +280,20 @@ pca_plot <- function(fit,type=c("scree","cumulative","scores","loadings","correl
 #'   pca_export_plot(pca_plot(fit, type = "scree"), f,
 #'                   width = 5, height = 4, dpi = 150)
 #'   file.exists(f)
+#' }
+#'
+#' if (requireNamespace("ggplot2", quietly = TRUE)) {
+#'   # A vector PDF for a manuscript.
+#'   fit <- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 2)
+#'   f <- tempfile(fileext = ".pdf")
+#'   pca_export_plot(pca_plot(fit, "scores"), f, width = 5, height = 4)
+#'   stopifnot(file.exists(f)); unlink(f)
+#'   # A raster TIFF for submission (when the device is available).
+#'   if (capabilities("tiff")) {
+#'     f <- tempfile(fileext = ".tiff")
+#'     pca_export_plot(pca_plot(fit, "scree"), f, width = 4, height = 3, dpi = 300)
+#'     stopifnot(file.exists(f)); unlink(f)
+#'   }
 #' }
 #' @export
 pca_export_plot <- function(plot,filename,width=7,height=5,dpi=600) {

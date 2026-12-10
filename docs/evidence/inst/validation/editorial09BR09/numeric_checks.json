@@ -1,0 +1,16 @@
+{
+  "affine mean projection": true,
+  "full rank incomplete design": true,
+  "unique occasions": true,
+  "symmetric consensus": true,
+  "symmetric support": true,
+  "contribution sums": true,
+  "correlation formula": true,
+  "bootstrap finite": true,
+  "communalities within one": true,
+  "OC algebra": true,
+  "selection monotonicity": true,
+  "frequency monotonicity": true,
+  "interval bounds": true,
+  "20 figures": true
+}

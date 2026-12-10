@@ -43,4 +43,12 @@ sel <- pca_ncomp(fit, methods = c("scree", "cumulative", "broken_stick"),
                  nperm = 19, nboot = 20, seed = 1)
 sel$recommendations
 sel$consensus
+
+# Sensitivity to the cumulative variance target.
+pca_ncomp(fit, methods = "cumulative", cumulative_threshold = 0.80)$recommendations
+# Parallel analysis on a simulated low-rank example.
+s <- pca_simulate(n = 60, p = 5, rank = 2, seed = 7)
+pca_ncomp(s$data, methods = "parallel", nperm = 19, seed = 7)$recommendations
 }
+
+\note{Individual experimental fits currently support only scree and cumulative descriptive criteria.}

@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Figure catalogue</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">body{max-width:960px;margin:2rem auto;padding:0 1.2rem;font:17px/1.65 system-ui,sans-serif;color:#182532}h1,h2,h3{line-height:1.25;color:#153c55}h1{font-size:2rem}h2{margin-top:2rem}a{color:#155d87}table{border-collapse:collapse;display:block;overflow-x:auto}td,th{padding:.45rem .6rem;border-bottom:1px solid #ddd}pre{overflow:auto;background:#f5f7f9;padding:1rem}img{max-width:100%;height:auto}blockquote{border-left:3px solid #738da1;padding-left:1rem;color:#425465}nav#TOC{background:#f5f7f9;padding:1rem}math{max-width:100%;overflow-x:auto} @media print{body{font-size:11pt}pre{white-space:pre-wrap}}</style>
+</head>
+<body><div style="max-width:100%;padding:12px 16px;margin:0 0 18px;border-bottom:1px solid #b9cbd3;background:#f2f7f8;color:#12354a;font:14px system-ui,sans-serif"><a href="../index.html">pcaLab home</a> · <a href="index.html">Reading collection</a> · <a href="../reference/index.html">Function reference</a> · <a href="../resources/index.html">Resources</a><br>Offline reading edition · source snapshot 0.8.0.9024 · R recipes not executed.</div>
+<details style="margin:1rem 0;padding:.6rem;border:1px solid #cdd6dd;border-radius:5px"><summary style="cursor:pointer;font-weight:600">Table of contents</summary><nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#figure-catalogue" id="toc-figure-catalogue">Figure
+catalogue</a>
+<ul>
+<li><a href="#v00-principal-component-analysis-from-mathematical-foundations-to-advanced-agricultural-and-experimental-applications-with-pcalab" id="toc-v00-principal-component-analysis-from-mathematical-foundations-to-advanced-agricultural-and-experimental-applications-with-pcalab">v00:
+Principal Component Analysis: From Mathematical Foundations to Advanced
+Agricultural and Experimental Applications with pcaLab</a></li>
+<li><a href="#v01-pca-foundations-rotation-eigenvalues-eigenvectors-svd-and-reconstruction" id="toc-v01-pca-foundations-rotation-eigenvalues-eigenvectors-svd-and-reconstruction">v01:
+PCA Foundations: Rotation, Eigenvalues, Eigenvectors, SVD, and
+Reconstruction</a></li>
+<li><a href="#v02-classical-pca-in-practice-preprocessing-scores-loadings-biplots-prediction-and-supplementary-information" id="toc-v02-classical-pca-in-practice-preprocessing-scores-loadings-biplots-prediction-and-supplementary-information">v02:
+Classical PCA in Practice: Preprocessing, Scores, Loadings, Biplots,
+Prediction, and Supplementary Information</a></li>
+<li><a href="#v03-how-many-components-dimensionality-permutation-inference-bootstrap-and-stability" id="toc-v03-how-many-components-dimensionality-permutation-inference-bootstrap-and-stability">v03:
+How Many Components? Dimensionality, Permutation Inference, Bootstrap,
+and Stability</a></li>
+<li><a href="#v04-difficult-observations-diagnostics-robpca-cellwise-pca-sparse-pca-and-rpca" id="toc-v04-difficult-observations-diagnostics-robpca-cellwise-pca-sparse-pca-and-rpca">v04:
+Difficult Observations: Diagnostics, ROBPCA, Cellwise PCA, Sparse PCA,
+and RPCA</a></li>
+<li><a href="#v05-incomplete-and-high-dimensional-data-nipals-em-ppca-bayesian-shrinkage-and-randomized-pca" id="toc-v05-incomplete-and-high-dimensional-data-nipals-em-ppca-bayesian-shrinkage-and-randomized-pca">v05:
+Incomplete and High-Dimensional Data: NIPALS, EM, PPCA, Bayesian,
+Shrinkage, and Randomized PCA</a></li>
+<li><a href="#v06-beyond-ordinary-euclidean-pca-kernel-nonlinear-logistic-glm-compositional-functional-dynamic-and-multilevel-pca" id="toc-v06-beyond-ordinary-euclidean-pca-kernel-nonlinear-logistic-glm-compositional-functional-dynamic-and-multilevel-pca">v06:
+Beyond Ordinary Euclidean PCA: Kernel, Nonlinear, Logistic, GLM,
+Compositional, Functional, Dynamic, and Multilevel PCA</a></li>
+<li><a href="#v07-structured-pca-asca-multiblock-integration-and-incremental-workflows" id="toc-v07-structured-pca-asca-multiblock-integration-and-incremental-workflows">v07:
+Structured PCA: ASCA, Multiblock Integration, and Incremental
+Workflows</a></li>
+<li><a href="#v08-exploration-and-communication-tours-publication-ready-figures-tables-and-reproducible-reports" id="toc-v08-exploration-and-communication-tours-publication-ready-figures-tables-and-reproducible-reports">v08:
+Exploration and Communication: Tours, Publication-Ready Figures, Tables,
+and Reproducible Reports</a></li>
+<li><a href="#v09-choosing-the-right-pca-method-comparison-failure-modes-state-of-the-art-and-validation" id="toc-v09-choosing-the-right-pca-method-comparison-failure-modes-state-of-the-art-and-validation">v09:
+Choosing the Right PCA: Method Comparison, Failure Modes, State of the
+Art, and Validation</a></li>
+<li><a href="#v10-teaching-pca-with-pcalab-from-visual-rotation-to-advanced-component-reasoning" id="toc-v10-teaching-pca-with-pcalab-from-visual-rotation-to-advanced-component-reasoning">v10:
+Teaching PCA with pcaLab: From Visual Rotation to Advanced Component
+Reasoning</a></li>
+<li><a href="#v11-clustering-on-pca-scores" id="toc-v11-clustering-on-pca-scores">v11: Clustering on PCA
+Scores</a></li>
+<li><a href="#v12-data-contracts-identifiers-and-experimental-metadata" id="toc-v12-data-contracts-identifiers-and-experimental-metadata">v12:
+Data contracts, identifiers and experimental metadata</a></li>
+<li><a href="#v13-experimental-design-units-and-exchangeability" id="toc-v13-experimental-design-units-and-exchangeability">v13:
+Experimental design, units and exchangeability</a></li>
+<li><a href="#v14-individual-pca-and-observed-treatment-profiles" id="toc-v14-individual-pca-and-observed-treatment-profiles">v14:
+Individual PCA and observed treatment profiles</a></li>
+<li><a href="#v15-model-adjusted-means-and-incomplete-blocks" id="toc-v15-model-adjusted-means-and-incomplete-blocks">v15:
+Model-adjusted means and incomplete blocks</a></li>
+<li><a href="#v16-asca-and-within-between-experimental-decomposition" id="toc-v16-asca-and-within-between-experimental-decomposition">v16:
+ASCA and within-between experimental decomposition</a></li>
+<li><a href="#v17-frozen-projections-centroids-and-comparable-levels" id="toc-v17-frozen-projections-centroids-and-comparable-levels">v17:
+Frozen projections, centroids and comparable levels</a></li>
+<li><a href="#v18-dimensionality-selection-and-validation-leakage" id="toc-v18-dimensionality-selection-and-validation-leakage">v18:
+Dimensionality selection and validation leakage</a></li>
+<li><a href="#v19-permutation-inference-and-variable-associations" id="toc-v19-permutation-inference-and-variable-associations">v19:
+Permutation inference and variable associations</a></li>
+<li><a href="#v20-eigenvectors-correlations-and-contribution-geometry" id="toc-v20-eigenvectors-correlations-and-contribution-geometry">v20:
+Eigenvectors, correlations and contribution geometry</a></li>
+<li><a href="#v21-ovalles-collins-screening-and-cutoff-sensitivity" id="toc-v21-ovalles-collins-screening-and-cutoff-sensitivity">v21:
+Ovalles-Collins screening and cutoff sensitivity</a></li>
+<li><a href="#v22-variable-ranking-redundancy-and-consensus" id="toc-v22-variable-ranking-redundancy-and-consensus">v22: Variable
+ranking, redundancy and consensus</a></li>
+<li><a href="#v23-design-aware-bootstrap-plans-and-sampling-maps" id="toc-v23-design-aware-bootstrap-plans-and-sampling-maps">v23:
+Design-aware bootstrap plans and sampling maps</a></li>
+<li><a href="#v24-optimal-alignment-procrustes-and-spectral-ambiguity" id="toc-v24-optimal-alignment-procrustes-and-spectral-ambiguity">v24:
+Optimal alignment, Procrustes and spectral ambiguity</a></li>
+<li><a href="#v25-bootstrap-intervals-for-contributions-and-communalities" id="toc-v25-bootstrap-intervals-for-contributions-and-communalities">v25:
+Bootstrap intervals for contributions and communalities</a></li>
+<li><a href="#v26-bootstrap-ovalles-collins-frequencies-and-margins" id="toc-v26-bootstrap-ovalles-collins-frequencies-and-margins">v26:
+Bootstrap Ovalles-Collins frequencies and margins</a></li>
+<li><a href="#v27-hierarchical-clustering-and-geometry-of-distances" id="toc-v27-hierarchical-clustering-and-geometry-of-distances">v27:
+Hierarchical clustering and geometry of distances</a></li>
+<li><a href="#v28-partition-and-density-clustering-with-noise" id="toc-v28-partition-and-density-clustering-with-noise">v28: Partition
+and density clustering with noise</a></li>
+<li><a href="#v29-gaussian-mixtures-and-fuzzy-membership" id="toc-v29-gaussian-mixtures-and-fuzzy-membership">v29: Gaussian
+mixtures and fuzzy membership</a></li>
+<li><a href="#v30-cluster-validation-and-candidate-comparison" id="toc-v30-cluster-validation-and-candidate-comparison">v30: Cluster
+validation and candidate comparison</a></li>
+<li><a href="#v31-bootstrap-clustering-stability-and-coassociation" id="toc-v31-bootstrap-clustering-stability-and-coassociation">v31:
+Bootstrap clustering stability and coassociation</a></li>
+<li><a href="#v32-scientific-figures-for-experimental-scores" id="toc-v32-scientific-figures-for-experimental-scores">v32: Scientific
+figures for experimental scores</a></li>
+<li><a href="#v33-cluster-figures-membership-and-consensus-maps" id="toc-v33-cluster-figures-membership-and-consensus-maps">v33: Cluster
+figures, membership and consensus maps</a></li>
+<li><a href="#v34-contribution-communality-and-ranking-figures" id="toc-v34-contribution-communality-and-ranking-figures">v34:
+Contribution, communality and ranking figures</a></li>
+<li><a href="#v35-ovalles-collins-graphics-and-selection-trajectories" id="toc-v35-ovalles-collins-graphics-and-selection-trajectories">v35:
+Ovalles-Collins graphics and selection trajectories</a></li>
+<li><a href="#v36-interactive-three-dimensional-pca-and-projections" id="toc-v36-interactive-three-dimensional-pca-and-projections">v36:
+Interactive three-dimensional PCA and projections</a></li>
+<li><a href="#v37-editorial-styles-export-and-graphical-audit" id="toc-v37-editorial-styles-export-and-graphical-audit">v37: Editorial
+styles, export and graphical audit</a></li>
+<li><a href="#v38-explorer-and-interactive-agronomy-laboratory" id="toc-v38-explorer-and-interactive-agronomy-laboratory">v38: Explorer
+and interactive agronomy laboratory</a></li>
+<li><a href="#v39-reproducible-reports-and-benchmark-evidence" id="toc-v39-reproducible-reports-and-benchmark-evidence">v39:
+Reproducible reports and benchmark evidence</a></li>
+</ul></li>
+</ul>
+</nav></details>
+<h1 id="figure-catalogue">Figure catalogue</h1>
+<p><a href="index.html">Collection index</a></p>
+<p>All figure references are listed in source order. Scientific
+illustrations preserve their original captions and evidence scope.
+Repeated use of a figure is intentional.</p>
+<h2 id="v00-principal-component-analysis-from-mathematical-foundations-to-advanced-agricultural-and-experimental-applications-with-pcalab">v00:
+Principal Component Analysis: From Mathematical Foundations to Advanced
+Agricultural and Experimental Applications with pcaLab</h2>
+<p><a href="v00-start-here-integrated-workflow.html">View
+chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_00.svg</code>: Visual overview. Integrated
+workflow infographic, preserved from 09D; conceptual diagram.</li>
+<li><code>figuresR02/01-raw-traits.svg</code>: Figure 1. G01 yield and
+height, measured on simulated experimental units. Independent Python
+reference.</li>
+<li><code>figuresR02/02-projection.svg</code>: Figure 2. Orthogonal
+projection of two standardized traits from G01. Grey lines connect each
+observation to its projection. Independent Python reference.</li>
+<li><code>figuresR02/03-rayleigh.svg</code>: Figure 3. Sample variance
+as a function of rotation angle for G01’s two standardized traits.
+Independent Python reference.</li>
+<li><code>figuresR02/04-scree.svg</code>: Figure 4. Full G07
+correlation-PCA spectrum. The horizontal line at one is descriptive, not
+a significance threshold. Independent Python reference.</li>
+<li><code>figuresR02/05-reconstruction.svg</code>: Figure 5.
+Standardized training reconstruction error by retained rank for G07.
+Independent Python reference.</li>
+<li><code>figuresR02/06-scaling.svg</code>: Figure 6. Effect of
+converting G01 yield from t/ha to kg/ha. The two correlation-PCA bars
+agree; the covariance-PCA bars depend on units. Independent Python
+reference.</li>
+<li><code>figuresR02/07-soil-correlation.svg</code>: Figure 7. Marginal
+Pearson correlations of five synthetic G08 soil variables. Independent
+Python reference.</li>
+<li><code>figuresR02/08-diagnostics.svg</code>: Figure 8. Score and
+orthogonal distances for the contaminated synthetic G10 matrix.
+Independent Python reference.</li>
+<li><code>figuresR02/09-high-dimensional.svg</code>: Figure 9. G12
+spectrum, with the maximum centered rank indicated. Independent Python
+reference.</li>
+<li><code>figuresR02/10-incidence.svg</code>: Figure 10.
+Treatment-by-block incidence in G02 and G03. Zero indicates an absent
+experimental row. Independent Python reference.</li>
+<li><code>figuresR02/11-individual-scores.svg</code>: Figure 11.
+Individual active scores of G02, with supplementary treatment labels.
+Independent Python reference.</li>
+<li><code>figuresR02/12-means-projection.svg</code>: Figure 12. The same
+G02 observations projected into the frozen mean-trained geometry; open
+diamonds are active means. Independent Python reference.</li>
+<li><code>figuresR02/13-adjustment.svg</code>: Figure 13. Equal-block
+adjusted profiles minus arithmetic means in G03. Independent
+least-squares reference, unitless values.</li>
+<li><code>figuresR02/14-trajectories.svg</code>: Figure 14.
+Repeated-measurement trajectories within each plot of G06, using one
+classical standardized PCA. Independent Python reference.</li>
+<li><code>figuresR02/15-contribution.svg</code>: Figure 15. PC1
+contributions in G07. The dashed line is the equal-share reference for
+five variables, not a significance threshold. Independent Python
+reference.</li>
+<li><code>figuresR02/16-correlations.svg</code>: Figure 16. The G07
+correlation circle in the first two components. Independent Python
+reference.</li>
+<li><code>figuresR02/17-oc-cutoffs.svg</code>: Figure 17. Number of G07
+variables passing the strict rule over a range of cutoffs, for the first
+three axes. Independent Python reference.</li>
+<li><code>figuresR02/18-near-tie.svg</code>: Figure 18. Rotation of the
+leading direction in an illustrative symmetric two-by-two block for a
+fixed off-diagonal perturbation of 0.05. Algebraic Python
+reference.</li>
+<li><code>figuresR02/19-coverage.svg</code>: Figure 19. Conditional
+coverage and joint emission-and-coverage proportions from the
+independent 09A pilot; the nominal line is 0.95. No pcaLab execution is
+represented.</li>
+<li><code>figuresR02/20-ward-scores.svg</code>: Figure 20. Ward
+clustering of G09 on its first two standardized PCA scores, with three
+requested groups. Independent SciPy reference.</li>
+<li><code>figuresR02/21-ward-tree.svg</code>: Figure 21. Ward hierarchy
+for the same G09 score geometry. Independent SciPy reference.</li>
+<li><code>figuresR02/22-silhouette.svg</code>: Figure 22. Silhouettes
+sorted within the assigned groups of the G09 Ward partition. Dashed line
+marks their mean. Independent Python reference.</li>
+<li><code>figuresR02/23-three-projections.svg</code>: Figure 23. Three
+pairwise projections of the same G09 score coordinates, with labels from
+the two-axis Ward partition. Independent Python reference.</li>
+</ul>
+<h2 id="v01-pca-foundations-rotation-eigenvalues-eigenvectors-svd-and-reconstruction">v01:
+PCA Foundations: Rotation, Eigenvalues, Eigenvectors, SVD, and
+Reconstruction</h2>
+<p><a href="v01-foundations-eigen-svd-and-reconstruction.html">View
+chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_01.svg</code>: Original infographic for v01,
+preserved from 09D.</li>
+<li><code>figuresR03/01-01-projection.svg</code>: Figure 1. Orthogonal
+projections of four centered rows; dashed segments are reconstruction
+residuals. Source: Exact four-row teaching matrix. Independent Python
+reference.</li>
+<li><code>figuresR03/01-02-rayleigh.svg</code>: Figure 2. The Rayleigh
+quotient reaches the largest eigenvalue at the leading axis. Source:
+Four-row teaching matrix. Independent Python reference.</li>
+<li><code>figuresR03/01-03-g01-spectrum.svg</code>: Figure 3. The four
+ordered eigenvalues of standardized synthetic crop traits. Source: G01,
+sample correlation PCA. Independent Python reference.</li>
+<li><code>figuresR03/01-04-rank-loss.svg</code>: Figure 4. Exact
+truncated-SVD training loss for G01; not prediction error. Source: G01.
+Independent Python reference.</li>
+<li><code>figuresR03/01-05-near-tie.svg</code>: Figure 5. An internal
+planar perturbation rotates PC1 while leaving the two-dimensional
+projector unchanged. Source: Exact matrix diag(1.6,1.58,0.4) plus
+symmetric off-diagonal perturbation. Independent Python reference.</li>
+</ul>
+<h2 id="v02-classical-pca-in-practice-preprocessing-scores-loadings-biplots-prediction-and-supplementary-information">v02:
+Classical PCA in Practice: Preprocessing, Scores, Loadings, Biplots,
+Prediction, and Supplementary Information</h2>
+<p><a href="v02-classical-preprocessing-interpretation.html">View
+chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_02.svg</code>: Original infographic for v02,
+preserved from 09D.</li>
+<li><code>figuresR03/02-01-trait-scales.svg</code>: Figure 1. Marginal
+standard deviations in original, heterogeneous units; not directly
+comparable physical magnitudes. Source: G01. Independent Python
+reference.</li>
+<li><code>figuresR03/02-03-scores.svg</code>: Figure 2. Treatment labels
+are overlaid after fitting standardized G01 traits. Source: G01.
+Independent Python reference.</li>
+<li><code>figuresR03/02-02-scaling-spectrum.svg</code>: Figure 3.
+Different variance shares after covariance and correlation PCA on five
+nutrient concentrations. Source: G07. Independent Python reference.</li>
+<li><code>figuresR03/02-04-circle.svg</code>: Figure 4. Correlations
+between active nutrient variables and scores, not unit eigenvectors.
+Source: G07. Independent Python reference.</li>
+<li><code>figuresR03/02-05-weighted-spectrum.svg</code>: Figure 5.
+Observation weights with unit variable weights; the scale is estimated
+before weighted recentering. Source: G02, illustrative weights.
+Independent Python reference.</li>
+</ul>
+<h2 id="v03-how-many-components-dimensionality-permutation-inference-bootstrap-and-stability">v03:
+How Many Components? Dimensionality, Permutation Inference, Bootstrap,
+and Stability</h2>
+<p><a href="v03-dimension-inference-bootstrap-stability.html">View
+chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_03.svg</code>: Original infographic for v03,
+preserved from 09D.</li>
+<li><code>figuresR03/03-02-broken-stick.svg</code>: Figure 1.
+Broken-stick expectations versus observed variance shares; not a
+significance test. Source: G01. Independent Python reference.</li>
+<li><code>figuresR03/03-01-parallel.svg</code>: Figure 2. 499
+independent column permutations, fixed seed; descriptive independent
+reference, not pca_test. Source: G01 synthetic rows; exchangeability
+only for illustration. Independent Python reference.</li>
+<li><code>figuresR03/03-03-masked-cv.svg</code>: Figure 3. Common random
+masks; preprocessing uses observed cells only. Thirty attempts; accepted
+masks have no fully absent row or column. Source: G07, independent
+iterative SVD baseline. Independent Python reference.</li>
+<li><code>figuresR03/03-04-bootstrap-angles.svg</code>: Figure 4. 250
+iid row bootstrap samples per fixture. Axis sign is ignored; plane uses
+the largest principal angle. Source: 09A separated covariance fixture
+and G11. Independent Python reference.</li>
+<li><code>figuresR03/03-05-coverage.svg</code>: Figure 5. Previously
+executed 09A pilot: conditional coverage and joint emission/coverage
+have different denominators. Source: 09A pilot_summary.csv. Independent
+Python reference.</li>
+</ul>
+<h2 id="v04-difficult-observations-diagnostics-robpca-cellwise-pca-sparse-pca-and-rpca">v04:
+Difficult Observations: Diagnostics, ROBPCA, Cellwise PCA, Sparse PCA,
+and RPCA</h2>
+<p><a href="v04-diagnostics-robust-sparse-rpca.html">View
+chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_04.svg</code>: Original infographic for v04,
+preserved from 09D.</li>
+<li><code>figuresR03/04-01-diagnostics.svg</code>: Figure 1. Projection
+into clean reference, preserving the injected row; dashed chi-square
+reference is heuristic. Source: G10 and its matched clean 09A fixture.
+Independent Python reference.</li>
+<li><code>figuresR03/04-03-residuals.svg</code>: Figure 2. Cellwise
+residuals from the frozen clean rank-two fit; signs and magnitude
+retained. Source: G10. Independent Python reference.</li>
+<li><code>figuresR03/04-02-spectrum-contamination.svg</code>: Figure 3.
+Independent classical covariance PCA before and after injection; both
+fits use their own means. Source: G10 and matched clean fixture.
+Independent Python reference.</li>
+<li><code>figuresR03/04-05-influence.svg</code>: Figure 4. Deletion used
+only for sensitivity measurement; no row is removed from the dataset.
+Source: G10. Independent Python reference.</li>
+<li><code>figuresR03/04-04-threshold.svg</code>: Figure 5.
+Soft-thresholded and renormalized PC1 only; not a sparse PCA fit or a
+pcaLab output. Source: G07. Independent Python reference.</li>
+</ul>
+<h2 id="v05-incomplete-and-high-dimensional-data-nipals-em-ppca-bayesian-shrinkage-and-randomized-pca">v05:
+Incomplete and High-Dimensional Data: NIPALS, EM, PPCA, Bayesian,
+Shrinkage, and Randomized PCA</h2>
+<p><a href="v05-missing-probabilistic-high-dimensional.html">View
+chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_05.svg</code>: Original infographic for v05,
+preserved from 09D.</li>
+<li><code>figuresR03/05-01-missing-pattern.svg</code>: Figure 1.
+Artificial random masking of 45 known cells; red indicates held-out, not
+natural missingness. Source: G07. Independent Python reference.</li>
+<li><code>figuresR03/05-02-heldout.svg</code>: Figure 2. Only
+artificially masked known cells are scored; training-only means and
+scales. Source: G07 independent rank-two iterative SVD. Independent
+Python reference.</li>
+<li><code>figuresR03/05-03-highdim-rank.svg</code>: Figure 3. G12 has
+n=32, p=80; the sample correlation matrix has at most 31 nonzero
+eigenvalues. Source: G12. Independent Python reference.</li>
+<li><code>figuresR03/05-04-shrinkage.svg</code>: Figure 4. Illustrative
+isotropic target; not corpcor output. Full covariance rank does not
+increase centered score rank. Source: G12. Independent Python
+reference.</li>
+<li><code>figuresR03/05-05-randomized.svg</code>: Figure 5. Ten
+independent random sketches per parameter combination; reorthogonalized
+range finder, not pcaLab timing. Source: G12. Independent Python
+reference.</li>
+</ul>
+<h2 id="v06-beyond-ordinary-euclidean-pca-kernel-nonlinear-logistic-glm-compositional-functional-dynamic-and-multilevel-pca">v06:
+Beyond Ordinary Euclidean PCA: Kernel, Nonlinear, Logistic, GLM,
+Compositional, Functional, Dynamic, and Multilevel PCA</h2>
+<p><a href="v06-nonlinear-generalized-special-geometries.html">View
+chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_06.svg</code>: Beyond ordinary Euclidean
+PCA: scientific teaching infographic, diagram and interpretation
+guide.</li>
+<li><code>figuresR04/v06-01.svg</code>: RBF kernel coordinates. A
+deterministic closed curve, RBF sigma=0.5; coordinates are feature-space
+scores. Independent Python reference; not executed in pcaLab.</li>
+<li><code>figuresR04/v06-02.svg</code>: Log-ratio distance versus
+closed-share distance. Constructed closure of five measured nutrients,
+used only to illustrate ratios; not a claim of exhaustive composition.
+Independent Python reference; not executed in pcaLab.</li>
+<li><code>figuresR04/v06-03.svg</code>: Within and between plot scatter.
+Common standardized G06 metric. Repeated observations are not
+independent plots. Independent Python reference; not executed in
+pcaLab.</li>
+<li><code>figuresR04/v06-04.svg</code>: One plot through time. Observed
+order for one synthetic plot; no cross-plot lag pairs. Independent
+Python reference; not executed in pcaLab.</li>
+<li><code>figuresR04/v06-05.svg</code>: Functional principal directions.
+Constructed curves on an irregular grid; trapezoidal metric, no
+pointwise standardization. Independent Python reference; not executed in
+pcaLab.</li>
+</ul>
+<h2 id="v07-structured-pca-asca-multiblock-integration-and-incremental-workflows">v07:
+Structured PCA: ASCA, Multiblock Integration, and Incremental
+Workflows</h2>
+<p><a href="v07-structured-experimental-streaming-pca.html">View
+chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_07.svg</code>: Structured, experimental and
+incremental PCA: scientific teaching infographic, diagram and
+interpretation guide.</li>
+<li><code>figures09B/experimental-levels.svg</code>: Reference variance
+fractions for individual and profile-level PCA.</li>
+<li><code>figuresR04/v07-01.svg</code>: Balanced factorial effect
+scatter. Orthogonal balanced fixed-factor decomposition on the same
+standardized scale. Independent Python reference; not executed in
+pcaLab.</li>
+<li><code>figuresR04/v07-02.svg</code>: Interaction-effect scores. PCA
+of the interaction effect matrix; repeated fitted profiles overlap.
+Independent Python reference; not executed in pcaLab.</li>
+<li><code>figuresR04/v07-03.svg</code>: Block coefficient mass. Two
+illustrative nutrient blocks, each Frobenius normalized; coefficient
+mass is not causal influence. Independent Python reference; not executed
+in pcaLab.</li>
+<li><code>figuresR04/v07-04.svg</code>: Streaming covariance versus
+batch covariance. Six batches; maximum absolute discrepancy at each
+prefix. Independent Python reference; not executed in pcaLab.</li>
+<li><code>figuresR04/v07-05.svg</code>: Streaming and batch eigenvalues.
+Full covariance scale; eigenvalues of final accumulated scatter versus
+full batch. Independent Python reference; not executed in pcaLab.</li>
+</ul>
+<h2 id="v08-exploration-and-communication-tours-publication-ready-figures-tables-and-reproducible-reports">v08:
+Exploration and Communication: Tours, Publication-Ready Figures, Tables,
+and Reproducible Reports</h2>
+<p><a href="v08-tours-publication-reporting.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_08.svg</code>: Exploration and reproducible
+communication: scientific teaching infographic, diagram and
+interpretation guide.</li>
+<li><code>figuresR04/v08-01.svg</code>: PC1–PC2 reference plane. G02
+individual standardized responses; treatment labels supplementary.
+Independent Python reference; not executed in pcaLab.</li>
+<li><code>figuresR04/v08-02.svg</code>: PC1–PC3 alternative plane. Same
+frozen coordinate system; no refit or test. Independent Python
+reference; not executed in pcaLab.</li>
+<li><code>figuresR04/v08-03.svg</code>: Correlation circle, not
+score-space arrows. Correlations of active nutrients with standardized
+PCA scores. Independent Python reference; not executed in pcaLab.</li>
+<li><code>figuresR04/v08-04.svg</code>: Distances omitted by the
+displayed plane. All pairs in G07; diagonal is equality of full and
+displayed distances. Independent Python reference; not executed in
+pcaLab.</li>
+<li><code>figuresR04/v08-05.svg</code>: Raster size at fixed physical
+dimensions. Calculated from 180 × 120 mm; not a measured file size or
+memory use. Independent Python reference; not executed in pcaLab.</li>
+</ul>
+<h2 id="v09-choosing-the-right-pca-method-comparison-failure-modes-state-of-the-art-and-validation">v09:
+Choosing the Right PCA: Method Comparison, Failure Modes, State of the
+Art, and Validation</h2>
+<p><a href="v09-method-choice-limitations-validation.html">View
+chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_09.svg</code>: Choosing the right PCA:
+scientific teaching infographic, diagram and interpretation guide.</li>
+<li><code>figuresR04/v09-01.svg</code>: Observed and adjusted treatment
+profiles. Equal-block fixed-model predictions vs observed group means,
+generic response V1. Independent Python reference; not executed in
+pcaLab.</li>
+<li><code>figuresR04/v09-02.svg</code>: Sensitivity to the injected
+observation. Temporary omission only; full-data and omit-first
+covariance eigenvalues. Independent Python reference; not executed in
+pcaLab.</li>
+<li><code>figuresR04/v09-03.svg</code>: High-dimensional rank ceiling.
+G12 has 32 rows and 80 columns; pad exact unobserved spectral directions
+with zero. Independent Python reference; not executed in pcaLab.</li>
+<li><code>figuresR04/v09-04.svg</code>: Held-out row reconstruction.
+Training transformation frozen; all features observed at projection. Not
+missing-cell prediction. Independent Python reference; not executed in
+pcaLab.</li>
+<li><code>figuresR04/v09-05.svg</code>: Held-out residual by active
+variable. Rank-two frozen fit; residuals evaluated only on the held-out
+rows. Independent Python reference; not executed in pcaLab.</li>
+</ul>
+<h2 id="v10-teaching-pca-with-pcalab-from-visual-rotation-to-advanced-component-reasoning">v10:
+Teaching PCA with pcaLab: From Visual Rotation to Advanced Component
+Reasoning</h2>
+<p><a href="v10-teaching-lab-course-sequence.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_10.svg</code>: Teaching PCA with pcaLab:
+scientific teaching infographic, diagram and interpretation guide.</li>
+<li><code>figuresR04/v10-01.svg</code>: Rayleigh quotient by projection
+angle. Exact four-row example; maximum approaches the leading
+eigenvalue. Independent Python reference; not executed in pcaLab.</li>
+<li><code>figuresR04/v10-02.svg</code>: Changing units changes
+covariance PCA. Yield converted from t/ha to kg/ha; correlation PCA is
+invariant. Independent Python reference; not executed in pcaLab.</li>
+<li><code>figuresR04/v10-03.svg</code>: Reconstruction error by rank.
+G01 standardized matrix; training residual squared Frobenius norm.
+Independent Python reference; not executed in pcaLab.</li>
+<li><code>figuresR04/v10-04.svg</code>: First-axis rotation near an
+eigenvalue tie. Fixed off-diagonal perturbation 0.05; plane unchanged by
+construction. Independent Python reference; not executed in pcaLab.</li>
+<li><code>figuresR04/v10-05.svg</code>: Plot scores and treatment
+centroids. G02; centroids computed in the same individual-fit coordinate
+system. Independent Python reference; not executed in pcaLab.</li>
+</ul>
+<h2 id="v11-clustering-on-pca-scores">v11: Clustering on PCA Scores</h2>
+<p><a href="v11-clustering.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_11.svg</code>: Clustering on PCA scores:
+scientific teaching infographic, diagram and interpretation guide.</li>
+<li><code>figures09B/coassociation.svg</code>: Independent arithmetic
+example: numerator and denominator in each cell.</li>
+<li><code>figuresR04/v11-01.svg</code>: Known synthetic groups in the
+PC1–PC2 plane. Truth labels displayed for validation, not used to fit
+PCA or clusters. Independent Python reference; not executed in
+pcaLab.</li>
+<li><code>figuresR04/v11-02.svg</code>: Ward hierarchy on the retained
+plane. Independent SciPy Ward linkage; tree cut at three groups.
+Independent Python reference; not executed in pcaLab.</li>
+<li><code>figuresR04/v11-03.svg</code>: Known-label recovery by retained
+rank. K-means with fixed K=3; ARI is an external diagnostic only because
+truth is available. Independent Python reference; not executed in
+pcaLab.</li>
+<li><code>figuresR04/v11-04.svg</code>: Silhouette distribution for the
+two-axis solution. Individual silhouette values, not just the mean.
+Independent Python reference; not executed in pcaLab.</li>
+<li><code>figuresR04/v11-05.svg</code>: Density clustering coverage
+across radius. Independent DBSCAN; minimum neighborhood size five;
+radius in the two-axis score metric. Independent Python reference; not
+executed in pcaLab.</li>
+</ul>
+<h2 id="v12-data-contracts-identifiers-and-experimental-metadata">v12:
+Data contracts, identifiers and experimental metadata</h2>
+<p><a href="v12-data-contracts.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_12.svg</code>: Data contracts and metadata:
+scientific teaching infographic, diagram and interpretation guide.</li>
+<li><code>figuresR05/v12_01.svg</code>: Identifier alignment: keyed
+versus positional. G01: correct keyed labels and position-based labels
+after a deterministic shuffle. Independent Python reference, not an
+executed pcaLab result.</li>
+<li><code>figuresR05/v12_02.svg</code>: Yield means after a metadata
+error. G01: wrong labels change summaries without changing the response
+matrix. Independent Python reference, not an executed pcaLab
+result.</li>
+<li><code>figuresR05/v12_03.svg</code>: Injected missing cells.
+Illustrative copy of G01; five missing response cells, original CSV
+unchanged. Independent Python reference, not an executed pcaLab
+result.</li>
+<li><code>figuresR05/v12_05.svg</code>: Column audit before scaling.
+G01: raw sample standard deviations in different units; not comparable
+as scientific effect sizes. Independent Python reference, not an
+executed pcaLab result.</li>
+<li><code>figuresR05/v12_04.svg</code>: Active nutrients, supplementary
+yield. G07: color indicates supplementary yield; yield does not enter
+fitted axes. Independent Python reference, not an executed pcaLab
+result.</li>
+</ul>
+<h2 id="v13-experimental-design-units-and-exchangeability">v13:
+Experimental design, units and exchangeability</h2>
+<p><a href="v13-design-contracts.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_13.svg</code>: Experimental design and
+exchangeability: scientific teaching infographic, diagram and
+interpretation guide.</li>
+<li><code>figuresR05/v13_01.svg</code>: G02: treatment by block
+incidence. G02: counts in observed treatment/block cells; white
+indicates absence. Independent Python reference, not an executed pcaLab
+result.</li>
+<li><code>figuresR05/v13_02.svg</code>: G03: treatment by block
+incidence. G03: counts in observed treatment/block cells; white
+indicates absence. Independent Python reference, not an executed pcaLab
+result.</li>
+<li><code>figuresR05/v13_03.svg</code>: Split-plot hierarchy. G05: 8
+whole plots, each containing 3 cultivar subplots. Independent Python
+reference, not an executed pcaLab result.</li>
+<li><code>figuresR05/v13_04.svg</code>: Repeated measurement schedules.
+G06: each plotted line is one plot, not five independent experimental
+units. Independent Python reference, not an executed pcaLab result.</li>
+<li><code>figuresR05/v13_05.svg</code>: Rows and relevant randomization
+units. G02, G05 and G06: counts; the water-level unit in G05 is the
+whole plot. Independent Python reference, not an executed pcaLab
+result.</li>
+</ul>
+<h2 id="v14-individual-pca-and-observed-treatment-profiles">v14:
+Individual PCA and observed treatment profiles</h2>
+<p><a href="v14-observations-and-means.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_14.svg</code>: Individual PCA and treatment
+profiles: scientific teaching infographic, diagram and interpretation
+guide.</li>
+<li><code>figures09B/experimental-levels.svg</code>: Reference variance
+fractions for individual and profile-level PCA.</li>
+<li><code>figuresR05/v14_01.svg</code>: Individual geometry with
+observed group labels. G02: equal-row standardized PCA; groups are
+supplementary. Independent Python reference, not an executed pcaLab
+result.</li>
+<li><code>figuresR05/v14_05.svg</code>: Within and between row-level
+inertia. G02: decomposition in a single frozen standardized row
+geometry. Independent Python reference, not an executed pcaLab
+result.</li>
+<li><code>figuresR05/v14_02.svg</code>: Equal-profile PCA. G02: five
+observed means fitted with equal profile weights. Independent Python
+reference, not an executed pcaLab result.</li>
+<li><code>figuresR05/v14_03.svg</code>: Different denominators of
+explained variance. G02: cumulative variance in separately standardized
+geometries. Independent Python reference, not an executed pcaLab
+result.</li>
+<li><code>figuresR05/v14_04.svg</code>: Effect of illustrative
+within-cell weights. G02: weighted minus ordinary observed means in
+original generic units. Independent Python reference, not an executed
+pcaLab result.</li>
+</ul>
+<h2 id="v15-model-adjusted-means-and-incomplete-blocks">v15:
+Model-adjusted means and incomplete blocks</h2>
+<p><a href="v15-adjusted-profiles.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_15.svg</code>: Model-adjusted profiles:
+scientific teaching infographic, diagram and interpretation guide.</li>
+<li><code>figures09B/experimental-levels.svg</code>: Reference variance
+fractions for individual and profile-level PCA.</li>
+<li><code>figuresR05/v15_02.svg</code>: Observed and adjusted profiles.
+G03: V1 estimates for the same five treatment labels. Independent Python
+reference, not an executed pcaLab result.</li>
+<li><code>figuresR05/v15_03.svg</code>: Adjustment matrix. G03:
+equal-block marginal predictions minus observed means. Independent
+Python reference, not an executed pcaLab result.</li>
+<li><code>figuresR05/v15_05.svg</code>: Residual versus fitted for V1.
+G03: independent ordinary least squares, one response; diagnostic, not
+an exclusion rule. Independent Python reference, not an executed pcaLab
+result.</li>
+<li><code>figuresR05/v15_01.svg</code>: Disconnected teaching variant.
+Subset of G02 retaining every level but no path across the two
+components. Independent Python reference, not an executed pcaLab
+result.</li>
+<li><code>figuresR05/v15_04.svg</code>: Design matrix singular values.
+G03 and disconnected variant: estimability before PCA. Independent
+Python reference, not an executed pcaLab result.</li>
+</ul>
+<h2 id="v16-asca-and-within-between-experimental-decomposition">v16:
+ASCA and within-between experimental decomposition</h2>
+<p><a href="v16-effect-decomposition.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_16.svg</code>: ASCA and within-between
+decomposition: scientific teaching infographic, diagram and
+interpretation guide.</li>
+<li><code>figuresR05/v16_01.svg</code>: Effect inertia in the balanced
+factorial. G04 standardized responses; orthogonal sum of squares.
+Independent Python reference, not an executed pcaLab result.</li>
+<li><code>figuresR05/v16_02.svg</code>: Nitrogen and water interaction
+in yield. G04: observed means in original synthetic yield units.
+Independent Python reference, not an executed pcaLab result.</li>
+<li><code>figuresR05/v16_03.svg</code>: Nitrogen effect and residual
+augmentation. G04: unchanged nitrogen effect loadings; gray points add
+residuals, not confidence regions. Independent Python reference, not an
+executed pcaLab result.</li>
+<li><code>figuresR05/v16_04.svg</code>: Residual matrix after factorial
+fit. G04: standardized response residuals; signed colors indicate
+deviations. Independent Python reference, not an executed pcaLab
+result.</li>
+<li><code>figuresR05/v16_05.svg</code>: Repeated-measurement inertia.
+G06: within/between partition using equal measurement rows. Independent
+Python reference, not an executed pcaLab result.</li>
+</ul>
+<h2 id="v17-frozen-projections-centroids-and-comparable-levels">v17:
+Frozen projections, centroids and comparable levels</h2>
+<p><a href="v17-supplementary-projections.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_17.svg</code>: Frozen projections and
+centroids: scientific teaching infographic, diagram and interpretation
+guide.</li>
+<li><code>figures09B/experimental-levels.svg</code>: Reference variance
+fractions for individual and profile-level PCA.</li>
+<li><code>figuresR05/v17_01.svg</code>: Replicates projected into the
+mean reference. G02: hollow points are supplementary original plots;
+filled points are active means. Independent Python reference, not an
+executed pcaLab result.</li>
+<li><code>figuresR05/v17_02.svg</code>: Nonlinear transformation and
+centroid discrepancy. G02 log1p: lines connect active transformed means
+to average projected transformed rows. Independent Python reference, not
+an executed pcaLab result.</li>
+<li><code>figuresR05/v17_03.svg</code>: Individual reference with
+supplementary centroids. G02: points are active plots, crosses are
+projected original-scale means. Independent Python reference, not an
+executed pcaLab result.</li>
+<li><code>figuresR05/v17_04.svg</code>: Frozen day-zero trajectory. G06:
+day-zero PCA; later observations projected without refitting.
+Independent Python reference, not an executed pcaLab result.</li>
+<li><code>figuresR05/v17_05.svg</code>: Reconstruction loss by occasion.
+G06: two-axis day-zero geometry; individual plot losses shown.
+Independent Python reference, not an executed pcaLab result.</li>
+</ul>
+<h2 id="v18-dimensionality-selection-and-validation-leakage">v18:
+Dimensionality selection and validation leakage</h2>
+<p><a href="v18-dimension-selection.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_18.svg</code>: Dimensionality selection and
+leakage: scientific teaching infographic, diagram and interpretation
+guide.</li>
+<li><code>figures09B/spectra.svg</code>: Independent NumPy reference
+spectra from the 09A fixed matrices.</li>
+<li><code>figuresR06/v18_01.svg</code>: G07: distinct ordered-root
+references. 399 independent references of each type; quantile type 8
+equivalent. No R RNG equivalence. Independent Python reference, not an
+executed pcaLab result.</li>
+<li><code>figuresR06/v18_02.svg</code>: Rank recommendations are not
+interchangeable. Deterministic criteria; broken-stick uses available
+rank as in current implementation. Independent Python reference, not an
+executed pcaLab result.</li>
+<li><code>figuresR06/v18_03.svg</code>: G07: masking and preprocessing.
+Same masks, comparison in common training-cell scale. Error bars are
+descriptive SE across masks; convergence rule differs from R.
+Independent Python reference, not an executed pcaLab result.</li>
+<li><code>figuresR06/v18_04.svg</code>: Different reconstruction
+questions. Frozen fit on 50 training rows, 22 evaluation rows. Mg is
+withheld in partial projection. Independent Python reference, not an
+executed pcaLab result.</li>
+<li><code>figuresR06/v18_05.svg</code>: G12: high-dimensional rank
+ceiling. 32 rows, 80 variables; 31 nonzero directions and 49 structural
+zeros. MP edge is heuristic. Independent Python reference, not an
+executed pcaLab result.</li>
+</ul>
+<h2 id="v19-permutation-inference-and-variable-associations">v19:
+Permutation inference and variable associations</h2>
+<p><a href="v19-permutation-inference.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_19.svg</code>: Permutation inference and
+associations: scientific teaching infographic, diagram and
+interpretation guide.</li>
+<li><code>figuresR06/v19_05.svg</code>: Monte Carlo resolution. Minimum
+is 1/(B+1), not zero. Independent Python reference, not an executed
+pcaLab result.</li>
+<li><code>figuresR06/v19_01.svg</code>: G07: global permutation
+reference. 999 null matrices with preserved marginals; no experimental
+treatment test. Independent Python reference, not an executed pcaLab
+result.</li>
+<li><code>figuresR06/v19_02.svg</code>: G07: rank-of-roots null.
+Boxplots show the distribution of each ordered root, not simultaneous
+confidence bands. Independent Python reference, not an executed pcaLab
+result.</li>
+<li><code>figuresR06/v19_03.svg</code>: G07: variable-by-axis inference.
+BH within each component, separately for the correlation family.
+Independent Python reference, not an executed pcaLab result.</li>
+<li><code>figuresR06/v19_04.svg</code>: G02: exchangeability changes the
+reference. Two illustrative column-permutation references, neither a
+calibrated treatment test. Independent Python reference, not an executed
+pcaLab result.</li>
+</ul>
+<h2 id="v20-eigenvectors-correlations-and-contribution-geometry">v20:
+Eigenvectors, correlations and contribution geometry</h2>
+<p><a href="v20-variable-geometry.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_20.svg</code>: Eigenvectors, correlations
+and contributions: scientific teaching infographic, diagram and
+interpretation guide.</li>
+<li><code>figures09B/oc-threshold.svg</code>: Analytically computed
+contribution thresholds for three positive eigenvalues.</li>
+<li><code>figuresR06/v20_01.svg</code>: G07: contribution and
+representation. Unit eigenvector contributions sum to 100; squared
+correlations describe each variable. Independent Python reference, not
+an executed pcaLab result.</li>
+<li><code>figuresR06/v20_02.svg</code>: G07: metric choice changes
+variance shares. Covariance shares depend on original units; correlation
+shares weight standardized traits. Independent Python reference, not an
+executed pcaLab result.</li>
+<li><code>figuresR06/v20_03.svg</code>: G07: representation quality by
+trait. Sum of squared score correlations on PCs 1 and 2, not a fraction
+of total matrix variance. Independent Python reference, not an executed
+pcaLab result.</li>
+<li><code>figuresR06/v20_04.svg</code>: G07: residual correlation after
+two PCs. Diagonal is unrepresented variance; off-diagonal is omitted
+correlation. Independent Python reference, not an executed pcaLab
+result.</li>
+<li><code>figuresR06/v20_05.svg</code>: Axis contributions depend on the
+basis. Rotations are illustrative; for unequal roots these are not
+alternative eigenvectors. Plane projector stays fixed. Independent
+Python reference, not an executed pcaLab result.</li>
+</ul>
+<h2 id="v21-ovalles-collins-screening-and-cutoff-sensitivity">v21:
+Ovalles-Collins screening and cutoff sensitivity</h2>
+<p><a href="v21-ovalles-collins.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_21.svg</code>: Ovalles–Collins screening:
+scientific teaching infographic, diagram and interpretation guide.</li>
+<li><code>figures09B/oc-threshold.svg</code>: Analytically computed
+contribution thresholds for three positive eigenvalues.</li>
+<li><code>figuresR06/v21_01.svg</code>: Ovalles–Collins threshold by
+root. G07 fixed correlation PCA; original c=0.50 and sensitivity
+extension through 0.70. Independent Python reference, not an executed
+pcaLab result.</li>
+<li><code>figuresR06/v21_02.svg</code>: G07: strict selection over the
+cutoff interval. Each row is one variable-axis pair; cutoff changes do
+not refit the PCA. Independent Python reference, not an executed pcaLab
+result.</li>
+<li><code>figuresR06/v21_03.svg</code>: G07: variable-level persistence.
+Length fraction for selection on at least one of the two axes, not
+probability. Independent Python reference, not an executed pcaLab
+result.</li>
+<li><code>figuresR06/v21_04.svg</code>: G07: selection counts have
+different denominators. The unique-variable union must not be confused
+with the number of selected pairs. Independent Python reference, not an
+executed pcaLab result.</li>
+<li><code>figuresR06/v21_05.svg</code>: G02: selection depends on the
+experimental level. Same source, different standardized matrices and
+estimands; no inference. Independent Python reference, not an executed
+pcaLab result.</li>
+</ul>
+<h2 id="v22-variable-ranking-redundancy-and-consensus">v22: Variable
+ranking, redundancy and consensus</h2>
+<p><a href="v22-ranking-and-redundancy.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_22.svg</code>: Ranking, redundancy and
+consensus: scientific teaching infographic, diagram and interpretation
+guide.</li>
+<li><code>figuresR06/v22_01.svg</code>: G08: different rank targets. The
+consensus uses weighted contribution and persistence, not mean-axis
+rank. Independent Python reference, not an executed pcaLab result.</li>
+<li><code>figuresR06/v22_05.svg</code>: G08: leave-one-row rank
+sensitivity. 80 deterministic omission refits; not bootstrap intervals
+and no observations permanently deleted. Independent Python reference,
+not an executed pcaLab result.</li>
+<li><code>figuresR06/v22_02.svg</code>: G08: redundancy screening input.
+Absolute correlations define the linkage distance, but preserve the
+signed matrix for interpretation. Independent Python reference, not an
+executed pcaLab result.</li>
+<li><code>figuresR06/v22_03.svg</code>: A high-correlation chain is not
+a clique. Constructed PSD correlation matrix; A–B and B–C are high, A–C
+is low. Ties may change which pair merges. Independent Python reference,
+not an executed pcaLab result.</li>
+<li><code>figuresR06/v22_04.svg</code>: G02: cross-level descriptive
+consensus. Equal weight per fit, identical variables, two selected axes.
+No alignment or probabilistic interpretation. Independent Python
+reference, not an executed pcaLab result.</li>
+</ul>
+<h2 id="v23-design-aware-bootstrap-plans-and-sampling-maps">v23:
+Design-aware bootstrap plans and sampling maps</h2>
+<p><a href="v23-design-bootstrap.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_23.svg</code>: Design-aware bootstrap plans:
+scientific teaching infographic, diagram and interpretation guide.</li>
+<li><code>figuresR07/v23_01.svg</code>: Distribution of distinct source
+blocks. 999 independent NumPy draws of six source blocks, with
+replacement.</li>
+<li><code>figuresR07/v23_02.svg</code>: Number of rows under block-copy
+sampling of G03.</li>
+<li><code>figuresR07/v23_03.svg</code>: Original treatment support and
+additive-design rank, G03. Independent diagnostic, not a pcaLab
+refit.</li>
+<li><code>figuresR07/v23_04.svg</code>: Distributions of the scalar mean
+yield under stratified unit sampling and row IID. The latter is a
+deliberately inappropriate contrast for this longitudinal
+structure.</li>
+<li><code>figuresR07/v23_05.svg</code>: One source plot and an
+overlapping duplicate copy. A new identifier is needed even when the
+trajectory values are identical.</li>
+</ul>
+<h2 id="v24-optimal-alignment-procrustes-and-spectral-ambiguity">v24:
+Optimal alignment, Procrustes and spectral ambiguity</h2>
+<p><a href="v24-alignment-and-subspaces.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_24.svg</code>: Optimal alignment and stable
+subspaces: scientific teaching infographic, diagram and interpretation
+guide.</li>
+<li><code>figures09B/spectra.svg</code>: Independent NumPy reference
+spectra from the 09A fixed matrices.</li>
+<li><code>figuresR07/v24_01.svg</code>: Reference sample eigenvalues of
+the separated, near-tied and G07 matrices.</li>
+<li><code>figuresR07/v24_02.svg</code>: Distribution of the matched
+first-axis angle across 499 draws per constructed matrix.</li>
+<li><code>figuresR07/v24_03.svg</code>: Distribution of the maximum
+principal angle of the original leading planes.</li>
+<li><code>figuresR07/v24_04.svg</code>: Eligibility of PC1 and of the
+leading two-dimensional plane relative to all attempts.</li>
+<li><code>figuresR07/v24_05.svg</code>: Score covariance after the
+35-degree Procrustes alignment; off-diagonal covariance is not a
+computational failure.</li>
+</ul>
+<h2 id="v25-bootstrap-intervals-for-contributions-and-communalities">v25:
+Bootstrap intervals for contributions and communalities</h2>
+<p><a href="v25-bootstrap-variable-uncertainty.html">View
+chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_25.svg</code>: Bootstrap uncertainty of
+variable metrics: scientific teaching infographic, diagram and
+interpretation guide.</li>
+<li><code>figures09B/coverage.svg</code>: Conditional coverage and joint
+interval emission and coverage in the 09A Python pilot.</li>
+<li><code>figuresR07/v25_01.svg</code>: Reference PC1 contribution
+estimates and pointwise conditional percentiles from G07.</li>
+<li><code>figuresR07/v25_02.svg</code>: Leading-plane communality
+estimates and pointwise conditional percentiles. The target differs from
+contribution to PC1.</li>
+<li><code>figuresR07/v25_03.svg</code>: Dependence between nitrogen and
+phosphorus contribution values across eligible draws. Each PC1
+contribution vector sums to 100 percent.</li>
+<li><code>figuresR07/v25_04.svg</code>: Empirical distributions of V1
+leading-plane communality under the separated and near-tied constructed
+references.</li>
+<li><code>figuresR07/v25_05.svg</code>: Counts of attempts and eligible
+G07 targets. Counts for the near-tie case are tabulated in chapter
+24.</li>
+</ul>
+<h2 id="v26-bootstrap-ovalles-collins-frequencies-and-margins">v26:
+Bootstrap Ovalles-Collins frequencies and margins</h2>
+<p><a href="v26-bootstrap-oc.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_26.svg</code>: Bootstrap Ovalles–Collins
+frequencies: scientific teaching infographic, diagram and interpretation
+guide.</li>
+<li><code>figures09B/coverage.svg</code>: Conditional coverage and joint
+interval emission and coverage in the 09A Python pilot.</li>
+<li><code>figuresR07/v26_01.svg</code>: Sensitivity curves for
+phosphorus in the G07 reference. The four curves have their explicitly
+stated eligibility denominators.</li>
+<li><code>figuresR07/v26_02.svg</code>: Distribution of phosphorus’s
+absolute correlation margins at cutoff 0.60 for the individually
+eligible axes.</li>
+<li><code>figuresR07/v26_03.svg</code>: Draw-specific eigenvector
+thresholds at cutoff 0.60 as functions of the matched eigenvalues.</li>
+<li><code>figuresR07/v26_04.svg</code>: Joint selection patterns for
+phosphorus at cutoff 0.60, evaluated only on the 498 jointly eligible
+attempts.</li>
+<li><code>figuresR07/v26_05.svg</code>: Eligible counts by axis and
+common set in the separated, near-tied and G07 reference experiments. No
+eligible draw means an undefined frequency, not zero selection.</li>
+</ul>
+<h2 id="v27-hierarchical-clustering-and-geometry-of-distances">v27:
+Hierarchical clustering and geometry of distances</h2>
+<p><a href="v27-hierarchical-clustering.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_27.svg</code>: Hierarchical clustering:
+scientific teaching infographic, diagram and interpretation guide.</li>
+<li><code>figuresR08/v27_01.svg</code>: Figure R08-27.1. Ward
+hierarchy.</li>
+<li><code>figuresR08/v27_03.svg</code>: Figure R08-27.3. Cophenetic
+fidelity.</li>
+<li><code>figuresR08/v27_05.svg</code>: Figure R08-27.5. Merge height
+profiles.</li>
+<li><code>figuresR08/v27_02.svg</code>: Figure R08-27.2. Linkage under
+contamination.</li>
+<li><code>figuresR08/v27_04.svg</code>: Figure R08-27.4. Distinct
+clustering targets.</li>
+</ul>
+<h2 id="v28-partition-and-density-clustering-with-noise">v28: Partition
+and density clustering with noise</h2>
+<p><a href="v28-partition-density-clustering.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_28.svg</code>: Partition and density
+clustering: scientific teaching infographic, diagram and interpretation
+guide.</li>
+<li><code>figuresR08/v28_01.svg</code>: Figure R08-28.1. Partition
+candidate curves.</li>
+<li><code>figuresR08/v28_02.svg</code>: Figure R08-28.2. Centroid and
+medoid partitions.</li>
+<li><code>figuresR08/v28_03.svg</code>: Figure R08-28.3. Density
+sensitivity.</li>
+<li><code>figuresR08/v28_04.svg</code>: Figure R08-28.4. Noise and
+neighborhoods.</li>
+<li><code>figuresR08/v28_05.svg</code>: Figure R08-28.5.
+High-dimensional sensitivity.</li>
+</ul>
+<h2 id="v29-gaussian-mixtures-and-fuzzy-membership">v29: Gaussian
+mixtures and fuzzy membership</h2>
+<p><a href="v29-soft-clustering.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_29.svg</code>: Gaussian mixtures and fuzzy
+membership: scientific teaching infographic, diagram and interpretation
+guide.</li>
+<li><code>figuresR08/v29_01.svg</code>: Figure R08-29.1. Soft membership
+maps.</li>
+<li><code>figuresR08/v29_02.svg</code>: Figure R08-29.2. Ambiguity in
+near-tie geometry.</li>
+<li><code>figuresR08/v29_03.svg</code>: Figure R08-29.3. Fuzzifier
+sensitivity.</li>
+<li><code>figuresR08/v29_05.svg</code>: Figure R08-29.5. Decision
+ambiguity.</li>
+<li><code>figuresR08/v29_04.svg</code>: Figure R08-29.4. Ambiguity and
+contamination.</li>
+</ul>
+<h2 id="v30-cluster-validation-and-candidate-comparison">v30: Cluster
+validation and candidate comparison</h2>
+<p><a href="v30-cluster-validation.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_30.svg</code>: Cluster validation and
+comparison: scientific teaching infographic, diagram and interpretation
+guide.</li>
+<li><code>figuresR08/v30_01.svg</code>: Figure R08-30.1. External versus
+internal criteria.</li>
+<li><code>figuresR08/v30_02.svg</code>: Figure R08-30.2. Contingency
+table.</li>
+<li><code>figuresR08/v30_03.svg</code>: Figure R08-30.3. Coverage and
+silhouette.</li>
+<li><code>figuresR08/v30_04.svg</code>: Figure R08-30.4. Criteria
+disagreement.</li>
+<li><code>figuresR08/v30_05.svg</code>: Figure R08-30.5. Agreement among
+candidates.</li>
+</ul>
+<h2 id="v31-bootstrap-clustering-stability-and-coassociation">v31:
+Bootstrap clustering stability and coassociation</h2>
+<p><a href="v31-cluster-bootstrap-consensus.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_31.svg</code>: Bootstrap clustering and
+coassociation: scientific teaching infographic, diagram and
+interpretation guide.</li>
+<li><code>figures09B/coassociation.svg</code>: Independent arithmetic
+example: numerator and denominator in each cell.</li>
+<li><code>figuresR08/v31_01.svg</code>: Figure R08-31.1. Fixed geometry
+and PCA refitting.</li>
+<li><code>figuresR08/v31_02.svg</code>: Figure R08-31.2. Pair
+eligibility counts.</li>
+<li><code>figuresR08/v31_03.svg</code>: Figure R08-31.3. Whole-block
+resampling.</li>
+<li><code>figuresR08/v31_04.svg</code>: Figure R08-31.4. Groupwise
+Jaccard.</li>
+<li><code>figuresR08/v31_05.svg</code>: Figure R08-31.5. Noise-rich
+consensus.</li>
+</ul>
+<h2 id="v32-scientific-figures-for-experimental-scores">v32: Scientific
+figures for experimental scores</h2>
+<p><a href="v32-experimental-graphics.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_32.svg</code>: Experimental score graphics:
+scientific teaching infographic, diagram and interpretation guide.</li>
+<li><code>figures09B/experimental-levels.svg</code>: Reference variance
+fractions for individual and profile-level PCA.</li>
+<li><code>figuresR09/R09-32-01.svg</code>: Figure R09-32.1. Same trial,
+different active geometry.</li>
+<li><code>figuresR09/R09-32-02.svg</code>: Figure R09-32.2. Observed
+hulls and descriptive 95% ellipses.</li>
+<li><code>figuresR09/R09-32-03.svg</code>: Figure R09-32.3. Incomplete
+blocks: adjusted profiles and raw projections.</li>
+<li><code>figuresR09/R09-32-04.svg</code>: Figure R09-32.4. Repeated
+observations: plot-specific trajectories.</li>
+<li><code>figuresR09/R09-32-05.svg</code>: Figure R09-32.5. Nonlinear
+preprocessing changes the centroid identity.</li>
+</ul>
+<h2 id="v33-cluster-figures-membership-and-consensus-maps">v33: Cluster
+figures, membership and consensus maps</h2>
+<p><a href="v33-cluster-graphics.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_33.svg</code>: Cluster figures and consensus
+maps: scientific teaching infographic, diagram and interpretation
+guide.</li>
+<li><code>figures09B/coassociation.svg</code>: Independent arithmetic
+example: numerator and denominator in each cell.</li>
+<li><code>figuresR09/R09-33-01.svg</code>: Figure R09-33.1. Ward groups
+in the fitted score space.</li>
+<li><code>figuresR09/R09-33-02.svg</code>: Figure R09-33.2. Silhouettes
+expose ambiguous observations.</li>
+<li><code>figuresR09/R09-33-03.svg</code>: Figure R09-33.3. Density
+labels change with neighbourhood radius.</li>
+<li><code>figuresR09/R09-33-04.svg</code>: Figure R09-33.4. Refitted
+bootstrap: coassociation.</li>
+<li><code>figuresR09/R09-33-05.svg</code>: Figure R09-33.5. Refitted
+bootstrap: pair support.</li>
+</ul>
+<h2 id="v34-contribution-communality-and-ranking-figures">v34:
+Contribution, communality and ranking figures</h2>
+<p><a href="v34-variable-graphics.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_34.svg</code>: Contribution and ranking
+figures: scientific teaching infographic, diagram and interpretation
+guide.</li>
+<li><code>figuresR09/R09-34-01.svg</code>: Figure R09-34.1. Signed
+coefficients are not correlations.</li>
+<li><code>figuresR09/R09-34-02.svg</code>: Figure R09-34.2. Ranked
+contribution and cumulative share.</li>
+<li><code>figuresR09/R09-34-03.svg</code>: Figure R09-34.3. Communality
+of the first two components.</li>
+<li><code>figuresR09/R09-34-04.svg</code>: Figure R09-34.4. Conditional
+bootstrap contribution intervals.</li>
+<li><code>figuresR09/R09-34-05.svg</code>: Figure R09-34.5. Redundancy
+is not identical to importance.</li>
+</ul>
+<h2 id="v35-ovalles-collins-graphics-and-selection-trajectories">v35:
+Ovalles-Collins graphics and selection trajectories</h2>
+<p><a href="v35-oc-graphics.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_35.svg</code>: Ovalles–Collins graphics:
+scientific teaching infographic, diagram and interpretation guide.</li>
+<li><code>figures09B/oc-threshold.svg</code>: Analytically computed
+contribution thresholds for three positive eigenvalues.</li>
+<li><code>figuresR09/R09-35-01.svg</code>: Figure R09-35.1.
+Ovalles–Collins cutoffs in coefficient units.</li>
+<li><code>figuresR09/R09-35-02.svg</code>: Figure R09-35.2. Selection
+margins show the distance from the rule.</li>
+<li><code>figuresR09/R09-35-03.svg</code>: Figure R09-35.3. Selection
+sensitivity across the cutoff grid.</li>
+<li><code>figuresR09/R09-35-04.svg</code>: Figure R09-35.4. Bootstrap
+selection trajectories.</li>
+<li><code>figuresR09/R09-35-05.svg</code>: Figure R09-35.5. Bootstrap
+margins and eligibility.</li>
+</ul>
+<h2 id="v36-interactive-three-dimensional-pca-and-projections">v36:
+Interactive three-dimensional PCA and projections</h2>
+<p><a href="v36-interactive-3d.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_36.svg</code>: Interactive three-dimensional
+PCA: scientific teaching infographic, diagram and interpretation
+guide.</li>
+<li><code>figuresR10/R10_36_1.svg</code>: Figure R10-36.1. Three score
+directions (display aspect adjusted).</li>
+<li><code>figuresR10/R10_36_2.svg</code>: Figure R10-36.2. Orthogonal
+panels of the same coordinates.</li>
+<li><code>figuresR10/R10_36_3.svg</code>: Figure R10-36.3. Supplementary
+group centroids on observation geometry.</li>
+<li><code>figuresR10/R10_36_4.svg</code>: Figure R10-36.4. Ray scaling
+changes the drawing, not the reconstruction.</li>
+<li><code>figuresR10/R10_36_5.svg</code>: Figure R10-36.5. Centered
+profile PCA has rank at most n − 1.</li>
+</ul>
+<h2 id="v37-editorial-styles-export-and-graphical-audit">v37: Editorial
+styles, export and graphical audit</h2>
+<p><a href="v37-editorial-export.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_37.svg</code>: Editorial styles and audited
+export: scientific teaching infographic, diagram and interpretation
+guide.</li>
+<li><code>figuresR10/R10_37_1.svg</code>: Figure R10-37.1. Physical
+width determines raster dimensions.</li>
+<li><code>figuresR10/R10_37_2.svg</code>: Figure R10-37.2. Pixel buffer
+size grows quadratically with dpi.</li>
+<li><code>figuresR10/R10_37_3.svg</code>: Figure R10-37.3. Redundant
+group encoding survives grayscale.</li>
+<li><code>figuresR10/R10_37_4.svg</code>: Figure R10-37.4. Axis scaling
+can change apparent cluster shape.</li>
+<li><code>figuresR10/R10_37_5.svg</code>: Figure R10-37.5. Point size is
+a physical specification, not a legibility guarantee.</li>
+</ul>
+<h2 id="v38-explorer-and-interactive-agronomy-laboratory">v38: Explorer
+and interactive agronomy laboratory</h2>
+<p><a href="v38-explorer-and-teaching.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_38.svg</code>: Explorer and interactive
+agronomy laboratory: scientific teaching infographic, diagram and
+interpretation guide.</li>
+<li><code>figuresR10/R10_38_1.svg</code>: Figure R10-38.1. Unit
+conversion affects covariance but not correlation PCA.</li>
+<li><code>figuresR10/R10_38_2.svg</code>: Figure R10-38.2. Rayleigh
+variance in the first two processed variables.</li>
+<li><code>figuresR10/R10_38_3.svg</code>: Figure R10-38.3. Optimal
+reconstruction error decreases with rank.</li>
+<li><code>figuresR10/R10_38_4.svg</code>: Figure R10-38.4. Injected
+extreme row remains in the analysis.</li>
+<li><code>figuresR10/R10_38_5.svg</code>: Figure R10-38.5. Near ties
+amplify directional sensitivity.</li>
+</ul>
+<h2 id="v39-reproducible-reports-and-benchmark-evidence">v39:
+Reproducible reports and benchmark evidence</h2>
+<p><a href="v39-scientific-reports-benchmarks.html">View chapter</a></p>
+<ul>
+<li><code>figures09D/pcaLab_39.svg</code>: Scientific reports and
+benchmark evidence: scientific teaching infographic, diagram and
+interpretation guide.</li>
+<li><code>figures09B/coverage.svg</code>: Conditional coverage and joint
+interval emission and coverage in the 09A Python pilot.</li>
+<li><code>figuresR10/R10_39_1.svg</code>: Figure R10-39.1. Independent
+geometry oracles: contrasting spectra.</li>
+<li><code>figuresR10/R10_39_2.svg</code>: Figure R10-39.2. Clustering
+quality must be interpreted with coverage.</li>
+<li><code>figuresR10/R10_39_3.svg</code>: Figure R10-39.3. Pilot
+uncertainty: report all three denominators.</li>
+<li><code>figuresR10/R10_39_4.svg</code>: Figure R10-39.4. Pilot
+interval widths among emitted intervals.</li>
+<li><code>figuresR10/R10_39_5.svg</code>: Figure R10-39.5. Planning
+Monte Carlo precision, not bootstrap B.</li>
+</ul>
+</body>
+</html>

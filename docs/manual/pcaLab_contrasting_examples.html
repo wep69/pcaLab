@@ -1,0 +1,1192 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>pcaLab contrast catalogue</title><style>body{font:16px/1.5 system-ui,sans-serif;margin:0;background:#f5f7fa;color:#192938}main{max-width:1020px;margin:auto;background:white;padding:32px}h1,h2{color:#163b56}h2{font-size:1.15rem}article{border-top:1px solid #bfcbd5;padding:14px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f3f7;border:1px solid #dce3e8;padding:14px;font:13px/1.5 Consolas,monospace}input{width:95%;padding:10px;font:inherit}small{color:#536578}a{color:#17617f}nav{columns:3}nav a{display:block} .note{border-left:4px solid #17617f;background:#edf4f8;padding:12px}</style></head><body><main id="top"><h1>pcaLab: contrasting examples</h1><p>Version 0.8.0.9021 | 117 public help topics</p><p class="note">Static review, not executed in R. Three named use cases per topic are identified; additional calls may belong to the same workflow. Configuration functions contrast uses, not estimators. Rd manual-only wrappers are retained; do not paste those wrappers into R. Use native help or the provided local validator.</p><label for="q">Filter by function or use case</label><input id="q" placeholder="e.g. bootstrap"><nav><a href="#pca_fit">pca_fit</a><a href="#pca_preprocess">pca_preprocess</a><a href="#pca_reconstruct">pca_reconstruct</a><a href="#pca_doctor">pca_doctor</a><a href="#pca_ncomp">pca_ncomp</a><a href="#pca_parallel">pca_parallel</a><a href="#pca_cv">pca_cv</a><a href="#pca_broken_stick">pca_broken_stick</a><a href="#pca_cluster">pca_cluster</a><a href="#pca_cluster_boundary">pca_cluster_boundary</a><a href="#pca_cluster_compare">pca_cluster_compare</a><a href="#pca_cluster_evaluate">pca_cluster_evaluate</a><a href="#pca_cluster_labels">pca_cluster_labels</a><a href="#pca_cluster_report">pca_cluster_report</a><a href="#pca_cluster_stability">pca_cluster_stability</a><a href="#pca_test">pca_test</a><a href="#pca_boot">pca_boot</a><a href="#pca_stability">pca_stability</a><a href="#pca_associate">pca_associate</a><a href="#pca_diagnose">pca_diagnose</a><a href="#pca_compare">pca_compare</a><a href="#pca_group">pca_group</a><a href="#pca_supplementary">pca_supplementary</a><a href="#pca_plot">pca_plot</a><a href="#pca_export_plot">pca_export_plot</a><a href="#pca_theme_publication">pca_theme_publication</a><a href="#pca_table">pca_table</a><a href="#pca_report">pca_report</a><a href="#pca_teach_app">pca_teach_app</a><a href="#pca_export_table">pca_export_table</a><a href="#pca_tour">pca_tour</a><a href="#pca_tour_compare">pca_tour_compare</a><a href="#pca_teach_rotation">pca_teach_rotation</a><a href="#pca_teach_variance">pca_teach_variance</a><a href="#pca_teach_eigen">pca_teach_eigen</a><a href="#pca_teach_svd">pca_teach_svd</a><a href="#pca_teach_scores">pca_teach_scores</a><a href="#pca_teach_loadings">pca_teach_loadings</a><a href="#pca_teach_reconstruction">pca_teach_reconstruction</a><a href="#pca_teach_scaling">pca_teach_scaling</a><a href="#pca_teach_ncomp">pca_teach_ncomp</a><a href="#pca_teach_biplot">pca_teach_biplot</a><a href="#pca_asca">pca_asca</a><a href="#pca_multiblock">pca_multiblock</a><a href="#pca_incremental_init">pca_incremental_init</a><a href="#pca_incremental_update">pca_incremental_update</a><a href="#pca_incremental_finalize">pca_incremental_finalize</a><a href="#pca_simulate">pca_simulate</a><a href="#pca_example_agronomy">pca_example_agronomy</a><a href="#pca_capabilities">pca_capabilities</a><a href="#pca_data">pca_data</a><a href="#pca_validate_data">pca_validate_data</a><a href="#pca_design">pca_design</a><a href="#pca_validate_design">pca_validate_design</a><a href="#pca_design_audit">pca_design_audit</a><a href="#pca_object_audit">pca_object_audit</a><a href="#pca_upgrade_fit">pca_upgrade_fit</a><a href="#pca_attach_design">pca_attach_design</a><a href="#pca_experiment">pca_experiment</a><a href="#pca_experiment_scores">pca_experiment_scores</a><a href="#pca_aggregate">pca_aggregate</a><a href="#pca_adjusted_means">pca_adjusted_means</a><a href="#pca_within_between">pca_within_between</a><a href="#pca_asca_scores">pca_asca_scores</a><a href="#pca_project_replicates">pca_project_replicates</a><a href="#pca_project_centroids">pca_project_centroids</a><a href="#pca_compare_levels">pca_compare_levels</a><a href="#pca_cluster_hierarchical">pca_cluster_hierarchical</a><a href="#pca_cluster_partition">pca_cluster_partition</a><a href="#pca_cluster_density">pca_cluster_density</a><a href="#pca_cluster_probabilistic">pca_cluster_probabilistic</a><a href="#pca_cluster_fuzzy">pca_cluster_fuzzy</a><a href="#pca_cluster_validate">pca_cluster_validate</a><a href="#pca_cluster_grid">pca_cluster_grid</a><a href="#pca_variable_metrics">pca_variable_metrics</a><a href="#pca_ovalles_collins">pca_ovalles_collins</a><a href="#pca_oc_sensitivity">pca_oc_sensitivity</a><a href="#pca_variable_rank">pca_variable_rank</a><a href="#pca_variable_redundancy">pca_variable_redundancy</a><a href="#pca_variable_consensus">pca_variable_consensus</a><a href="#pca_boot_plan">pca_boot_plan</a><a href="#pca_boot_sample">pca_boot_sample</a><a href="#pca_boot_design">pca_boot_design</a><a href="#pca_align_draw">pca_align_draw</a><a href="#pca_boot_align">pca_boot_align</a><a href="#pca_boot_variable_metrics">pca_boot_variable_metrics</a><a href="#pca_boot_oc">pca_boot_oc</a><a href="#pca_boot_cluster">pca_boot_cluster</a><a href="#pca_cluster_consensus">pca_cluster_consensus</a><a href="#pca_boot_control">pca_boot_control</a><a href="#pca_plot_style">pca_plot_style</a><a href="#pca_plot_palette">pca_plot_palette</a><a href="#pca_style_plot">pca_style_plot</a><a href="#pca_experiment_plot_data">pca_experiment_plot_data</a><a href="#pca_plot_experiment">pca_plot_experiment</a><a href="#pca_plot_experiment_compare">pca_plot_experiment_compare</a><a href="#pca_cluster_plot_data">pca_cluster_plot_data</a><a href="#pca_plot_cluster">pca_plot_cluster</a><a href="#pca_plot_cluster_compare">pca_plot_cluster_compare</a><a href="#pca_variable_plot_data">pca_variable_plot_data</a><a href="#pca_plot_variable">pca_plot_variable</a><a href="#pca_plot_variable_compare">pca_plot_variable_compare</a><a href="#pca_oc_plot_data">pca_oc_plot_data</a><a href="#pca_plot_oc">pca_plot_oc</a><a href="#pca_plot_oc_compare">pca_plot_oc_compare</a><a href="#pca_3d_data">pca_3d_data</a><a href="#pca_plot_3d">pca_plot_3d</a><a href="#pca_plot_3d_static">pca_plot_3d_static</a><a href="#pca_export_figure">pca_export_figure</a><a href="#pca_export_batch">pca_export_batch</a><a href="#pca_graphic_audit">pca_graphic_audit</a><a href="#pca_explorer_analyze">pca_explorer_analyze</a><a href="#pca_explorer_app">pca_explorer_app</a><a href="#pca_teach_lab_data">pca_teach_lab_data</a><a href="#pca_teach_lab_app">pca_teach_lab_app</a><a href="#pca_report_data">pca_report_data</a><a href="#pca_report_render">pca_report_render</a></nav><article id="pca_fit"><h2>pca_fit</h2><p>method/input/output or diagnostic contrast</p><ol><li>classical standardized</li><li>weighted rows</li><li>compositional ILR</li></ol><p><b>Additional use:</b> Synthetic agronomy with heterogeneous physical units.</p><small>4 lexical calls; 0 manual-only; optional guards: none detected</small><pre># Classical standardized PCA on Fisher&#x27;s iris measurements
+fit &lt;- pca_fit(iris[, 1:4], method = &quot;classical&quot;, center = TRUE, scale = TRUE)
+summary(fit)
+head(predict(fit, iris[1:5, 1:4]))
+
+# Observation-weighted PCA
+pca_fit(iris[, 1:4], method = &quot;weighted&quot;, ncomp = 2,
+        weights = seq_len(nrow(iris)))
+
+# Compositional PCA on a small parts matrix
+parts &lt;- matrix(c(1, 2, 3, 2, 5, 4, 4, 3, 2), nrow = 3, byrow = TRUE)
+pca_fit(parts, method = &quot;compositional&quot;, coordinate = &quot;ilr&quot;, ncomp = 2)
+
+# Synthetic agronomy with heterogeneous physical units.
+ex &lt;- pca_example_agronomy(seed = 7)
+fa &lt;- pca_fit(ex$data, scale = TRUE, ncomp = 2)
+summary(fa)
+</pre><a href="#top">Contents</a></article><article id="pca_preprocess"><h2>pca_preprocess</h2><p>method/input/output or diagnostic contrast</p><ol><li>unit variance</li><li>agronomy covariance</li><li>transform and omit missing</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>prep &lt;- pca_preprocess(iris[, 1:4], center = TRUE, scale = &quot;uv&quot;)
+head(prep$data)
+prep$audit
+
+# Preserve covariance units while centering.
+ex &lt;- pca_example_agronomy(seed = 7)
+pca_preprocess(ex$data, scale = FALSE)$audit
+# Explicit nonlinear transformation and missing-row policy.
+x &lt;- iris[, 1:4]; x[1, 1] &lt;- NA_real_
+pca_preprocess(x, transform = &quot;log1p&quot;, scale = TRUE, na_action = &quot;omit&quot;)$audit
+</pre><a href="#top">Contents</a></article><article id="pca_reconstruct"><h2>pca_reconstruct</h2><p>method/input/output or diagnostic contrast</p><ol><li>original scale truncation</li><li>processed-scale residual</li><li>full rank recovery</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>fit &lt;- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 3)
+rec &lt;- pca_reconstruct(fit, ncomp = 2, original_scale = TRUE)
+dim(rec)
+# rank-2 approximation error in the processed space
+sqrt(mean((fit$processed_data - pca_reconstruct(fit, 2, FALSE))^2))
+
+# Full-rank reconstruction in the original units.
+full &lt;- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 4)
+max(abs(as.matrix(iris[, 1:4]) - pca_reconstruct(full)))
+</pre><a href="#top">Contents</a></article><article id="pca_doctor"><h2>pca_doctor</h2><p>method/input/output or diagnostic contrast</p><ol><li>ordinary data</li><li>missingness</li><li>heterogeneous units</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>pca_doctor(iris[, 1:4])
+
+# Inspect missingness explicitly.
+x &lt;- iris[, 1:4]; x[1, 2] &lt;- NA_real_
+pca_doctor(x, nonlinear_check = FALSE)
+# Inspect covariance-scale geometry with heterogeneous units.
+x &lt;- iris[, 1:4]; x[, 1] &lt;- 100 * x[, 1]
+pca_doctor(x, scale = FALSE)
+</pre><a href="#top">Contents</a></article><article id="pca_ncomp"><h2>pca_ncomp</h2><p>method/input/output or diagnostic contrast</p><ol><li>multiple criteria</li><li>cumulative target</li><li>parallel analysis simulation</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>fit &lt;- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE)
+sel &lt;- pca_ncomp(fit, methods = c(&quot;scree&quot;, &quot;cumulative&quot;, &quot;broken_stick&quot;),
+                 nperm = 19, nboot = 20, seed = 1)
+sel$recommendations
+sel$consensus
+
+# Sensitivity to the cumulative variance target.
+pca_ncomp(fit, methods = &quot;cumulative&quot;, cumulative_threshold = 0.80)$recommendations
+# Parallel analysis on a simulated low-rank example.
+s &lt;- pca_simulate(n = 60, p = 5, rank = 2, seed = 7)
+pca_ncomp(s$data, methods = &quot;parallel&quot;, nperm = 19, seed = 7)$recommendations
+</pre><a href="#top">Contents</a></article><article id="pca_parallel"><h2>pca_parallel</h2><p>method/input/output or diagnostic contrast</p><ol><li>Gaussian null</li><li>permutation null</li><li>different quantile on simulated data</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre># Horn parallel analysis with independent Gaussian reference variables
+pa &lt;- pca_parallel(iris[, 1:4], nperm = 49, null = &quot;normal&quot;, seed = 1)
+pa$k
+# Column-wise permutation parallel analysis
+pa &lt;- pca_parallel(iris[, 1:4], nperm = 49, null = &quot;permutation&quot;, seed = 1)
+pa$k
+
+# Sensitivity to the reference quantile, on a synthetic dataset.
+s &lt;- pca_simulate(n = 80, p = 6, rank = 2, seed = 7)
+pca_parallel(s$data, nperm = 49, quantile = 0.90, seed = 7)$k
+</pre><a href="#top">Contents</a></article><article id="pca_cv"><h2>pca_cv</h2><p>method/input/output or diagnostic contrast</p><ol><li>candidate ranks</li><li>held-out fraction sensitivity</li><li>planted rank simulation</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>cv &lt;- pca_cv(iris[, 1:4], kmax = 4, repeats = 5, seed = 1)
+cv$table
+cv$k
+
+# Smaller candidate rank and a different held-out fraction.
+pca_cv(iris[, 1:4], kmax = 2, repeats = 5, holdout = 0.20, seed = 2)$table
+# Simulated latent structure, with a bounded candidate rank.
+s &lt;- pca_simulate(n = 60, p = 5, rank = 2, seed = 4)
+pca_cv(s$data, kmax = 3, repeats = 5, seed = 4)$table
+</pre><a href="#top">Contents</a></article><article id="pca_broken_stick"><h2>pca_broken_stick</h2><p>method/input/output or diagnostic contrast</p><ol><li>eight-dimensional reference</li><li>two-dimensional reference</li><li>larger variable space</li></ol><p><b>Additional use:</b> Compare observed proportions with the reference at the same dimension.</p><small>4 lexical calls; 0 manual-only; optional guards: none detected</small><pre>bs &lt;- pca_broken_stick(8)
+bs
+sum(bs)  # proportions sum to one
+
+# Two-dimensional reference.
+pca_broken_stick(2)
+# Reference in a larger variable space.
+head(pca_broken_stick(20))
+
+# Compare observed proportions with the reference at the same dimension.
+f &lt;- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 4)
+cbind(observed = f$eigenvalues / sum(f$eigenvalues),
+      reference = pca_broken_stick(4))
+</pre><a href="#top">Contents</a></article><article id="pca_cluster"><h2>pca_cluster</h2><p>method/input/output or diagnostic contrast</p><ol><li>k-means</li><li>average Manhattan hierarchy</li><li>height cut</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>cl &lt;- pca_cluster(iris[, 1:4], method = &quot;kmeans&quot;, k = 3)
+cl
+table(cl$cluster, iris$Species)
+cl &lt;- pca_cluster(iris[, 1:4], method = &quot;hclust&quot;, k = 3, linkage = &quot;average&quot;, distance = &quot;manhattan&quot;)
+pca_cluster(matrix(c(0, 1, 5, 7), ncol = 1), method = &quot;hclust&quot;, linkage = &quot;single&quot;, height = 2)
+</pre><a href="#top">Contents</a></article><article id="pca_cluster_boundary"><h2>pca_cluster_boundary</h2><p>method/input/output or diagnostic contrast</p><ol><li>descriptive covariance ellipse</li><li>convex hull</li><li>ellipse coverage sensitivity</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>set.seed(7)
+cl &lt;- pca_cluster(iris[, 1:4], method = &quot;kmeans&quot;, k = 3)
+bd &lt;- pca_cluster_boundary(iris[, 1:4], cl$cluster, method = &quot;ellipse&quot;)
+nrow(bd$boundaries)
+
+# Convex hulls rather than covariance ellipses.
+set.seed(7)
+cl &lt;- pca_cluster(iris[, 1:4], method = &quot;kmeans&quot;, k = 3)
+pca_cluster_boundary(iris[, 1:4], cl$cluster, method = &quot;convex&quot;)
+# Change the descriptive ellipse coverage and number of vertices.
+pca_cluster_boundary(iris[, 1:4], cl$cluster, method = &quot;ellipse&quot;,
+                     level = 0.80, npoints = 60)
+</pre><a href="#top">Contents</a></article><article id="pca_cluster_compare"><h2>pca_cluster_compare</h2><p>method/input/output or diagnostic contrast</p><ol><li>compare k-means and hierarchy</li><li>alternative indices</li><li>density comparison</li></ol><small>3 lexical calls; 0 manual-only; optional guards: dbscan</small><pre>pca_cluster_compare(iris[,1:4], methods=c(&quot;kmeans&quot;,&quot;hclust&quot;), k=3, seed=7)
+pca_cluster_compare(iris[,1:4], methods=&quot;hclust&quot;, k=2, indices=c(&quot;dunn&quot;,&quot;davies_bouldin&quot;))
+if (requireNamespace(&quot;dbscan&quot;,quietly=TRUE))
+  pca_cluster_compare(iris[,1:4], methods=c(&quot;kmeans&quot;,&quot;dbscan&quot;),
+    method_options=list(dbscan=list(eps=.4,minPts=4)))
+</pre><a href="#top">Contents</a></article><article id="pca_cluster_evaluate"><h2>pca_cluster_evaluate</h2><p>method/input/output or diagnostic contrast</p><ol><li>candidate k-means</li><li>nonconsecutive hierarchical k</li><li>mixture candidate counts</li></ol><small>3 lexical calls; 0 manual-only; optional guards: mclust</small><pre>pca_cluster_evaluate(iris[,1:4], k_range=2:4, B=0, seed=7)
+pca_cluster_evaluate(iris[,1:4], method=&quot;hclust&quot;, k_range=c(2,4), B=0,
+  linkage=&quot;complete&quot;,distance=&quot;manhattan&quot;)
+if (requireNamespace(&quot;mclust&quot;,quietly=TRUE))
+  pca_cluster_evaluate(iris[,1:4], method=&quot;mclust&quot;, k_range=1:3,B=0)
+</pre><a href="#top">Contents</a></article><article id="pca_cluster_labels"><h2>pca_cluster_labels</h2><p>method/input/output or diagnostic contrast</p><ol><li>group labels</li><li>mean labels</li><li>supplementary external labels</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>set.seed(7)
+cl &lt;- pca_cluster(iris[, 1:4], method = &quot;kmeans&quot;, k = 3)
+pca_cluster_labels(iris[, 1:4], cl$cluster, type = &quot;group&quot;)
+pca_cluster_labels(iris[, 1:4], cl$cluster, type = &quot;mean&quot;)
+
+# External labels aligned to observations.
+pca_cluster_labels(iris[, 1:4], cl$cluster, type = &quot;external&quot;,
+                   labels = as.character(iris$Species))
+</pre><a href="#top">Contents</a></article><article id="pca_cluster_report"><h2>pca_cluster_report</h2><p>method/input/output or diagnostic contrast</p><ol><li>k-means candidates</li><li>hierarchy candidates</li><li>density report</li></ol><small>3 lexical calls; 0 manual-only; optional guards: dbscan</small><pre>pca_cluster_report(iris[,1:4], k_range=2:3, B=0, seed=7)
+pca_cluster_report(iris[,1:4], method=&quot;hclust&quot;, k_range=2:4, B=0,
+  distance=&quot;manhattan&quot;,linkage=&quot;complete&quot;)
+if (requireNamespace(&quot;dbscan&quot;,quietly=TRUE))
+  pca_cluster_report(iris[,1:4],method=&quot;dbscan&quot;,eps=.4,minPts=4)
+</pre><a href="#top">Contents</a></article><article id="pca_cluster_stability"><h2>pca_cluster_stability</h2><p>method/input/output or diagnostic contrast</p><ol><li>fixed k-means geometry</li><li>fixed hierarchy</li><li>density with noise</li></ol><small>3 lexical calls; 0 manual-only; optional guards: dbscan</small><pre>pca_cluster_stability(iris[,1:4],k=3,nboot=5,seed=1)
+pca_cluster_stability(iris[,1:4],method=&quot;hclust&quot;,k=2,nboot=5,seed=2)
+if(requireNamespace(&quot;dbscan&quot;,quietly=TRUE))
+  pca_cluster_stability(iris[,1:4],method=&quot;dbscan&quot;,eps=.5,nboot=5,seed=3)
+</pre><a href="#top">Contents</a></article><article id="pca_test"><h2>pca_test</h2><p>method/input/output or diagnostic contrast</p><ol><li>global axes and variables</li><li>disable variable tests</li><li>Holm variable adjustment</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>fit &lt;- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 3)
+tst &lt;- pca_test(fit, nperm = 49, seed = 1)
+tst$global
+tst$axes
+
+# Global and axis tests only; no variable-level tests.
+pca_test(fit, nperm = 19, variable_tests = FALSE, seed = 7)$global
+# Alternative multiplicity adjustment for the same variable geometry.
+pca_test(fit, nperm = 19, adjust = &quot;holm&quot;, seed = 7)$variable_correlation_q
+</pre><a href="#top">Contents</a></article><article id="pca_boot"><h2>pca_boot</h2><p>method/input/output or diagnostic contrast</p><ol><li>legacy interval and signs</li><li>nominal interval sensitivity</li><li>covariance refit</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>fit &lt;- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 2)
+bt &lt;- pca_boot(fit, nboot = 50, seed = 1)
+bt$eigenvalue_ci
+bt$sign_stability
+
+# Compare a different nominal interval level.
+pca_boot(fit, nboot = 30, conf = 0.90, seed = 2)$eigenvalue_ci
+# Covariance geometry, with the classical refit explicitly requested.
+f2 &lt;- pca_fit(iris[, 1:4], scale = FALSE, ncomp = 2)
+pca_boot(f2, nboot = 30, refit = &quot;classical&quot;, seed = 3)$sign_stability
+</pre><a href="#top">Contents</a></article><article id="pca_stability"><h2>pca_stability</h2><p>method/input/output or diagnostic contrast</p><ol><li>nested subspaces</li><li>leading direction only</li><li>covariance sensitivity</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>fit &lt;- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 3)
+st &lt;- pca_stability(fit, nboot = 40, seed = 1)
+st$summary
+
+# Assess only the leading one-dimensional subspace.
+pca_stability(fit, kmax = 1, nboot = 30, seed = 7)$summary
+# Covariance PCA instead of standardized PCA.
+f2 &lt;- pca_fit(iris[, 1:4], scale = FALSE, ncomp = 2)
+pca_stability(f2, nboot = 30, refit = &quot;classical&quot;, seed = 7)$summary
+</pre><a href="#top">Contents</a></article><article id="pca_associate"><h2>pca_associate</h2><p>method/input/output or diagnostic contrast</p><ol><li>legacy bootstrap summary</li><li>descriptive association</li><li>permutation inference</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>fit &lt;- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 2)
+bt &lt;- pca_boot(fit, nboot = 30, seed = 1)
+head(pca_associate(fit, boot = bt))
+
+# Descriptive variable-component relationships, without inference.
+head(pca_associate(fit))
+# Permutation-adjusted associations (small demonstration, not final inference).
+tst &lt;- pca_test(fit, nperm = 19, seed = 7)
+head(pca_associate(fit, test = tst, alpha = 0.10))
+</pre><a href="#top">Contents</a></article><article id="pca_diagnose"><h2>pca_diagnose</h2><p>method/input/output or diagnostic contrast</p><ol><li>reference diagnostics</li><li>reference probability sensitivity</li><li>synthetic extreme case</li></ol><p><b>Additional use:</b> Synthetic agronomy: inspect diagnostic extremes without deleting plots.</p><small>4 lexical calls; 0 manual-only; optional guards: none detected</small><pre>fit &lt;- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 3)
+head(pca_diagnose(fit))
+
+# Compare descriptive flags at a less restrictive threshold.
+head(pca_diagnose(fit, level = 0.90))
+# Introduce a synthetic extreme case; inspect rather than remove it.
+x &lt;- iris[, 1:4]
+x[1, 1] &lt;- 20
+head(pca_diagnose(pca_fit(x, scale = TRUE, ncomp = 2)))
+
+# Synthetic agronomy: inspect diagnostic extremes without deleting plots.
+ex &lt;- pca_example_agronomy(seed = 7)
+f &lt;- pca_fit(ex$data, scale = TRUE, ncomp = 2)
+head(pca_diagnose(f))
+</pre><a href="#top">Contents</a></article><article id="pca_compare"><h2>pca_compare</h2><p>method/input/output or diagnostic contrast</p><ol><li>classical vs weighted</li><li>stored rank comparison</li><li>classical vs randomized</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre># Compare classical and weighted PCA on common metrics
+pca_compare(iris[, 1:4], methods = c(&quot;classical&quot;, &quot;weighted&quot;))
+
+# Compare previously fitted models at different retained ranks.
+a &lt;- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 2)
+b &lt;- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 3)
+pca_compare(list(rank2 = a, rank3 = b))
+# Compare classical and randomized engines at a common rank.
+set.seed(7)
+pca_compare(iris[, 1:4], methods = c(&quot;classical&quot;, &quot;randomized&quot;), ncomp = 2)
+</pre><a href="#top">Contents</a></article><article id="pca_group"><h2>pca_group</h2><p>method/input/output or diagnostic contrast</p><ol><li>descriptive regions</li><li>agronomy centroids only</li><li>nonleading plane</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>fit &lt;- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 3)
+grp &lt;- pca_group(fit, iris$Species, region = &quot;data_chisq&quot;)
+grp$centroids
+head(grp$regions)
+# group labels remain supplementary to the unsupervised fit
+
+# Centroids only, with no regions.
+ex &lt;- pca_example_agronomy(seed = 7)
+f_ag &lt;- pca_fit(ex$data, scale = TRUE, ncomp = 2)
+pca_group(f_ag, ex$metadata$treatment, region = &quot;none&quot;)$centroids
+# Descriptive regions in another retained plane.
+pca_group(fit, iris$Species, dims = c(1, 3), region = &quot;data_chisq&quot;,
+          level = 0.80)$regions
+</pre><a href="#top">Contents</a></article><article id="pca_supplementary"><h2>pca_supplementary</h2><p>method/input/output or diagnostic contrast</p><ol><li>observations and variables</li><li>new observations</li><li>new variable associations</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>fit &lt;- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 2)
+sup &lt;- pca_supplementary(fit,
+        observations = iris[1:3, 1:4],
+        variables = cbind(ratio = iris$Petal.Length / iris$Petal.Width))
+sup$observation_scores
+sup$variable_correlations
+
+# Project new observations without refitting the PCA.
+pca_supplementary(fit, observations = iris[51:55, 1:4])$observation_scores
+# Describe a supplementary variable measured on the active observations.
+pca_supplementary(fit, variables = cbind(area = iris$Sepal.Length *
+                    iris$Sepal.Width))$variable_correlations
+</pre><a href="#top">Contents</a></article><article id="pca_plot"><h2>pca_plot</h2><p>method/input/output or diagnostic contrast</p><ol><li>scree</li><li>grouped scores</li><li>loading plot</li></ol><small>4 lexical calls; 0 manual-only; optional guards: ggplot2</small><pre>if (requireNamespace(&quot;ggplot2&quot;, quietly = TRUE)) {
+  fit &lt;- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 3)
+  pca_plot(fit, type = &quot;scree&quot;)
+  pca_plot(fit, type = &quot;scores&quot;, group = iris$Species)
+  pca_plot(fit, type = &quot;loadings&quot;, component = 1)
+  pca_plot(fit, type = &quot;correlation_circle&quot;)
+}
+</pre><a href="#top">Contents</a></article><article id="pca_export_plot"><h2>pca_export_plot</h2><p>method/input/output or diagnostic contrast</p><ol><li>PNG</li><li>PDF</li><li>TIFF</li></ol><small>3 lexical calls; 0 manual-only; optional guards: ggplot2</small><pre>if (requireNamespace(&quot;ggplot2&quot;, quietly = TRUE)) {
+  fit &lt;- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 3)
+  f &lt;- tempfile(fileext = &quot;.png&quot;)
+  pca_export_plot(pca_plot(fit, type = &quot;scree&quot;), f,
+                  width = 5, height = 4, dpi = 150)
+  file.exists(f)
+}
+
+if (requireNamespace(&quot;ggplot2&quot;, quietly = TRUE)) {
+  # A vector PDF for a manuscript.
+  fit &lt;- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 2)
+  f &lt;- tempfile(fileext = &quot;.pdf&quot;)
+  pca_export_plot(pca_plot(fit, &quot;scores&quot;), f, width = 5, height = 4)
+  stopifnot(file.exists(f)); unlink(f)
+  # A raster TIFF for submission (when the device is available).
+  if (capabilities(&quot;tiff&quot;)) {
+    f &lt;- tempfile(fileext = &quot;.tiff&quot;)
+    pca_export_plot(pca_plot(fit, &quot;scree&quot;), f, width = 4, height = 3, dpi = 300)
+    stopifnot(file.exists(f)); unlink(f)
+  }
+}
+</pre><a href="#top">Contents</a></article><article id="pca_theme_publication"><h2>pca_theme_publication</h2><p>configuration/workflow</p><ol><li>default publication font</li><li>compact figure</li><li>presentation typography</li></ol><small>3 lexical calls; 0 manual-only; optional guards: ggplot2</small><pre>if (requireNamespace(&quot;ggplot2&quot;, quietly = TRUE)) {
+  ggplot2::ggplot(iris, ggplot2::aes(Sepal.Length, Sepal.Width)) +
+    ggplot2::geom_point() +
+    pca_theme_publication(12)
+}
+
+if (requireNamespace(&quot;ggplot2&quot;, quietly = TRUE)) {
+  # Compact figure for a single-column layout.
+  p &lt;- ggplot2::ggplot(iris, ggplot2::aes(Sepal.Length, Sepal.Width)) +
+    ggplot2::geom_point()
+  p + pca_theme_publication(base_size = 9)
+  # Larger typography for a presentation.
+  p + pca_theme_publication(base_size = 16, base_family = &quot;sans&quot;)
+}
+</pre><a href="#top">Contents</a></article><article id="pca_table"><h2>pca_table</h2><p>method/input/output or diagnostic contrast</p><ol><li>eigenvalues</li><li>variable table</li><li>scores</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>fit &lt;- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 3)
+pca_table(fit, type = &quot;eigenvalues&quot;)
+pca_table(fit, type = &quot;variables&quot;, component = 1)
+
+# Observation coordinates rather than variable contributions.
+head(pca_table(fit, type = &quot;scores&quot;))
+</pre><a href="#top">Contents</a></article><article id="pca_report"><h2>pca_report</h2><p>method/input/output or diagnostic contrast</p><ol><li>Markdown output</li><li>minimal report</li><li>component selection report</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>fit &lt;- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 3)
+f &lt;- tempfile(fileext = &quot;.md&quot;)
+pca_report(fit, f)
+writeLines(head(readLines(f), 6))
+
+# A brief report without diagnostics or variable details.
+pca_report(fit, include_diagnostics = FALSE, include_variable_table = FALSE)
+# Include a descriptive component-selection summary.
+sel &lt;- pca_ncomp(fit, methods = &quot;cumulative&quot;)
+pca_report(fit, selection = sel)
+</pre><a href="#top">Contents</a></article><article id="pca_teach_app"><h2>pca_teach_app</h2><p>configuration/workflow</p><ol><li>server without browser</li><li>browser launch</li><li>explicit local port</li></ol><small>3 lexical calls; 3 manual-only; optional guards: none detected</small><pre>\dontrun{
+  pca_teach_app(launch.browser = FALSE)
+}
+
+\dontrun{
+  # Open the application in the default browser.
+  pca_teach_app(launch.browser = TRUE)
+  # Local server with an explicit port; stop it before running other examples.
+  pca_teach_app(launch.browser = FALSE, host = &quot;127.0.0.1&quot;, port = 8765)
+}
+</pre><a href="#top">Contents</a></article><article id="pca_export_table"><h2>pca_export_table</h2><p>method/input/output or diagnostic contrast</p><ol><li>CSV</li><li>TSV</li><li>Markdown</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>fit &lt;- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 3)
+f &lt;- tempfile(fileext = &quot;.csv&quot;)
+pca_export_table(pca_table(fit, type = &quot;eigenvalues&quot;), f)
+utils::read.csv(f)
+
+# Tab-separated scores for downstream analysis.
+f &lt;- tempfile(fileext = &quot;.tsv&quot;)
+pca_export_table(pca_table(fit, &quot;scores&quot;), f)
+head(utils::read.delim(f)); unlink(f)
+# Markdown summary with controlled display precision.
+f &lt;- tempfile(fileext = &quot;.md&quot;)
+pca_export_table(pca_table(fit, &quot;eigenvalues&quot;), f, digits = 3)
+head(readLines(f)); unlink(f)
+</pre><a href="#top">Contents</a></article><article id="pca_tour"><h2>pca_tour</h2><p>method/input/output or diagnostic contrast</p><ol><li>grand history</li><li>local history</li><li>interactive guided tour</li></ol><small>3 lexical calls; 1 manual-only; optional guards: tourr</small><pre>if (requireNamespace(&quot;tourr&quot;, quietly = TRUE)) {
+  fit &lt;- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 4)
+  # headless-safe form: save projection histories instead of animating
+  h &lt;- pca_tour(fit, type = &quot;grand&quot;, max_frames = 20, save_history = TRUE)
+  length(h)
+  h &lt;- pca_tour(fit, type = &quot;local&quot;, max_frames = 20, save_history = TRUE)
+  length(h)
+  \dontrun{
+    pca_tour(fit, type = &quot;guided&quot;)  # opens an interactive animation
+  }
+}
+</pre><a href="#top">Contents</a></article><article id="pca_tour_compare"><h2>pca_tour_compare</h2><p>method/input/output or diagnostic contrast</p><ol><li>compare histories</li><li>nonleading reference plane</li><li>smaller local rotations</li></ol><small>3 lexical calls; 0 manual-only; optional guards: tourr</small><pre>if (requireNamespace(&quot;tourr&quot;, quietly = TRUE)) {
+  set.seed(7)
+  fit &lt;- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 4)
+  tc &lt;- pca_tour_compare(fit, max_bases = 10)
+  length(tc$local)
+  length(tc$grand)
+}
+
+if (requireNamespace(&quot;tourr&quot;, quietly = TRUE)) {
+  set.seed(7)
+  fit &lt;- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 4)
+  # Anchor the comparison in a different retained plane.
+  pca_tour_compare(fit, dims = c(1, 3), max_bases = 5)$pca_basis
+  # Restrict the local tour to smaller rotations.
+  pca_tour_compare(fit, max_bases = 5, angle = pi/16)$pca_basis
+}
+</pre><a href="#top">Contents</a></article><article id="pca_teach_rotation"><h2>pca_teach_rotation</h2><p>method/input/output or diagnostic contrast</p><ol><li>arbitrary rotation</li><li>identity</li><li>right angle</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>t &lt;- pca_teach_rotation(angle = 37)
+t$data$rotation
+# pairwise distances are preserved under rotation
+as.matrix(dist(t$data$original))
+as.matrix(dist(t$data$rotated))
+
+# Identity rotation on two measured variables.
+pca_teach_rotation(iris[, 1:2], angle = 0)$data$rotation
+# Right-angle rotation exchanges the coordinate directions.
+pca_teach_rotation(iris[, 1:2], angle = 90)$data$rotation
+</pre><a href="#top">Contents</a></article><article id="pca_teach_variance"><h2>pca_teach_variance</h2><p>method/input/output or diagnostic contrast</p><ol><li>default variance grid</li><li>coarse grid</li><li>fine grid on measured data</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>t &lt;- pca_teach_variance()
+head(t$data)
+t$data$angle[which.max(t$data$projected_variance)]
+
+# A coarse grid illustrates numerical approximation to the optimum.
+pca_teach_variance(angles = seq(0, 180, by = 30))$data
+# Two measured variables, on a finer grid.
+pca_teach_variance(iris[, 1:2], angles = seq(0, 180, by = 5))$data
+</pre><a href="#top">Contents</a></article><article id="pca_teach_eigen"><h2>pca_teach_eigen</h2><p>method/input/output or diagnostic contrast</p><ol><li>correlation eigenproblem</li><li>default two-variable data</li><li>covariance eigenproblem</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>t &lt;- pca_teach_eigen(iris[, 1:4], scale = TRUE)
+t$data$eigenvalues
+max(t$data$eigen_equation_residual)
+
+# Default two-variable teaching data.
+pca_teach_eigen()$data$eigenvalues
+# Covariance matrix instead of correlation matrix.
+pca_teach_eigen(iris[, 1:4], scale = FALSE)$data$eigenvalues
+</pre><a href="#top">Contents</a></article><article id="pca_teach_svd"><h2>pca_teach_svd</h2><p>method/input/output or diagnostic contrast</p><ol><li>standardized iris</li><li>default simulation</li><li>covariance SVD</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>t &lt;- pca_teach_svd(iris[, 1:4], scale = TRUE)
+head(t$data$V)
+t$data$eigenvalues
+
+# Default simulated agronomy demonstration.
+pca_teach_svd()$data$eigenvalues
+# Covariance SVD rather than standardized SVD.
+pca_teach_svd(iris[, 1:4], scale = FALSE)$data$eigenvalues
+</pre><a href="#top">Contents</a></article><article id="pca_teach_scores"><h2>pca_teach_scores</h2><p>method/input/output or diagnostic contrast</p><ol><li>default scores</li><li>standardized scores</li><li>agronomy rank one</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>t &lt;- pca_teach_scores()
+head(t$data)
+
+# Standardized measurements in two retained dimensions.
+f &lt;- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 2)
+head(pca_teach_scores(f)$data)
+# Compare scores in a rank-one covariance approximation.
+ex &lt;- pca_example_agronomy(seed = 7)
+f &lt;- pca_fit(ex$data, scale = FALSE, ncomp = 1)
+head(pca_teach_scores(f)$data)
+</pre><a href="#top">Contents</a></article><article id="pca_teach_loadings"><h2>pca_teach_loadings</h2><p>method/input/output or diagnostic contrast</p><ol><li>default data</li><li>standardized contributions</li><li>covariance correlations</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>t &lt;- pca_teach_loadings()
+t$data$loadings[, 1:2]
+t$data$cos2[, 1:2]
+
+# Standardized fit: compare contribution and representation.
+f &lt;- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 2)
+pca_teach_loadings(f)$data$contributions
+# Covariance fit: examine the correlation loadings separately.
+f &lt;- pca_fit(iris[, 1:4], scale = FALSE, ncomp = 2)
+pca_teach_loadings(f)$data$correlations
+</pre><a href="#top">Contents</a></article><article id="pca_teach_reconstruction"><h2>pca_teach_reconstruction</h2><p>method/input/output or diagnostic contrast</p><ol><li>default error curve</li><li>complete correlation geometry</li><li>truncated covariance</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>t &lt;- pca_teach_reconstruction()
+t$data  # RMSE decreases with retained rank
+
+# Complete correlation geometry of four variables.
+f &lt;- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 4)
+pca_teach_reconstruction(f)$data
+# Truncated covariance geometry: residual error need not reach zero.
+f &lt;- pca_fit(iris[, 1:4], scale = FALSE, ncomp = 2)
+pca_teach_reconstruction(f)$data
+</pre><a href="#top">Contents</a></article><article id="pca_teach_scaling"><h2>pca_teach_scaling</h2><p>method/input/output or diagnostic contrast</p><ol><li>default comparison</li><li>measured variables</li><li>unit conversion</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>t &lt;- pca_teach_scaling()
+t$data$covariance_pca$eigenvalues
+t$data$correlation_pca$eigenvalues
+
+# Measurements in their original units.
+pca_teach_scaling(iris[, 1:4])$data$correlation_pca$eigenvalues
+# Change the first variable&#x27;s unit without changing correlations.
+x &lt;- iris[, 1:4]; x[, 1] &lt;- 100 * x[, 1]
+pca_teach_scaling(x)$data$covariance_pca$eigenvalues
+</pre><a href="#top">Contents</a></article><article id="pca_teach_ncomp"><h2>pca_teach_ncomp</h2><p>method/input/output or diagnostic contrast</p><ol><li>default simulation</li><li>planted rank</li><li>measured iris data</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>t &lt;- pca_teach_ncomp(nperm = 19)
+t$data$recommendations
+
+# Small simulation with a planted rank-two signal.
+s &lt;- pca_simulate(n = 60, p = 5, rank = 2, seed = 7)
+pca_teach_ncomp(s$data, nperm = 19)$data$recommendations
+# Real measurements, with a different reference ensemble size.
+pca_teach_ncomp(iris[, 1:4], nperm = 29)$data$recommendations
+</pre><a href="#top">Contents</a></article><article id="pca_teach_biplot"><h2>pca_teach_biplot</h2><p>method/input/output or diagnostic contrast</p><ol><li>default example</li><li>nonleading plane</li><li>covariance geometry</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>t &lt;- pca_teach_biplot()
+dim(t$data$scores)
+dim(t$data$loadings)
+
+# Use a fitted correlation PCA in a non-leading plane.
+f &lt;- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 3)
+pca_teach_biplot(f, dims = c(1, 3))$data$loadings
+# Contrast the covariance geometry.
+f &lt;- pca_fit(iris[, 1:4], scale = FALSE, ncomp = 2)
+pca_teach_biplot(f)$data$correlation_loadings
+</pre><a href="#top">Contents</a></article><article id="pca_asca"><h2>pca_asca</h2><p>method/input/output or diagnostic contrast</p><ol><li>balanced factorial</li><li>unbalanced ASCA+</li><li>restricted block permutation</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre># Balanced factorial: joint effect decomposition
+m &lt;- expand.grid(A = factor(1:2), B = factor(1:2), rep = 1:3)
+Y &lt;- cbind(y = 2*as.numeric(m$A) + m$rep,
+           z = as.numeric(m$B) + m$rep^2)
+f &lt;- pca_asca(Y, ~ A * B, m, ncomp = 2)
+f$effect_table
+# Unbalanced factorial: adjusted hypothesis sums of squares
+k &lt;- seq_len(nrow(m))[-1]
+f &lt;- pca_asca(Y[k, ], ~ A * B, m[k, ], engine = &quot;asca_plus&quot;)
+f$hypothesis_table
+# Fixed block, restricted approximate permutations
+m &lt;- expand.grid(trt = factor(1:3), block = factor(1:4))
+set.seed(8)
+Y &lt;- cbind(y = as.numeric(m$trt) + rnorm(nrow(m)),
+           z = rnorm(nrow(m)))
+f &lt;- pca_asca(Y, ~ trt + block, m, nperm = 19, seed = 3,
+              permutation_blocks = &quot;block&quot;, exchangeable = TRUE)
+f$hypothesis_table
+</pre><a href="#top">Contents</a></article><article id="pca_multiblock"><h2>pca_multiblock</h2><p>method/input/output or diagnostic contrast</p><ol><li>Frobenius weighting</li><li>leading singular value weighting</li><li>no block normalization</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>set.seed(2)
+soil &lt;- matrix(rnorm(60 * 4), 60, 4)
+climate &lt;- matrix(rnorm(60 * 3), 60, 3)
+mb &lt;- pca_multiblock(list(soil = soil, climate = climate),
+                     block_scale = &quot;frobenius&quot;, ncomp = 2)
+mb$extra$block_contributions
+
+# Equalize the leading singular value of each block.
+pca_multiblock(list(soil = soil, climate = climate),
+               block_scale = &quot;first_singular&quot;, ncomp = 2)$eigenvalues
+# Keep block scales unchanged; compare the resulting geometry.
+pca_multiblock(list(soil = soil, climate = climate),
+               block_scale = &quot;none&quot;, ncomp = 2)$extra$block_contributions
+</pre><a href="#top">Contents</a></article><article id="pca_incremental_init"><h2>pca_incremental_init</h2><p>method/input/output or diagnostic contrast</p><ol><li>multi-chunk standardized stream</li><li>covariance stream</li><li>two-variable instrument</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre># Streaming PCA over three chunks
+set.seed(9)
+X &lt;- matrix(rnorm(600), 150, 4)
+st &lt;- pca_incremental_init(4, center = TRUE, scale = TRUE)
+st &lt;- pca_incremental_update(st, X[1:50, ])
+st &lt;- pca_incremental_update(st, X[51:100, ])
+st &lt;- pca_incremental_update(st, X[101:150, ])
+fit &lt;- pca_incremental_finalize(st, ncomp = 2)
+fit$eigenvalues
+
+# Initialize a covariance-scale stream.
+a &lt;- pca_incremental_init(3, scale = FALSE)
+a &lt;- pca_incremental_update(a, X[, 1:3])
+pca_incremental_finalize(a, ncomp = 2)$eigenvalues
+# Initialize a stream for a two-variable instrument.
+b &lt;- pca_incremental_init(2, center = TRUE, scale = TRUE)
+b &lt;- pca_incremental_update(b, X[, 1:2])
+pca_incremental_finalize(b, ncomp = 2)$loadings
+</pre><a href="#top">Contents</a></article><article id="pca_incremental_update"><h2>pca_incremental_update</h2><p>method/input/output or diagnostic contrast</p><ol><li>first batch</li><li>subsequent batch</li><li>standardized stream</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>set.seed(7)
+st &lt;- pca_incremental_init(3, center = TRUE)
+st &lt;- pca_incremental_update(st, matrix(rnorm(30), 10, 3))
+st$n
+
+# Add a second batch to an existing state.
+set.seed(7)
+st &lt;- pca_incremental_update(st, matrix(rnorm(45), 15, 3))
+st$n
+# Accumulate observations in a standardized stream.
+a &lt;- pca_incremental_init(2, scale = TRUE)
+a &lt;- pca_incremental_update(a, matrix(rnorm(40), 20, 2))
+pca_incremental_finalize(a, ncomp = 2)$eigenvalues
+</pre><a href="#top">Contents</a></article><article id="pca_incremental_finalize"><h2>pca_incremental_finalize</h2><p>method/input/output or diagnostic contrast</p><ol><li>centered streaming fit</li><li>standardized rank one</li><li>full standardized spectrum</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>set.seed(7)
+st &lt;- pca_incremental_init(3, center = TRUE)
+st &lt;- pca_incremental_update(st, matrix(rnorm(60), 20, 3))
+fit &lt;- pca_incremental_finalize(st, ncomp = 2)
+fit$loadings
+
+# Standardized streaming covariance, retaining one direction.
+set.seed(7)
+x &lt;- matrix(rnorm(90), 30, 3)
+a &lt;- pca_incremental_update(pca_incremental_init(3, scale = TRUE), x)
+pca_incremental_finalize(a, ncomp = 1)$eigenvalues
+# Retain the complete three-dimensional covariance geometry.
+pca_incremental_finalize(a, ncomp = 3)$eigenvalues
+</pre><a href="#top">Contents</a></article><article id="pca_simulate"><h2>pca_simulate</h2><p>method/input/output or diagnostic contrast</p><ol><li>planted eigenspectrum</li><li>case contamination</li><li>higher residual noise</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>s &lt;- pca_simulate(n = 150, p = 8, rank = 3,
+                   eigenvalues = c(6, 4, 2), noise = 0.2, seed = 1)
+dim(s$data)
+s$eigenvalues
+# recover the planted subspace with classical PCA
+fit &lt;- pca_fit(s$data, scale = FALSE)
+fit$eigenvalues[1:3]
+
+# Inject casewise contamination for sensitivity analysis.
+a &lt;- pca_simulate(n = 80, p = 6, rank = 2, casewise = 0.05, seed = 7)
+summary(a$data)
+# Increase residual noise while keeping a low-dimensional signal.
+b &lt;- pca_simulate(n = 80, p = 6, rank = 2, noise = 1, seed = 7)
+dim(b$data)
+</pre><a href="#top">Contents</a></article><article id="pca_example_agronomy"><h2>pca_example_agronomy</h2><p>configuration/workflow</p><ol><li>inspect synthetic experiment</li><li>reproduce seeded experiment</li><li>different synthetic draw</li></ol><p><b>Additional use:</b> Use synthetic treatment means; metadata are supplementary.</p><small>5 lexical calls; 0 manual-only; optional guards: none detected</small><pre>ex &lt;- pca_example_agronomy(seed = 1)
+head(ex$data)
+table(ex$metadata$treatment)
+
+# Reproduce the same simulated experiment using a fixed seed.
+a &lt;- pca_example_agronomy(seed = 12)
+stopifnot(identical(a$data, pca_example_agronomy(seed = 12)$data))
+# Inspect a different simulated experiment before fitting.
+b &lt;- pca_example_agronomy(seed = 22)
+summary(b$data)
+
+# Use synthetic treatment means; metadata are supplementary.
+ex &lt;- pca_example_agronomy(seed = 7)
+md &lt;- transform(ex$metadata, observation_id = rownames(ex$data))
+d &lt;- pca_data(ex$data, metadata = md)
+g &lt;- pca_design(d, &quot;treatment&quot;, block = &quot;block&quot;, design = &quot;RCBD&quot;)
+pca_experiment(d, g, level = &quot;means&quot;, ncomp = 2, scale = TRUE)
+</pre><a href="#top">Contents</a></article><article id="pca_capabilities"><h2>pca_capabilities</h2><p>configuration/workflow</p><ol><li>inventory all engines</li><li>filter available engines</li><li>identify missing backends</li></ol><p><b>Additional use:</b> Select an available engine before dispatching an analysis.</p><small>4 lexical calls; 0 manual-only; optional guards: none detected</small><pre>pca_capabilities()
+
+# Find engines with installed backends.
+subset(pca_capabilities(), available)
+# Identify the optional backends needed for unavailable engines.
+subset(pca_capabilities(), !available, select = c(method, backend))
+
+# Select an available engine before dispatching an analysis.
+caps &lt;- pca_capabilities()
+if (any(caps$method == &quot;classical&quot; &amp; caps$available)) {
+  pca_fit(iris[, 1:4], method = &quot;classical&quot;, ncomp = 2)
+}
+</pre><a href="#top">Contents</a></article><article id="pca_data"><h2>pca_data</h2><p>method/input/output or diagnostic contrast</p><ol><li>ordinary observations</li><li>keyed metadata</li><li>missing-value preservation</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>d &lt;- pca_data(iris[, 1:4])
+pca_validate_data(d)
+f &lt;- pca_fit(d, scale = TRUE, ncomp = 2)
+
+X &lt;- matrix(1:12, 4, dimnames = list(letters[1:4], c(&quot;N&quot;, &quot;P&quot;, &quot;K&quot;)))
+m &lt;- data.frame(observation_id = rev(letters[1:4]), block = c(2, 2, 1, 1))
+pca_data(X, metadata = m)$metadata
+
+X[1, 1] &lt;- NA_real_
+pca_data(X, missing = &quot;keep&quot;)$audit
+</pre><a href="#top">Contents</a></article><article id="pca_validate_data"><h2>pca_validate_data</h2><p>method/input/output or diagnostic contrast</p><ol><li>standard contract</li><li>explicit observation keys</li><li>missing data retained</li></ol><p><b>Additional use:</b> Reject a duplicated observation key rather than silently merging rows.</p><small>4 lexical calls; 0 manual-only; optional guards: none detected</small><pre>pca_validate_data(pca_data(iris[, 1:4]))
+
+X &lt;- matrix(1:8, 4)
+pca_validate_data(pca_data(X, observation_id = letters[1:4]))
+
+X[1, 1] &lt;- NA_real_
+pca_validate_data(pca_data(X, missing = &quot;keep&quot;))
+
+# Reject a duplicated observation key rather than silently merging rows.
+x &lt;- matrix(1:8, nrow = 4)
+d &lt;- pca_data(x, observation_id = letters[1:4])
+d$metadata$observation_id[2] &lt;- d$metadata$observation_id[1]
+stopifnot(inherits(try(pca_validate_data(d), silent = TRUE), &quot;try-error&quot;))
+</pre><a href="#top">Contents</a></article><article id="pca_design"><h2>pca_design</h2><p>method/input/output or diagnostic contrast</p><ol><li>randomized blocks</li><li>repeated observations</li><li>incomplete factorial</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>m &lt;- data.frame(observation_id = letters[1:6],
+  trt = rep(c(&quot;A&quot;, &quot;B&quot;), 3), block = rep(1:3, each = 2))
+pca_design(m, &quot;trt&quot;, block = &quot;block&quot;, design = &quot;RCBD&quot;)
+
+m &lt;- data.frame(observation_id = letters[1:8],
+  plot = rep(1:4, each = 2), trt = rep(c(&quot;A&quot;, &quot;B&quot;), each = 4),
+  day = rep(c(0, 30), 4))
+pca_design(m, &quot;trt&quot;, unit = &quot;plot&quot;, time = &quot;day&quot;, design = &quot;repeated&quot;)
+
+m &lt;- expand.grid(A = c(&quot;low&quot;, &quot;high&quot;), B = c(&quot;dry&quot;, &quot;wet&quot;), rep = 1:2)
+m$observation_id &lt;- paste0(&quot;p&quot;, seq_len(nrow(m)))
+pca_design(m[-1, ], c(&quot;A&quot;, &quot;B&quot;), design = &quot;factorial&quot;,
+  crossed = list(c(&quot;A&quot;, &quot;B&quot;)))
+</pre><a href="#top">Contents</a></article><article id="pca_validate_design"><h2>pca_validate_design</h2><p>method/input/output or diagnostic contrast</p><ol><li>validate contract</li><li>reordered metadata</li><li>data contract validation</li></ol><p><b>Additional use:</b> Negative control: a metadata table omitting one known observation.</p><small>4 lexical calls; 0 manual-only; optional guards: none detected</small><pre>m &lt;- data.frame(observation_id = letters[1:4], trt = rep(1:2, 2))
+d &lt;- pca_design(m, &quot;trt&quot;)
+pca_validate_design(d)
+pca_validate_design(d, m[4:1, ])
+x &lt;- pca_data(matrix(1:8, 4), observation_id = letters[1:4], metadata = m)
+pca_validate_design(d, x)
+
+# Negative control: a metadata table omitting one known observation.
+m &lt;- data.frame(observation_id = letters[1:4], trt = rep(1:2, 2))
+d &lt;- pca_design(m, &quot;trt&quot;)
+stopifnot(inherits(try(pca_validate_design(d, m[-1, ]),
+                      silent = TRUE), &quot;try-error&quot;))
+</pre><a href="#top">Contents</a></article><article id="pca_design_audit"><h2>pca_design_audit</h2><p>method/input/output or diagnostic contrast</p><ol><li>treatment cells</li><li>missing block cells</li><li>pseudoreplication screening</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>m &lt;- data.frame(observation_id = letters[1:6], trt = rep(1:2, 3))
+pca_design_audit(pca_design(m, &quot;trt&quot;))$treatment_cells
+m$block &lt;- rep(1:3, each = 2)
+pca_design_audit(pca_design(m[-1, ], &quot;trt&quot;, &quot;block&quot;, &quot;RCBD&quot;))$block_cells
+m$plot &lt;- rep(1:3, each = 2); m$trt &lt;- rep(1:3, each = 2)
+pca_design_audit(pca_design(m, &quot;trt&quot;, unit = &quot;plot&quot;))$potential_pseudoreplication
+</pre><a href="#top">Contents</a></article><article id="pca_object_audit"><h2>pca_object_audit</h2><p>method/input/output or diagnostic contrast</p><ol><li>current fit</li><li>legacy metadata</li><li>incremental fit</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>pca_object_audit(pca_fit(iris[, 1:4], ncomp = 2))
+f &lt;- pca_fit(iris[, 1:4]); f$schema_version &lt;- NULL; f$version &lt;- &quot;0.1.0&quot;
+pca_object_audit(f)
+pca_object_audit(pca_fit(iris[, 1:4], method = &quot;incremental&quot;, ncomp = 2))
+</pre><a href="#top">Contents</a></article><article id="pca_upgrade_fit"><h2>pca_upgrade_fit</h2><p>method/input/output or diagnostic contrast</p><ol><li>current object</li><li>legacy schema</li><li>incremental object</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>f &lt;- pca_fit(iris[, 1:4], ncomp = 2)
+pca_upgrade_fit(f)
+f$schema_version &lt;- NULL; f$version &lt;- &quot;0.1.0&quot;
+g &lt;- pca_upgrade_fit(f); identical(f$scores, g$scores)
+h &lt;- pca_fit(iris[, 1:4], method = &quot;incremental&quot;, ncomp = 2)
+pca_upgrade_fit(h)
+</pre><a href="#top">Contents</a></article><article id="pca_attach_design"><h2>pca_attach_design</h2><p>method/input/output or diagnostic contrast</p><ol><li>contract-based fit</li><li>attach with explicit original data</li><li>reordered metadata</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>m &lt;- data.frame(observation_id = rownames(iris), trt = iris$Species)
+d &lt;- pca_data(iris[, 1:4], metadata = m)
+f &lt;- pca_fit(d, ncomp = 2)
+pca_attach_design(f, pca_design(d, &quot;trt&quot;))
+pca_attach_design(pca_fit(d$data, ncomp = 2), pca_design(d, &quot;trt&quot;), d)
+m &lt;- m[150:1, ]; pca_attach_design(f, pca_design(m, &quot;trt&quot;))
+</pre><a href="#top">Contents</a></article><article id="pca_experiment"><h2>pca_experiment</h2><p>method/input/output or diagnostic contrast</p><ol><li>individual profiles</li><li>reordered block metadata</li><li>repeated-measures profiles</li></ol><small>6 lexical calls; 0 manual-only; optional guards: emmeans</small><pre>m &lt;- data.frame(observation_id = rownames(iris), trt = iris$Species)
+d &lt;- pca_data(iris[, 1:4], metadata = m)
+f &lt;- pca_experiment(d, pca_design(d, &quot;trt&quot;), ncomp = 2)
+head(pca_experiment_scores(f))
+
+m &lt;- expand.grid(trt = c(&quot;A&quot;, &quot;B&quot;, &quot;C&quot;), block = 1:3)
+m$observation_id &lt;- paste0(&quot;plot&quot;, seq_len(nrow(m)))
+X &lt;- cbind(yield = seq_len(nrow(m)), height = c(3, 5, 4, 6, 2, 8, 7, 9, 1))
+d &lt;- pca_data(X, observation_id = m$observation_id, metadata = m)
+pca_experiment(d, pca_design(m[9:1, ], &quot;trt&quot;, &quot;block&quot;, &quot;RCBD&quot;))
+
+m &lt;- data.frame(observation_id = letters[1:6], trt = rep(c(&quot;A&quot;, &quot;B&quot;), each = 3),
+                plot = rep(1:2, each = 3), day = rep(1:3, 2))
+d &lt;- pca_data(cbind(y = 1:6, z = c(2, 4, 3, 6, 5, 8)),
+              observation_id = m$observation_id, metadata = m)
+f &lt;- pca_experiment(d, pca_design(d, &quot;trt&quot;, unit = &quot;plot&quot;, time = &quot;day&quot;,
+                                 design = &quot;repeated&quot;))
+f$extra$experiment$n_units
+
+# Arithmetic treatment means; compare to individual geometry separately.
+m &lt;- data.frame(observation_id = rownames(iris), trt = iris$Species)
+d &lt;- pca_data(iris[, 1:4], metadata = m)
+pca_experiment(d, pca_design(d, &quot;trt&quot;), level = &quot;means&quot;)
+
+# Explicit within-cell weights.
+w &lt;- stats::setNames(seq_len(nrow(iris)), rownames(iris))
+pca_experiment(d, pca_design(d, &quot;trt&quot;), level = &quot;weighted_means&quot;, weights = w)
+
+if (requireNamespace(&quot;emmeans&quot;, quietly = TRUE)) {
+  pca_experiment(d, pca_design(d, &quot;trt&quot;), level = &quot;adjusted_means&quot;,
+                 formula = ~ trt)
+}
+</pre><a href="#top">Contents</a></article><article id="pca_experiment_scores"><h2>pca_experiment_scores</h2><p>method/input/output or diagnostic contrast</p><ol><li>ordinary individual scores</li><li>block metadata</li><li>repeated unit identity</li></ol><small>4 lexical calls; 0 manual-only; optional guards: none detected</small><pre>m &lt;- data.frame(observation_id = rownames(iris), trt = iris$Species)
+d &lt;- pca_data(iris[, 1:4], metadata = m)
+f &lt;- pca_experiment(d, pca_design(d, &quot;trt&quot;), ncomp = 2)
+head(pca_experiment_scores(f))
+
+m &lt;- expand.grid(trt = c(&quot;A&quot;, &quot;B&quot;), block = 1:3)
+m$observation_id &lt;- letters[1:6]
+d &lt;- pca_data(cbind(y = 1:6, z = c(1, 4, 3, 2, 6, 5)),
+              observation_id = m$observation_id, metadata = m)
+f &lt;- pca_experiment(d, pca_design(m[6:1, ], &quot;trt&quot;, &quot;block&quot;, &quot;RCBD&quot;))
+pca_experiment_scores(f)
+
+m$plot &lt;- rep(1:2, each = 3); m$trt &lt;- rep(c(&quot;A&quot;, &quot;B&quot;), each = 3)
+m$day &lt;- rep(1:3, 2)
+d &lt;- pca_data(d$data, metadata = m)
+f &lt;- pca_experiment(d, pca_design(d, &quot;trt&quot;, unit = &quot;plot&quot;, time = &quot;day&quot;,
+                                 design = &quot;repeated&quot;))
+table(pca_experiment_scores(f)$.pca_unit_id)
+
+# Scores of observed treatment profiles, not individual replicates.
+m &lt;- data.frame(observation_id = rownames(iris), trt = iris$Species)
+d &lt;- pca_data(iris[, 1:4], metadata = m)
+pca_experiment_scores(pca_experiment(d, pca_design(d, &quot;trt&quot;), level = &quot;means&quot;))
+</pre><a href="#top">Contents</a></article><article id="pca_aggregate"><h2>pca_aggregate</h2><p>method/input/output or diagnostic contrast</p><ol><li>arithmetic means</li><li>weighted observations</li><li>equal experimental units</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>d &lt;- pca_data(iris[, 1:4], metadata = data.frame(
+  observation_id = rownames(iris), trt = iris$Species))
+pca_aggregate(d, pca_design(d, &quot;trt&quot;))$data$data
+
+m &lt;- data.frame(observation_id = letters[1:6], trt = rep(LETTERS[1:3], each=2),
+                w = c(1, 3, 2, 1, 4, 1))
+d &lt;- pca_data(cbind(y=1:6, z=c(2,5,3,9,8,4)), observation_id=m$observation_id,
+              metadata=m)
+pca_aggregate(d, pca_design(d,&quot;trt&quot;), weights=&quot;w&quot;)$membership
+
+m$unit &lt;- c(&quot;u1&quot;, &quot;u1&quot;, &quot;u2&quot;, &quot;u3&quot;, &quot;u4&quot;, &quot;u5&quot;)
+d &lt;- pca_data(d$data, metadata=m)
+pca_aggregate(d, pca_design(d,&quot;trt&quot;,unit=&quot;unit&quot;), unit_policy=&quot;equal_units&quot;)$groups
+</pre><a href="#top">Contents</a></article><article id="pca_adjusted_means"><h2>pca_adjusted_means</h2><p>method/input/output or diagnostic contrast</p><ol><li>one-way adjusted profiles</li><li>covariate adjustment</li><li>incomplete block adjustment</li></ol><small>3 lexical calls; 0 manual-only; optional guards: emmeans</small><pre>if (requireNamespace(&quot;emmeans&quot;, quietly = TRUE)) {
+  m &lt;- data.frame(observation_id = rownames(iris), trt = iris$Species)
+  d &lt;- pca_data(iris[,1:4], metadata=m)
+  pca_adjusted_means(d, pca_design(d,&quot;trt&quot;), ~trt)$data$data
+  m$cov &lt;- rep(1:50,3)
+  d &lt;- pca_data(d$data, metadata=m)
+  pca_adjusted_means(d,pca_design(d,&quot;trt&quot;),~trt+cov,at=list(cov=25))$means
+  m &lt;- expand.grid(trt=LETTERS[1:3], block=1:4); m &lt;- m[-1,]
+  m$observation_id &lt;- paste0(&quot;p&quot;,seq_len(nrow(m)))
+  d &lt;- pca_data(cbind(y=seq_len(nrow(m))^2,z=sin(seq_len(nrow(m)))),
+                observation_id=m$observation_id,metadata=m)
+  pca_adjusted_means(d,pca_design(d,&quot;trt&quot;,&quot;block&quot;,&quot;RCBD&quot;),~trt+block)$data$data
+}
+</pre><a href="#top">Contents</a></article><article id="pca_within_between"><h2>pca_within_between</h2><p>method/input/output or diagnostic contrast</p><ol><li>repeated units</li><li>unequal occasions</li><li>no between-unit variation</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>m &lt;- data.frame(observation_id = letters[1:6], trt = rep(1:2, each=3),
+                plot = rep(1:2, each=3), day = rep(1:3, 2))
+d &lt;- pca_data(cbind(y=1:6,z=c(4,2,7,5,8,9)),
+              observation_id=m$observation_id, metadata=m)
+g &lt;- pca_design(d,&quot;trt&quot;,unit=&quot;plot&quot;,time=&quot;day&quot;,design=&quot;repeated&quot;)
+pca_within_between(d,g)$ss
+# Unequal numbers of occasions
+m &lt;- m[-1, ]; d &lt;- pca_data(cbind(y=2:6,z=c(2,7,5,8,9)),
+              observation_id=m$observation_id, metadata=m)
+g &lt;- pca_design(d,&quot;trt&quot;,unit=&quot;plot&quot;,time=&quot;day&quot;,design=&quot;repeated&quot;)
+pca_within_between(d,g,scale=FALSE)$percent
+# No between-unit variation
+m &lt;- data.frame(observation_id=letters[1:4], trt=rep(&quot;A&quot;,4),
+                plot=rep(1:2,each=2),day=rep(1:2,2))
+d &lt;- pca_data(cbind(y=c(1,3,1,3),z=c(2,4,2,4)),
+              observation_id=m$observation_id,metadata=m)
+g &lt;- pca_design(d,&quot;trt&quot;,unit=&quot;plot&quot;,time=&quot;day&quot;,design=&quot;repeated&quot;)
+pca_within_between(d,g)$pca$between
+</pre><a href="#top">Contents</a></article><article id="pca_asca_scores"><h2>pca_asca_scores</h2><p>method/input/output or diagnostic contrast</p><ol><li>default reference</li><li>alternative reference term</li><li>unbalanced effect</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>m &lt;- expand.grid(A=factor(1:2), B=factor(1:2), rep=1:3)
+Y &lt;- cbind(y=2*as.numeric(m$A)+m$rep,z=as.numeric(m$B)+m$rep^2)
+f &lt;- pca_asca(Y,~ A+B,m)
+pca_asca_scores(f,&quot;A&quot;,exploratory=TRUE)
+pca_asca_scores(f,&quot;A&quot;,reference=&quot;B&quot;,exploratory=TRUE)
+k &lt;- seq_len(nrow(m))[-1]
+f &lt;- pca_asca(Y[k,],~ A+B,m[k,],engine=&quot;asca_plus&quot;)
+pca_asca_scores(f,&quot;B&quot;,exploratory=TRUE)
+</pre><a href="#top">Contents</a></article><article id="pca_project_replicates"><h2>pca_project_replicates</h2><p>method/input/output or diagnostic contrast</p><ol><li>simple mean fit</li><li>weighted mean fit</li><li>transformed mean fit</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>d &lt;- pca_data(iris[, 1:4], metadata = data.frame(
+observation_id = rownames(iris), trt = iris$Species))
+g &lt;- pca_design(d, &quot;trt&quot;)
+head(pca_project_replicates(pca_experiment(d, g, level = &quot;means&quot;))$observations)
+w &lt;- stats::setNames(seq_len(nrow(iris)), rownames(iris))
+pca_project_replicates(pca_experiment(d, g, level = &quot;weighted_means&quot;,
+weights = w), ncomp = 1)$score_centroids
+pca_project_replicates(pca_experiment(d, g, level = &quot;means&quot;,
+transform = &quot;log1p&quot;))$score_centroids
+</pre><a href="#top">Contents</a></article><article id="pca_project_centroids"><h2>pca_project_centroids</h2><p>method/input/output or diagnostic contrast</p><ol><li>arithmetic centroid</li><li>weighted centroid</li><li>nonlinear geometry</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>d &lt;- pca_data(iris[, 1:4], metadata = data.frame(
+observation_id = rownames(iris), trt = iris$Species))
+g &lt;- pca_design(d, &quot;trt&quot;)
+pca_project_centroids(pca_experiment(d, g, ncomp = 2))$profiles
+w &lt;- stats::setNames(seq_len(nrow(iris)), rownames(iris))
+pca_project_centroids(pca_experiment(d, g, ncomp = 2), weights = w)$profiles
+pca_project_centroids(pca_experiment(d, g, transform = &quot;sqrt&quot;),
+ncomp = 1)$score_centroids
+</pre><a href="#top">Contents</a></article><article id="pca_compare_levels"><h2>pca_compare_levels</h2><p>method/input/output or diagnostic contrast</p><ol><li>individual vs means</li><li>weighted vs simple means</li><li>transformed vs original</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>d &lt;- pca_data(iris[, 1:4], metadata = data.frame(
+observation_id = rownames(iris), trt = iris$Species))
+g &lt;- pca_design(d, &quot;trt&quot;)
+i &lt;- pca_experiment(d, g, ncomp = 2)
+m &lt;- pca_experiment(d, g, level = &quot;means&quot;, ncomp = 2)
+pca_compare_levels(list(individual = i, means = m))$pairs
+w &lt;- stats::setNames(seq_len(nrow(iris)), rownames(iris))
+b &lt;- pca_experiment(d, g, level = &quot;weighted_means&quot;, weights = w, ncomp = 2)
+pca_compare_levels(list(means = m, weighted = b), ncomp = 1)$angles
+pca_compare_levels(list(raw = i, transformed = pca_experiment(d, g,
+transform = &quot;log1p&quot;, ncomp = 2)))$score_correlations
+</pre><a href="#top">Contents</a></article><article id="pca_cluster_hierarchical"><h2>pca_cluster_hierarchical</h2><p>method/input/output or diagnostic contrast</p><ol><li>Ward score geometry</li><li>UPGMA Manhattan</li><li>single-linkage height</li></ol><p><b>Additional use:</b> Synthetic agronomy: different active units, not equivalent partitions.</p><small>5 lexical calls; 0 manual-only; optional guards: none detected</small><pre>f &lt;- pca_fit(iris[, 1:4], ncomp = 2)
+pca_cluster_hierarchical(f, k = 3)
+pca_cluster_hierarchical(iris[, 1:4], k = 3,
+  linkage = &quot;average&quot;, distance = &quot;manhattan&quot;)
+z &lt;- matrix(c(0, 1, 5, 7), ncol = 1)
+pca_cluster_hierarchical(z, height = 2, linkage = &quot;single&quot;)
+
+# Synthetic agronomy: different active units, not equivalent partitions.
+ex &lt;- pca_example_agronomy(seed = 12)
+md &lt;- transform(ex$metadata, observation_id = rownames(ex$data))
+d &lt;- pca_data(ex$data, metadata = md)
+g &lt;- pca_design(d, &quot;treatment&quot;, block = &quot;block&quot;, design = &quot;RCBD&quot;)
+i &lt;- pca_experiment(d, g, level = &quot;individual&quot;, ncomp = 2)
+m &lt;- pca_experiment(d, g, level = &quot;means&quot;, ncomp = 2)
+pca_cluster_hierarchical(i, k = 3)
+pca_cluster_hierarchical(m, k = 3)
+</pre><a href="#top">Contents</a></article><article id="pca_cluster_partition"><h2>pca_cluster_partition</h2><p>method/input/output or diagnostic contrast</p><ol><li>k-means</li><li>PAM Manhattan</li><li>CLARA</li></ol><p><b>Additional use:</b> Cluster treatment means rather than plots; keep the two targets separate.</p><small>4 lexical calls; 0 manual-only; optional guards: cluster</small><pre>pca_cluster_partition(iris[, 1:4], k = 3, seed = 7)
+if (requireNamespace(&quot;cluster&quot;, quietly = TRUE))
+  pca_cluster_partition(iris[, 1:4], 3, &quot;pam&quot;, metric = &quot;manhattan&quot;)
+if (requireNamespace(&quot;cluster&quot;, quietly = TRUE))
+  pca_cluster_partition(iris[, 1:4], 3, &quot;clara&quot;, seed = 7, samples = 8)
+
+# Cluster treatment means rather than plots; keep the two targets separate.
+ex &lt;- pca_example_agronomy(seed = 12)
+md &lt;- transform(ex$metadata, observation_id = rownames(ex$data))
+d &lt;- pca_data(ex$data, metadata = md)
+g &lt;- pca_design(d, &quot;treatment&quot;, block = &quot;block&quot;, design = &quot;RCBD&quot;)
+m &lt;- pca_experiment(d, g, level = &quot;means&quot;, ncomp = 2)
+pca_cluster_partition(m, k = 2, seed = 42)
+</pre><a href="#top">Contents</a></article><article id="pca_cluster_density"><h2>pca_cluster_density</h2><p>method/input/output or diagnostic contrast</p><ol><li>ordinary DBSCAN</li><li>very small radius / noise</li><li>HDBSCAN</li></ol><small>3 lexical calls; 0 manual-only; optional guards: dbscan</small><pre>if (requireNamespace(&quot;dbscan&quot;, quietly = TRUE)) {
+  z &lt;- rbind(cbind(0:4/20, 0), cbind(3 + 0:4/20, 3), c(10, 10))
+  pca_cluster_density(z, eps = 0.3, minPts = 3)
+  pca_cluster_density(z, eps = 0.001, minPts = 3)
+  pca_cluster_density(z, method = &quot;hdbscan&quot;, minPts = 3)
+}
+</pre><a href="#top">Contents</a></article><article id="pca_cluster_probabilistic"><h2>pca_cluster_probabilistic</h2><p>method/input/output or diagnostic contrast</p><ol><li>three-component mixture</li><li>two-component score mixture</li><li>one-component baseline</li></ol><small>3 lexical calls; 0 manual-only; optional guards: mclust</small><pre>if (requireNamespace(&quot;mclust&quot;, quietly = TRUE)) {
+pca_cluster_probabilistic(iris[, 1:4], 3, modelNames = &quot;EEE&quot;)
+f &lt;- pca_fit(iris[, 1:4], ncomp = 2)
+pca_cluster_probabilistic(f, 2, dims = 1:2, modelNames = &quot;EII&quot;)
+pca_cluster_probabilistic(iris[, 1:4], 1, modelNames = &quot;EEE&quot;)
+}
+</pre><a href="#top">Contents</a></article><article id="pca_cluster_fuzzy"><h2>pca_cluster_fuzzy</h2><p>method/input/output or diagnostic contrast</p><ol><li>baseline membership</li><li>PCA score geometry and low fuzzifier</li><li>higher fuzzifier</li></ol><small>3 lexical calls; 0 manual-only; optional guards: e1071</small><pre>if (requireNamespace(&quot;e1071&quot;, quietly = TRUE)) {
+pca_cluster_fuzzy(iris[, 1:4], 3, seed = 7)
+f &lt;- pca_fit(iris[, 1:4], ncomp = 2)
+pca_cluster_fuzzy(f, 2, m = 1.5, seed = 8)
+pca_cluster_fuzzy(iris[, 1:4], 3, m = 2.5, seed = 9)
+}
+</pre><a href="#top">Contents</a></article><article id="pca_cluster_validate"><h2>pca_cluster_validate</h2><p>method/input/output or diagnostic contrast</p><ol><li>partitional metrics</li><li>hierarchical distance metrics</li><li>density coverage</li></ol><small>3 lexical calls; 0 manual-only; optional guards: dbscan</small><pre>pca_cluster_validate(pca_cluster(iris[,1:4], k=3))$metrics
+pca_cluster_validate(pca_cluster_hierarchical(iris[,1:4], k=3,
+  linkage=&quot;average&quot;, distance=&quot;manhattan&quot;))$metrics
+if (requireNamespace(&quot;dbscan&quot;, quietly=TRUE))
+  pca_cluster_validate(pca_cluster_density(iris[,1:4], eps=.4))$metrics
+</pre><a href="#top">Contents</a></article><article id="pca_cluster_grid"><h2>pca_cluster_grid</h2><p>method/input/output or diagnostic contrast</p><ol><li>partitional candidates</li><li>hierarchy candidates</li><li>density candidates</li></ol><small>3 lexical calls; 0 manual-only; optional guards: dbscan</small><pre>pca_cluster_grid(iris[,1:4], list(a=list(method=&quot;kmeans&quot;,k=2),
+  b=list(method=&quot;hclust&quot;,k=3)), seed=7)$evaluation
+pca_cluster_grid(iris[,1:4], list(a=list(method=&quot;hclust&quot;,k=2),
+  b=list(method=&quot;hclust&quot;,k=3,linkage=&quot;average&quot;)))$agreement
+if (requireNamespace(&quot;dbscan&quot;, quietly=TRUE))
+  pca_cluster_grid(iris[,1:4], list(a=list(method=&quot;dbscan&quot;,eps=.3),
+    b=list(method=&quot;dbscan&quot;,eps=.6)))$evaluation
+</pre><a href="#top">Contents</a></article><article id="pca_variable_metrics"><h2>pca_variable_metrics</h2><p>method/input/output or diagnostic contrast</p><ol><li>correlation geometry</li><li>covariance nonleading axes</li><li>constant variable</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>f &lt;- pca_fit(iris[,1:4], scale=TRUE, ncomp=3)
+pca_variable_metrics(f, c(1,2))$axis
+f &lt;- pca_fit(iris[,1:4], scale=FALSE, ncomp=3)
+pca_variable_metrics(f, c(1,3))$variable
+f &lt;- pca_fit(cbind(a=1:5,b=c(2,1,4,2,5),c=rep(3,5)), ncomp=2)
+pca_variable_metrics(f, 1)$variable
+</pre><a href="#top">Contents</a></article><article id="pca_ovalles_collins"><h2>pca_ovalles_collins</h2><p>method/input/output or diagnostic contrast</p><ol><li>original cutoff</li><li>stricter cutoff</li><li>experimental means</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>f &lt;- pca_fit(iris[,1:4], scale=TRUE, ncomp=3)
+pca_ovalles_collins(f, 1:2)$axis
+pca_ovalles_collins(f, 1:3, cutoff=0.70)$variable
+d &lt;- pca_data(iris[,1:4], metadata=data.frame(
+  observation_id=rownames(iris), trt=iris$Species))
+e &lt;- pca_experiment(d, pca_design(d,&quot;trt&quot;), level=&quot;means&quot;, ncomp=2)
+pca_ovalles_collins(e, 1, cutoff=0.60)$component
+</pre><a href="#top">Contents</a></article><article id="pca_oc_sensitivity"><h2>pca_oc_sensitivity</h2><p>method/input/output or diagnostic contrast</p><ol><li>default grid</li><li>nonconsecutive components</li><li>custom cutoffs</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>f &lt;- pca_fit(iris[,1:4], scale=TRUE, ncomp=3)
+pca_oc_sensitivity(f, 1:3)$axis
+pca_oc_sensitivity(f, c(1,3), step=0.03)$component
+pca_oc_sensitivity(f, 1:2, cutoffs=c(.51,.59,.68))$variable
+</pre><a href="#top">Contents</a></article><article id="pca_variable_rank"><h2>pca_variable_rank</h2><p>method/input/output or diagnostic contrast</p><ol><li>contribution</li><li>persistence</li><li>covariance communality</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>f &lt;- pca_fit(iris[,1:4], scale=TRUE, ncomp=3)
+pca_variable_rank(f, 1:2)$ranking
+pca_variable_rank(f, c(1,3), &quot;persistence&quot;)$ranking
+f2 &lt;- pca_fit(iris[,1:4], scale=FALSE, ncomp=3)
+pca_variable_rank(f2, 1:2, &quot;communality&quot;)$ranking
+</pre><a href="#top">Contents</a></article><article id="pca_variable_redundancy"><h2>pca_variable_redundancy</h2><p>method/input/output or diagnostic contrast</p><ol><li>default groups</li><li>persistence representative</li><li>negative correlation</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>f &lt;- pca_fit(iris[,1:4], scale=TRUE, ncomp=3)
+pca_variable_redundancy(f, 1:2)$groups
+pca_variable_redundancy(f, 1:3, threshold=.6, criterion=&quot;persistence&quot;)$membership
+x &lt;- cbind(a=1:6,b=6:1,c=c(1,3,2,5,4,6))
+f2 &lt;- pca_fit(x, scale=TRUE, ncomp=2)
+pca_variable_redundancy(f2, 1, threshold=.99)$groups
+</pre><a href="#top">Contents</a></article><article id="pca_variable_consensus"><h2>pca_variable_consensus</h2><p>method/input/output or diagnostic contrast</p><ol><li>single-fit ranking</li><li>individual versus means</li><li>stricter cutoff</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>f &lt;- pca_fit(iris[,1:4], scale=TRUE, ncomp=3)
+pca_variable_consensus(list(raw=f), 1:2)$ranking
+d &lt;- pca_data(iris[,1:4], metadata=data.frame(
+  observation_id=rownames(iris), trt=iris$Species))
+g &lt;- pca_design(d, &quot;trt&quot;)
+i &lt;- pca_experiment(d, g, ncomp=2)
+m &lt;- pca_experiment(d, g, level=&quot;means&quot;, ncomp=2)
+pca_variable_consensus(list(individual=i, means=m), 1:2)$ranking
+pca_variable_consensus(list(individual=i, means=m), 1, cutoff=.70)$detail
+</pre><a href="#top">Contents</a></article><article id="pca_boot_plan"><h2>pca_boot_plan</h2><p>method/input/output or diagnostic contrast</p><ol><li>iid observations</li><li>stratified means</li><li>whole-block sampling</li></ol><p><b>Additional use:</b> Negative control: a sampling design must be explicitly confirmed.</p><small>4 lexical calls; 0 manual-only; optional guards: none detected</small><pre>f &lt;- pca_fit(iris[,1:4], scale=TRUE, ncomp=2)
+pca_boot_plan(f, &quot;iid&quot;, confirm=TRUE)$audit
+d &lt;- pca_data(iris[,1:4], metadata=data.frame(observation_id=rownames(iris),trt=iris$Species))
+f &lt;- pca_experiment(d,pca_design(d,&quot;trt&quot;),level=&quot;means&quot;,ncomp=1)
+pca_boot_plan(f,&quot;stratified&quot;,confirm=TRUE)$audit
+m &lt;- expand.grid(trt=LETTERS[1:3],block=1:4); m$observation_id &lt;- paste0(&quot;p&quot;,1:12)
+d &lt;- pca_data(cbind(y=1:12,z=sin(1:12)),observation_id=m$observation_id,metadata=m)
+f &lt;- pca_experiment(d,pca_design(d,&quot;trt&quot;,&quot;block&quot;,&quot;RCBD&quot;),ncomp=1)
+pca_boot_plan(f,&quot;block&quot;,confirm=TRUE)$audit
+
+# Negative control: a sampling design must be explicitly confirmed.
+f &lt;- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 2)
+rejected &lt;- try(pca_boot_plan(f, &quot;iid&quot;, confirm = FALSE), silent = TRUE)
+stopifnot(inherits(rejected, &quot;try-error&quot;))
+</pre><a href="#top">Contents</a></article><article id="pca_boot_sample"><h2>pca_boot_sample</h2><p>method/input/output or diagnostic contrast</p><ol><li>iid identity map</li><li>stratified metadata</li><li>repeated-unit preservation</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>f &lt;- pca_fit(iris[,1:4],ncomp=2)
+pca_boot_sample(pca_boot_plan(f,&quot;iid&quot;,TRUE),seed=1)$map
+d &lt;- pca_data(iris[,1:4],metadata=data.frame(observation_id=rownames(iris),trt=iris$Species))
+f &lt;- pca_experiment(d,pca_design(d,&quot;trt&quot;),ncomp=2)
+pca_boot_sample(pca_boot_plan(f,&quot;stratified&quot;,TRUE),seed=2)$data$metadata
+m &lt;- expand.grid(day=1:3,plot=1:6); m$trt &lt;- rep(rep(LETTERS[1:2],each=3),each=3)
+m$observation_id &lt;- paste0(&quot;p&quot;,1:18)
+d &lt;- pca_data(cbind(y=1:18,z=sin(1:18)),observation_id=m$observation_id,metadata=m)
+f &lt;- pca_experiment(d,pca_design(d,&quot;trt&quot;,unit=&quot;plot&quot;,time=&quot;day&quot;,design=&quot;repeated&quot;),ncomp=1)
+pca_boot_sample(pca_boot_plan(f,&quot;unit&quot;,TRUE),seed=3)$design$audit$n_units
+</pre><a href="#top">Contents</a></article><article id="pca_boot_design"><h2>pca_boot_design</h2><p>method/input/output or diagnostic contrast</p><ol><li>iid refit</li><li>stratified mean refit</li><li>block refit</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>f &lt;- pca_fit(iris[,1:4],scale=TRUE,ncomp=2)
+pca_boot_design(pca_boot_plan(f,&quot;iid&quot;,TRUE),nboot=5,seed=1)$ledger
+d &lt;- pca_data(iris[,1:4],metadata=data.frame(observation_id=rownames(iris),trt=iris$Species))
+f &lt;- pca_experiment(d,pca_design(d,&quot;trt&quot;),level=&quot;means&quot;,ncomp=1)
+pca_boot_design(pca_boot_plan(f,&quot;stratified&quot;,TRUE),nboot=5,seed=2)$n_valid
+m &lt;- expand.grid(trt=LETTERS[1:3],block=1:4); m$observation_id &lt;- paste0(&quot;p&quot;,1:12)
+d &lt;- pca_data(cbind(y=1:12,z=sin(1:12)),observation_id=m$observation_id,metadata=m)
+f &lt;- pca_experiment(d,pca_design(d,&quot;trt&quot;,&quot;block&quot;,&quot;RCBD&quot;),ncomp=1)
+pca_boot_design(pca_boot_plan(f,&quot;block&quot;,TRUE),nboot=5,seed=3)$ledger
+</pre><a href="#top">Contents</a></article><article id="pca_align_draw"><h2>pca_align_draw</h2><p>method/input/output or diagnostic contrast</p><ol><li>correlation-axis match</li><li>covariance subspaces</li><li>stricter axis-similarity screening</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>f &lt;- pca_fit(iris[,1:4],scale=TRUE,ncomp=2)
+b &lt;- pca_boot_design(pca_boot_plan(f,&quot;iid&quot;,TRUE),5,seed=1)
+pca_align_draw(f,b$draws[[which(b$ledger$status==&quot;valid&quot;)[1]]])$axis
+f &lt;- pca_fit(iris[,1:4],scale=FALSE,ncomp=2)
+b &lt;- pca_boot_design(pca_boot_plan(f,&quot;iid&quot;,TRUE),5,seed=2)
+pca_align_draw(f,b$draws[[which(b$ledger$status==&quot;valid&quot;)[1]]],gap_tol=.1)$subspaces
+f &lt;- pca_fit(iris[,1:4],scale=TRUE,ncomp=1)
+b &lt;- pca_boot_design(pca_boot_plan(f,&quot;iid&quot;,TRUE),5,seed=3)
+pca_align_draw(f,b$draws[[which(b$ledger$status==&quot;valid&quot;)[1]]],min_similarity=.9)$axis
+</pre><a href="#top">Contents</a></article><article id="pca_boot_align"><h2>pca_boot_align</h2><p>method/input/output or diagnostic contrast</p><ol><li>correlation axes</li><li>covariance subspace</li><li>stratified mean refit</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>f &lt;- pca_fit(iris[,1:4],scale=TRUE,ncomp=2)
+pca_boot_align(pca_boot_design(pca_boot_plan(f,&quot;iid&quot;,TRUE),5,seed=1))$axis_summary
+f &lt;- pca_fit(iris[,1:4],scale=FALSE,ncomp=2)
+pca_boot_align(pca_boot_design(pca_boot_plan(f,&quot;iid&quot;,TRUE),5,seed=2))$subspace_summary
+d &lt;- pca_data(iris[,1:4],metadata=data.frame(observation_id=rownames(iris),trt=iris$Species))
+f &lt;- pca_experiment(d,pca_design(d,&quot;trt&quot;),level=&quot;means&quot;,ncomp=1)
+pca_boot_align(pca_boot_design(pca_boot_plan(f,&quot;stratified&quot;,TRUE),5,seed=3))$ledger
+</pre><a href="#top">Contents</a></article><article id="pca_boot_variable_metrics"><h2>pca_boot_variable_metrics</h2><p>method/input/output or diagnostic contrast</p><ol><li>correlation axes</li><li>covariance nonconsecutive axes</li><li>stratified mean uncertainty</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>f &lt;- pca_fit(iris[,1:4], scale=TRUE, ncomp=2)
+a &lt;- pca_boot_align(pca_boot_design(pca_boot_plan(f,&quot;iid&quot;,TRUE),10,seed=1))
+pca_boot_variable_metrics(a,min_valid=2,min_fraction=0)$axis
+f &lt;- pca_fit(iris[,1:4], scale=FALSE, ncomp=3)
+a &lt;- pca_boot_align(pca_boot_design(pca_boot_plan(f,&quot;iid&quot;,TRUE),10,seed=2))
+pca_boot_variable_metrics(a,c(1,3),min_valid=2,min_fraction=0)$subspace
+d &lt;- pca_data(iris[,1:4],metadata=data.frame(observation_id=rownames(iris),trt=iris$Species))
+f &lt;- pca_experiment(d,pca_design(d,&quot;trt&quot;),level=&quot;means&quot;,ncomp=1)
+a &lt;- pca_boot_align(pca_boot_design(pca_boot_plan(f,&quot;stratified&quot;,TRUE),10,seed=3))
+pca_boot_variable_metrics(a,conf=.90,min_valid=2,min_fraction=0)$axis
+</pre><a href="#top">Contents</a></article><article id="pca_boot_oc"><h2>pca_boot_oc</h2><p>method/input/output or diagnostic contrast</p><ol><li>axis summary</li><li>custom cutoff grid and joint variable summary</li><li>stratified means</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>f &lt;- pca_fit(iris[,1:4],scale=TRUE,ncomp=2)
+a &lt;- pca_boot_align(pca_boot_design(pca_boot_plan(f,&quot;iid&quot;,TRUE),10,seed=1))
+pca_boot_oc(a,min_valid=2,min_fraction=0)$axis
+pca_boot_oc(a,components=1,cutoffs=c(.55,.65),min_valid=2,min_fraction=0)$variable
+d &lt;- pca_data(iris[,1:4],metadata=data.frame(observation_id=rownames(iris),trt=iris$Species))
+f &lt;- pca_experiment(d,pca_design(d,&quot;trt&quot;),level=&quot;means&quot;,ncomp=1)
+a &lt;- pca_boot_align(pca_boot_design(pca_boot_plan(f,&quot;stratified&quot;,TRUE),10,seed=3))
+pca_boot_oc(a,step=.05,min_valid=2,min_fraction=0)$axis
+</pre><a href="#top">Contents</a></article><article id="pca_boot_cluster"><h2>pca_boot_cluster</h2><p>method/input/output or diagnostic contrast</p><ol><li>k-means refit</li><li>hierarchical refit</li><li>density refit</li></ol><small>3 lexical calls; 0 manual-only; optional guards: dbscan</small><pre>f &lt;- pca_fit(iris[,1:4],ncomp=2)
+b &lt;- pca_boot_design(pca_boot_plan(f,&quot;iid&quot;,TRUE),nboot=5,seed=1)
+pca_boot_cluster(b,&quot;kmeans&quot;,k=3,seed=2)$jaccard_summary
+pca_boot_cluster(b,&quot;hclust&quot;,k=3,linkage=&quot;average&quot;)$agreement
+if(requireNamespace(&quot;dbscan&quot;,quietly=TRUE))
+  pca_boot_cluster(b,&quot;dbscan&quot;,eps=.5,minPts=4)$ledger
+</pre><a href="#top">Contents</a></article><article id="pca_cluster_consensus"><h2>pca_cluster_consensus</h2><p>method/input/output or diagnostic contrast</p><ol><li>label invariance and reference</li><li>noise versus unavailable</li><li>unsupported pairs</li></ol><p><b>Additional use:</b> Explicit presence differs from available assignments; retain pair support.</p><small>4 lexical calls; 0 manual-only; optional guards: none detected</small><pre>p &lt;- cbind(c(1,1,2),c(2,2,1),c(1,NA,2)); rownames(p) &lt;- letters[1:3]
+pca_cluster_consensus(p,c(1,1,2))$consensus_matrix
+pca_cluster_consensus(cbind(c(1,0,2),c(1,1,NA)))$grouped_counts
+pca_cluster_consensus(cbind(c(1,NA),c(NA,1)))$tree
+
+# Explicit presence differs from available assignments; retain pair support.
+p &lt;- cbind(c(1, 1, NA), c(2, 2, 0))
+present &lt;- matrix(TRUE, nrow = 3, ncol = 2)
+a &lt;- pca_cluster_consensus(p, present = present, min_pair_count = 2)
+stopifnot(a$grouped_counts[1, 2] == 2,
+          a$consensus_matrix[1, 2] == 1,
+          is.na(a$consensus_matrix[1, 3]))
+</pre><a href="#top">Contents</a></article><article id="pca_boot_control"><h2>pca_boot_control</h2><p>configuration/workflow</p><ol><li>default controls</li><li>parallel/batch settings</li><li>compact storage budget</li></ol><p><b>Additional use:</b> Apply a sequential memory-saving specification to a small refit job.</p><small>4 lexical calls; 0 manual-only; optional guards: none detected</small><pre>pca_boot_control()
+pca_boot_control(workers=2, batch_size=20)
+pca_boot_control(keep_projections=FALSE, max_result_bytes=128*1024^2)
+
+# Apply a sequential memory-saving specification to a small refit job.
+f &lt;- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 2)
+ctl &lt;- pca_boot_control(workers = 1, batch_size = 2)
+pca_boot_design(pca_boot_plan(f, &quot;iid&quot;, confirm = TRUE),
+                nboot = 5, seed = 42, control = ctl)$ledger
+</pre><a href="#top">Contents</a></article><article id="pca_plot_style"><h2>pca_plot_style</h2><p>configuration/workflow</p><ol><li>single column</li><li>double-column grayscale</li><li>presentation legend</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>pca_plot_style(&quot;single_column&quot;)
+pca_plot_style(&quot;double_column&quot;, palette = &quot;grayscale&quot;, dpi = 300)
+pca_plot_style(&quot;presentation&quot;, legend_position = &quot;bottom&quot;)
+</pre><a href="#top">Contents</a></article><article id="pca_plot_palette"><h2>pca_plot_palette</h2><p>configuration/workflow</p><ol><li>accessible categories</li><li>grayscale</li><li>consistent subset mapping</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>pca_plot_palette(c(&quot;Control&quot;, &quot;Treatment&quot;))
+pca_plot_palette(letters[1:4], &quot;grayscale&quot;)
+pca_plot_palette(c(&quot;A&quot;, &quot;B&quot;, &quot;C&quot;))[c(&quot;C&quot;, &quot;A&quot;)]
+</pre><a href="#top">Contents</a></article><article id="pca_style_plot"><h2>pca_style_plot</h2><p>method/input/output or diagnostic contrast</p><ol><li>single column</li><li>grayscale groups</li><li>presentation</li></ol><small>3 lexical calls; 0 manual-only; optional guards: ggplot2;plotly</small><pre>if (requireNamespace(&quot;ggplot2&quot;, quietly = TRUE)) {
+  p &lt;- ggplot2::ggplot(iris, ggplot2::aes(Sepal.Length, Sepal.Width)) + ggplot2::geom_point()
+  pca_style_plot(p, pca_plot_style(&quot;single_column&quot;))
+  g &lt;- ggplot2::ggplot(iris, ggplot2::aes(Sepal.Length, Sepal.Width, colour = Species)) + ggplot2::geom_point()
+  pca_style_plot(g, pca_plot_style(palette = &quot;grayscale&quot;), levels(iris$Species), &quot;colour&quot;)
+}
+if (requireNamespace(&quot;plotly&quot;, quietly = TRUE)) {
+  p &lt;- plotly::plot_ly(iris, x = ~Sepal.Length, y = ~Sepal.Width, type = &quot;scatter&quot;, mode = &quot;markers&quot;)
+  pca_style_plot(p, pca_plot_style(&quot;presentation&quot;))
+}
+</pre><a href="#top">Contents</a></article><article id="pca_experiment_plot_data"><h2>pca_experiment_plot_data</h2><p>method/input/output or diagnostic contrast</p><ol><li>individual hull</li><li>combined means/repetitions</li><li>score centroid</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>d &lt;- pca_data(iris[, 1:4], metadata = data.frame(
+  observation_id = rownames(iris), trt = iris$Species))
+g &lt;- pca_design(d, &quot;trt&quot;)
+i &lt;- pca_experiment(d, g, ncomp = 2)
+m &lt;- pca_experiment(d, g, level = &quot;means&quot;, ncomp = 2)
+pca_experiment_plot_data(i, region = &quot;hull&quot;)$region_audit
+pca_experiment_plot_data(m, view = &quot;combined&quot;, links = TRUE)$links
+pca_experiment_plot_data(i, view = &quot;profiles&quot;, profile = &quot;score_centroid&quot;)$points
+</pre><a href="#top">Contents</a></article><article id="pca_plot_experiment"><h2>pca_plot_experiment</h2><p>method/input/output or diagnostic contrast</p><ol><li>individual ellipse</li><li>combined mean and plot links</li><li>profile graphic</li></ol><small>3 lexical calls; 0 manual-only; optional guards: ggplot2</small><pre>d &lt;- pca_data(iris[, 1:4], metadata = data.frame(
+  observation_id = rownames(iris), trt = iris$Species))
+g &lt;- pca_design(d, &quot;trt&quot;)
+i &lt;- pca_experiment(d, g, ncomp = 2)
+m &lt;- pca_experiment(d, g, level = &quot;means&quot;, ncomp = 2)
+if (requireNamespace(&quot;ggplot2&quot;, quietly = TRUE)) {
+  pca_plot_experiment(i, region = &quot;ellipse&quot;)
+  pca_plot_experiment(m, view = &quot;combined&quot;, links = TRUE, labels = &quot;profiles&quot;)
+  pca_plot_experiment(i, view = &quot;profiles&quot;, style = pca_plot_style(&quot;single_column&quot;))
+}
+</pre><a href="#top">Contents</a></article><article id="pca_plot_experiment_compare"><h2>pca_plot_experiment_compare</h2><p>method/input/output or diagnostic contrast</p><ol><li>separate levels</li><li>combined views</li><li>reordered plane</li></ol><small>3 lexical calls; 0 manual-only; optional guards: ggplot2</small><pre>d &lt;- pca_data(iris[, 1:4], metadata = data.frame(
+  observation_id = rownames(iris), trt = iris$Species))
+g &lt;- pca_design(d, &quot;trt&quot;)
+i &lt;- pca_experiment(d, g, ncomp = 2)
+m &lt;- pca_experiment(d, g, level = &quot;means&quot;, ncomp = 2)
+if (requireNamespace(&quot;ggplot2&quot;, quietly = TRUE)) {
+  pca_plot_experiment_compare(list(individual = i, means = m))
+  pca_plot_experiment_compare(list(individual = i, means = m), view = &quot;combined&quot;)
+  pca_plot_experiment_compare(list(individual = i, means = m), dims = c(2, 1),
+    style = pca_plot_style(palette = &quot;grayscale&quot;))
+}
+</pre><a href="#top">Contents</a></article><article id="pca_cluster_plot_data"><h2>pca_cluster_plot_data</h2><p>method/input/output or diagnostic contrast</p><ol><li>score hull</li><li>tree coordinates</li><li>consensus table</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>z &lt;- iris[seq(1, 150, by = 5), 1:4]
+cl &lt;- pca_cluster_hierarchical(z, k = 3)
+pca_cluster_plot_data(cl, region = &quot;hull&quot;)
+pca_cluster_plot_data(cl, type = &quot;dendrogram&quot;)
+p &lt;- cbind(c(1,1,2), c(2,1,1), c(1,NA,2))
+pca_cluster_plot_data(pca_cluster_consensus(p), type = &quot;consensus&quot;)
+</pre><a href="#top">Contents</a></article><article id="pca_plot_cluster"><h2>pca_plot_cluster</h2><p>method/input/output or diagnostic contrast</p><ol><li>descriptive ellipse</li><li>dendrogram</li><li>support matrix</li></ol><small>3 lexical calls; 0 manual-only; optional guards: ggplot2</small><pre>if (requireNamespace(&quot;ggplot2&quot;, quietly = TRUE)) {
+  cl &lt;- pca_cluster_hierarchical(iris[seq(1,150,by=5),1:4], k=3)
+  pca_plot_cluster(cl, region=&quot;ellipse&quot;)
+  pca_plot_cluster(cl, &quot;dendrogram&quot;)
+  pca_plot_cluster(pca_cluster_consensus(cbind(c(1,1,2),c(1,2,2))), &quot;support&quot;)
+}
+</pre><a href="#top">Contents</a></article><article id="pca_plot_cluster_compare"><h2>pca_plot_cluster_compare</h2><p>method/input/output or diagnostic contrast</p><ol><li>partition panels</li><li>tree panels</li><li>distance panels</li></ol><small>3 lexical calls; 0 manual-only; optional guards: ggplot2</small><pre>if (requireNamespace(&quot;ggplot2&quot;, quietly = TRUE)) {
+  z &lt;- iris[seq(1,150,by=5),1:4]
+  a &lt;- pca_cluster_hierarchical(z,k=2)
+  b &lt;- pca_cluster_hierarchical(z,k=3,linkage=&quot;average&quot;)
+  pca_plot_cluster_compare(list(two=a,three=b))
+  pca_plot_cluster_compare(list(two=a,three=b),type=&quot;dendrogram&quot;)
+  pca_plot_cluster_compare(list(two=a,three=b),type=&quot;distance&quot;,order=&quot;tree&quot;)
+}
+</pre><a href="#top">Contents</a></article><article id="pca_variable_plot_data"><h2>pca_variable_plot_data</h2><p>method/input/output or diagnostic contrast</p><ol><li>Pareto contributions</li><li>cos2 heatmap</li><li>redundancy</li></ol><p><b>Additional use:</b> Conditional interval and eligibility views, using a small demonstration B.</p><small>5 lexical calls; 0 manual-only; optional guards: none detected</small><pre>f &lt;- pca_fit(iris[,1:4], scale=TRUE, ncomp=2)
+pca_variable_plot_data(f, &quot;pareto&quot;, components=1)
+pca_variable_plot_data(f, &quot;heatmap&quot;, metric=&quot;cos2&quot;)
+pca_variable_plot_data(f, &quot;redundancy&quot;, threshold=.8)
+
+# Conditional interval and eligibility views, using a small demonstration B.
+f &lt;- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 2)
+a &lt;- pca_boot_align(pca_boot_design(pca_boot_plan(f, &quot;iid&quot;, confirm = TRUE),
+                                  nboot = 12, seed = 42))
+b &lt;- pca_boot_variable_metrics(a, min_valid = 2, min_fraction = 0)
+pca_variable_plot_data(b, &quot;dot&quot;, metric = &quot;contribution_pct&quot;)
+pca_variable_plot_data(b, &quot;eligibility&quot;)
+</pre><a href="#top">Contents</a></article><article id="pca_plot_variable"><h2>pca_plot_variable</h2><p>method/input/output or diagnostic contrast</p><ol><li>dot contributions</li><li>Pareto</li><li>signed loadings heatmap</li></ol><p><b>Additional use:</b> Original contributions plus conditional bootstrap intervals.</p><small>4 lexical calls; 0 manual-only; optional guards: ggplot2</small><pre>if (requireNamespace(&quot;ggplot2&quot;, quietly=TRUE)) {
+  f &lt;- pca_fit(iris[,1:4], scale=TRUE, ncomp=2)
+  pca_plot_variable(f,&quot;dot&quot;)
+  pca_plot_variable(f,&quot;pareto&quot;,components=1)
+  pca_plot_variable(f,&quot;heatmap&quot;,metric=&quot;correlation_loading&quot;)
+}
+
+# Original contributions plus conditional bootstrap intervals.
+if (requireNamespace(&quot;ggplot2&quot;, quietly = TRUE)) {
+  f &lt;- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 2)
+  a &lt;- pca_boot_align(pca_boot_design(pca_boot_plan(f, &quot;iid&quot;, confirm = TRUE),
+                                    nboot = 12, seed = 42))
+  b &lt;- pca_boot_variable_metrics(a, min_valid = 2, min_fraction = 0)
+  pca_plot_variable(b, &quot;dot&quot;, metric = &quot;contribution_pct&quot;)
+}
+</pre><a href="#top">Contents</a></article><article id="pca_plot_variable_compare"><h2>pca_plot_variable_compare</h2><p>method/input/output or diagnostic contrast</p><ol><li>scaled and raw fits</li><li>cos2 heatmap</li><li>subspace metrics</li></ol><small>3 lexical calls; 0 manual-only; optional guards: ggplot2</small><pre>if (requireNamespace(&quot;ggplot2&quot;, quietly=TRUE)) {
+  a &lt;- pca_fit(iris[,1:4],scale=TRUE,ncomp=2)
+  b &lt;- pca_fit(iris[,1:4],scale=FALSE,ncomp=2)
+  pca_plot_variable_compare(list(scaled=a,raw=b))
+  pca_plot_variable_compare(list(scaled=a,raw=b),type=&quot;heatmap&quot;,metric=&quot;cos2&quot;)
+  pca_plot_variable_compare(list(scaled=a,raw=b),scope=&quot;subspace&quot;,components=2)
+}
+</pre><a href="#top">Contents</a></article><article id="pca_oc_plot_data"><h2>pca_oc_plot_data</h2><p>method/input/output or diagnostic contrast</p><ol><li>threshold in contribution units</li><li>joint persistence</li><li>trajectory grid</li></ol><p><b>Additional use:</b> Bootstrap support and selection frequency; tiny B is only a smoke example.</p><small>5 lexical calls; 0 manual-only; optional guards: none detected</small><pre>f &lt;- pca_fit(iris[,1:4],scale=TRUE,ncomp=2)
+pca_oc_plot_data(f,&quot;threshold&quot;,metric=&quot;contribution_pct&quot;)
+pca_oc_plot_data(f,&quot;persistence&quot;,scope=&quot;variable&quot;)
+pca_oc_plot_data(f,&quot;trajectory&quot;,step=.05)
+
+# Bootstrap support and selection frequency; tiny B is only a smoke example.
+f &lt;- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 2)
+a &lt;- pca_boot_align(pca_boot_design(pca_boot_plan(f, &quot;iid&quot;, confirm = TRUE),
+                                  nboot = 12, seed = 42))
+o &lt;- pca_boot_oc(a, cutoffs = c(.50, .60, .70), min_valid = 2, min_fraction = 0)
+pca_oc_plot_data(o, &quot;frequency&quot;)
+pca_oc_plot_data(o, &quot;eligibility&quot;, cutoff = .60)
+</pre><a href="#top">Contents</a></article><article id="pca_plot_oc"><h2>pca_plot_oc</h2><p>method/input/output or diagnostic contrast</p><ol><li>deterministic threshold</li><li>trajectory</li><li>persistence</li></ol><p><b>Additional use:</b> Conditional selection frequency, not a p-value or posterior probability.</p><small>4 lexical calls; 0 manual-only; optional guards: ggplot2</small><pre>if(requireNamespace(&quot;ggplot2&quot;,quietly=TRUE)) {
+  f &lt;- pca_fit(iris[,1:4],scale=TRUE,ncomp=2)
+  pca_plot_oc(f,&quot;threshold&quot;,cutoff=.6)
+  pca_plot_oc(f,&quot;trajectory&quot;)
+  pca_plot_oc(f,&quot;persistence&quot;)
+}
+
+# Conditional selection frequency, not a p-value or posterior probability.
+if (requireNamespace(&quot;ggplot2&quot;, quietly = TRUE)) {
+  f &lt;- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 2)
+  a &lt;- pca_boot_align(pca_boot_design(pca_boot_plan(f, &quot;iid&quot;, confirm = TRUE),
+                                    nboot = 12, seed = 42))
+  o &lt;- pca_boot_oc(a, cutoffs = c(.50, .60, .70), min_valid = 2, min_fraction = 0)
+  pca_plot_oc(o, &quot;frequency&quot;)
+}
+</pre><a href="#top">Contents</a></article><article id="pca_plot_oc_compare"><h2>pca_plot_oc_compare</h2><p>method/input/output or diagnostic contrast</p><ol><li>selection comparison</li><li>margin comparison</li><li>persistence comparison</li></ol><small>3 lexical calls; 0 manual-only; optional guards: ggplot2</small><pre>if(requireNamespace(&quot;ggplot2&quot;,quietly=TRUE)) {
+  f &lt;- pca_fit(iris[,1:4],scale=TRUE,ncomp=2)
+  g &lt;- pca_fit(iris[1:100,1:4],scale=TRUE,ncomp=2)
+  pca_plot_oc_compare(list(full=f,subset=g))
+  pca_plot_oc_compare(list(full=f,subset=g),type=&quot;margin&quot;)
+  pca_plot_oc_compare(list(full=f,subset=g),type=&quot;persistence&quot;)
+}
+</pre><a href="#top">Contents</a></article><article id="pca_3d_data"><h2>pca_3d_data</h2><p>method/input/output or diagnostic contrast</p><ol><li>grouped scores</li><li>biplot vectors</li><li>cluster membership</li></ol><p><b>Additional use:</b> Three retained axes of six synthetic treatment profiles.</p><small>4 lexical calls; 0 manual-only; optional guards: none detected</small><pre>f &lt;- pca_fit(iris[,1:4],scale=TRUE,ncomp=3)
+pca_3d_data(f,group=iris$Species)
+pca_3d_data(f,&quot;biplot&quot;,vector_scale=3)
+cl &lt;- pca_cluster_hierarchical(f,k=3)
+pca_3d_data(cl,&quot;clusters&quot;)
+
+# Three retained axes of six synthetic treatment profiles.
+ex &lt;- pca_example_agronomy(seed = 12)
+md &lt;- transform(ex$metadata, observation_id = rownames(ex$data))
+d &lt;- pca_data(ex$data, metadata = md)
+g &lt;- pca_design(d, &quot;treatment&quot;, block = &quot;block&quot;, design = &quot;RCBD&quot;)
+m &lt;- pca_experiment(d, g, level = &quot;means&quot;, ncomp = 3, scale = TRUE)
+pca_3d_data(m, &quot;experimental&quot;, view = &quot;combined&quot;, links = TRUE)
+</pre><a href="#top">Contents</a></article><article id="pca_plot_3d"><h2>pca_plot_3d</h2><p>method/input/output or diagnostic contrast</p><ol><li>grouped scores</li><li>biplot</li><li>contribution vectors</li></ol><p><b>Additional use:</b> Supplementary plot-level points on the treatment-mean geometry.</p><small>4 lexical calls; 0 manual-only; optional guards: plotly</small><pre>if(requireNamespace(&quot;plotly&quot;,quietly=TRUE)) {
+  f &lt;- pca_fit(iris[,1:4],scale=TRUE,ncomp=3)
+  pca_plot_3d(f,group=iris$Species)
+  pca_plot_3d(f,&quot;biplot&quot;,vector_scale=3)
+  pca_plot_3d(f,&quot;loadings&quot;,metric=&quot;contribution_pct&quot;,labels=TRUE)
+}
+
+# Supplementary plot-level points on the treatment-mean geometry.
+if (requireNamespace(&quot;plotly&quot;, quietly = TRUE)) {
+  ex &lt;- pca_example_agronomy(seed = 12)
+  md &lt;- transform(ex$metadata, observation_id = rownames(ex$data))
+  d &lt;- pca_data(ex$data, metadata = md)
+  g &lt;- pca_design(d, &quot;treatment&quot;, block = &quot;block&quot;, design = &quot;RCBD&quot;)
+  m &lt;- pca_experiment(d, g, level = &quot;means&quot;, ncomp = 3, scale = TRUE)
+  pca_plot_3d(m, &quot;experimental&quot;, view = &quot;combined&quot;, links = TRUE)
+}
+</pre><a href="#top">Contents</a></article><article id="pca_plot_3d_static"><h2>pca_plot_3d_static</h2><p>method/input/output or diagnostic contrast</p><ol><li>score projections</li><li>biplot projections</li><li>correlation loadings</li></ol><p><b>Additional use:</b> Same geometry, static alternatives for print without WebGL.</p><small>4 lexical calls; 0 manual-only; optional guards: ggplot2</small><pre>if(requireNamespace(&quot;ggplot2&quot;,quietly=TRUE)) {
+  f &lt;- pca_fit(iris[,1:4],scale=TRUE,ncomp=3)
+  pca_plot_3d_static(f,group=iris$Species)
+  pca_plot_3d_static(f,&quot;biplot&quot;,vector_scale=3)
+  pca_plot_3d_static(f,&quot;loadings&quot;,metric=&quot;correlation_loading&quot;)
+}
+
+# Same geometry, static alternatives for print without WebGL.
+if (requireNamespace(&quot;ggplot2&quot;, quietly = TRUE)) {
+  ex &lt;- pca_example_agronomy(seed = 12)
+  md &lt;- transform(ex$metadata, observation_id = rownames(ex$data))
+  d &lt;- pca_data(ex$data, metadata = md)
+  g &lt;- pca_design(d, &quot;treatment&quot;, block = &quot;block&quot;, design = &quot;RCBD&quot;)
+  m &lt;- pca_experiment(d, g, level = &quot;means&quot;, ncomp = 3, scale = TRUE)
+  pca_plot_3d_static(m, &quot;experimental&quot;, view = &quot;combined&quot;, links = TRUE)
+}
+</pre><a href="#top">Contents</a></article><article id="pca_export_figure"><h2>pca_export_figure</h2><p>method/input/output or diagnostic contrast</p><ol><li>vector PDF</li><li>multi-panel PDF</li><li>raster PNG</li></ol><small>3 lexical calls; 0 manual-only; optional guards: ggplot2</small><pre>if (requireNamespace(&quot;ggplot2&quot;, quietly=TRUE)) {
+p &lt;- pca_plot(pca_fit(iris[,1:4], ncomp=2), &quot;scree&quot;)
+pca_export_figure(p, tempfile(fileext=&quot;.pdf&quot;))
+pca_export_figure(list(p,p), tempfile(fileext=&quot;.pdf&quot;), ncol=2)
+if (capabilities(&quot;png&quot;)) pca_export_figure(p, tempfile(fileext=&quot;.png&quot;), pca_plot_style(dpi=100))
+}
+</pre><a href="#top">Contents</a></article><article id="pca_export_batch"><h2>pca_export_batch</h2><p>method/input/output or diagnostic contrast</p><ol><li>single figure</li><li>multi-panel figure</li><li>multiple destinations</li></ol><p><b>Additional use:</b> Collision is logged; a subsequent valid item is still attempted.</p><small>5 lexical calls; 0 manual-only; optional guards: ggplot2</small><pre>if (requireNamespace(&quot;ggplot2&quot;, quietly=TRUE)) {
+p &lt;- pca_plot(pca_fit(iris[,1:4], ncomp=2), &quot;scree&quot;)
+d &lt;- tempfile(); dir.create(d)
+pca_export_batch(list(&quot;scree.pdf&quot;=p), d)
+pca_export_batch(list(&quot;panel.pdf&quot;=list(p,p)), d)
+pca_export_batch(list(&quot;second.pdf&quot;=p,&quot;third.pdf&quot;=p), d)
+}
+
+# Collision is logged; a subsequent valid item is still attempted.
+if (requireNamespace(&quot;ggplot2&quot;, quietly = TRUE)) {
+  p &lt;- pca_plot(pca_fit(iris[, 1:4], ncomp = 2), &quot;scree&quot;)
+  d &lt;- tempfile(); dir.create(d)
+  pca_export_batch(list(&quot;existing.pdf&quot; = p), d)
+  pca_export_batch(list(&quot;existing.pdf&quot; = p, &quot;new.pdf&quot; = p), d)
+  unlink(d, recursive = TRUE)
+}
+</pre><a href="#top">Contents</a></article><article id="pca_graphic_audit"><h2>pca_graphic_audit</h2><p>method/input/output or diagnostic contrast</p><ol><li>PDF header</li><li>PNG pixel dimensions</li><li>HTML header</li></ol><p><b>Additional use:</b> Header-level negative control, independent of a graphics backend.</p><small>4 lexical calls; 0 manual-only; optional guards: ggplot2</small><pre>if (requireNamespace(&quot;ggplot2&quot;, quietly=TRUE)) {
+p &lt;- pca_plot(pca_fit(iris[,1:4], ncomp=2), &quot;scree&quot;)
+f &lt;- tempfile(fileext=&quot;.pdf&quot;); pca_export_figure(p,f)
+pca_graphic_audit(f)
+if (capabilities(&quot;png&quot;)) {
+s &lt;- pca_plot_style(dpi=100); g &lt;- tempfile(fileext=&quot;.png&quot;)
+pca_export_figure(p,g,s); pca_graphic_audit(g,s)
+}
+h &lt;- tempfile(fileext=&quot;.html&quot;); writeLines(&quot;&lt;html&gt;&lt;body&gt;Example&lt;/body&gt;&lt;/html&gt;&quot;,h)
+pca_graphic_audit(h)
+}
+
+# Header-level negative control, independent of a graphics backend.
+f &lt;- tempfile(fileext = &quot;.pdf&quot;)
+writeLines(&quot;not a PDF&quot;, f)
+stopifnot(!pca_graphic_audit(f)$signature_ok)
+unlink(f)
+</pre><a href="#top">Contents</a></article><article id="pca_explorer_analyze"><h2>pca_explorer_analyze</h2><p>method/input/output or diagnostic contrast</p><ol><li>ordinary analysis</li><li>clustering stage</li><li>experimental treatment means</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>a &lt;- pca_explorer_analyze(iris, list(variables=names(iris)[1:4]))
+b &lt;- pca_explorer_analyze(iris, list(variables=names(iris)[1:4], cluster=&quot;kmeans&quot;))
+c &lt;- pca_explorer_analyze(iris, list(variables=names(iris)[1:4],
+  design=&quot;CRD&quot;, treatment=&quot;Species&quot;, level=&quot;means&quot;))
+</pre><a href="#top">Contents</a></article><article id="pca_explorer_app"><h2>pca_explorer_app</h2><p>configuration/workflow</p><ol><li>construct without launching</li><li>interactive browser session</li><li>local headless browser launch</li></ol><small>3 lexical calls; 2 manual-only; optional guards: ggplot2;shiny</small><pre># Construct the app without opening a browser or starting a server.
+if (requireNamespace(&quot;shiny&quot;, quietly = TRUE) &amp;&amp;
+    requireNamespace(&quot;ggplot2&quot;, quietly = TRUE)) {
+  app &lt;- pca_explorer_app(run = FALSE)
+  stopifnot(inherits(app, &quot;shiny.appobj&quot;))
+}
+\dontrun{
+# Launch the interactive app; stop it before running the next example.
+pca_explorer_app()
+# Run the server locally without opening the browser.
+pca_explorer_app(launch.browser = FALSE, host = &quot;127.0.0.1&quot;)
+}
+</pre><a href="#top">Contents</a></article><article id="pca_teach_lab_data"><h2>pca_teach_lab_data</h2><p>method/input/output or diagnostic contrast</p><ol><li>rotation and rank</li><li>mixed units</li><li>outliers and cutoff</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>a &lt;- pca_teach_lab_data(angle=90, rank=1)
+a$projection$variance
+b &lt;- pca_teach_lab_data(&quot;mixed_units&quot;, standardize=FALSE, rank=2)
+b$scaling
+c &lt;- pca_teach_lab_data(&quot;outlier&quot;, cutoff=.65, k=4)
+c$reconstruction$rows
+</pre><a href="#top">Contents</a></article><article id="pca_teach_lab_app"><h2>pca_teach_lab_app</h2><p>configuration/workflow</p><ol><li>construct app</li><li>interactive browser launch</li><li>explicit local host</li></ol><small>3 lexical calls; 2 manual-only; optional guards: ggplot2;shiny</small><pre># Construct the app without opening a browser or starting a server.
+if (requireNamespace(&quot;shiny&quot;, quietly = TRUE) &amp;&amp;
+    requireNamespace(&quot;ggplot2&quot;, quietly = TRUE)) {
+  app &lt;- pca_teach_lab_app(run = FALSE)
+  stopifnot(inherits(app, &quot;shiny.appobj&quot;))
+}
+\dontrun{
+# Launch the interactive app; stop it before running the next example.
+pca_teach_lab_app()
+# Run the server locally without opening the browser.
+pca_teach_lab_app(launch.browser = FALSE, host = &quot;127.0.0.1&quot;)
+}
+</pre><a href="#top">Contents</a></article><article id="pca_report_data"><h2>pca_report_data</h2><p>method/input/output or diagnostic contrast</p><ol><li>scientific snapshot</li><li>teaching profile with rows</li><li>Explorer snapshot</li></ol><small>3 lexical calls; 0 manual-only; optional guards: none detected</small><pre>f &lt;- pca_fit(iris[,1:4], scale=TRUE, ncomp=2)
+a &lt;- pca_report_data(f)
+b &lt;- pca_report_data(f, profile=&quot;teaching&quot;, include_observations=TRUE)
+e &lt;- pca_explorer_analyze(iris, list(variables=names(iris)[1:4]))
+c &lt;- pca_report_data(e, title=&quot;Iris analysis&quot;)
+</pre><a href="#top">Contents</a></article><article id="pca_report_render"><h2>pca_report_render</h2><p>method/input/output or diagnostic contrast</p><ol><li>Markdown</li><li>HTML</li><li>editable DOCX tables</li></ol><small>3 lexical calls; 0 manual-only; optional guards: rmarkdown</small><pre>f &lt;- pca_fit(iris[,1:4], ncomp=2)
+a &lt;- pca_report_data(f)
+pca_report_render(a, tempfile(fileext=&quot;.md&quot;), figures=FALSE)
+if (requireNamespace(&quot;rmarkdown&quot;, quietly=TRUE) &amp;&amp; rmarkdown::pandoc_available()) {
+  pca_report_render(a, tempfile(fileext=&quot;.html&quot;), figures=FALSE)
+  pca_report_render(a, tempfile(fileext=&quot;.docx&quot;), figures=FALSE)
+}
+</pre><a href="#top">Contents</a></article></main><script>document.getElementById('q').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('article').forEach(a=>a.hidden=!a.textContent.toLowerCase().includes(q));document.querySelectorAll('nav a').forEach(a=>a.hidden=document.getElementById(a.hash.slice(1)).hidden)})</script></body></html>

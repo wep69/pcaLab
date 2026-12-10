@@ -1,0 +1,40 @@
+key,doi,title,status,source,scope
+Pearson1901,10.1080/14786440109462720,On lines and planes of closest fit to systems of points in space,inherited metadata; full external recheck pending,,local parse only in R12
+Hotelling1933,10.1037/h0071325,Analysis of a complex of statistical variables into principal components,inherited metadata; full external recheck pending,,local parse only in R12
+BroSmilde2014,10.1039/C3AY41907J,Principal component analysis,inherited metadata; full external recheck pending,,local parse only in R12
+Saccenti2024,10.1111/test.12363,"A gentle introduction to principal component analysis using tea-pots, dinosaurs, and pizza",externally checked selected metadata,https://research.wur.nl/en/publications/a-gentle-introduction-to-principal-component-analysis-using-tea-p/,"46(1), 38–52; add issue"
+Camargo2022,10.7717/peerj.12967,PCAtest: Testing the statistical significance of principal component analysis in r,inherited metadata; full external recheck pending,,local parse only in R12
+TippingBishop1999,10.1111/1467-9868.00196,Probabilistic principal component analysis,inherited metadata; full external recheck pending,,local parse only in R12
+Scholkopf1998,10.1162/089976698300017467,Nonlinear component analysis as a kernel eigenvalue problem,inherited metadata; full external recheck pending,,local parse only in R12
+Zou2006,10.1198/106186006X113430,Sparse principal component analysis,inherited metadata; full external recheck pending,,local parse only in R12
+Candes2011,10.1145/1970392.1970395,Robust principal component analysis?,inherited metadata; full external recheck pending,,local parse only in R12
+Horn1965,10.1007/BF02289447,A rationale and test for the number of factors in factor analysis,inherited metadata; full external recheck pending,,local parse only in R12
+SaccentiCamacho2015,10.1016/j.chemolab.2015.10.006,"Determining the number of components in principal components analysis: A comparison of statistical, crossvalidation and approximated methods",externally checked selected metadata,https://research.wur.nl/en/publications/determining-the-number-of-components-in-principal-components-anal,"volume 149 part A, pages 99–116 confirmed; retain existing volume and pages"
+Camacho2020,10.1016/j.chemolab.2019.103907,"All sparse PCA models are wrong, but some are useful. Part i: Computation of scores, residuals and explained variance",inherited metadata; full external recheck pending,,local parse only in R12
+Camacho2021,10.1016/j.chemolab.2020.104212,"All sparse PCA models are wrong, but some are useful. Part II: Limitations and problems of deflation",inherited metadata; full external recheck pending,,local parse only in R12
+Camacho2026,10.1002/cem.70151,From design of experiments to analysis of variance of multivariate data: A tutorial review on ANOVA simultaneous component analysis,externally checked selected metadata,https://researchprofiles.ku.dk/da/publications/from-design-of-experiments-to-analysis-of-variance-of-multivariat/,"40(6), e70151 and authors confirmed"
+OvallesCollins1988,10.2136/sssaj1988.03615995005200050042x,Variability of northwest florida soils by principal component analysis,externally checked selected metadata,https://pascal-francis.inist.fr/vibad/index.php?action=getRecordDetail&idt=7147439,"title, DOI, volume, issue, pages confirmed"
+JolliffeCadima2016,10.1098/rsta.2015.0202,Principal component analysis: A review and recent developments,inherited metadata; full external recheck pending,,local parse only in R12
+Hotelling1933b,10.1037/h0070888,Analysis of a complex of statistical variables into principal components,inherited metadata; full external recheck pending,,local parse only in R12
+Fisher2016,10.1080/01621459.2015.1062383,"Fast, exact bootstrap principal component analysis for p > 1 million",inherited metadata; full external recheck pending,,local parse only in R12
+Fisher2016Correction,10.1080/01621459.2016.1270064,Correction,externally checked selected metadata,https://ideas.repec.org/a/taf/jnlasa/v112y2017i517p466-469.html,"2017, 112(517), 466–469; collective correction; remove attribution of the entire notice to Fisher et al."
+Schonemann1966,10.1007/BF02289451,A generalized solution of the orthogonal procrustes problem,inherited metadata; full external recheck pending,,local parse only in R12
+HubertArabie1985,10.1007/BF01908075,Comparing partitions,inherited metadata; full external recheck pending,,local parse only in R12
+Rousseeuw1987,10.1016/0377-0427(87)90125-7,Silhouettes: A graphical aid to the interpretation and validation of cluster analysis,inherited metadata; full external recheck pending,,local parse only in R12
+Hennig2007,10.1016/j.csda.2006.11.025,Cluster-wise assessment of cluster stability,externally checked selected metadata,https://ideas.repec.org/a/eee/csdana/v52y2007i1p258-271.html,"52(1), 258–271 confirmed"
+Gabriel1971,10.1093/biomet/58.3.453,The biplot graphic display of matrices with application to principal component analysis,inherited metadata; full external recheck pending,,local parse only in R12
+Ester1996,,A density-based algorithm for discovering clusters in large spatial databases with noise,inherited metadata; full external recheck pending,,local parse only in R12
+Camacho2025,10.1016/j.chemolab.2025.105498,"All sparse PCA models are wrong, but some are useful. Part III: Model interpretation",externally checked selected metadata,https://research.wur.nl/en/publications/all-sparse-pca-models-are-wrong-but-some-are-useful-part-iii-mode/,"authors/title/DOI confirmed; volume 266, article 105498"
+Aitchison1983,10.1093/biomet/70.1.57,Principal component analysis of compositional data,inherited metadata; full external recheck pending,,local parse only in R12
+Chan1983,,Algorithms for computing the sample variance: Analysis and recommendations,inherited metadata; full external recheck pending,,local parse only in R12
+BenjaminiHochberg1995,10.1111/j.2517-6161.1995.tb02031.x,Controlling the false discovery rate: A practical and powerful approach to multiple testing,inherited metadata; full external recheck pending,,local parse only in R12
+MarchenkoPastur1967,10.1070/SM1967v001n04ABEH001994,Distribution of eigenvalues for some sets of random matrices,inherited metadata; full external recheck pending,,local parse only in R12
+OwenPerry2009,10.1214/08-AOAS227,Bi-cross-validation of the SVD and the nonnegative matrix factorization,inherited metadata; full external recheck pending,,local parse only in R12
+FieldWelsh2007,10.1111/j.1467-9868.2007.00593.x,Bootstrapping clustered data,inherited metadata; full external recheck pending,,local parse only in R12
+Ward1963,10.1080/01621459.1963.10500845,Hierarchical grouping to optimize an objective function,inherited metadata; full external recheck pending,,local parse only in R12
+MurtaghLegendre2014,10.1007/s00357-014-9161-z,Ward’s hierarchical agglomerative clustering method: Which algorithms implement ward’s criterion?,inherited metadata; full external recheck pending,,local parse only in R12
+Campello2013,10.1007/978-3-642-37456-2_14,Density-based clustering based on hierarchical density estimates,inherited metadata; full external recheck pending,,local parse only in R12
+Bezdek1984,10.1016/0098-3004(84)90020-7,FCM: The fuzzy c-means clustering algorithm,inherited metadata; full external recheck pending,,local parse only in R12
+Scrucca2016,10.32614/RJ-2016-021,"Mclust 5: Clustering, classification and density estimation using gaussian finite mixture models",inherited metadata; full external recheck pending,,local parse only in R12
+Tibshirani2001,10.1111/1467-9868.00293,Estimating the number of clusters in a data set via the gap statistic,inherited metadata; full external recheck pending,,local parse only in R12
+Meila2007,10.1016/j.jmva.2006.11.013,Comparing clusterings: An information based distance,externally checked selected metadata,https://ideas.repec.org/a/eee/jmvana/v98y2007i5p873-895.html,"98(5), 873–895; expand given name Marina"

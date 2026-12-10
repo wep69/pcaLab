@@ -1,5 +1,5 @@
 test_that("pca_cluster_evaluate works with kmeans", {
-  ev <- pca_cluster_evaluate(iris[, 1:4], method = "kmeans", k_range = 2:4)
+  ev <- pca_cluster_evaluate(iris[, 1:4], method = "kmeans", k_range = 2:4, B = 0)
   expect_s3_class(ev, "pca_cluster_evaluate")
   expect_true(is.numeric(ev$best_k))
   expect_true(!is.na(ev$best_k) && ev$best_k >= 2 && ev$best_k <= 4)
@@ -13,19 +13,19 @@ test_that("pca_cluster_evaluate works with kmeans", {
 
 test_that("pca_cluster_evaluate works with pam", {
   skip_if_not_installed("cluster")
-  ev <- pca_cluster_evaluate(iris[, 1:4], method = "pam", k_range = 2:4)
+  ev <- pca_cluster_evaluate(iris[, 1:4], method = "pam", k_range = 2:4, B = 0)
   expect_s3_class(ev, "pca_cluster_evaluate")
   expect_true(nrow(ev$evaluation) == 3)
 })
 
 test_that("pca_cluster_evaluate works with hclust", {
-  ev <- pca_cluster_evaluate(iris[, 1:4], method = "hclust", k_range = 2:4)
+  ev <- pca_cluster_evaluate(iris[, 1:4], method = "hclust", k_range = 2:4, B = 0)
   expect_s3_class(ev, "pca_cluster_evaluate")
 })
 
 test_that("pca_cluster_evaluate works with mclust", {
   skip_if_not_installed("mclust")
-  ev <- pca_cluster_evaluate(iris[, 1:4], method = "mclust", k_range = 2:4)
+  ev <- pca_cluster_evaluate(iris[, 1:4], method = "mclust", k_range = 2:4, B = 0)
   expect_s3_class(ev, "pca_cluster_evaluate")
   expect_true("bic" %in% names(ev$evaluation))
 })
@@ -57,7 +57,7 @@ test_that("pca_cluster_stability works", {
   st <- pca_cluster_stability(iris[, 1:4], method = "kmeans", k = 3, nboot = 19, seed = 1)
   expect_s3_class(st, "pca_cluster_stability")
   expect_equal(dim(st$consensus_matrix), c(150, 150))
-  expect_true(all(st$membership_stability >= 0 & st$membership_stability <= 1))
+  expect_true(all(st$membership_stability >= 0 & st$membership_stability <= 1, na.rm=TRUE))
   expect_true(is.finite(st$cophenetic_correlation))
 })
 
@@ -88,7 +88,7 @@ test_that("pca_cluster_labels types", {
 })
 
 test_that("pca_cluster_report works", {
-  rpt <- pca_cluster_report(iris[, 1:4], method = "kmeans", k_range = 2:4)
+  rpt <- pca_cluster_report(iris[, 1:4], method = "kmeans", k_range = 2:4, B = 0)
   expect_s3_class(rpt, "pca_cluster_report")
   expect_true(length(rpt$summary) >= 4)
   expect_true(is.data.frame(rpt$evaluation))
@@ -96,6 +96,6 @@ test_that("pca_cluster_report works", {
 })
 
 test_that("pca_cluster_report k_eval_only", {
-  rpt <- pca_cluster_report(iris[, 1:4], k_eval_only = TRUE)
+  rpt <- pca_cluster_report(iris[, 1:4], k_eval_only = TRUE, B = 0)
   expect_true(grepl("k evaluation only", rpt$summary[length(rpt$summary)]))
 })

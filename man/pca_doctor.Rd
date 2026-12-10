@@ -21,4 +21,11 @@ Diagnose whether standard PCA assumptions and data geometry are suitable
 }
 \examples{
 pca_doctor(iris[, 1:4])
+
+# Inspect missingness explicitly.
+x <- iris[, 1:4]; x[1, 2] <- NA_real_
+pca_doctor(x, nonlinear_check = FALSE)
+# Inspect covariance-scale geometry with heterogeneous units.
+x <- iris[, 1:4]; x[, 1] <- 100 * x[, 1]
+pca_doctor(x, scale = FALSE)
 }

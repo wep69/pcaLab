@@ -1,0 +1,33 @@
+{
+  "figures": 225,
+  "families": {
+    "PCA geometry and reconstruction": 10,
+    "Preprocessing, diagnostics and method choice": 33,
+    "Dimension selection and inference": 18,
+    "Experimental designs and effect decomposition": 16,
+    "Experimental scores, means and projections": 25,
+    "Variable geometry, ranking and contributions": 18,
+    "Ovalles-Collins selection and sensitivity": 17,
+    "Bootstrap, alignment and variable uncertainty": 18,
+    "Clustering methods, validation and consensus": 39,
+    "Scientific graphics, 3D and export": 16,
+    "Teaching, integrated workflows and benchmarks": 15
+  },
+  "linked": 223,
+  "legacy_without_generator": 7,
+  "unique_hashes": 225,
+  "pdf_pages": 227,
+  "converted": 225,
+  "failures": [],
+  "related_api_distinct": 45,
+  "original_infographics_excluded": 40,
+  "version": "0.8.0.9023",
+  "html_images": 225,
+  "broken_local_links": 0,
+  "rendered_pdf_pages": 227,
+  "contact_sheets": 7,
+  "bookmarks": 238,
+  "source_svg_hash_matches": 225,
+  "reference_generator_runs": 0,
+  "R_runtime": "not_run"
+}

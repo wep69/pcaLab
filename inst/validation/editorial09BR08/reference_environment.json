@@ -1,0 +1,15 @@
+{
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "sklearn": "1.8.0",
+  "matplotlib": "3.10.8",
+  "pandas": "2.2.3",
+  "input_hashes": {
+    "G02": "0854894a73f4227ef0f658b270e0e9e1117a95ddcfab521498de2741530ef2c4",
+    "G09": "a11e6ce9444c089ec54ca4538466166dfd1067a2ecbac88b634f84db76c81188",
+    "G10": "b1fb153c5c34b66189bee4cfd427fa117b3df289d952fd60415698fd1f6f8ab6",
+    "G11": "91f8be41815c779e52e9696a8543e92121bca30b27a1a0a41504beedba41681b",
+    "G12": "b6896639c91e8c7b863287e7b1c304df0c6d77e1427ad2a278ff191dbe7fbe59"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "kernel centered": true,
+  "CLR ILR isometry": true,
+  "within between SS": true,
+  "quadrature orthonormal": true,
+  "factorial orthogonal decomposition": true,
+  "block contributions sum one": true,
+  "stream covariance": true,
+  "correlation loadings": true,
+  "projection contracts distances": true,
+  "connected design full rank": true,
+  "heldout projection error monotonic": true,
+  "standardized unit invariance": true,
+  "complete scores preserve distances": true
+}

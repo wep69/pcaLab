@@ -1,0 +1,30 @@
+{
+  "checks": {
+    "40_chapters": true,
+    "117_exports": true,
+    "117_owners": true,
+    "12_datasets": true,
+    "all_dataset_ids_exist": true,
+    "all_manuals_exist": true,
+    "all_infographic_hashes": true,
+    "G03_subset": true,
+    "G02_balance": true,
+    "G05_hierarchy": true,
+    "G06_trajectory": true,
+    "G12_rank": true,
+    "all_ids_unique": true,
+    "all_hashes": true,
+    "all_prerequisites_exist": true,
+    "original_Rmd_files_exist": true,
+    "all_reference_keys_resolve": true,
+    "reference_keys_unique": true,
+    "reference_ledger_complete": true,
+    "variable_dictionary_complete": true,
+    "vignettes_unchanged": true,
+    "estimators_unchanged": true,
+    "manuals_and_namespace_unchanged": true,
+    "only_four_old_files_modified": true
+  },
+  "R_executed": false,
+  "dataset_rows": 651
+}

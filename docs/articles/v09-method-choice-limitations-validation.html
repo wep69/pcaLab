@@ -6,21 +6,22 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Choosing the Right PCA: Method Comparison, Failure Modes, State of the Art, and Validation • pcaLab</title>
-<script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Choosing the Right PCA: Method Comparison, Failure Modes, State of the Art, and Validation">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
+<meta property="og:title" content="Choosing the Right PCA: Method Comparison, Failure Modes, State of the Art, and Validation">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
-    <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
+    <nav class="navbar navbar-expand-lg fixed-top " aria-label="Site navigation"><div class="container">
 
     <a class="navbar-brand me-2" href="../index.html">pcaLab</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -29,22 +30,22 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../articles/v00-start-here-integrated-workflow.html">Start here</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="active nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/v00-start-here-integrated-workflow.html">Start Here: An Integrated pcaLab Workflow from Data Audit to Scientific Reporting</a></li>
-    <li><a class="dropdown-item" href="../articles/v01-foundations-eigen-svd-and-reconstruction.html">PCA Foundations: Rotation, Eigenvalues, Eigenvectors, SVD, and Reconstruction</a></li>
-    <li><a class="dropdown-item" href="../articles/v02-classical-preprocessing-interpretation.html">Classical PCA in Practice: Preprocessing, Scores, Loadings, Biplots, Prediction, and Supplementary Information</a></li>
-    <li><a class="dropdown-item" href="../articles/v03-dimension-inference-bootstrap-stability.html">How Many Components? Dimensionality, Permutation Inference, Bootstrap, and Stability</a></li>
-    <li><a class="dropdown-item" href="../articles/v04-diagnostics-robust-sparse-rpca.html">Difficult Observations: Diagnostics, ROBPCA, Cellwise PCA, Sparse PCA, and RPCA</a></li>
-    <li><a class="dropdown-item" href="../articles/v05-missing-probabilistic-high-dimensional.html">Incomplete and High-Dimensional Data: NIPALS, EM, PPCA, Bayesian, Shrinkage, and Randomized PCA</a></li>
-    <li><a class="dropdown-item" href="../articles/v06-nonlinear-generalized-special-geometries.html">Beyond Ordinary Euclidean PCA: Kernel, Nonlinear, Logistic, GLM, Compositional, Functional, Dynamic, and Multilevel PCA</a></li>
-    <li><a class="dropdown-item" href="../articles/v07-structured-experimental-streaming-pca.html">Structured PCA: ASCA, Multiblock Integration, and Incremental Workflows</a></li>
-    <li><a class="dropdown-item" href="../articles/v08-tours-publication-reporting.html">Exploration and Communication: Tours, Publication-Ready Figures, Tables, and Reproducible Reports</a></li>
-    <li><a class="dropdown-item" href="../articles/v09-method-choice-limitations-validation.html">Choosing the Right PCA: Method Comparison, Failure Modes, State of the Art, and Validation</a></li>
-    <li><a class="dropdown-item" href="../articles/v10-teaching-lab-course-sequence.html">Teaching PCA with pcaLab: From Visual Rotation to Advanced Component Reasoning</a></li>
-    <li><a class="dropdown-item" href="../articles/v11-clustering.html">Clustering on PCA Scores</a></li>
+<li class="active nav-item"><a class="nav-link" href="../articles/index.html">Articles</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-resources" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Resources</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-resources">
+<li><a class="dropdown-item" href="../resources/index.html">Documentation library</a></li>
+    <li><a class="dropdown-item" href="../validation/index.html">Local validation</a></li>
+    <li><a class="dropdown-item" href="../tutorial/index.html">Integrated scientific tutorial</a></li>
+    <li><a class="dropdown-item" href="../manual/pcaLab_reference_manual.html">Reference manual</a></li>
+    <li><a class="dropdown-item" href="../manual/pcaLab_contrasting_examples.html">Contrasting examples</a></li>
+    <li><a class="dropdown-item" href="../cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a class="dropdown-item" href="../atlas/index.html">Scientific atlas</a></li>
+    <li><a class="dropdown-item" href="../exercises/index.html">Worked exercises</a></li>
+    <li><a class="dropdown-item" href="../infographics/index.html">Teaching infographics</a></li>
+    <li><a class="dropdown-item" href="../reading/index.html">Reading edition and exercises</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -53,6 +54,15 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/wep69/pcaLab" aria-label="Source repository"><span class="fa fab fa-github"></span></a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-lightswitch" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" aria-label="Light switch"><span class="fa fa-sun"></span></button>
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdown-lightswitch">
+<li><button class="dropdown-item" data-bs-theme-value="light"><span class="fa fa-sun"></span> Light</button></li>
+    <li><button class="dropdown-item" data-bs-theme-value="dark"><span class="fa fa-moon"></span> Dark</button></li>
+    <li><button class="dropdown-item" data-bs-theme-value="auto"><span class="fa fa-adjust"></span> Auto</button></li>
+  </ul>
+</li>
       </ul>
 </div>
 
@@ -69,26 +79,57 @@
       <h1>Choosing the Right PCA: Method Comparison, Failure Modes, State of the Art, and Validation</h1>
             
       
-
+      <small class="dont-index">Source: <a href="https://github.com/wep69/pcaLab/blob/HEAD/vignettes/v09-method-choice-limitations-validation.Rmd" class="external-link"><code>vignettes/v09-method-choice-limitations-validation.Rmd</code></a></small>
       <div class="d-none name"><code>v09-method-choice-limitations-validation.Rmd</code></div>
     </div>
 
     
     
+<blockquote>
+<p><strong>Execution status.</strong> This is an instructional source
+for pcaLab 0.8.0.9010. R examples are intentionally not evaluated during
+vignette rendering. Run each complete example locally after installing
+its dependencies. The HTML reading edition contains no computed R
+output; numerical illustrations are algebraic or identified independent
+references. All constructed agronomy data are synthetic, not evidence
+from a field trial.</p>
+</blockquote>
 <div class="section level2">
 <h2 id="choosing-the-right-pca-method-comparison-failure-modes-state-of-the-art-and-validation">Choosing the Right PCA: Method Comparison, Failure Modes, State of
 the Art, and Validation<a class="anchor" aria-label="anchor" href="#choosing-the-right-pca-method-comparison-failure-modes-state-of-the-art-and-validation"></a>
 </h2>
-<p><strong>Package:</strong> <code>pcaLab</code><br><strong>Target version:</strong> <code>0.1.0</code><br><strong>Role in the vignette system:</strong> Decision-oriented guidance
-for comparing methods, recognizing when PCA is inappropriate,
-positioning pcaLab scientifically, and validating analyses and
-releases.</p>
+<p><strong>Code conventions.</strong> The R code in this chapter is
+illustrative. Every chunk is declared <code>eval = FALSE</code>, so no
+output shown here was produced by the build, and some fragments use
+objects introduced in the narrative or in an earlier chapter. Run the
+code in the order presented, in a clean R session, after the
+initialization step.</p>
+<p>Run this initialization once in a clean local R session before
+following the examples.</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/wep69/pcaLab" class="external-link">pcaLab</a></span><span class="op">)</span></span></code></pre></div>
+<p><strong>Package:</strong> <code>pcaLab</code><br><strong>Target version:</strong> <code>0.8.0.9009</code> (source
+candidate; R execution pending) <strong>Role in the vignette
+system:</strong> Decision-oriented guidance for comparing methods,
+recognizing when PCA is inappropriate, positioning pcaLab
+scientifically, and validating analyses and releases.</p>
 <blockquote>
 <p>This source is intentionally instructional. It is not precompiled
 here. Code that requires an optional backend is guarded in the examples
 or should be run only after <code><a href="../reference/pca_capabilities.html">pca_capabilities()</a></code> confirms
 availability.</p>
 </blockquote>
+<div class="section level3">
+<h3 id="visual-summary">Visual summary<a class="anchor" aria-label="anchor" href="#visual-summary"></a>
+</h3>
+<div class="float">
+<img src="figures09D/pcaLab_09.svg" alt="Choosing the right PCA: scientific teaching infographic, diagram and interpretation guide."><div class="figcaption">Choosing the right PCA: scientific teaching
+infographic, diagram and interpretation guide.</div>
+</div>
+<p>The numbered panels summarize this tutorial. Diagrams are schematic
+unless numerical values are stated. The independent benchmark example in
+vignette 39 is identified separately from R execution.</p>
+</div>
 <div class="section level3">
 <h3 id="learning-objectives">Learning objectives<a class="anchor" aria-label="anchor" href="#learning-objectives"></a>
 </h3>
@@ -124,17 +165,37 @@ pcaLab scientifically, and validating analyses and releases.</p>
 <p><strong>Not developed here:</strong> Detailed algebra and individual
 engine tutorials are located in the preceding vignettes.</p>
 </div>
+<div class="section level3">
+<h3 id="r04-data-registry">R04 data registry<a class="anchor" aria-label="anchor" href="#r04-data-registry"></a>
+</h3>
+<p>Run the following once before the new recipes. All R chunks remain
+unevaluated in this reading edition. Historical recipes retained below
+may require additional setup or optional dependencies.</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/wep69/pcaLab" class="external-link">pcaLab</a></span><span class="op">)</span></span>
+<span><span class="va">root</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"validation"</span>, <span class="st">"editorial09BR01"</span>, package<span class="op">=</span><span class="st">"pcaLab"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nchar.html" class="external-link">nzchar</a></span><span class="op">(</span><span class="va">root</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">registry</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">root</span>,<span class="st">"dataset_registry.csv"</span><span class="op">)</span>, stringsAsFactors<span class="op">=</span><span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">get_case</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">id</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">r</span> <span class="op">&lt;-</span> <span class="va">registry</span><span class="op">[</span><span class="va">registry</span><span class="op">$</span><span class="va">dataset</span><span class="op">==</span><span class="va">id</span>,,drop<span class="op">=</span><span class="cn">FALSE</span><span class="op">]</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">r</span><span class="op">)</span><span class="op">==</span><span class="fl">1L</span><span class="op">)</span></span>
+<span>  <span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">root</span>,<span class="st">"datasets"</span>,<span class="va">r</span><span class="op">$</span><span class="va">file</span><span class="op">)</span>,stringsAsFactors<span class="op">=</span><span class="cn">FALSE</span><span class="op">)</span></span>
+<span>  <span class="va">vars</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/strsplit.html" class="external-link">strsplit</a></span><span class="op">(</span><span class="va">r</span><span class="op">$</span><span class="va">response_columns</span>,<span class="st">";"</span>,fixed<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">[[</span><span class="fl">1L</span><span class="op">]</span><span class="op">]</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>data<span class="op">=</span><span class="va">d</span>, x<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">d</span><span class="op">[</span>,<span class="va">vars</span>,drop<span class="op">=</span><span class="cn">FALSE</span><span class="op">]</span><span class="op">)</span>, registry<span class="op">=</span><span class="va">r</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+</div>
 </div>
 <div class="section level2">
-<h2 id="part-xv--comparing-methods-without-turning-pca-into-a-leaderboard">Part XV. Comparing methods without turning PCA into a
-leaderboard<a class="anchor" aria-label="anchor" href="#part-xv--comparing-methods-without-turning-pca-into-a-leaderboard"></a>
+<h2 id="part-i--comparing-methods-without-turning-pca-into-a-leaderboard">Part I. Comparing methods without turning PCA into a
+leaderboard<a class="anchor" aria-label="anchor" href="#part-i--comparing-methods-without-turning-pca-into-a-leaderboard"></a>
 </h2>
 <div class="section level3">
 <h3 id="compare-candidate-methods-on-common-quantities">46. Compare candidate methods on common quantities<a class="anchor" aria-label="anchor" href="#compare-candidate-methods-on-common-quantities"></a>
 </h3>
 <p>A comparison can be generated from raw data:</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">cmp_auto</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_compare.html">pca_compare</a></span><span class="op">(</span></span>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">X</span> <span class="op">&lt;-</span> <span class="fu">get_case</span><span class="op">(</span><span class="st">"G07"</span><span class="op">)</span><span class="op">$</span><span class="va">x</span></span>
+<span><span class="va">cmp_auto</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_compare.html">pca_compare</a></span><span class="op">(</span></span>
 <span>  <span class="va">X</span>,</span>
 <span>  methods <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"classical"</span>, <span class="st">"rpca"</span><span class="op">)</span>,</span>
 <span>  ncomp <span class="op">=</span> <span class="fl">2</span>,</span>
@@ -145,7 +206,7 @@ leaderboard<a class="anchor" aria-label="anchor" href="#part-xv--comparing-metho
 <span><span class="va">cmp_auto</span><span class="op">$</span><span class="va">metrics</span></span>
 <span><span class="va">cmp_auto</span><span class="op">$</span><span class="va">subspace_angles</span></span></code></pre></div>
 <p>Or from already fitted models:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_classic2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span></span>
 <span>  <span class="va">X</span>,</span>
 <span>  method <span class="op">=</span> <span class="st">"classical"</span>,</span>
@@ -193,21 +254,19 @@ and keep the scientific reason for each candidate visible.</p>
 </div>
 </div>
 <div class="section level2">
-<h2 id="part-xvi--three-complete-workflows">Part XVI. Three complete workflows<a class="anchor" aria-label="anchor" href="#part-xvi--three-complete-workflows"></a>
+<h2 id="part-ii--common-mistakes-and-the-functions-that-help-prevent-them">Part II. Common mistakes and the functions that help prevent
+them<a class="anchor" aria-label="anchor" href="#part-ii--common-mistakes-and-the-functions-that-help-prevent-them"></a>
 </h2>
-</div>
-<div class="section level2">
-<h2 id="part-xviii--common-mistakes-and-the-functions-that-help-prevent-them">Part XVIII. Common mistakes and the functions that help prevent
-them<a class="anchor" aria-label="anchor" href="#part-xviii--common-mistakes-and-the-functions-that-help-prevent-them"></a>
-</h2>
+<p>The following entries are function-selection catalogues, not
+standalone executable recipes. Consult the relevant help page for
+required arguments.</p>
 <div class="section level3">
 <h3 id="standardizing-automatically-without-considering-units">51. Standardizing automatically without considering units<a class="anchor" aria-label="anchor" href="#standardizing-automatically-without-considering-units"></a>
 </h3>
 <p>Use:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/pca_preprocess.html">pca_preprocess</a></span><span class="op">(</span><span class="op">)</span></span>
+<pre class="text"><code><span><span class="fu"><a href="../reference/pca_preprocess.html">pca_preprocess</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/pca_teach_scaling.html">pca_teach_scaling</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/pca_doctor.html">pca_doctor</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/pca_doctor.html">pca_doctor</a></span><span class="op">(</span><span class="op">)</span></span></code></pre>
 <p>Unit-variance scaling is often sensible when variables are measured
 in different units, but it changes the scientific weighting of the
 variables.</p>
@@ -217,27 +276,21 @@ variables.</p>
 <h3 id="treating-eigenvalues-as-mysterious-software-output">52. Treating eigenvalues as mysterious software output<a class="anchor" aria-label="anchor" href="#treating-eigenvalues-as-mysterious-software-output"></a>
 </h3>
 <p>Use:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/pca_teach_variance.html">pca_teach_variance</a></span><span class="op">(</span><span class="op">)</span></span>
+<pre class="text"><code><span><span class="fu"><a href="../reference/pca_teach_variance.html">pca_teach_variance</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/pca_teach_eigen.html">pca_teach_eigen</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/pca_teach_svd.html">pca_teach_svd</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/pca_teach_svd.html">pca_teach_svd</a></span><span class="op">(</span><span class="op">)</span></span></code></pre>
 <p>Remember:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>k</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">Var</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>P</mi><msub><mi>C</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
-\lambda_k = \operatorname{Var}(PC_k)
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>k</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">Var</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>P</mi><msub><mi>C</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\lambda_k = \operatorname{Var}(PC_k)</annotation></semantics></math></p>
 <p>for ordinary linear PCA, and</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>k</mi></msub><mo>=</mo><msubsup><mi>d</mi><mi>k</mi><mn>2</mn></msubsup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
-\lambda_k = d_k^2/(n-1).
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>k</mi></msub><mo>=</mo><msubsup><mi>d</mi><mi>k</mi><mn>2</mn></msubsup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\lambda_k = d_k^2/(n-1).</annotation></semantics></math></p>
 <hr>
 </div>
 <div class="section level3">
 <h3 id="interpreting-pc-signs-as-absolute-biological-directions">53. Interpreting PC signs as absolute biological directions<a class="anchor" aria-label="anchor" href="#interpreting-pc-signs-as-absolute-biological-directions"></a>
 </h3>
 <p>Use:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/pca_boot.html">pca_boot</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/pca_stability.html">pca_stability</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<pre class="text"><code><span><span class="fu"><a href="../reference/pca_boot.html">pca_boot</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/pca_stability.html">pca_stability</a></span><span class="op">(</span><span class="op">)</span></span></code></pre>
 <p>A sign reversal of every loading and score on one component leaves
 the PCA unchanged.</p>
 <hr>
@@ -255,11 +308,10 @@ unless additional distributional conditions hold.</p>
 80% or 90%<a class="anchor" aria-label="anchor" href="#selecting-components-only-because-cumulative-variance-exceeds-80-or-90"></a>
 </h3>
 <p>Use:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/pca_ncomp.html">pca_ncomp</a></span><span class="op">(</span><span class="op">)</span></span>
+<pre class="text"><code><span><span class="fu"><a href="../reference/pca_ncomp.html">pca_ncomp</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/pca_parallel.html">pca_parallel</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/pca_cv.html">pca_cv</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/pca_stability.html">pca_stability</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/pca_stability.html">pca_stability</a></span><span class="op">(</span><span class="op">)</span></span></code></pre>
 <p>Report disagreement among criteria.</p>
 <hr>
 </div>
@@ -268,23 +320,20 @@ unless additional distributional conditions hold.</p>
 plot<a class="anchor" aria-label="anchor" href="#declaring-treatment-separation-significant-from-a-score-plot"></a>
 </h3>
 <p>Use group labels only as supplementary overlays:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/pca_group.html">pca_group</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/pca_plot.html">pca_plot</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<pre class="text"><code><span><span class="fu"><a href="../reference/pca_group.html">pca_group</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/pca_plot.html">pca_plot</a></span><span class="op">(</span><span class="op">)</span></span></code></pre>
 <p>For designed multivariate effects, consider:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/pca_asca.html">pca_asca</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<pre class="text"><code><span><span class="fu"><a href="../reference/pca_asca.html">pca_asca</a></span><span class="op">(</span><span class="op">)</span></span></code></pre>
 <hr>
 </div>
 <div class="section level3">
 <h3 id="calling-every-large-loading-important">57. Calling every large loading important<a class="anchor" aria-label="anchor" href="#calling-every-large-loading-important"></a>
 </h3>
 <p>Use:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/pca_associate.html">pca_associate</a></span><span class="op">(</span><span class="op">)</span></span>
+<pre class="text"><code><span><span class="fu"><a href="../reference/pca_associate.html">pca_associate</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/pca_table.html">pca_table</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"variables"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/pca_plot.html">pca_plot</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"contributions"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/pca_plot.html">pca_plot</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"cos2"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/pca_plot.html">pca_plot</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"cos2"</span><span class="op">)</span></span></code></pre>
 <p>Combine effect magnitude, representation, inference, and
 stability.</p>
 <hr>
@@ -293,8 +342,7 @@ stability.</p>
 <h3 id="ignoring-nearly-tied-eigenvalues">58. Ignoring nearly tied eigenvalues<a class="anchor" aria-label="anchor" href="#ignoring-nearly-tied-eigenvalues"></a>
 </h3>
 <p>Use:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/pca_stability.html">pca_stability</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<pre class="text"><code><span><span class="fu"><a href="../reference/pca_stability.html">pca_stability</a></span><span class="op">(</span><span class="op">)</span></span></code></pre>
 <p>Interpret the stable subspace if individual axes are unstable.</p>
 <hr>
 </div>
@@ -302,11 +350,10 @@ stability.</p>
 <h3 id="deleting-observations-only-because-diagnostics-flag-them">59. Deleting observations only because diagnostics flag them<a class="anchor" aria-label="anchor" href="#deleting-observations-only-because-diagnostics-flag-them"></a>
 </h3>
 <p>Use:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/pca_diagnose.html">pca_diagnose</a></span><span class="op">(</span><span class="op">)</span></span>
+<pre class="text"><code><span><span class="fu"><a href="../reference/pca_diagnose.html">pca_diagnose</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/pca_compare.html">pca_compare</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"robust"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"cellwise"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"cellwise"</span><span class="op">)</span></span></code></pre>
 <p>Investigate provenance and perform sensitivity analysis.</p>
 <hr>
 </div>
@@ -315,9 +362,8 @@ stability.</p>
 </h3>
 <p>Casewise and cellwise contamination are different problems.</p>
 <p>Use:</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"robust"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"cellwise"</span><span class="op">)</span></span></code></pre></div>
+<pre class="text"><code><span><span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"robust"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"cellwise"</span><span class="op">)</span></span></code></pre>
 <p>according to the contamination mechanism.</p>
 <hr>
 </div>
@@ -325,9 +371,8 @@ stability.</p>
 <h3 id="calling-rpcapcp-and-robpca-the-same-method">61. Calling RPCA/PCP and ROBPCA the same method<a class="anchor" aria-label="anchor" href="#calling-rpcapcp-and-robpca-the-same-method"></a>
 </h3>
 <p>They solve different mathematical problems.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"rpca"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"robust"</span><span class="op">)</span></span></code></pre></div>
+<pre class="text"><code><span><span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"rpca"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"robust"</span><span class="op">)</span></span></code></pre>
 <p>The first decomposes a matrix into low-rank and sparse parts. The
 second estimates a resistant principal subspace under rowwise
 contamination.</p>
@@ -338,9 +383,8 @@ contamination.</p>
 about geometry<a class="anchor" aria-label="anchor" href="#using-ordinary-pca-on-binary-or-count-matrices-without-thinking-about-geometry"></a>
 </h3>
 <p>Consider:</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"logistic"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"glmpca"</span><span class="op">)</span></span></code></pre></div>
+<pre class="text"><code><span><span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"logistic"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"glmpca"</span><span class="op">)</span></span></code></pre>
 <p>Do not automatically transfer Gaussian eigenvalue rules to
 generalized PCA.</p>
 <hr>
@@ -349,8 +393,7 @@ generalized PCA.</p>
 <h3 id="using-ordinary-pca-directly-on-compositions">63. Using ordinary PCA directly on compositions<a class="anchor" aria-label="anchor" href="#using-ordinary-pca-directly-on-compositions"></a>
 </h3>
 <p>Use:</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"compositional"</span><span class="op">)</span></span></code></pre></div>
+<pre class="text"><code><span><span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"compositional"</span><span class="op">)</span></span></code></pre>
 <p>and report the log-ratio coordinate system and any zero
 replacement.</p>
 <hr>
@@ -360,8 +403,7 @@ replacement.</p>
 documenting the lag embedding<a class="anchor" aria-label="anchor" href="#treating-time-lagged-observations-as-independent-columns-without-documenting-the-lag-embedding"></a>
 </h3>
 <p>Use:</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"dynamic"</span><span class="op">)</span></span></code></pre></div>
+<pre class="text"><code><span><span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"dynamic"</span><span class="op">)</span></span></code></pre>
 <p>and report <code>lags</code>, <code>include_current</code>, scaling,
 and the interpretation of lagged variables.</p>
 <hr>
@@ -370,9 +412,8 @@ and the interpretation of lagged variables.</p>
 <h3 id="mixing-within-subject-and-between-subject-covariance">65. Mixing within-subject and between-subject covariance<a class="anchor" aria-label="anchor" href="#mixing-within-subject-and-between-subject-covariance"></a>
 </h3>
 <p>Use:</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"multilevel"</span>, level <span class="op">=</span> <span class="st">"within"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"multilevel"</span>, level <span class="op">=</span> <span class="st">"between"</span><span class="op">)</span></span></code></pre></div>
+<pre class="text"><code><span><span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"multilevel"</span>, level <span class="op">=</span> <span class="st">"within"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"multilevel"</span>, level <span class="op">=</span> <span class="st">"between"</span><span class="op">)</span></span></code></pre>
 <p>when repeated measures create distinct covariance levels.</p>
 <hr>
 </div>
@@ -380,17 +421,16 @@ and the interpretation of lagged variables.</p>
 <h3 id="using-advanced-methods-simply-because-they-are-available">66. Using advanced methods simply because they are available<a class="anchor" aria-label="anchor" href="#using-advanced-methods-simply-because-they-are-available"></a>
 </h3>
 <p>Use:</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/pca_capabilities.html">pca_capabilities</a></span><span class="op">(</span><span class="op">)</span></span>
+<pre class="text"><code><span><span class="fu"><a href="../reference/pca_capabilities.html">pca_capabilities</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/pca_doctor.html">pca_doctor</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/pca_compare.html">pca_compare</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/pca_compare.html">pca_compare</a></span><span class="op">(</span><span class="op">)</span></span></code></pre>
 <p>The correct engine is the one whose assumptions match the scientific
 structure, not the one with the most elaborate name.</p>
 <hr>
 </div>
 </div>
 <div class="section level2">
-<h2 id="part-xix--compact-function-selection-guide">Part XIX. Compact function-selection guide<a class="anchor" aria-label="anchor" href="#part-xix--compact-function-selection-guide"></a>
+<h2 id="part-iii--compact-function-selection-guide">Part III. Compact function-selection guide<a class="anchor" aria-label="anchor" href="#part-iii--compact-function-selection-guide"></a>
 </h2>
 <table class="table">
 <colgroup>
@@ -586,7 +626,7 @@ plots</td>
 <hr>
 </div>
 <div class="section level2">
-<h2 id="part-xx--minimum-reporting-checklist">Part XX. Minimum reporting checklist<a class="anchor" aria-label="anchor" href="#part-xx--minimum-reporting-checklist"></a>
+<h2 id="part-iv--minimum-reporting-checklist">Part IV. Minimum reporting checklist<a class="anchor" aria-label="anchor" href="#part-iv--minimum-reporting-checklist"></a>
 </h2>
 <p>Before a PCA result leaves the analysis notebook, thesis, report, or
 manuscript, document:</p>
@@ -681,7 +721,7 @@ displayed PC plane.</label></li>
 <hr>
 </div>
 <div class="section level2">
-<h2 id="part-xxi--suggested-focused-vignettes-after-this-tutorial">Part XXI. Suggested focused vignettes after this tutorial<a class="anchor" aria-label="anchor" href="#part-xxi--suggested-focused-vignettes-after-this-tutorial"></a>
+<h2 id="part-v--suggested-focused-vignettes-after-this-tutorial">Part V. Suggested focused vignettes after this tutorial<a class="anchor" aria-label="anchor" href="#part-v--suggested-focused-vignettes-after-this-tutorial"></a>
 </h2>
 <p>After completing this tutorial, use the focused package material
 approximately in this order:</p>
@@ -719,7 +759,7 @@ entire package ecosystem.</p>
 <div class="section level2">
 <h2 id="appendix-a--complete-44-block-registry">Appendix A. Complete 44-block registry<a class="anchor" aria-label="anchor" href="#appendix-a--complete-44-block-registry"></a>
 </h2>
-<table style="width:100%;" class="table">
+<table style="width:99%;" class="table">
 <colgroup>
 <col width="30%">
 <col width="23%">
@@ -1134,7 +1174,7 @@ score plots by treatment after fitting is descriptive. If the scientific
 question is a treatment effect, use a design-based multivariate
 inferential model, ASCA/permutation design, discriminant method, mixed
 model, or other approach appropriate to the experiment.</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ex</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_example_agronomy.html">pca_example_agronomy</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_doctor.html">pca_doctor</a></span><span class="op">(</span><span class="va">ex</span><span class="op">$</span><span class="va">data</span><span class="op">)</span></span>
 <span><span class="va">d</span><span class="op">$</span><span class="va">warnings</span></span>
@@ -1198,6 +1238,703 @@ evidence. For stochastic procedures, set and report a seed. For optional
 engines, record backend versions with <code><a href="https://rdrr.io/r/utils/sessionInfo.html" class="external-link">sessionInfo()</a></code> and
 preserve the preprocessing specification used to create the fitted
 object.</p>
+</div>
+<div class="section level3">
+<h3 id="reproducible-benchmark-protocol-09a">Reproducible benchmark protocol (09A)<a class="anchor" aria-label="anchor" href="#reproducible-benchmark-protocol-09a"></a>
+</h3>
+<p>The installed <code>validation/benchmark09A</code> directory contains
+immutable synthetic input matrices and independent NumPy/SciPy
+references. The R driver checks spectra, rank-two projectors, score
+identities, original experimental profiles, reconstruction and variable
+metrics. Compare identical centered or standardized input matrices;
+convert population-normalized eigenvalues from FactoMineR and ade4 by
+multiplying by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n/(n-1)</annotation></semantics></math>.
+Signs and bases inside tied eigenspaces are not unique. Optional
+packages are reported as skipped, never as passed.</p>
+<p>The pilot simulates 120 independent Gaussian samples of size 80 under
+each of two four-variable correlation structures and 199 resamples per
+sample. It reports the proportion of intervals emitted, coverage
+conditional on emission, joint emission-and-coverage and Monte Carlo
+uncertainty. The pilot is independent Python evidence, not a validation
+of the R engine. A nominal 95% interval is not guaranteed calibrated;
+near-tie axis selection remains unstable at the population level even
+when an individual sample passes diagnostic gates. Clustering agreement
+is conditional on non-noise rows; report coverage alongside ARI.</p>
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">root</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"validation"</span>, <span class="st">"benchmark09A"</span>, package<span class="op">=</span><span class="st">"pcaLab"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">root</span>, <span class="st">"reference"</span>, <span class="st">"pilot_summary.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co"># In a terminal, run benchmark_09A.R with reference path and output directory.</span></span></code></pre></div>
+<p>Timing measures end-to-end fits and returned object sizes, not peak
+RAM. A separate PSOCK comparison uses identical seeds and compares
+stored results. Full independent R validation and larger simulation
+studies are required before publication.</p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="part-vi--choosing-and-validating-a-component-method-through-explicit-scientific-targets">Part VI. Choosing and validating a component method through explicit
+scientific targets<a class="anchor" aria-label="anchor" href="#part-vi--choosing-and-validating-a-component-method-through-explicit-scientific-targets"></a>
+</h2>
+<div class="section level3">
+<h3 id="a-decision-starts-with-an-estimand-not-a-method-menu">A decision starts with an estimand, not a method menu<a class="anchor" aria-label="anchor" href="#a-decision-starts-with-an-estimand-not-a-method-menu"></a>
+</h3>
+<p>A principal component analysis estimates a representation of
+variation in a specified collection of observations and variables. The
+representation may be chosen for description, for predicting new
+observations, for assessing an experimental effect or for reducing a
+measurement system to a more economical set of features. These purposes
+are not interchangeable. A method that maximizes variance on a training
+matrix may be a poor representation for predicting a future season. A
+diagnostic method resistant to a few extreme rows may discard genuine
+rare biological profiles from its central geometry. A method that yields
+sparse loadings may help interpretation but no longer has the exact
+orthogonal reconstruction properties of ordinary PCA. Method selection
+should therefore identify the intended target and the loss associated
+with it before inspecting candidate results.</p>
+<p>The classical theory summarized by <span class="citation">Jolliffe
+and Cadima (<a href="#ref-JolliffeCadima2016">2016</a>)</span> provides
+a reference because the centered Euclidean
+rank-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+approximation has a precise optimality criterion. For any
+rank-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>,
+the truncated SVD minimizes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>Z</mi><mo>−</mo><mi>A</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mi>F</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\|Z-A\|_F^2</annotation></semantics></math>
+over matrices of rank at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>.
+That fact does not imply it minimizes every scientifically interesting
+loss. A method with a smaller in-sample squared reconstruction error
+than another is not automatically preferable when the second method
+optimizes a different target. For example, using an ordinary covariance
+reconstruction to evaluate a Bernoulli latent model on its
+natural-parameter scale is a comparison of incompatible quantities. A
+common comparison requires mapping predictions to the same observable
+scale and using a loss that is meaningful for both candidates.</p>
+<p>A useful decision record has five fields: the scientific question,
+the observational unit, the active response columns and transformation,
+the target of the evaluation, and the proposed criterion of success. For
+a descriptive study of crop genotypes, the target may be similarities of
+their observed standardized profiles. For a breeding decision, it may be
+prediction of an independently observed outcome; in that case PCA alone
+is not the prediction model. For an experiment, the target may be
+adjusted treatment contrasts in a multivariate response; treating all
+observed plot rows as exchangeable independent units without considering
+the design is insufficient. Each target has a different validation
+contract.</p>
+</div>
+<div class="section level3">
+<h3 id="the-difference-between-an-implementation-check-and-a-scientific-validation">The difference between an implementation check and a scientific
+validation<a class="anchor" aria-label="anchor" href="#the-difference-between-an-implementation-check-and-a-scientific-validation"></a>
+</h3>
+<p>An implementation check can compare the eigenvalues and projectors
+from two algorithms given exactly the same matrix. This is a
+deterministic numerical question. For example, agreement of
+<code>prcomp</code> and a covariance eigenanalysis to rounding
+establishes that two calculations recover the same classical geometry
+under common preprocessing. It does not establish that the data matrix
+or preprocessing is suitable for a real scientific question. A
+simulation study can assess whether an estimator recovers a known
+generating subspace across independent samples. This is a statistical
+performance question that depends on the generator, dimensions, signal
+strength and sample size. An external validation can assess transfer to
+new sites, seasons or independent experimental units. This is a
+generalization question requiring an appropriate data split or new data.
+Passing one kind of check does not automatically pass the others.</p>
+<p>For symmetric covariance matrices, one reference metric is the
+difference between leading projectors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>A</mi></msub><mo>=</mo><msub><mi>V</mi><mi>A</mi></msub><msubsup><mi>V</mi><mi>A</mi><mi>⊤</mi></msubsup></mrow><annotation encoding="application/x-tex">P_A=V_AV_A^\top</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>B</mi></msub><mo>=</mo><msub><mi>V</mi><mi>B</mi></msub><msubsup><mi>V</mi><mi>B</mi><mi>⊤</mi></msubsup></mrow><annotation encoding="application/x-tex">P_B=V_BV_B^\top</annotation></semantics></math>.
+The norm
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>P</mi><mi>A</mi></msub><mo>−</mo><msub><mi>P</mi><mi>B</mi></msub><msub><mo stretchy="false" form="postfix">∥</mo><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">\|P_A-P_B\|_F</annotation></semantics></math>
+is unchanged when each basis is independently rotated within its own
+subspace. This property makes the metric preferable to column-by-column
+differences for nearly tied axes. A comparison of spectra should use the
+same normalization. If one engine reports a covariance with divisor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+and another uses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>,
+their eigenvalues differ by a factor of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">(n-1)/n</annotation></semantics></math>
+on the same centered data. This normalization must be reconciled before
+applying a tolerance. A difference in signs of eigenvectors has no
+scientific consequence in itself. But an axis associated with an
+entirely different feature map cannot be aligned using the same
+loading-column comparison; establish common coordinates first.</p>
+<p>The local benchmark infrastructure in this package separates the
+numerical reference files from runtime results. It includes independent
+synthetic datasets, a protocol for comparing R engines, and a pilot
+study of bootstrap coverage. The independent reference data are not
+evidence that the R implementation has passed its tests. Optional
+engines that are unavailable must be recorded as skipped. A failed
+candidate must remain in the comparison table, with its message and the
+configuration that produced it. Removing a failed candidate from a
+timing summary can make the reported speed or success rate artificially
+favorable. For a release audit, record versions of R and optional
+packages, operating system, linear algebra backend where available,
+seeds, tolerances, and the source archive hash. Numerical equivalence
+should be checked before timing comparisons are interpreted.</p>
+</div>
+<div class="section level3">
+<h3 id="case-a--adjustment-in-a-connected-incomplete-block-design">Case A. Adjustment in a connected incomplete block design<a class="anchor" aria-label="anchor" href="#case-a--adjustment-in-a-connected-incomplete-block-design"></a>
+</h3>
+<p>G03 consists of 25 observed rows from the 30-row G02 balanced
+fixture, with five treatment levels and six blocks. The rows missing
+from G03 are entire plot records, not cells with unknown response
+values. A complete-case imputation algorithm for missing matrix entries
+cannot recover the unobserved treatment-by-block combinations without a
+model. Simple observed means use the blocks in which each treatment was
+actually observed, whereas a model-adjusted profile predicts a common
+block reference distribution. This distinction matters if blocks have
+different response means.</p>
+<p>Fit an additive fixed-effects model separately for each response, or
+equivalently fit the full response matrix by a shared model matrix.
+Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>X</mi><mover><mi>B</mi><mo accent="true">̂</mo></mover><mo>+</mo><mi>E</mi></mrow><annotation encoding="application/x-tex">Y=X\hat B+E</annotation></semantics></math>.
+For treatment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>l</mi><mi>t</mi><mi>⊤</mi></msubsup><annotation encoding="application/x-tex">l_t^\top</annotation></semantics></math>
+represent the average of the model rows for that treatment over all six
+block levels with equal weights. Its adjusted profile is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>l</mi><mi>t</mi><mi>⊤</mi></msubsup><mover><mi>B</mi><mo accent="true">̂</mo></mover></mrow><annotation encoding="application/x-tex">l_t^\top\hat B</annotation></semantics></math>.
+This is a model-based estimand; it does not assume an unobserved raw
+response is identical to its fitted value. Check that the model is full
+rank under the chosen contrast coding and that the desired contrast is
+estimable. The independent G03 reference uses treatment and block
+indicators with an intercept and reference levels. The design matrix is
+full rank. The largest absolute difference between the observed and
+equal-block adjusted profiles across treatments and four generic
+responses is 0.399634 in the unitless fixture. This is not a standard
+error or a confidence limit. It measures the consequence of choosing a
+different estimand under the additive model.</p>
+<div class="float">
+<img src="figuresR04/v09-01.svg" alt="Observed and adjusted treatment profiles. Equal-block fixed-model predictions vs observed group means, generic response V1. Independent Python reference; not executed in pcaLab."><div class="figcaption">Observed and adjusted treatment profiles.
+Equal-block fixed-model predictions vs observed group means, generic
+response V1. Independent Python reference; not executed in pcaLab.</div>
+</div>
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Illustrative fragment: it relies on objects defined in the surrounding text.</span></span>
+<span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu">get_case</span><span class="op">(</span><span class="st">"G03"</span><span class="op">)</span>; <span class="va">d</span> <span class="op">&lt;-</span> <span class="va">g</span><span class="op">$</span><span class="va">data</span></span>
+<span><span class="va">model_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/transform.html" class="external-link">transform</a></span><span class="op">(</span><span class="va">d</span>,trt<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">trt</span><span class="op">)</span>,block<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">block</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">X</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/model.matrix.html" class="external-link">model.matrix</a></span><span class="op">(</span><span class="op">~</span><span class="va">trt</span><span class="op">+</span><span class="va">block</span>,<span class="va">model_data</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/qr.html" class="external-link">qr</a></span><span class="op">(</span><span class="va">X</span><span class="op">)</span><span class="op">$</span><span class="va">rank</span><span class="op">==</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">X</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">new</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/expand.grid.html" class="external-link">expand.grid</a></span><span class="op">(</span>trt<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/levels.html" class="external-link">levels</a></span><span class="op">(</span><span class="va">model_data</span><span class="op">$</span><span class="va">trt</span><span class="op">)</span>,block<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/levels.html" class="external-link">levels</a></span><span class="op">(</span><span class="va">model_data</span><span class="op">$</span><span class="va">block</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">new</span><span class="op">$</span><span class="va">trt</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">new</span><span class="op">$</span><span class="va">trt</span>,levels<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/levels.html" class="external-link">levels</a></span><span class="op">(</span><span class="va">model_data</span><span class="op">$</span><span class="va">trt</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">new</span><span class="op">$</span><span class="va">block</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">new</span><span class="op">$</span><span class="va">block</span>,levels<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/levels.html" class="external-link">levels</a></span><span class="op">(</span><span class="va">model_data</span><span class="op">$</span><span class="va">block</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">Q</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/model.matrix.html" class="external-link">model.matrix</a></span><span class="op">(</span><span class="op">~</span><span class="va">trt</span><span class="op">+</span><span class="va">block</span>,<span class="va">new</span><span class="op">)</span></span>
+<span><span class="va">P</span> <span class="op">&lt;-</span> <span class="va">Q</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html" class="external-link">%*%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/qr.html" class="external-link">qr.coef</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/qr.html" class="external-link">qr</a></span><span class="op">(</span><span class="va">X</span><span class="op">)</span>,<span class="va">g</span><span class="op">$</span><span class="va">x</span><span class="op">)</span></span>
+<span><span class="va">adj</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rowsum.html" class="external-link">rowsum</a></span><span class="op">(</span><span class="va">P</span>,<span class="va">new</span><span class="op">$</span><span class="va">trt</span><span class="op">)</span><span class="op">/</span><span class="fu"><a href="https://rdrr.io/r/base/vector.html" class="external-link">as.vector</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">new</span><span class="op">$</span><span class="va">trt</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">obs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rowsum.html" class="external-link">rowsum</a></span><span class="op">(</span><span class="va">g</span><span class="op">$</span><span class="va">x</span>,<span class="va">model_data</span><span class="op">$</span><span class="va">trt</span><span class="op">)</span><span class="op">/</span><span class="fu"><a href="https://rdrr.io/r/base/vector.html" class="external-link">as.vector</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">model_data</span><span class="op">$</span><span class="va">trt</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">adj</span><span class="op">-</span><span class="va">obs</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">obj</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_data.html">pca_data</a></span><span class="op">(</span><span class="va">g</span><span class="op">$</span><span class="va">x</span>,observation_id<span class="op">=</span><span class="va">d</span><span class="op">$</span><span class="va">observation_id</span>,metadata<span class="op">=</span><span class="va">model_data</span><span class="op">)</span></span>
+<span><span class="va">design</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_design.html">pca_design</a></span><span class="op">(</span><span class="va">obj</span>,<span class="st">"trt"</span>,block<span class="op">=</span><span class="st">"block"</span>,design<span class="op">=</span><span class="st">"RCBD"</span><span class="op">)</span></span>
+<span><span class="va">f</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_experiment.html">pca_experiment</a></span><span class="op">(</span><span class="va">obj</span>,<span class="va">design</span>,level<span class="op">=</span><span class="st">"adjusted_means"</span>,formula<span class="op">=</span><span class="op">~</span><span class="va">trt</span><span class="op">+</span><span class="va">block</span>,ncomp<span class="op">=</span><span class="fl">2</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">f</span><span class="op">)</span></span></code></pre></div>
+<p>A report comparing the individual PCA, observed means PCA and
+adjusted means PCA must explain that each fit may use a different center
+and scale. An adjusted mean estimated from the model is not an
+independent replicate. A plot of treatment profiles can be useful to
+describe multivariate contrasts, but a confidence interval computed by
+treating the profiles as independent raw rows may be inappropriate. Use
+a design-aware bootstrap or an inferential method that refits the model
+under the declared resampling assumptions. The uncertainty of an
+adjusted profile also depends on the connectedness and precision of the
+design, not just on the number of profiles. If a model requires random
+block effects rather than the illustrative fixed-block model, update the
+inferential procedure and justify the change. The synthetic G03
+comparison is a worked example of why this decision is important, not
+proof that adjustment improves every dataset.</p>
+</div>
+<div class="section level3">
+<h3 id="case-b--contamination-diagnostics-and-preservation-of-the-scientific-record">Case B. Contamination, diagnostics and preservation of the
+scientific record<a class="anchor" aria-label="anchor" href="#case-b--contamination-diagnostics-and-preservation-of-the-scientific-record"></a>
+</h3>
+<p>A large observed value may be an instrument error, a data-entry
+error, a rare genuine biological phenotype, or an observation from a
+distinct process. PCA diagnostics cannot determine which explanation is
+true on their own. They measure how a row relates to a fitted geometry.
+For a retained orthogonal loading basis
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>k</mi></msub><annotation encoding="application/x-tex">V_k</annotation></semantics></math>,
+the score distance may be expressed as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><msub><mo>∑</mo><mrow><mi>h</mi><mo>≤</mo><mi>k</mi></mrow></msub><msubsup><mi>t</mi><mrow><mi>i</mi><mi>h</mi></mrow><mn>2</mn></msubsup><mi>/</mi><msub><mi>λ</mi><mi>h</mi></msub></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{\sum_{h\leq k}t_{ih}^2/\lambda_h}</annotation></semantics></math>
+for positive eigenvalues, while the orthogonal distance is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>z</mi><mi>i</mi></msub><mo>−</mo><msub><mi>z</mi><mi>i</mi></msub><msub><mi>V</mi><mi>k</mi></msub><msubsup><mi>V</mi><mi>k</mi><mi>⊤</mi></msubsup><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">\|z_i-z_iV_kV_k^\top\|</annotation></semantics></math>.
+The first quantity assesses position along retained directions; the
+second assesses residual distance. An observation can be extreme in one
+measure but not the other. The reference geometry itself can be
+influenced by the observation, so a sensitivity comparison with a
+different fit can be informative. It must be reported as a sensitivity
+analysis, not as a justification for deleting data automatically.</p>
+<p>The independent G10 fixture contains one injected observation. On the
+unscaled covariance geometry, temporarily omitting the first row changes
+the leading two-dimensional subspace by a largest principal angle of
+39.758 degrees. The full and temporary-omission eigenvalue profiles
+differ. The first row remains in the stored data. The example
+illustrates the contrast between influence on the geometry and a
+decision about data quality. If this were a real field observation,
+inspect the original measurement and experimental record. If there is
+documented evidence of error, apply a transparent correction rule. If
+the row is a genuine extreme phenotype, it may be scientifically
+important. Report results for the intended full analysis and the
+prespecified sensitivity analysis separately.</p>
+<div class="float">
+<img src="figuresR04/v09-02.svg" alt="Sensitivity to the injected observation. Temporary omission only; full-data and omit-first covariance eigenvalues. Independent Python reference; not executed in pcaLab."><div class="figcaption">Sensitivity to the injected observation.
+Temporary omission only; full-data and omit-first covariance
+eigenvalues. Independent Python reference; not executed in pcaLab.</div>
+</div>
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Illustrative fragment: it relies on objects defined in the surrounding text.</span></span>
+<span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu">get_case</span><span class="op">(</span><span class="st">"G10"</span><span class="op">)</span>; <span class="va">x</span> <span class="op">&lt;-</span> <span class="va">g</span><span class="op">$</span><span class="va">x</span></span>
+<span><span class="va">f_all</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span><span class="va">x</span>,scale<span class="op">=</span><span class="cn">FALSE</span>,ncomp<span class="op">=</span><span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">f_omit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="op">-</span><span class="fl">1</span>,,drop<span class="op">=</span><span class="cn">FALSE</span><span class="op">]</span>,scale<span class="op">=</span><span class="cn">FALSE</span>,ncomp<span class="op">=</span><span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">s</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/svd.html" class="external-link">svd</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/crossprod.html" class="external-link">crossprod</a></span><span class="op">(</span><span class="va">f_all</span><span class="op">$</span><span class="va">loadings</span>,<span class="va">f_omit</span><span class="op">$</span><span class="va">loadings</span><span class="op">)</span>,nu<span class="op">=</span><span class="fl">0</span>,nv<span class="op">=</span><span class="fl">0</span><span class="op">)</span><span class="op">$</span><span class="va">d</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Trig.html" class="external-link">acos</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">pmin</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">pmax</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="va">s</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">*</span><span class="fl">180</span><span class="op">/</span><span class="va">pi</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="../reference/pca_diagnose.html">pca_diagnose</a></span><span class="op">(</span><span class="va">f_all</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"rrcov"</span>,quietly<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">alt</span> <span class="op">&lt;-</span> <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span><span class="va">x</span>,method<span class="op">=</span><span class="st">"robust"</span>,scale<span class="op">=</span><span class="cn">FALSE</span>,ncomp<span class="op">=</span><span class="fl">2</span><span class="op">)</span>,silent<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">alt</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<p>An outlier-resistant estimator defines a different central geometry,
+typically by modifying the contribution of observations or using a
+resistant covariance estimate. A low-rank plus sparse decomposition
+instead represents a matrix as a low-rank signal and a sparse error
+matrix. The distinction matters when contamination is cellwise rather
+than rowwise. A sparse loading model changes the representation of
+directions to favor interpretability. It is not synonymous with a sparse
+error model. Compare each candidate using a metric compatible with its
+objective. When comparing recovery in simulations, specify how
+contamination is generated and whether the target is a clean-population
+subspace or an observed-data representation. If the generator includes
+rare but genuine subgroups, resistance to their influence may not be
+desirable. An advanced method should solve a stated scientific
+difficulty rather than produce a cleaner-looking plot by design.</p>
+</div>
+<div class="section level3">
+<h3 id="case-c--high-dimension-regularization-and-validation-on-new-rows">Case C. High dimension, regularization and validation on new
+rows<a class="anchor" aria-label="anchor" href="#case-c--high-dimension-regularization-and-validation-on-new-rows"></a>
+</h3>
+<p>The G12 fixture contains 32 rows and 80 active variables. For
+centered data, the row sum is zero and the rank is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>31</mn></mrow><annotation encoding="application/x-tex">\min(n-1,p)=31</annotation></semantics></math>.
+The correlation matrix therefore has at least 49 null directions. A
+positive-definite regularized covariance may have 80 positive
+eigenvalues, but those directions are not 80 independently observed
+dimensions. They include the regularization target. A student can see
+this in the spectrum below, which includes the observed singular
+spectrum and zero padding for the remaining directions.</p>
+<div class="float">
+<img src="figuresR04/v09-03.svg" alt="High-dimensional rank ceiling. G12 has 32 rows and 80 columns; pad exact unobserved spectral directions with zero. Independent Python reference; not executed in pcaLab."><div class="figcaption">High-dimensional rank ceiling. G12 has 32 rows
+and 80 columns; pad exact unobserved spectral directions with zero.
+Independent Python reference; not executed in pcaLab.</div>
+</div>
+<p>A high-dimensional method should be evaluated against the scientific
+target. If the goal is descriptive low-rank approximation, truncated SVD
+is a useful reference. A randomized algorithm may approximate the
+leading singular vectors with a controlled accuracy trade-off, requiring
+explicit seeds and a benchmark under comparable tolerances. If the goal
+is a stable estimate of covariance for downstream calculations, a
+shrinkage target may be appropriate. If variable selection is the goal,
+use a method whose selection criterion is defined, and examine how it
+behaves under collinearity and sample variation. Do not use the number
+of nonzero eigenvalues of a regularized matrix as an estimate of the
+true latent dimension. The sample rank ceiling and the effective signal
+dimension are different quantities.</p>
+<p>A subtle issue arises when validating dimensionality using complete
+held-out rows. Suppose a training fit provides a frozen center
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>,
+scale
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+and orthogonal loading matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>.
+A new row
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mo>*</mo></msub><annotation encoding="application/x-tex">x_*</annotation></semantics></math>
+is mapped to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mo>*</mo></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mo>*</mo></msub><mo>−</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>D</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">z_*=(x_*-\mu)D^{-1}</annotation></semantics></math>
+and reconstructed as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mo>*</mo></msub><msub><mi>V</mi><mi>k</mi></msub><msubsup><mi>V</mi><mi>k</mi><mi>⊤</mi></msubsup></mrow><annotation encoding="application/x-tex">z_*V_kV_k^\top</annotation></semantics></math>.
+The reconstruction error is the norm of the omitted coordinates. For
+nested orthogonal subspaces, that error cannot increase as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+increases, even on held-out fully observed rows. Thus the lowest
+complete-row reconstruction error alone favors retaining all available
+directions. This validation is useful to detect transfer degradation for
+a fixed rank, but it is not an unbiased mechanism for identifying an
+optimal signal rank by minimizing error over all dimensions. A different
+prediction target is needed, such as held-out cells predicted from
+observed features, or prediction of an external response with a rank
+selected inside training folds. The distinction between reconstruction
+and predictive dimensionality is discussed in the methodological context
+of <span class="citation">Saccenti and Camacho (<a href="#ref-SaccentiCamacho2015">2015</a>)</span>.</p>
+<p>In the independent G07 example, the first 48 rows form the training
+set and the remaining 24 rows are reserved for a fixed illustrative
+holdout. The center and sample standard deviations are calculated from
+training rows only. A rank-two reconstruction has mean squared residual
+0.178182 on the held-out standardized entries. Because all five entries
+of a new row are available for its projection, increasing the rank to
+five can reconstruct the standardized row exactly. This is expected
+algebraically, not evidence of overfitting or perfect prediction of
+missing nutrient concentrations. The residual-by-variable figure
+identifies which measured dimensions are less well represented by the
+chosen fixed rank. It does not identify causal limitations of a crop
+nutrient response.</p>
+<div class="float">
+<img src="figuresR04/v09-04.svg" alt="Held-out row reconstruction. Training transformation frozen; all features observed at projection. Not missing-cell prediction. Independent Python reference; not executed in pcaLab."><div class="figcaption">Held-out row reconstruction. Training
+transformation frozen; all features observed at projection. Not
+missing-cell prediction. Independent Python reference; not executed in
+pcaLab.</div>
+</div>
+<div class="float">
+<img src="figuresR04/v09-05.svg" alt="Held-out residual by active variable. Rank-two frozen fit; residuals evaluated only on the held-out rows. Independent Python reference; not executed in pcaLab."><div class="figcaption">Held-out residual by active variable. Rank-two
+frozen fit; residuals evaluated only on the held-out rows. Independent
+Python reference; not executed in pcaLab.</div>
+</div>
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Illustrative fragment: it relies on objects defined in the surrounding text.</span></span>
+<span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu">get_case</span><span class="op">(</span><span class="st">"G07"</span><span class="op">)</span>; <span class="va">x</span> <span class="op">&lt;-</span> <span class="va">g</span><span class="op">$</span><span class="va">x</span></span>
+<span><span class="va">train</span> <span class="op">&lt;-</span> <span class="va">x</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">48</span>,,drop<span class="op">=</span><span class="cn">FALSE</span><span class="op">]</span>; <span class="va">test</span> <span class="op">&lt;-</span> <span class="va">x</span><span class="op">[</span><span class="fl">49</span><span class="op">:</span><span class="fl">72</span>,,drop<span class="op">=</span><span class="cn">FALSE</span><span class="op">]</span></span>
+<span><span class="va">mu</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/colSums.html" class="external-link">colMeans</a></span><span class="op">(</span><span class="va">train</span><span class="op">)</span>; <span class="va">sdv</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/apply.html" class="external-link">apply</a></span><span class="op">(</span><span class="va">train</span>,<span class="fl">2</span>,<span class="va">sd</span><span class="op">)</span></span>
+<span><span class="va">z</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/scale.html" class="external-link">scale</a></span><span class="op">(</span><span class="va">train</span>,center<span class="op">=</span><span class="va">mu</span>,scale<span class="op">=</span><span class="va">sdv</span><span class="op">)</span></span>
+<span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/scale.html" class="external-link">scale</a></span><span class="op">(</span><span class="va">test</span>,center<span class="op">=</span><span class="va">mu</span>,scale<span class="op">=</span><span class="va">sdv</span><span class="op">)</span></span>
+<span><span class="va">v</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/svd.html" class="external-link">svd</a></span><span class="op">(</span><span class="va">z</span><span class="op">)</span><span class="op">$</span><span class="va">v</span></span>
+<span><span class="va">err</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">v</span><span class="op">)</span>,<span class="kw">function</span><span class="op">(</span><span class="va">k</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">b</span> <span class="op">&lt;-</span> <span class="va">v</span><span class="op">[</span>,<span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="va">k</span><span class="op">)</span>,drop<span class="op">=</span><span class="cn">FALSE</span><span class="op">]</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="op">(</span><span class="va">a</span><span class="op">-</span><span class="va">a</span><span class="op"><a href="https://rdrr.io/r/base/matmult.html" class="external-link">%*%</a></span><span class="va">b</span><span class="op"><a href="https://rdrr.io/r/base/matmult.html" class="external-link">%*%</a></span><span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="va">b</span><span class="op">)</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.html" class="external-link">all</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/diff.html" class="external-link">diff</a></span><span class="op">(</span><span class="va">err</span><span class="op">)</span><span class="op">&lt;=</span><span class="fl">1e-10</span><span class="op">)</span><span class="op">)</span>; <span class="va">err</span></span></code></pre></div>
+<p>The split is deterministic for teaching and has no inferential
+interpretation. For field applications, define independent units and
+split by unit, site or time as appropriate. A random split of repeated
+rows from the same plot leaks plot-specific information into the
+validation sample. A standardization calculated from all rows leaks
+information about the evaluation distribution into training. The
+package’s internal geometry-based cross-validation is not automatically
+the same as a fully nested prospective pipeline. Recompute preprocessing
+and any rank selection inside the training fold for the intended target.
+For a new method without a well-defined out-of-sample map, mark the
+method ineligible for that validation task rather than refitting the
+test rows and reporting the resulting training error as external
+performance.</p>
+</div>
+<div class="section level3">
+<h3 id="prespecified-benchmark-and-release-acceptance-criteria">Prespecified benchmark and release acceptance criteria<a class="anchor" aria-label="anchor" href="#prespecified-benchmark-and-release-acceptance-criteria"></a>
+</h3>
+<p>A minimal scientific benchmark should cover cases where the correct
+behavior is known, cases where an algorithm can fail, and cases where
+two methods legitimately estimate different objects. For the first
+class, specify tolerances for eigenvalue spectra, reconstruction
+identities, and projectors. For the second, include rank-deficient data,
+incompatible response types, absent identifiers, disconnected designs
+and unsupported prediction paths. Record whether the error is
+intelligible and whether the original input is retained. For the third
+class, compare metrics only after harmonizing the representation or
+declaring the differences. A classical covariance fit and a block-scaled
+concatenation may both be correct while producing different axes. A
+successful benchmark does not require them to agree on an intentionally
+different target.</p>
+<p>For Monte Carlo studies, retain every simulated attempt, including
+failure and eligibility status. If an interval is not emitted for six of
+120 simulations, calculating coverage only among 114 emitted intervals
+answers a conditional question. Joint emission and coverage over 120
+simulations answers a different question. Reporting the conditional
+coverage without the emission fraction can conceal the practical cost of
+ineligible axes. The pilot in phase 09A provides a concrete example:
+near-tied eigenvalues produced high conditional coverage for a
+contribution interval but some intervals were not emitted. The study was
+an independent Python pilot with Gaussian observations, not an
+exhaustive calibration for agricultural experimental designs. A
+confirmatory study should vary sample sizes, covariance patterns, signal
+strengths and dependence, report Monte Carlo uncertainty and use
+substantially more independent simulations than the pilot.</p>
+<p>A computational benchmark should separate time for preprocessing,
+fitting, optional inference and graph rendering if those distinctions
+matter. Record whether the run is warm or cold, whether package loading
+is included, and whether worker processes are started as part of timing.
+A speed comparison between a serial algorithm and a parallel one
+requires identical analysis targets, seeds and successful-output
+criteria. Record memory measurement as either returned object size or
+peak process memory; those are not equivalent. A claim of faster
+computation must be supported by measurements under specified hardware
+and workload. The local R validation remains pending, so no package
+speedup is claimed in this chapter.</p>
+<p>A scientifically responsible methods section should explain why the
+chosen candidate suits the response geometry and the experimental
+design, state the preprocessing and retained dimensions, and report the
+diagnostics that could invalidate the interpretation. A supplementary
+reproducibility file should contain all candidate settings, not just the
+final successful choice. If method selection was exploratory, label it
+as such. A future methodological paper on pcaLab can focus on
+transparent integration of experimental geometry, design-aware
+resampling, variable selection and stability; claims of superior
+estimation or new statistical methods require appropriately controlled
+comparisons and a literature review. Interface convenience alone is not
+evidence of statistical superiority.</p>
+</div>
+<div class="section level3">
+<h3 id="exercises-and-solutions">Exercises and solutions<a class="anchor" aria-label="anchor" href="#exercises-and-solutions"></a>
+</h3>
+<p><strong>Exercise 1 (conceptual).</strong> Two engines return the same
+projector but opposite signs for PC1 and PC2. Should the comparison be
+marked as a numerical failure?</p>
+<p><strong>Solution.</strong> No. Simultaneous reversal of a loading and
+its score leaves reconstruction unchanged. Projectors are sign
+invariant. Compare spectra, projectors and consistent reconstruction
+identities.</p>
+<p><strong>Exercise 2 (conceptual).</strong> In G03, do adjusted
+treatment means restore the five missing plot observations?</p>
+<p><strong>Solution.</strong> No. The adjusted profiles are predictions
+for a declared common reference distribution. They do not supply
+independent plot observations or restore the original replication count.
+Their uncertainty depends on the fitted model and design.</p>
+<p><strong>Exercise 3 (conceptual).</strong> Why is minimizing
+complete-row reconstruction error over ranks not a good criterion for
+predicting missing measurements?</p>
+<p><strong>Solution.</strong> A projection uses all entries of a
+complete row. Nested orthogonal subspaces can only reduce its
+reconstruction error as rank grows. Missing-cell prediction requires
+withholding the target entry from the process that estimates the latent
+coordinates, along with a leakage-free training procedure.</p>
+<p><strong>Exercise 4 (computational).</strong> Compute the maximum
+possible centered rank in G12 and verify the empirical rank using base
+R.</p>
+<p><strong>Solution.</strong>
+<code>x &lt;- get_case("G12")$x; c(bound=min(nrow(x)-1,ncol(x)),observed=qr(scale(x))$rank)</code>
+should give 31 under a suitable numerical tolerance. A covariance
+regularizer may produce positive eigenvalues outside that data rank, but
+they reflect the chosen target.</p>
+<p><strong>Exercise 5 (computational).</strong> In a 120-simulation
+study, 114 intervals are emitted and 113 cover the target. Compute
+emission, conditional coverage and joint emission-and-coverage.</p>
+<p><strong>Solution.</strong>
+<code>c(emission=114/120,conditional=113/114,joint=113/120)</code>
+yields 0.95, approximately 0.9912 and approximately 0.9417. All three
+describe distinct properties. The joint rate is not a conditional
+confidence level.</p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="part-vii--a-validation-protocol-for-choosing-among-incompatible-component-models">Part VII. A validation protocol for choosing among incompatible
+component models<a class="anchor" aria-label="anchor" href="#part-vii--a-validation-protocol-for-choosing-among-incompatible-component-models"></a>
+</h2>
+<div class="section level3">
+<h3 id="define-the-unit-of-evaluation-before-partitioning-the-observations">Define the unit of evaluation before partitioning the
+observations<a class="anchor" aria-label="anchor" href="#define-the-unit-of-evaluation-before-partitioning-the-observations"></a>
+</h3>
+<p>The meaning of a held-out sample depends on the scientific target.
+Suppose measurements from multiple plots are collected at five
+phenological stages, and the purpose is to predict the nutrient profile
+of a previously unmeasured plot. Holding out random rows from the
+complete longitudinal dataset would allow some measurements of each
+evaluation plot into the training set. A fitted model can exploit
+persistent plot-specific information, even without explicitly using the
+plot identifier as a predictor. A low evaluation loss would then
+describe interpolation within observed plots rather than transfer to new
+plots. By contrast, if the purpose is to predict a later occasion of a
+plot already observed, a chronological split within a plot may be
+appropriate, provided future measurements and transformations based on
+future values are unavailable at the prediction origin. Neither split is
+universally preferable; each approximates a different intended use of
+the fitted representation.</p>
+<p>The same reasoning applies to genotypes and sites. A study with
+several replicate plots per genotype may be interested in predicting new
+plots of known genotypes or in characterizing genotypes absent from
+training. The first target can allow different plots of the same
+genotype in training and evaluation; the second requires a
+genotype-level split. A multi-environment experiment poses still another
+question if transfer to a new growing environment is the intended use.
+Define the relevant independent units and the information expected to be
+available at deployment, then construct resampling folds. Reusing a
+convenient random-row split for every method does not make their
+comparisons scientifically fair if the split answers the wrong
+question.</p>
+<p>A small exercise with G06 illustrates the difference in fold
+construction. The dataset contains twelve plots with five occasions
+each. A random row split may put the same plot in both subsets. A
+plot-level split ensures that the two sets of plot identifiers are
+disjoint. Neither exercise supplies evidence for a general predictive
+model, because the observations are synthetic and the number of
+independent plots is small. It does provide a reproducible check of a
+necessary condition for a new-plot evaluation. Treatment and date
+coverage should also be examined; a split in which an entire treatment
+is absent from training may inadvertently change the question into
+extrapolation to an unrepresented treatment.</p>
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Illustrative fragment: it relies on objects defined in the surrounding text.</span></span>
+<span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu">get_case</span><span class="op">(</span><span class="st">"G06"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">123</span><span class="op">)</span></span>
+<span><span class="va">rows</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">g</span><span class="op">$</span><span class="va">data</span><span class="op">)</span><span class="op">)</span>,<span class="fl">12</span><span class="op">)</span></span>
+<span><span class="va">row_overlap</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sets.html" class="external-link">intersect</a></span><span class="op">(</span><span class="va">g</span><span class="op">$</span><span class="va">data</span><span class="op">$</span><span class="va">plot</span><span class="op">[</span><span class="va">rows</span><span class="op">]</span>,<span class="va">g</span><span class="op">$</span><span class="va">data</span><span class="op">$</span><span class="va">plot</span><span class="op">[</span><span class="op">-</span><span class="va">rows</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">plots</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">g</span><span class="op">$</span><span class="va">data</span><span class="op">$</span><span class="va">plot</span><span class="op">)</span>,<span class="fl">3</span><span class="op">)</span></span>
+<span><span class="va">idx</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/which.html" class="external-link">which</a></span><span class="op">(</span><span class="va">g</span><span class="op">$</span><span class="va">data</span><span class="op">$</span><span class="va">plot</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">plots</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sets.html" class="external-link">intersect</a></span><span class="op">(</span><span class="va">g</span><span class="op">$</span><span class="va">data</span><span class="op">$</span><span class="va">plot</span><span class="op">[</span><span class="va">idx</span><span class="op">]</span>,<span class="va">g</span><span class="op">$</span><span class="va">data</span><span class="op">$</span><span class="va">plot</span><span class="op">[</span><span class="op">-</span><span class="va">idx</span><span class="op">]</span><span class="op">)</span><span class="op">)</span><span class="op">==</span><span class="fl">0</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>row_overlap<span class="op">=</span><span class="va">row_overlap</span>,plot_holdout_rows<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">idx</span><span class="op">)</span>,</span>
+<span>           training_treatments<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">g</span><span class="op">$</span><span class="va">data</span><span class="op">$</span><span class="va">trt</span><span class="op">[</span><span class="op">-</span><span class="va">idx</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>           evaluation_treatments<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">g</span><span class="op">$</span><span class="va">data</span><span class="op">$</span><span class="va">trt</span><span class="op">[</span><span class="va">idx</span><span class="op">]</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="separate-selection-calibration-and-final-evaluation">Separate selection, calibration, and final evaluation<a class="anchor" aria-label="anchor" href="#separate-selection-calibration-and-final-evaluation"></a>
+</h3>
+<p>There are at least three decisions in a component workflow: defining
+the scientific metric, selecting tuning parameters or dimensionality,
+and estimating how the selected workflow performs on new data. The first
+decision usually precedes computation and includes the variables, units,
+transformations, sampling weights and experimental structure. The second
+may use internal cross-validation or another training-only criterion.
+The third requires independent information about the complete selected
+procedure. If the same evaluation loss guides selection and is then
+reported as the final expected loss, the reported performance is
+optimistic because it is the minimum over a collection of noisy
+estimates. The problem persists even when every individual candidate is
+implemented correctly. Exploring a large number of preprocessing
+variants is also a form of model selection.</p>
+<p>A nested protocol places all data-dependent preprocessing and method
+selection inside each outer training set. For each outer split, compute
+scaling constants from training observations, fit each candidate using
+the inner folds, select the candidate by the prespecified criterion,
+refit on the outer training set, and evaluate once on its outer test
+set. Aggregate the outer losses with a denominator appropriate to the
+target. For a new-plot target, an equal-plot average may be more
+meaningful than a row-weighted average when plots contribute unequal
+numbers of occasions. The outer results estimate the behavior of a
+selection procedure, not the performance of a single fit that has
+already seen all observations. For an eventual deployed fit, reapply the
+same selected procedure to the full available training sample, then
+archive its final configuration.</p>
+<p>Not every component method exposes the same out-of-sample operations.
+A kernel representation supports projection via stored cross-kernel
+coefficients; a generalized count model may require a separate
+latent-score estimation procedure for a new row. If an algorithm cannot
+perform the operation required by the scientific target, it is
+ineligible for that comparison. Do not make its loss look worse by
+assigning a fabricated numeric penalty, nor make it look better by
+allowing it to refit using the evaluation outcomes. Record the candidate
+as unsupported for that target, and consider a distinct comparison based
+on in-sample description if that is scientifically useful. Similarly, a
+method that fails to converge in a replicate should contribute to a
+failure count. Reporting the mean error only among the successful fits
+describes conditional performance and may conceal poor operational
+reliability.</p>
+</div>
+<div class="section level3">
+<h3 id="choosing-a-common-loss-rather-than-a-common-looking-table">Choosing a common loss rather than a common-looking table<a class="anchor" aria-label="anchor" href="#choosing-a-common-loss-rather-than-a-common-looking-table"></a>
+</h3>
+<p>For two methods producing reconstructed concentrations on the same
+physical scale, one possible comparison uses absolute or squared error
+for each nutrient, followed by an explicitly weighted average. Those
+weights should represent the scientific importance and measurement
+precision of the responses. A common standardized error makes sense when
+variation in one standard deviation has comparable relevance across
+responses and the scale is fitted on training data. It does not resolve
+a situation where one variable has much greater measurement noise or
+where errors near a deficiency threshold are more consequential than
+errors elsewhere. A compositional model may be judged by log-ratio error
+rather than original-scale error if the scientific question concerns
+relative balance. An ordinary covariance PCA and a kernel PCA cannot be
+ranked by comparing their percentages of explained variance, because
+their numerators and denominators refer to different spaces.</p>
+<p>Consider an illustrative calibration problem with two responses:
+yield in tonnes per hectare and leaf concentration in grams per
+kilogram. Candidate A has errors of 0.5 and 2 in these units, whereas B
+has errors of 1 and 1.5. Summed squared raw error prefers B. If the
+corresponding scientifically chosen reference scales are 0.5 and 5,
+standardized squared error prefers A. Neither ordering is an
+implementation defect. The choice of loss defines the relative
+importance of mistakes. The researcher should choose that loss before
+inspecting which method benefits from it. If no single weighting is
+scientifically defensible, report the response-specific losses and the
+trade-off rather than presenting a single winning method.</p>
+<p>A similar distinction holds for clustering. When known labels exist
+in a simulation, adjusted Rand index can measure recovery of the
+specified classes. In observational data with no known classes, a
+silhouette or stability score can describe a property of the partition,
+but cannot establish recovery of a true biological class. A procedure
+that gives stable but scientifically uninformative groups should not be
+preferred solely because its bootstrap consensus is high. Assess
+external characteristics not used to select the partition, or use a
+prospective scientific design in which the group structure has an
+interpretable target. If labels are subsequently attached to clusters
+using measured treatment outcomes, those outcomes become part of the
+interpretation, not independent validation of the unsupervised fit.</p>
+</div>
+<div class="section level3">
+<h3 id="numerical-acceptance-versus-scientific-acceptance">Numerical acceptance versus scientific acceptance<a class="anchor" aria-label="anchor" href="#numerical-acceptance-versus-scientific-acceptance"></a>
+</h3>
+<p>A benchmark of a classical implementation can compare eigenvalues,
+reconstruction and projectors against a trusted linear algebra
+reference. This is a deterministic numerical task with specified
+tolerances. The sign of an individual eigenvector is arbitrary; when
+eigenvalues are nearly tied, comparing an entire subspace is more
+appropriate than requiring equality of the individual columns. A
+tolerance should be relative to the scale of the matrix and sensitive to
+the conditioning of the problem. For a rank-deficient matrix, a
+numerical rank threshold is part of the reference definition. Reporting
+the largest observed difference without its scale or the expected
+tolerance is insufficient to establish agreement.</p>
+<p>A simulation study of interval coverage is instead stochastic. In the
+previous pilot, a scenario with nearly tied leading eigenvalues produced
+114 intervals from 120 simulated samples, of which 113 covered the
+target. Conditional coverage was high, but the probability of obtaining
+an interval that covers the target was lower. Monte Carlo error must
+also be considered. For a binary event with true probability near 0.95,
+a sample of 120 independent simulations has a standard error of
+approximately 0.020. A nominal coverage assessment with so few
+independent repetitions therefore has limited precision even before
+accounting for missing intervals. Increasing the number of bootstrap
+resamples per simulated dataset reduces simulation noise inside each fit
+but does not replace independent outer simulations for estimating
+coverage. Report both counts, interval widths, failure mechanisms and
+Monte Carlo uncertainty.</p>
+<p>A publication-quality benchmark should include ordinary cases and
+deliberate stress cases, and it should specify in advance which failures
+are expected rejections rather than implementation defects. An input
+with fewer independent profiles than the requested number of positive
+components may legitimately be rejected. An unavailable optional backend
+is a dependency issue, not a numerical disagreement. A valid input
+yielding a nonfinite reconstruction without a warning is a different
+type of failure. Keep those categories distinct in the result ledger. If
+a failed candidate is repaired after examining the benchmark outcomes,
+retain the original failure and rerun the complete relevant suite under
+the new version. This avoids a selective record in which only the
+repaired cases are shown.</p>
+<p>Finally, scientific acceptance requires interpretation in addition to
+numerical success. For an incomplete agricultural experiment, compare
+the estimands of unadjusted and adjusted profiles; for a contamination
+study, retain the original observation record and investigate
+provenance; for high-dimensional prediction, confirm the independence of
+the evaluation units and report the complete tuning procedure. A
+computationally fast algorithm is useful only if its approximation error
+is acceptable for the intended target. A high percentage of variance
+captured is useful only when that variance is in a scientifically
+relevant geometry. The purpose of a method-selection guide is therefore
+to delimit appropriate methods and identify evidence that would
+discriminate among them, rather than to prescribe an automatic ranking.
+The package’s benchmark infrastructure provides a starting point for
+implementation and pilot comparisons; it does not yet constitute a
+complete prospective validation of every estimator for every
+agricultural design.</p>
+<p>The complementary numerical reference independently verifies that
+withholding three entire G06 plots with their five records each gives
+fifteen held-out rows and zero overlap of plot identifiers. This check
+verifies the split construction only. It does not establish predictive
+performance or validate an inferential assumption about the plots.</p>
+</div>
+</div>
+<div class="section level2">
+<h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</h2>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-JolliffeCadima2016" class="csl-entry">
+Jolliffe, Ian T., and Jorge Cadima. 2016. <span>“Principal Component
+Analysis: A Review and Recent Developments.”</span> <em>Philosophical
+Transactions of the Royal Society A</em> 374: 20150202. <a href="https://doi.org/10.1098/rsta.2015.0202" class="external-link">https://doi.org/10.1098/rsta.2015.0202</a>.
+</div>
+<div id="ref-SaccentiCamacho2015" class="csl-entry">
+Saccenti, Edoardo, and Jose Camacho. 2015. <span>“Determining the Number
+of Components in Principal Components Analysis: A Comparison of
+Statistical, Crossvalidation and Approximated Methods.”</span>
+<em>Chemometrics and Intelligent Laboratory Systems</em> 149: 99–116. <a href="https://doi.org/10.1016/j.chemolab.2015.10.006" class="external-link">https://doi.org/10.1016/j.chemolab.2015.10.006</a>.
+</div>
 </div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

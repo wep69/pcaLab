@@ -1,0 +1,13 @@
+id,title,pdf,vignettes,functions,code_blocks,status
+1,PCA foundations,pdf/01-pca-foundations.pdf,"v01, v02, v20",pca_fit;pca_reconstruct;pca_variable_metrics,3,static only; native R pending
+2,Data preparation and method choice,pdf/02-data-preparation-and-method-choice.pdf,"v02, v04–v06, v09, v12",pca_capabilities;pca_doctor;pca_fit;pca_preprocess,3,static only; native R pending
+3,Dimension selection and diagnostics,pdf/03-dimension-selection-and-diagnostics.pdf,"v03, v04, v18, v19",pca_cv;pca_diagnose;pca_fit;pca_ncomp;pca_parallel;pca_reconstruct;pca_test,4,static only; native R pending
+4,Experimental PCA: means and replicates,pdf/04-experimental-pca-means-and-replicates.pdf,"v12–v15, v17, v32",pca_compare_levels;pca_data;pca_design;pca_design_audit;pca_example_agronomy;pca_experiment;pca_plot_experiment;pca_project_replicates,4,static only; native R pending
+5,"ASCA, ASCA+ and RM-ASCA+",pdf/05-asca-asca-and-rm-asca.pdf,"v07, v16, v19",pca_asca;pca_asca_scores,4,static only; native R pending
+6,Clustering and validation,pdf/06-clustering-and-validation.pdf,"v11, v27–v31, v33",pca_cluster_consensus;pca_cluster_density;pca_cluster_grid;pca_cluster_hierarchical;pca_cluster_partition;pca_cluster_validate;pca_fit,4,static only; native R pending
+7,"Bootstrap, alignment and stability",pdf/07-bootstrap-alignment-and-stability.pdf,"v23–v26, v31",pca_boot_align;pca_boot_cluster;pca_boot_design;pca_boot_plan;pca_boot_variable_metrics;pca_fit;pca_simulate,3,static only; native R pending
+8,Variable geometry and contributions,pdf/08-variable-geometry-and-contributions.pdf,"v20, v22, v25, v34",pca_boot_align;pca_boot_design;pca_boot_plan;pca_boot_variable_metrics;pca_fit;pca_plot_variable;pca_variable_metrics;pca_variable_rank;pca_variable_redundancy,4,static only; native R pending
+9,Ovalles–Collins selection criterion,pdf/09-ovalles-collins-selection-criterion.pdf,"v21, v26, v35",pca_boot_align;pca_boot_design;pca_boot_oc;pca_boot_plan;pca_fit;pca_oc_sensitivity;pca_ovalles_collins;pca_plot_oc,3,static only; native R pending
+10,Scientific 2D and 3D graphics,pdf/10-scientific-2d-and-3d-graphics.pdf,v32–v36,pca_cluster_hierarchical;pca_fit;pca_plot;pca_plot_3d;pca_plot_3d_static;pca_plot_cluster;pca_plot_variable,3,static only; native R pending
+11,Publication export and reporting,pdf/11-publication-export-and-reporting.pdf,"v08, v37, v39",pca_export_figure;pca_fit;pca_graphic_audit;pca_plot;pca_plot_style;pca_report_data;pca_report_render,2,static only; native R pending
+12,"Explorer, teaching and integrated workflow",pdf/12-explorer-teaching-and-integrated-workflow.pdf,"v00, v10, v38, v39",pca_explorer_analyze;pca_explorer_app;pca_report_data;pca_report_render;pca_teach_lab_app;pca_teach_lab_data,3,static only; native R pending

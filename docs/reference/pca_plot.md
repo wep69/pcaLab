@@ -19,7 +19,8 @@ pca_plot(
   bootstrap = NULL,
   selection = NULL,
   inference = NULL,
-  base_size = 11
+  base_size = 11,
+  style = NULL
 )
 ```
 
@@ -79,9 +80,15 @@ pca_plot(
 
   Publication-theme base font size.
 
+- style:
+
+  Optional specification from
+  [`pca_plot_style()`](https://wep69.github.io/pcaLab/reference/pca_plot_style.md);
+  overrides base_size.
+
 ## Value
 
-A ggplot object.
+A ggplot object, or a Plotly object for scores3d.
 
 ## Examples
 

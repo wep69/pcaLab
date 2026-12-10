@@ -35,11 +35,11 @@ sup <- pca_supplementary(fit,
         observations = iris[1:3, 1:4],
         variables = cbind(ratio = iris$Petal.Length / iris$Petal.Width))
 sup$observation_scores
-#>         PC1        PC2
-#> 1 -2.257141 -0.4784238
-#> 2 -2.074013  0.6718827
-#> 3 -2.356335  0.3407664
 sup$variable_correlations
-#>              PC1         PC2
-#> ratio -0.7185486 -0.05803567
+
+# Project new observations without refitting the PCA.
+pca_supplementary(fit, observations = iris[51:55, 1:4])$observation_scores
+# Describe a supplementary variable measured on the active observations.
+pca_supplementary(fit, variables = cbind(area = iris$Sepal.Length *
+                    iris$Sepal.Width))$variable_correlations
 ```

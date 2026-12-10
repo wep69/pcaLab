@@ -1,0 +1,5 @@
+Source version 0.9.4
+pkgdown 2.2.1
+Reference examples requested FALSE
+Native build completed; inspect warnings, pages and links before publishing.
+Reading edition R chunks intentionally unevaluated; no scientific certification implied.

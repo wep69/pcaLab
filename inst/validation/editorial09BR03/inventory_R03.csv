@@ -1,0 +1,6 @@
+id,file,title,narrative_words,ratio_to_main,min_words,max_words,word_gate,cases,exercises,new_figures,r_blocks,mathml,citations,html_bytes
+v01,v01-foundations-eigen-svd-and-reconstruction.Rmd,"PCA Foundations: Rotation, Eigenvalues, Eigenvectors, SVD, and Reconstruction",3405,0.27411,6211,7453,PENDING,3,5,5,5,100,3,162793
+v02,v02-classical-preprocessing-interpretation.Rmd,"Classical PCA in Practice: Preprocessing, Scores, Loadings, Biplots, Prediction, and Supplementary Information",3451,0.277814,6211,7453,PENDING,3,5,5,6,58,3,153319
+v03,v03-dimension-inference-bootstrap-stability.Rmd,"How Many Components? Dimensionality, Permutation Inference, Bootstrap, and Stability",3851,0.310014,6211,7453,PENDING,3,5,5,6,46,5,162218
+v04,v04-diagnostics-robust-sparse-rpca.Rmd,"Difficult Observations: Diagnostics, ROBPCA, Cellwise PCA, Sparse PCA, and RPCA",3739,0.300998,6211,7453,PENDING,3,5,5,7,42,2,190305
+v05,v05-missing-probabilistic-high-dimensional.Rmd,"Incomplete and High-Dimensional Data: NIPALS, EM, PPCA, Bayesian, Shrinkage, and Randomized PCA",4084,0.328772,6211,7453,PENDING,3,5,5,8,95,2,205076

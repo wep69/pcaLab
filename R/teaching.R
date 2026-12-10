@@ -7,12 +7,18 @@
 #' Teach planar rotation and weighted linear combinations
 #' @param data Two-column numeric data; a simple example is generated when NULL.
 #' @param angle Rotation angle in degrees.
+#' @return An object of class pca_teaching. Its data list contains original coordinates, rotated coordinates, the rotation matrix, and the angle in degrees.
 #' @examples
 #' t <- pca_teach_rotation(angle = 37)
 #' t$data$rotation
 #' # pairwise distances are preserved under rotation
 #' as.matrix(dist(t$data$original))
 #' as.matrix(dist(t$data$rotated))
+#'
+#' # Identity rotation on two measured variables.
+#' pca_teach_rotation(iris[, 1:2], angle = 0)$data$rotation
+#' # Right-angle rotation exchanges the coordinate directions.
+#' pca_teach_rotation(iris[, 1:2], angle = 90)$data$rotation
 #' @export
 pca_teach_rotation <- function(data=NULL,angle=45) {
   if(is.null(data))data<-rbind(A=c(1,1),B=c(2,2),C=c(3,3))
@@ -29,10 +35,16 @@ pca_teach_rotation <- function(data=NULL,angle=45) {
 #' Teach variance maximization over projection directions
 #' @param data Two-column numeric data.
 #' @param angles Candidate angles in degrees.
+#' @return An object of class pca_teaching. Its data frame contains the candidate angles and the sample variances of their projections.
 #' @examples
 #' t <- pca_teach_variance()
 #' head(t$data)
 #' t$data$angle[which.max(t$data$projected_variance)]
+#'
+#' # A coarse grid illustrates numerical approximation to the optimum.
+#' pca_teach_variance(angles = seq(0, 180, by = 30))$data
+#' # Two measured variables, on a finer grid.
+#' pca_teach_variance(iris[, 1:2], angles = seq(0, 180, by = 5))$data
 #' @export
 pca_teach_variance <- function(data=NULL,angles=seq(0,180,by=1)) {
   if(is.null(data))data<-rbind(c(1,.5),c(2,4),c(4,3.5),c(5,5.2),c(3,2.8))
@@ -48,10 +60,16 @@ pca_teach_variance <- function(data=NULL,angles=seq(0,180,by=1)) {
 #' Teach eigenvalues and eigenvectors in PCA
 #' @param data Numeric data.
 #' @param scale Standardize before building the covariance/correlation matrix.
+#' @return An object of class pca_teaching. Its data list contains the covariance or correlation matrix, eigenvalues, eigenvectors, and norms of the eigen-equation residuals.
 #' @examples
 #' t <- pca_teach_eigen(iris[, 1:4], scale = TRUE)
 #' t$data$eigenvalues
 #' max(t$data$eigen_equation_residual)
+#'
+#' # Default two-variable teaching data.
+#' pca_teach_eigen()$data$eigenvalues
+#' # Covariance matrix instead of correlation matrix.
+#' pca_teach_eigen(iris[, 1:4], scale = FALSE)$data$eigenvalues
 #' @export
 pca_teach_eigen <- function(data=NULL,scale=FALSE) {
   if(is.null(data))data<-rbind(c(1,.5),c(2,4),c(4,3.5),c(5,5.2),c(3,2.8))
@@ -67,10 +85,16 @@ pca_teach_eigen <- function(data=NULL,scale=FALSE) {
 #' Teach singular value decomposition and its equivalence to PCA
 #' @param data Numeric data.
 #' @param scale Standardize variables.
+#' @return An object of class pca_teaching. Its data list contains U, D (singular values), V, and the corresponding PCA eigenvalues.
 #' @examples
 #' t <- pca_teach_svd(iris[, 1:4], scale = TRUE)
 #' head(t$data$V)
 #' t$data$eigenvalues
+#'
+#' # Default simulated agronomy demonstration.
+#' pca_teach_svd()$data$eigenvalues
+#' # Covariance SVD rather than standardized SVD.
+#' pca_teach_svd(iris[, 1:4], scale = FALSE)$data$eigenvalues
 #' @export
 pca_teach_svd <- function(data=NULL,scale=FALSE) {
   if(is.null(data))data<-pca_example_agronomy()$data
@@ -84,9 +108,18 @@ pca_teach_svd <- function(data=NULL,scale=FALSE) {
 
 #' Teach scores
 #' @param fit Optional PCA fit.
+#' @return An object of class pca_teaching containing the fitted score matrix in its data field.
 #' @examples
 #' t <- pca_teach_scores()
 #' head(t$data)
+#'
+#' # Standardized measurements in two retained dimensions.
+#' f <- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 2)
+#' head(pca_teach_scores(f)$data)
+#' # Compare scores in a rank-one covariance approximation.
+#' ex <- pca_example_agronomy(seed = 7)
+#' f <- pca_fit(ex$data, scale = FALSE, ncomp = 1)
+#' head(pca_teach_scores(f)$data)
 #' @export
 pca_teach_scores <- function(fit=NULL) {
   if(is.null(fit)){ex<-pca_example_agronomy();fit<-pca_fit(ex$data,scale=TRUE,ncomp=3)}
@@ -98,10 +131,18 @@ pca_teach_scores <- function(fit=NULL) {
 
 #' Teach loadings and variable-component relationships
 #' @param fit Optional PCA fit.
+#' @return An object of class pca_teaching. Its data list contains loadings, correlation loadings, contributions, and cos2 as stored in the supplied fit.
 #' @examples
 #' t <- pca_teach_loadings()
 #' t$data$loadings[, 1:2]
 #' t$data$cos2[, 1:2]
+#'
+#' # Standardized fit: compare contribution and representation.
+#' f <- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 2)
+#' pca_teach_loadings(f)$data$contributions
+#' # Covariance fit: examine the correlation loadings separately.
+#' f <- pca_fit(iris[, 1:4], scale = FALSE, ncomp = 2)
+#' pca_teach_loadings(f)$data$correlations
 #' @export
 pca_teach_loadings <- function(fit=NULL) {
   if(is.null(fit)){ex<-pca_example_agronomy();fit<-pca_fit(ex$data,scale=TRUE,ncomp=3)}
@@ -114,9 +155,17 @@ pca_teach_loadings <- function(fit=NULL) {
 
 #' Teach low-rank reconstruction
 #' @param fit Optional PCA fit.
+#' @return An object of class pca_teaching. Its data frame contains the retained rank k and reconstruction RMSE in processed coordinates.
 #' @examples
 #' t <- pca_teach_reconstruction()
 #' t$data  # RMSE decreases with retained rank
+#'
+#' # Complete correlation geometry of four variables.
+#' f <- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 4)
+#' pca_teach_reconstruction(f)$data
+#' # Truncated covariance geometry: residual error need not reach zero.
+#' f <- pca_fit(iris[, 1:4], scale = FALSE, ncomp = 2)
+#' pca_teach_reconstruction(f)$data
 #' @export
 pca_teach_reconstruction <- function(fit=NULL) {
   if(is.null(fit)){ex<-pca_example_agronomy();fit<-pca_fit(ex$data,scale=TRUE,ncomp=5)}
@@ -129,10 +178,17 @@ pca_teach_reconstruction <- function(fit=NULL) {
 
 #' Teach the effects of scaling
 #' @param data Optional numeric data.
+#' @return An object of class pca_teaching. Its data list contains two-component covariance and correlation PCA fits.
 #' @examples
 #' t <- pca_teach_scaling()
 #' t$data$covariance_pca$eigenvalues
 #' t$data$correlation_pca$eigenvalues
+#'
+#' # Measurements in their original units.
+#' pca_teach_scaling(iris[, 1:4])$data$correlation_pca$eigenvalues
+#' # Change the first variable's unit without changing correlations.
+#' x <- iris[, 1:4]; x[, 1] <- 100 * x[, 1]
+#' pca_teach_scaling(x)$data$covariance_pca$eigenvalues
 #' @export
 pca_teach_scaling <- function(data=NULL) {
   if(is.null(data))data<-pca_example_agronomy()$data
@@ -146,9 +202,16 @@ pca_teach_scaling <- function(data=NULL) {
 #' Teach component-number selection
 #' @param data Optional numeric data.
 #' @param nperm Number of reference datasets for the demonstration.
+#' @return An object of class pca_teaching containing the pca_ncomp result in its data field.
 #' @examples
 #' t <- pca_teach_ncomp(nperm = 19)
 #' t$data$recommendations
+#'
+#' # Small simulation with a planted rank-two signal.
+#' s <- pca_simulate(n = 60, p = 5, rank = 2, seed = 7)
+#' pca_teach_ncomp(s$data, nperm = 19)$data$recommendations
+#' # Real measurements, with a different reference ensemble size.
+#' pca_teach_ncomp(iris[, 1:4], nperm = 29)$data$recommendations
 #' @export
 pca_teach_ncomp <- function(data=NULL,nperm=99L) {
   if(is.null(data))data<-pca_example_agronomy()$data
@@ -162,10 +225,18 @@ pca_teach_ncomp <- function(data=NULL,nperm=99L) {
 #' Teach biplot geometry
 #' @param fit Optional PCA fit.
 #' @param dims Two components.
+#' @return An object of class pca_teaching. Its data list contains scores, loadings, and correlation loadings for the requested component indices.
 #' @examples
 #' t <- pca_teach_biplot()
 #' dim(t$data$scores)
 #' dim(t$data$loadings)
+#'
+#' # Use a fitted correlation PCA in a non-leading plane.
+#' f <- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 3)
+#' pca_teach_biplot(f, dims = c(1, 3))$data$loadings
+#' # Contrast the covariance geometry.
+#' f <- pca_fit(iris[, 1:4], scale = FALSE, ncomp = 2)
+#' pca_teach_biplot(f)$data$correlation_loadings
 #' @export
 pca_teach_biplot <- function(fit=NULL,dims=c(1,2)) {
   if(is.null(fit)){ex<-pca_example_agronomy();fit<-pca_fit(ex$data,scale=TRUE,ncomp=3)}

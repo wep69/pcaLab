@@ -1,0 +1,12 @@
+{
+  "ward_inertia_identity": true,
+  "noise_conditional": true,
+  "soft_rows": true,
+  "agreement_invariance": true,
+  "G09_fixed_counts": true,
+  "G09_refit_counts": true,
+  "G02_block means_counts": true,
+  "G10_refit_counts": true,
+  "exact_pair_denominator": true,
+  "all_25_figures": true
+}

@@ -18,7 +18,8 @@ pca_plot(
   bootstrap = NULL,
   selection = NULL,
   inference = NULL,
-  base_size = 11
+  base_size = 11,
+  style = NULL
 )
 }
 \arguments{
@@ -44,9 +45,10 @@ contributions, cos2, biplot, diagnostics, bootstrap_loadings, eigen_ci, inferenc
 \item{inference}{Optional result from \code{pca_test()} for inferential plots.}
 
 \item{base_size}{Publication-theme base font size.}
+\item{style}{Optional specification from \code{pca_plot_style()}; overrides base_size.}
 }
 \value{
-A ggplot object.
+A ggplot object, or a Plotly object for scores3d.
 }
 \description{
 Publication-ready PCA figures

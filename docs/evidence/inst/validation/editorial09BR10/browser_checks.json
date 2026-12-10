@@ -1,0 +1,56 @@
+{
+  "v36-interactive-3d.html": {
+    "images": 0,
+    "decoded": true,
+    "inlineSVG": 6,
+    "maths": 29,
+    "heading": "Interactive three-dimensional PCA and projections",
+    "horizontalOverflow": false,
+    "page_errors": [],
+    "pass": true
+  },
+  "v37-editorial-export.html": {
+    "images": 0,
+    "decoded": true,
+    "inlineSVG": 6,
+    "maths": 7,
+    "heading": "Editorial styles, export and graphical audit",
+    "horizontalOverflow": false,
+    "page_errors": [],
+    "pass": true
+  },
+  "v38-explorer-and-teaching.html": {
+    "images": 0,
+    "decoded": true,
+    "inlineSVG": 6,
+    "maths": 18,
+    "heading": "Explorer and interactive agronomy laboratory",
+    "horizontalOverflow": false,
+    "page_errors": [],
+    "pass": true
+  },
+  "v39-scientific-reports-benchmarks.html": {
+    "images": 0,
+    "decoded": true,
+    "inlineSVG": 7,
+    "maths": 29,
+    "heading": "Reproducible reports and benchmark evidence",
+    "horizontalOverflow": false,
+    "page_errors": [],
+    "pass": true
+  },
+  "independent_widget": {
+    "traces": 5,
+    "points": 25,
+    "initial": "data",
+    "cube": "cube",
+    "final": "data",
+    "coordinates_unchanged": true,
+    "canvas": 2,
+    "page_errors": [],
+    "webgl_context_available": false,
+    "fallback_decoded": true,
+    "data_and_layout_pass": true,
+    "pass": false
+  }
+}

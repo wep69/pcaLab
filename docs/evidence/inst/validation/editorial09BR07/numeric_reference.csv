@@ -1,0 +1,72 @@
+case,metric,value
+G02 block,mean_distinct_blocks,3.985985985985986
+G02 block,theoretical_distinct_blocks,3.9906121399176953
+G02 block,min_distinct_blocks,2.0
+G03 block,cell_support_attempts,999.0
+G03 block,full_rank_attempts,999.0
+G03 block,min_rows,24.0
+G03 block,max_rows,29.0
+G06,unit_stratified_mean_sd,0.15863437095643465
+G06,row_iid_mean_sd,0.15638430819283397
+G06,n_units,12.0
+G06,n_rows,60.0
+separated,pc1_eligible,499.0
+separated,pc2_eligible,497.0
+separated,prefix2_eligible,498.0
+separated,joint_axis_eligible,497.0
+separated,pc1_median_angle_deg,2.250604063988334
+separated,plane_median_max_angle_deg,1.0199193041479349
+separated,permuted_attempts,0.0
+near_tie,pc1_eligible,0.0
+near_tie,pc2_eligible,0.0
+near_tie,prefix2_eligible,499.0
+near_tie,joint_axis_eligible,0.0
+near_tie,pc1_median_angle_deg,8.64929966796041
+near_tie,plane_median_max_angle_deg,1.5756696352100974
+near_tie,permuted_attempts,257.0
+G07,joint_axis_eligible,498.0
+G07,pc1_eligible,499.0
+G07,prefix2_eligible,499.0
+rotation,offdiagonal_covariance,0.46984631039295416
+G07 N,PC1_reference,24.766364288983848
+G07 N,PC1_lower,20.20045815315382
+G07 N,PC1_upper,29.855606088455534
+G07 N,h2_reference,0.6974718772448066
+G07 N,h2_lower,0.5855681432403959
+G07 N,h2_upper,0.7949593627960501
+G07 P,PC1_reference,15.189336630794692
+G07 P,PC1_lower,2.686197735419486
+G07 P,PC1_upper,22.385106873499574
+G07 P,h2_reference,0.9644230692457634
+G07 P,h2_lower,0.9345336279038912
+G07 P,h2_upper,0.9785367171049759
+G07 K,PC1_reference,28.877645198795488
+G07 K,PC1_lower,23.15125233976866
+G07 K,PC1_upper,38.26214343903924
+G07 K,h2_reference,0.9428333345960367
+G07 K,h2_lower,0.9121147886509687
+G07 K,h2_upper,0.9656478980875586
+G07 Ca,PC1_reference,18.383968737244448
+G07 Ca,PC1_lower,4.307784924305468
+G07 Ca,PC1_upper,25.80267992525352
+G07 Ca,h2_reference,0.8450963011120425
+G07 Ca,h2_lower,0.7803095308580873
+G07 Ca,h2_upper,0.9111647230638252
+G07 Mg,PC1_reference,12.78268514418145
+G07 Mg,PC1_lower,3.580694131450803
+G07 Mg,PC1_upper,25.876294587343658
+G07 Mg,h2_reference,0.9184074048075224
+G07 Mg,h2_lower,0.8628525330202526
+G07 Mg,h2_upper,0.9598187194139969
+G07 P PC1,frequency_c50,0.8957915831663327
+G07 P PC1,frequency_c70,0.2665330661322645
+G07 P PC1,n_eligible,499.0
+G07 P PC2,frequency_c50,0.9939759036144579
+G07 P PC2,frequency_c70,0.6807228915662651
+G07 P PC2,n_eligible,498.0
+G07 P any,frequency_c50,1.0
+G07 P any,frequency_c70,0.9477911646586346
+G07 P any,n_eligible,498.0
+G07 P all,frequency_c50,0.891566265060241
+G07 P all,frequency_c70,0.0
+G07 P all,n_eligible,498.0

@@ -36,4 +36,10 @@ pa$k
 # Column-wise permutation parallel analysis
 pa <- pca_parallel(iris[, 1:4], nperm = 49, null = "permutation", seed = 1)
 pa$k
+
+# Sensitivity to the reference quantile, on a synthetic dataset.
+s <- pca_simulate(n = 80, p = 6, rank = 2, seed = 7)
+pca_parallel(s$data, nperm = 49, quantile = 0.90, seed = 7)$k
 }
+
+\note{Individual experimental fits are rejected until design-aware inference or resampling is implemented.}

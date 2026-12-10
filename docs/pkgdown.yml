@@ -1,4 +1,4 @@
-pandoc: '3.10'
+pandoc: '3.14'
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
@@ -14,7 +14,35 @@ articles:
   v09-method-choice-limitations-validation: v09-method-choice-limitations-validation.html
   v10-teaching-lab-course-sequence: v10-teaching-lab-course-sequence.html
   v11-clustering: v11-clustering.html
-last_built: 2026-08-22T08:19Z
+  v12-data-contracts: v12-data-contracts.html
+  v13-design-contracts: v13-design-contracts.html
+  v14-observations-and-means: v14-observations-and-means.html
+  v15-adjusted-profiles: v15-adjusted-profiles.html
+  v16-effect-decomposition: v16-effect-decomposition.html
+  v17-supplementary-projections: v17-supplementary-projections.html
+  v18-dimension-selection: v18-dimension-selection.html
+  v19-permutation-inference: v19-permutation-inference.html
+  v20-variable-geometry: v20-variable-geometry.html
+  v21-ovalles-collins: v21-ovalles-collins.html
+  v22-ranking-and-redundancy: v22-ranking-and-redundancy.html
+  v23-design-bootstrap: v23-design-bootstrap.html
+  v24-alignment-and-subspaces: v24-alignment-and-subspaces.html
+  v25-bootstrap-variable-uncertainty: v25-bootstrap-variable-uncertainty.html
+  v26-bootstrap-oc: v26-bootstrap-oc.html
+  v27-hierarchical-clustering: v27-hierarchical-clustering.html
+  v28-partition-density-clustering: v28-partition-density-clustering.html
+  v29-soft-clustering: v29-soft-clustering.html
+  v30-cluster-validation: v30-cluster-validation.html
+  v31-cluster-bootstrap-consensus: v31-cluster-bootstrap-consensus.html
+  v32-experimental-graphics: v32-experimental-graphics.html
+  v33-cluster-graphics: v33-cluster-graphics.html
+  v34-variable-graphics: v34-variable-graphics.html
+  v35-oc-graphics: v35-oc-graphics.html
+  v36-interactive-3d: v36-interactive-3d.html
+  v37-editorial-export: v37-editorial-export.html
+  v38-explorer-and-teaching: v38-explorer-and-teaching.html
+  v39-scientific-reports-benchmarks: v39-scientific-reports-benchmarks.html
+last_built: 2026-12-10T22:34Z
 urls:
   reference: https://wep69.github.io/pcaLab/reference
   article: https://wep69.github.io/pcaLab/articles

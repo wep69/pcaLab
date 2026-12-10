@@ -1,0 +1,61 @@
+# Local rendering gallery, not a pre-rendered deliverable. Run in a new directory.
+library(pcaLab)
+args<-commandArgs(TRUE); out<-if(length(args)) args[1] else "gallery_07G"
+if(file.exists(out)) stop("Choose a new output directory to preserve previous runs.")
+stopifnot(dir.create(out,recursive=TRUE)); style<-pca_plot_style("double_column",dpi=300)
+results<-list(); records<-list()
+add<-function(name,expr,format="pdf") {
+  filename<-paste0(name,".",format); warnings<-character()
+  a<-tryCatch(withCallingHandlers(pca_export_figure(force(expr),file.path(out,filename),style),warning=function(w){warnings<<-c(warnings,conditionMessage(w));invokeRestart("muffleWarning")}),error=function(e)e)
+  records[[name]]<<-data.frame(name=name,format=format,status=if(inherits(a,"error"))"failed" else "ok",reason=if(inherits(a,"error"))conditionMessage(a) else "",warnings=paste(warnings,collapse=" | "))
+  if(!inherits(a,"error")) results[[name]]<<-a
+  invisible(NULL)
+}
+f<-pca_fit(iris[,1:4],scale=TRUE,ncomp=3)
+for(t in c("scree","cumulative","scores","loadings","correlation_circle","contributions","cos2","biplot","diagnostics","reconstruction")) add(paste0("classical_",t),pca_plot(f,t,style=style))
+add("scree_png",pca_plot(f,"scree",style=style),"png")
+add("scree_tiff",pca_plot(f,"scree",style=style),"tiff")
+add("scree_svg",pca_plot(f,"scree",style=style),"svg")
+cent<-rbind(c(1,2,3),c(5,2,3),c(1,6,3),c(1,2,8)); x<-cent[rep(1:4,each=3),]+matrix(rep(c(-.2,.1,.1,0,-.2,.1,.2,.1,-.2),4),ncol=3,byrow=TRUE)
+colnames(x)<-c("a","b","c");rownames(x)<-paste0("r",1:12)
+d<-pca_data(x,metadata=data.frame(observation_id=rownames(x),trt=rep(LETTERS[1:4],each=3)))
+g<-pca_design(d,"trt"); i<-pca_experiment(d,g,ncomp=3,scale=FALSE); m<-pca_experiment(d,g,level="means",ncomp=3,scale=FALSE)
+add("individual",pca_plot_experiment(i,region="ellipse",style=style))
+add("means",pca_plot_experiment(m,view="combined",links=TRUE,style=style))
+add("centroids",pca_plot_experiment(i,view="profiles",profile="score_centroid",style=style))
+add("experimental_comparison",pca_plot_experiment_compare(list(Individual=i,Means=m),view="combined",style=style))
+md<-data.frame(observation_id=letters[1:6],trt=rep(c("A","B"),each=3),unit=rep(1:2,each=3),day=rep(c(3,1,2),2))
+td<-pca_data(cbind(y=1:6,z=c(2,4,3,6,5,8),w=c(1,7,4,3,8,2)),observation_id=md$observation_id,metadata=md)
+tf<-pca_experiment(td,pca_design(td,"trt",unit="unit",time="day",design="repeated"),ncomp=3)
+add("trajectory_2d",pca_plot_experiment(tf,view="observations",trajectory=TRUE,style=style))
+cl<-pca_cluster_hierarchical(f,k=3)
+for(t in c("scores","dendrogram","distance","silhouette")) add(paste0("cluster_",t),pca_plot_cluster(cl,t,style=style))
+add("cluster_evaluation",pca_plot_cluster(pca_cluster_evaluate(f,k_range=2:4,B=0),"evaluation",style=style))
+add("cluster_membership",pca_plot_cluster(pca_cluster_fuzzy(f,k=3,seed=123),"membership",style=style))
+add("cluster_ambiguity",pca_plot_cluster(pca_cluster_probabilistic(f,k=3,seed=123),"ambiguity",style=style))
+add("cluster_outlier",pca_plot_cluster(pca_cluster_density(f,method="hdbscan",minPts=5),"outlier",style=style))
+for(t in c("dot","heatmap","pareto","rank","redundancy")) add(paste0("variable_",t),pca_plot_variable(f,t,style=style))
+add("variable_consensus",pca_plot_variable(list(A=i,B=m),"consensus",style=style))
+for(t in c("threshold","margin","selection","persistence","trajectory","count")) add(paste0("oc_",t),pca_plot_oc(f,t,style=style))
+# A modest demonstration, NOT a calibrated inference experiment.
+boot<-tryCatch(pca_boot_design(pca_boot_plan(f,"iid",confirm=TRUE),nboot=40,seed=2026),error=function(e)e)
+if(inherits(boot,"error")) {
+  records[["bootstrap_setup"]]<-data.frame(name="bootstrap_setup",format="none",status="failed",reason=conditionMessage(boot),warnings="")
+} else {
+  st<-tryCatch(pca_boot_cluster(boot,method="hclust",k=3,seed=123,min_pair_count=2),error=function(e)e)
+  for(t in c("consensus","support","jaccard","agreement","stability","noise")) add(paste0("bootstrap_cluster_",t),{if(inherits(st,"error"))stop(conditionMessage(st));pca_plot_cluster(st,t,style=style)})
+  al<-tryCatch(pca_boot_align(boot),error=function(e)e)
+  met<-tryCatch({if(inherits(al,"error"))stop(conditionMessage(al));pca_boot_variable_metrics(al,min_valid=10,min_fraction=.5)},error=function(e)e)
+  oc<-tryCatch({if(inherits(al,"error"))stop(conditionMessage(al));pca_boot_oc(al,min_valid=10,min_fraction=.5)},error=function(e)e)
+  for(t in c("dot","eligibility")) add(paste0("bootstrap_variable_",t),{if(inherits(met,"error"))stop(conditionMessage(met));pca_plot_variable(met,t,style=style)})
+  for(t in c("threshold","margin","frequency","trajectory","eligibility","selection")) add(paste0("bootstrap_oc_",t),{if(inherits(oc,"error"))stop(conditionMessage(oc));pca_plot_oc(oc,t,style=style)})
+}
+views<-list(scores=function()pca_3d_data(f,group=iris$Species),experimental=function()pca_3d_data(m,"experimental",links=TRUE),biplot=function()pca_3d_data(f,"biplot",vector_scale=3),clusters=function()pca_3d_data(cl,"clusters"),trajectory=function()pca_3d_data(tf,"trajectory",view="observations"),loadings=function()pca_3d_data(f,"loadings"))
+for(n in names(views)) {
+  add(paste0("3d_",n),pca_plot_3d(views[[n]](),style=style),"html")
+  add(paste0("projections_",n),pca_plot_3d_static(views[[n]](),style=style))
+}
+utils::write.csv(do.call(rbind,records),file.path(out,"ledger.csv"),row.names=FALSE)
+if(length(results)) utils::write.csv(do.call(rbind,results),file.path(out,"manifest.csv"),row.names=FALSE)
+writeLines(capture.output(sessionInfo()),file.path(out,"sessionInfo.txt"))
+cat("Gallery attempts recorded. Inspect every failed item and review successful figures manually.\n")

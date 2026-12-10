@@ -1,0 +1,21 @@
+chapter,figure,file,data,title,description
+32,1,R09-32-01.svg,data/R09-32-01.csv,"Same trial, different active geometry","G02 circles are rows, diamonds are means. Each panel uses its own fitted scaling, axes and variance denominator."
+32,2,R09-32-02.svg,data/R09-32-02.csv,Observed hulls and descriptive 95% ellipses,"G02 individual scores. Solid hulls; dashed covariance ellipses with nominal Gaussian content, not confidence regions."
+32,3,R09-32-03.svg,data/R09-32-03.csv,Incomplete blocks: adjusted profiles and raw projections,G03: equal-block marginal means from full-rank additive fixed model; crosses are raw means projected into adjusted axes.
+32,4,R09-32-04.svg,data/R09-32-04.csv,Repeated observations: plot-specific trajectories,"G06, squares mark first occasion and triangles mark last. Lines connect observed times in the same plot."
+32,5,R09-32-05.svg,data/R09-32-05.csv,Nonlinear preprocessing changes the centroid identity,"G01 log1p PCA; diamonds: transformed original means; crosses: means of transformed projected rows. Connecting lines are differences, not uncertainty."
+33,1,R09-33-01.svg,data/R09-33-01.csv,Ward groups in the fitted score space,"G09 standardized PCA, Ward clustering on PC1–PC2, k=3; hulls are descriptive."
+33,2,R09-33-02.svg,data/R09-33-02.csv,Silhouettes expose ambiguous observations,"G09, same Ward result and same Euclidean metric. A negative width is a diagnostic, not automatic exclusion."
+33,3,R09-33-03.svg,data/R09-33-03.csv,Density labels change with neighbourhood radius,"G10, same PCA coordinates and min_samples=5. Noise shown by crosses; cluster label 0 in CSV denotes noise."
+33,4,R09-33-04.svg,data/R09-33-04.csv,Refitted bootstrap: coassociation,"G09 independent R08 reference, 80 attempted draws. Identical row order for both matrices; ordering uses known simulation labels only."
+33,5,R09-33-05.svg,data/R09-33-05.csv,Refitted bootstrap: pair support,"G09 independent R08 reference, 80 attempted draws. Identical row order for both matrices; ordering uses known simulation labels only."
+34,1,R09-34-01.svg,data/R09-34-01.csv,Signed coefficients are not correlations,"G07 correlation PCA, PC1, sign chosen by largest coefficient. Correlations equal coefficients times square root of eigenvalue."
+34,2,R09-34-02.svg,data/R09-34-02.csv,Ranked contribution and cumulative share,G07 PC1. Equal-share reference is descriptive; cumulative line uses the right axis.
+34,3,R09-34-03.svg,data/R09-34-03.csv,Communality of the first two components,"G07 correlation PCA; each stack is variable-specific, not a share of total PC variance."
+34,4,R09-34-04.svg,data/R09-34-04.csv,Conditional bootstrap contribution intervals,"G07, 240 iid draws, independent full-spectrum assignment, sign alignment, relative gap >=.05 and similarity >=.70. Pointwise percentile intervals only; not calibrated."
+34,5,R09-34-05.svg,data/R09-34-05.csv,Redundancy is not identical to importance,G08 signed correlations ordered by complete linkage on 1 − |r|; no variables excluded.
+35,1,R09-35-01.svg,data/R09-35-01.csv,Ovalles–Collins cutoffs in coefficient units,"G07 correlation PCA; strict inequality, not a test of significance."
+35,2,R09-35-02.svg,data/R09-35-02.csv,Selection margins show the distance from the rule,"G07, correlation-scale margin. Positive means selected; equality is not selected."
+35,3,R09-35-03.svg,data/R09-35-03.csv,Selection sensitivity across the cutoff grid,"G07 deterministic, blue=selected and gray=not selected. Grid fraction is not bootstrap stability."
+35,4,R09-35-04.svg,data/R09-35-04.csv,Bootstrap selection trajectories,G07 independent reference; same eligible draws within each component for all cutoffs. Frequencies are not posterior probabilities.
+35,5,R09-35-05.svg,data/R09-35-05.csv,Bootstrap margins and eligibility,"G07 conditional pointwise percentile margins at c=.60, eligibility counts in legend. No inferential calibration."

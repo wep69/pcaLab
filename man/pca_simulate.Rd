@@ -49,4 +49,11 @@ s$eigenvalues
 # recover the planted subspace with classical PCA
 fit <- pca_fit(s$data, scale = FALSE)
 fit$eigenvalues[1:3]
+
+# Inject casewise contamination for sensitivity analysis.
+a <- pca_simulate(n = 80, p = 6, rank = 2, casewise = 0.05, seed = 7)
+summary(a$data)
+# Increase residual noise while keeping a low-dimensional signal.
+b <- pca_simulate(n = 80, p = 6, rank = 2, noise = 1, seed = 7)
+dim(b$data)
 }

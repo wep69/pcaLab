@@ -11,6 +11,9 @@ pca_teach_svd(data = NULL, scale = FALSE)
 
 \item{scale}{Standardize variables.}
 }
+\value{
+An object of class pca_teaching. Its data list contains U, D (singular values), V, and the corresponding PCA eigenvalues.
+}
 \description{
 Teach singular value decomposition and its equivalence to PCA
 }
@@ -18,4 +21,9 @@ Teach singular value decomposition and its equivalence to PCA
 t <- pca_teach_svd(iris[, 1:4], scale = TRUE)
 head(t$data$V)
 t$data$eigenvalues
+
+# Default simulated agronomy demonstration.
+pca_teach_svd()$data$eigenvalues
+# Covariance SVD rather than standardized SVD.
+pca_teach_svd(iris[, 1:4], scale = FALSE)$data$eigenvalues
 }

@@ -1,0 +1,6 @@
+id,file,title,baseline_R07_words,narrative_words,added_words,ratio_to_main,word_gate,new_figures,new_cases,new_exercises,new_R_blocks,mathml,html_bytes
+27,v27-hierarchical-clustering.Rmd,Hierarchical clustering and geometry of distances,1108,6525,5417,0.525278,PASS,5,3,5,7,24,255004
+28,v28-partition-density-clustering.Rmd,Partition and density clustering with noise,962,6480,5518,0.521655,PASS,5,3,5,6,11,287600
+29,v29-soft-clustering.Rmd,Gaussian mixtures and fuzzy membership,893,6461,5568,0.520126,PASS,5,3,5,7,29,285516
+30,v30-cluster-validation.Rmd,Cluster validation and candidate comparison,1113,6447,5334,0.518999,PASS,5,3,5,5,25,207256
+31,v31-cluster-bootstrap-consensus.Rmd,Bootstrap clustering stability and coassociation,1232,6558,5326,0.527934,PASS,5,3,5,6,18,474223

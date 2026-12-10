@@ -62,6 +62,12 @@ pca_tour(
 
   Additional arguments passed to tourr animation/history functions.
 
+## Value
+
+A saved tour history when save_history is TRUE or type is history; an
+invisible normalized GIF path when gif_file is supplied; otherwise the
+result of tourr::animate_xy.
+
 ## Examples
 
 ``` r

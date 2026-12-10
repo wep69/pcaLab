@@ -1,0 +1,26 @@
+chapter,number,file,title,description
+27,1,v27_01.svg,Ward hierarchy,"Independent SciPy dendrogram; contracted nodes show counts, not individual labels."
+27,2,v27_02.svg,Linkage under contamination,"G10, fixed score plane, three groups; colors are local labels."
+27,3,v27_03.svg,Cophenetic fidelity,Pearson correlation of pairwise input and cophenetic distances.
+27,4,v27_04.svg,Distinct clustering targets,Separate fitted score spaces; no cross-level label equivalence.
+27,5,v27_05.svg,Merge height profiles,Heights compare within the same linkage; scales need not match between linkages.
+28,1,v28_01.svg,Partition candidate curves,"Medoid partitions evaluated with common Euclidean criteria, not their own objective."
+28,2,v28_02.svg,Centroid and medoid partitions,"Same geometry, three groups; independent algorithms."
+28,3,v28_03.svg,Density sensitivity,Noise excluded from silhouette; undefined metrics shown as gaps.
+28,4,v28_04.svg,Noise and neighborhoods,"G10: same minPts=5, different radii."
+28,5,v28_05.svg,High-dimensional sensitivity,"32 observations, 80 variables; q varies within centered rank bound."
+29,1,v29_01.svg,Soft membership maps,Gaussian posterior vs fuzzy degree; separate order and labels.
+29,2,v29_02.svg,Ambiguity in near-tie geometry,G11: entropy is conditional on different membership definitions.
+29,3,v29_03.svg,Fuzzifier sensitivity,Independent fitted centers vary with m.
+29,4,v29_04.svg,Ambiguity and contamination,A confidently assigned extreme may remain a diagnostic concern.
+29,5,v29_05.svg,Decision ambiguity,Maximum and difference of top two memberships answer different questions.
+30,1,v30_01.svg,External versus internal criteria,ARI uses generating labels only for synthetic G09; coverage accompanies density metrics.
+30,2,v30_02.svg,Contingency table,"Permutation of fitted labels changes columns, not ARI."
+30,3,v30_03.svg,Coverage and silhouette,No ordinary cluster assigned to noise; undefined values omitted.
+30,4,v30_04.svg,Criteria disagreement,No generating cluster truth is available for this covariance fixture.
+30,5,v30_05.svg,Agreement among candidates,Agreement is symmetric and invariant to label renumbering.
+31,1,v31_01.svg,Fixed geometry and PCA refitting,"G09, independent row bootstrap, 80 attempts each, min pair count 5."
+31,2,v31_02.svg,Pair eligibility counts,Support differs by pair even for complete data.
+31,3,v31_03.svg,Whole-block resampling,G02: five treatment profiles reconstructed from resampled blocks.
+31,4,v31_04.svg,Groupwise Jaccard,Group identities are local to the case; not directly matched across cases.
+31,5,v31_05.svg,Noise-rich consensus,"G10: undefined cells remain blank, not zero; density labels mapped back to sampled IDs."

@@ -1,0 +1,11 @@
+{
+  "rank implies support": true,
+  "orthogonality and sums separated": true,
+  "fixed spectrum separated": true,
+  "orthogonality and sums near_tie": true,
+  "fixed spectrum near_tie": true,
+  "orthogonality and sums G07": true,
+  "Procrustes basis and covariance": true,
+  "monotone OC frequencies": true,
+  "joint count conservation": true
+}

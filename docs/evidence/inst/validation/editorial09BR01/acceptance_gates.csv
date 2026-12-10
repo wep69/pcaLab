@@ -1,0 +1,16 @@
+gate,criterion,method,status
+E01,Exactly 40 named Rmd files; same IDs and paths,static,pending final review
+E02,Main narrative 11400-12600 words; 39 chapters 50-60% of actual main narrative,static,pending final review
+E03,Chapter-specific mathematical and conceptual accuracy,expert review,pending final review
+E04,At least three substantively contrasting cases per specialized chapter,expert review,pending final review
+E05,Five exercises plus solutions per chapter,expert review,pending final review
+E06,117 exported functions assigned and documented,static + expert review,pending final review
+E07,40 original infographic hashes and links preserved,static,pending final review
+E08,"Data dictionary, provenance, seed, estimand and analysis-unit declarations",expert review,pending final review
+E09,Citation keys resolve; metadata verified; bibliography pruned per chapter,static + expert review,pending final review
+E10,"Figure data source and execution status explicit; captions, units and alt text",expert review,pending final review
+E11,No fabricated R output or calibration claim,expert review,pending final review
+E12,"40 standalone HTML reading editions, local links audited",static + visual review,pending final review
+E13,"R parse, independent examples, optional engines and package check",R runtime,pending final review
+E14,Benchmark results independently labeled; no unsupported performance claims,expert review,pending final review
+E15,Knitr/pkgdown rendered; numerical agreement and visual inspection,R runtime + visual review,pending final review

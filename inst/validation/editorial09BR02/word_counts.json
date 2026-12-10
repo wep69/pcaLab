@@ -1,0 +1,59 @@
+{
+  "narrative_words": 12422,
+  "specialized_min": 6211,
+  "specialized_max": 7453,
+  "parts": [
+    {
+      "part": "I. From a scientific question to a multivariate estimand",
+      "words": 661
+    },
+    {
+      "part": "II. Geometry: directions, projections and distances",
+      "words": 720
+    },
+    {
+      "part": "III. Algebra: covariance, eigenvectors, SVD and reconstruction",
+      "words": 955
+    },
+    {
+      "part": "IV. Preprocessing and choosing the appropriate model",
+      "words": 768
+    },
+    {
+      "part": "V. Retention, inference and diagnostic reasoning",
+      "words": 751
+    },
+    {
+      "part": "VI. Experimental PCA: observations, profiles and designed effects",
+      "words": 1630
+    },
+    {
+      "part": "VII. Variable metrics: coefficients, correlations and captured variance",
+      "words": 936
+    },
+    {
+      "part": "VIII. Ovalles\u2013Collins screening: the original rule and its extensions",
+      "words": 809
+    },
+    {
+      "part": "IX. Bootstrap uncertainty and stable subspaces",
+      "words": 1563
+    },
+    {
+      "part": "X. Clustering on PCA coordinates",
+      "words": 1120
+    },
+    {
+      "part": "XI. Visualizations for interpretation and communication",
+      "words": 537
+    },
+    {
+      "part": "XII. Applications, reproducible reporting and benchmark evidence",
+      "words": 635
+    },
+    {
+      "part": "XIII. Five end-to-end workflows and practice problems",
+      "words": 1324
+    }
+  ]
+}

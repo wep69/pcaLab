@@ -51,11 +51,24 @@ A `pca_cluster_boundary` object.
 
 A `pca_cluster_boundary` object with boundary data.
 
+## Details
+
+Label zero denotes noise and is rejected; explicitly subset non-noise
+rows before constructing boundaries.
+
 ## Examples
 
 ``` r
+set.seed(7)
 cl <- pca_cluster(iris[, 1:4], method = "kmeans", k = 3)
 bd <- pca_cluster_boundary(iris[, 1:4], cl$cluster, method = "ellipse")
 nrow(bd$boundaries)
-#> [1] 600
+
+# Convex hulls rather than covariance ellipses.
+set.seed(7)
+cl <- pca_cluster(iris[, 1:4], method = "kmeans", k = 3)
+pca_cluster_boundary(iris[, 1:4], cl$cluster, method = "convex")
+# Change the descriptive ellipse coverage and number of vertices.
+pca_cluster_boundary(iris[, 1:4], cl$cluster, method = "ellipse",
+                     level = 0.80, npoints = 60)
 ```

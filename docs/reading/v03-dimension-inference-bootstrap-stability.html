@@ -1,0 +1,2872 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>How Many Components? Dimensionality, Permutation Inference, Bootstrap, and Stability</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+
+div.csl-bib-body { }
+div.csl-entry {
+clear: both;
+margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+margin-left:2em;
+text-indent:-2em;
+}
+div.csl-left-margin {
+min-width:2em;
+float:left;
+}
+div.csl-right-inline {
+margin-left:2em;
+padding-left:1em;
+}
+div.csl-indent {
+margin-left: 2em;
+} </style>
+  <style type="text/css">body{max-width:960px;margin:2rem auto;padding:0 1.2rem;font:17px/1.65 system-ui,sans-serif;color:#182532}h1,h2,h3{line-height:1.25;color:#153c55}h1{font-size:2rem}h2{margin-top:2rem}a{color:#155d87}table{border-collapse:collapse;display:block;overflow-x:auto}td,th{padding:.45rem .6rem;border-bottom:1px solid #ddd}pre{overflow:auto;background:#f5f7f9;padding:1rem}img{max-width:100%;height:auto}blockquote{border-left:3px solid #738da1;padding-left:1rem;color:#425465}nav#TOC{background:#f5f7f9;padding:1rem}math{max-width:100%;overflow-x:auto} @media print{body{font-size:11pt}pre{white-space:pre-wrap}}</style>
+</head>
+<body><div style="max-width:100%;padding:12px 16px;margin:0 0 18px;border-bottom:1px solid #b9cbd3;background:#f2f7f8;color:#12354a;font:14px system-ui,sans-serif"><a href="../index.html">pcaLab home</a> · <a href="index.html">Reading collection</a> · <a href="../reference/index.html">Function reference</a> · <a href="../resources/index.html">Resources</a><br>Offline reading edition · source snapshot 0.8.0.9024 · R recipes not executed.</div>
+<header id="title-block-header">
+<h1 class="title">How Many Components? Dimensionality, Permutation
+Inference, Bootstrap, and Stability</h1>
+</header>
+<details style="margin:1rem 0;padding:.6rem;border:1px solid #cdd6dd;border-radius:5px"><summary style="cursor:pointer;font-weight:600">Table of contents</summary><nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#data-initialization" id="toc-data-initialization">Data
+initialization</a></li>
+<li><a href="#part-i.-three-distinct-questions-about-component-number" id="toc-part-i.-three-distinct-questions-about-component-number">Part I.
+Three distinct questions about component number</a>
+<ul>
+<li><a href="#learning-objectives-and-scope" id="toc-learning-objectives-and-scope">Learning objectives and
+scope</a></li>
+</ul></li>
+<li><a href="#part-ii.-descriptive-retention-and-null-spectra" id="toc-part-ii.-descriptive-retention-and-null-spectra">Part II.
+Descriptive retention and null spectra</a>
+<ul>
+<li><a href="#cumulative-variation-and-the-scree-plot" id="toc-cumulative-variation-and-the-scree-plot">Cumulative variation
+and the scree plot</a></li>
+<li><a href="#the-broken-stick-reference" id="toc-the-broken-stick-reference">The broken-stick reference</a></li>
+<li><a href="#parallel-analysis" id="toc-parallel-analysis">Parallel
+analysis</a></li>
+</ul></li>
+<li><a href="#part-iii.-case-a-a-four-trait-spectrum-from-g01" id="toc-part-iii.-case-a-a-four-trait-spectrum-from-g01">Part III. Case
+A: a four-trait spectrum from G01</a>
+<ul>
+<li><a href="#permutation-inference-is-a-separate-question" id="toc-permutation-inference-is-a-separate-question">Permutation
+inference is a separate question</a></li>
+</ul></li>
+<li><a href="#part-iv.-case-b-masked-reconstruction-and-validation-leakage" id="toc-part-iv.-case-b-masked-reconstruction-and-validation-leakage">Part
+IV. Case B: masked reconstruction and validation leakage</a>
+<ul>
+<li><a href="#training-loss-versus-validation-loss" id="toc-training-loss-versus-validation-loss">Training loss versus
+validation loss</a></li>
+<li><a href="#leakage-from-preprocessing" id="toc-leakage-from-preprocessing">Leakage from preprocessing</a></li>
+</ul></li>
+<li><a href="#part-v.-case-c-sampling-stability-of-axes-and-planes" id="toc-part-v.-case-c-sampling-stability-of-axes-and-planes">Part V.
+Case C: sampling stability of axes and planes</a>
+<ul>
+<li><a href="#sign-swapping-and-rotation" id="toc-sign-swapping-and-rotation">Sign, swapping and rotation</a></li>
+<li><a href="#conditional-reporting-and-the-pilot-coverage-evidence" id="toc-conditional-reporting-and-the-pilot-coverage-evidence">Conditional
+reporting and the pilot coverage evidence</a></li>
+</ul></li>
+<li><a href="#part-vi.-decision-rules-pitfalls-and-exercises" id="toc-part-vi.-decision-rules-pitfalls-and-exercises">Part VI.
+Decision rules, pitfalls and exercises</a>
+<ul>
+<li><a href="#a-practical-decision-record" id="toc-a-practical-decision-record">A practical decision
+record</a></li>
+<li><a href="#common-errors-and-scientific-reporting" id="toc-common-errors-and-scientific-reporting">Common errors and
+scientific reporting</a></li>
+<li><a href="#exact-global-statistics-and-the-scope-of-multiplicity-adjustment" id="toc-exact-global-statistics-and-the-scope-of-multiplicity-adjustment">Exact
+global statistics and the scope of multiplicity adjustment</a></li>
+<li><a href="#exercises-and-worked-solutions" id="toc-exercises-and-worked-solutions">Exercises and worked
+solutions</a></li>
+<li><a href="#reproducibility-and-where-to-continue" id="toc-reproducibility-and-where-to-continue">Reproducibility and where
+to continue</a></li>
+</ul></li>
+<li><a href="#extended-investigation.-design-null-distributions-and-the-cost-of-choosing-a-rank" id="toc-extended-investigation.-design-null-distributions-and-the-cost-of-choosing-a-rank">Extended
+investigation. Design, null distributions and the cost of choosing a
+rank</a>
+<ul>
+<li><a href="#the-null-experiment-must-preserve-the-structure-that-is-not-being-tested" id="toc-the-null-experiment-must-preserve-the-structure-that-is-not-being-tested">The
+null experiment must preserve the structure that is not being
+tested</a></li>
+<li><a href="#sequential-retention-decisions-and-the-multiplicity-problem" id="toc-sequential-retention-decisions-and-the-multiplicity-problem">Sequential
+retention decisions and the multiplicity problem</a></li>
+<li><a href="#validation-of-the-entire-pipeline-rather-than-validation-of-the-final-matrix" id="toc-validation-of-the-entire-pipeline-rather-than-validation-of-the-final-matrix">Validation
+of the entire pipeline rather than validation of the final
+matrix</a></li>
+<li><a href="#distinguish-failure-to-identify-an-axis-from-failure-to-estimate-a-subspace" id="toc-distinguish-failure-to-identify-an-axis-from-failure-to-estimate-a-subspace">Distinguish
+failure to identify an axis from failure to estimate a subspace</a></li>
+<li><a href="#a-decision-table-that-a-reviewer-can-reproduce" id="toc-a-decision-table-that-a-reviewer-can-reproduce">A decision table
+that a reviewer can reproduce</a></li>
+</ul></li>
+<li><a href="#references" id="toc-references">References</a></li>
+</ul>
+</nav></details>
+<p><a href="index.html">Collection index</a> · <a href="v02-classical-preprocessing-interpretation.html">Previous
+chapter</a> · <a href="v04-diagnostics-robust-sparse-rpca.html">Next
+chapter</a> · <a href="v00-start-here-integrated-workflow.html">Integrated
+tutorial</a></p>
+<blockquote>
+<p><strong>Integrated reading edition 0.8.0.9018 (R11).</strong>
+Original chapter text, figures, and historical version statements are
+preserved. R code is displayed, not executed. Numerical evidence retains
+its original provenance. The current source package is a candidate, not
+a validated release.</p>
+</blockquote>
+<p><strong>Prerequisites:</strong> <a href="v01-foundations-eigen-svd-and-reconstruction.html">v01</a> · <a href="v02-classical-preprocessing-interpretation.html">v02</a></p>
+<p><strong>Reading edition for pcaLab 0.8.0.9008.</strong> The chapter
+contains mathematical derivations, synthetic registry datasets,
+independent numerical reference figures and R recipes. All R examples
+are intentionally unevaluated. No R package output, performance
+measurement, or runtime validation is claimed. The original infographic
+is a conceptual summary; the five additional figures are independent
+calculations and explicitly labeled.</p>
+<figure>
+<svg id="svg_d551905a81662bdde5ff" alt="Original infographic for v03, preserved from 09D." width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc"><title id="svg_d551905a81662bdde5ff_title">Dimensionality, inference and stability</title><desc id="svg_d551905a81662bdde5ff_desc">Choosing a retained subspace needs more than one rule. State the objective of dimensionality selection. Fit preprocessing inside each validation split. Use appropriate exchangeability for inference. Thresholds for retained variance are conventions, not significance tests.</desc><rect x="0" y="0" width="1600" height="1000" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1" /><rect x="0" y="0" width="1600" height="155" rx="0" fill="#123552" stroke="none" stroke-width="1" /><rect x="0" y="0" width="13" height="1000" rx="0" fill="#0072B2" stroke="none" stroke-width="1" /><text x="64" y="39" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#C4E1F2" font-weight="bold" text-anchor="start">pcaLab  /  SCIENTIFIC INFOGRAPHICS</text><text x="1536" y="39" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#C4E1F2" font-weight="bold" text-anchor="end">VIGNETTE 03  /  FIGURE 04</text><text x="64" y="92" font-family="DejaVu Sans, sans-serif" font-size="43" fill="#FFFFFF" font-weight="bold" text-anchor="start">Dimensionality, inference and stability</text><text x="64" y="130" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#DCEAF2" font-weight="normal" text-anchor="start">Choosing a retained subspace needs more than one rule</text><rect x="64" y="177" width="472" height="402" rx="15" fill="#FFFFFF" stroke="#D7E2E9" stroke-width="2" /><rect x="64" y="177" width="472" height="8" rx="4" fill="#0072B2" stroke="none" stroke-width="1" /><circle cx="98" cy="214" r="17" fill="#0072B2" stroke="none" stroke-width="1"></circle><text x="98" y="221" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#FFFFFF" font-weight="bold" text-anchor="middle">1</text><text x="126" y="221" font-family="DejaVu Sans, sans-serif" font-size="27" fill="#25394A" font-weight="bold" text-anchor="start">Inspect the spectrum</text><rect x="83" y="263" width="434" height="165" rx="9" fill="#F2F6F8" stroke="none" stroke-width="1" /><g transform="translate(95 267)"><line x1="42" y1="120" x2="375" y2="120" stroke="#697B8A" stroke-width="1.5" stroke-linecap="round"></line><line x1="42" y1="120" x2="42" y2="15" stroke="#697B8A" stroke-width="1.5" stroke-linecap="round"></line><path d="M65 20.0 L130 70.0 L195 96.0 L260 108.0 L325 115.0" fill="none" stroke="#0072B2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><circle cx="65" cy="20.0" r="5" fill="#0072B2" stroke="none" stroke-width="1"></circle><text x="65" y="140" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#536778" font-weight="normal" text-anchor="middle">1</text><circle cx="130" cy="70.0" r="5" fill="#0072B2" stroke="none" stroke-width="1"></circle><text x="130" y="140" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#536778" font-weight="normal" text-anchor="middle">2</text><circle cx="195" cy="96.0" r="5" fill="#0072B2" stroke="none" stroke-width="1"></circle><text x="195" y="140" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#536778" font-weight="normal" text-anchor="middle">3</text><circle cx="260" cy="108.0" r="5" fill="#0072B2" stroke="none" stroke-width="1"></circle><text x="260" y="140" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#536778" font-weight="normal" text-anchor="middle">4</text><circle cx="325" cy="115.0" r="5" fill="#0072B2" stroke="none" stroke-width="1"></circle><text x="325" y="140" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#536778" font-weight="normal" text-anchor="middle">5</text><text x="205" y="13" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#536778" font-weight="normal" text-anchor="middle">Illustrative eigenspectrum</text></g><text x="88" y="463" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#25394A" font-weight="normal" text-anchor="start">Compare elbow, cumulative</text><text x="88" y="493" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#25394A" font-weight="normal" text-anchor="start">variation and broken-stick criteria.</text><rect x="564" y="177" width="472" height="402" rx="15" fill="#FFFFFF" stroke="#D7E2E9" stroke-width="2" /><rect x="564" y="177" width="472" height="8" rx="4" fill="#B94E00" stroke="none" stroke-width="1" /><circle cx="598" cy="214" r="17" fill="#B94E00" stroke="none" stroke-width="1"></circle><text x="598" y="221" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#FFFFFF" font-weight="bold" text-anchor="middle">2</text><text x="626" y="221" font-family="DejaVu Sans, sans-serif" font-size="27" fill="#25394A" font-weight="bold" text-anchor="start">Check null or held-out</text><text x="626" y="253" font-family="DejaVu Sans, sans-serif" font-size="27" fill="#25394A" font-weight="bold" text-anchor="start">behavior</text><rect x="583" y="263" width="434" height="165" rx="9" fill="#F2F6F8" stroke="none" stroke-width="1" /><g transform="translate(595 267)"><rect x="42" y="22" width="27" height="44" rx="3" fill="#0072B2" stroke="none" stroke-width="1" /><rect x="74" y="22" width="27" height="44" rx="3" fill="#0072B2" stroke="none" stroke-width="1" /><rect x="106" y="22" width="27" height="44" rx="3" fill="#0072B2" stroke="none" stroke-width="1" /><rect x="138" y="22" width="27" height="44" rx="3" fill="#0072B2" stroke="none" stroke-width="1" /><rect x="170" y="22" width="27" height="44" rx="3" fill="#0072B2" stroke="none" stroke-width="1" /><rect x="202" y="22" width="27" height="44" rx="3" fill="#0072B2" stroke="none" stroke-width="1" /><rect x="234" y="22" width="27" height="44" rx="3" fill="#0072B2" stroke="none" stroke-width="1" /><rect x="266" y="22" width="27" height="44" rx="3" fill="#B94E00" stroke="none" stroke-width="1" /><rect x="298" y="22" width="27" height="44" rx="3" fill="#B94E00" stroke="none" stroke-width="1" /><rect x="330" y="22" width="27" height="44" rx="3" fill="#B94E00" stroke="none" stroke-width="1" /><rect x="44" y="82" width="212" height="30" rx="4" fill="#E8F2F8" stroke="none" stroke-width="1" /><rect x="268" y="82" width="90" height="30" rx="4" fill="#F9E9DC" stroke="none" stroke-width="1" /><text x="150" y="104" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#0072B2" font-weight="normal" text-anchor="middle">Train / fit</text><text x="313" y="104" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#B94E00" font-weight="normal" text-anchor="middle">Test</text><text x="205" y="145" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#536778" font-weight="normal" text-anchor="middle">Fit first; evaluate separately</text></g><text x="588" y="463" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#25394A" font-weight="normal" text-anchor="start">Parallel analysis uses a null</text><text x="588" y="493" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#25394A" font-weight="normal" text-anchor="start">spectrum, cross-validation</text><text x="588" y="523" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#25394A" font-weight="normal" text-anchor="start">measures reconstruction on</text><text x="588" y="553" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#25394A" font-weight="normal" text-anchor="start">withheld entries.</text><rect x="1064" y="177" width="472" height="402" rx="15" fill="#FFFFFF" stroke="#D7E2E9" stroke-width="2" /><rect x="1064" y="177" width="472" height="8" rx="4" fill="#007A59" stroke="none" stroke-width="1" /><circle cx="1098" cy="214" r="17" fill="#007A59" stroke="none" stroke-width="1"></circle><text x="1098" y="221" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#FFFFFF" font-weight="bold" text-anchor="middle">3</text><text x="1126" y="221" font-family="DejaVu Sans, sans-serif" font-size="27" fill="#25394A" font-weight="bold" text-anchor="start">Audit stability</text><rect x="1083" y="263" width="434" height="165" rx="9" fill="#F2F6F8" stroke="none" stroke-width="1" /><g transform="translate(1095 267)"><path d="M 45 104 L 255 124 L 368 42 L 158 22 Z" fill="#EAF2F7" stroke="#D7E2E9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /><line x1="205" y1="74" x2="340" y2="87" stroke="#0072B2" stroke-width="3" stroke-linecap="round"></line><line x1="205" y1="74" x2="281" y2="24" stroke="#B94E00" stroke-width="3" stroke-linecap="round"></line><line x1="205" y1="74" x2="115" y2="107" stroke="#007A59" stroke-width="3" stroke-linecap="round"></line><circle cx="205" cy="74" r="4" fill="#25394A" stroke="none" stroke-width="1"></circle><text x="205" y="147" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#536778" font-weight="normal" text-anchor="middle">Different bases, same plane (schematic)</text></g><text x="1088" y="463" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#25394A" font-weight="normal" text-anchor="start">Compare axes only when</text><text x="1088" y="493" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#25394A" font-weight="normal" text-anchor="start">identifiable, inspect the projector</text><text x="1088" y="523" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#25394A" font-weight="normal" text-anchor="start">for near ties.</text><rect x="64" y="600" width="1472" height="84" rx="11" fill="#EAF3F8" stroke="none" stroke-width="1" /><text x="85" y="625" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#123552" font-weight="bold" text-anchor="start">KEY RELATION  /  DECISION RULE</text><text x="85" y="661.0" font-family="DejaVu Sans, sans-serif" font-size="28" fill="#123552" font-weight="bold" text-anchor="start">Cumulative PVE(k) = Σ(h≤k) λh / Σ(all h) λh</text><text x="64" y="719" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#123552" font-weight="bold" text-anchor="start">READ THE RESULT</text><rect x="64" y="739" width="472" height="122" rx="8" fill="#F2F6F8" stroke="none" stroke-width="1" /><rect x="64" y="739" width="5" height="122" rx="2" fill="#0072B2" stroke="none" stroke-width="1" /><text x="87" y="770" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#25394A" font-weight="normal" text-anchor="start">State the objective of dimensionality</text><text x="87" y="799" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#25394A" font-weight="normal" text-anchor="start">selection.</text><rect x="564" y="739" width="472" height="122" rx="8" fill="#F2F6F8" stroke="none" stroke-width="1" /><rect x="564" y="739" width="5" height="122" rx="2" fill="#B94E00" stroke="none" stroke-width="1" /><text x="587" y="770" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#25394A" font-weight="normal" text-anchor="start">Fit preprocessing inside each</text><text x="587" y="799" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#25394A" font-weight="normal" text-anchor="start">validation split.</text><rect x="1064" y="739" width="472" height="122" rx="8" fill="#F2F6F8" stroke="none" stroke-width="1" /><rect x="1064" y="739" width="5" height="122" rx="2" fill="#007A59" stroke="none" stroke-width="1" /><text x="1087" y="770" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#25394A" font-weight="normal" text-anchor="start">Use appropriate exchangeability for</text><text x="1087" y="799" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#25394A" font-weight="normal" text-anchor="start">inference.</text><text x="64" y="891" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#123552" font-weight="bold" text-anchor="start">R WORKFLOW</text><text x="225" y="891.0" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#0072B2" font-weight="bold" text-anchor="start">pca_ncomp · pca_parallel · pca_cv · pca_stability</text><line x1="64" y1="910" x2="1536" y2="910" stroke="#D7E2E9" stroke-width="1.5" stroke-linecap="round"></line><text x="64" y="936" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#B94E00" font-weight="bold" text-anchor="start">INTERPRETATION LIMIT</text><text x="290" y="936" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#25394A" font-weight="normal" text-anchor="start">Thresholds for retained variance are conventions, not significance tests.</text><text x="64" y="982" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#536778" font-weight="normal" text-anchor="start">pcaLab 0.8.0.9004  •  English teaching reference  •  Diagrams are schematic unless numerical values are stated.</text><text x="1536" y="982" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#536778" font-weight="normal" text-anchor="end">04 / 40</text></svg>
+<figcaption aria-hidden="true">Original infographic for v03, preserved
+from 09D.</figcaption>
+</figure>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">eval=</span><span class="cn">FALSE</span>, <span class="at">collapse=</span><span class="cn">TRUE</span>, <span class="at">comment=</span><span class="st">&quot;#&gt;&quot;</span>)</span></code></pre></div>
+<h2 id="data-initialization">Data initialization</h2>
+<p>The following initialization reads the installed R01 registry and
+selects only the active columns in their recorded order. Run it once in
+a clean R session before the chapter’s recipes. All examples are
+intentionally unevaluated in the reading edition.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pcaLab)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>root <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">&quot;validation&quot;</span>, <span class="st">&quot;editorial09BR01&quot;</span>, <span class="at">package=</span><span class="st">&quot;pcaLab&quot;</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nzchar</span>(root))</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>registry <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">file.path</span>(root,<span class="st">&quot;dataset_registry.csv&quot;</span>), <span class="at">stringsAsFactors=</span><span class="cn">FALSE</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>get_case <span class="ot">&lt;-</span> <span class="cf">function</span>(id) {</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  r <span class="ot">&lt;-</span> registry[registry<span class="sc">$</span>dataset<span class="sc">==</span>id,,drop<span class="ot">=</span><span class="cn">FALSE</span>]</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">nrow</span>(r)<span class="sc">==</span><span class="dv">1</span><span class="dt">L</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">file.path</span>(root,<span class="st">&quot;datasets&quot;</span>,r<span class="sc">$</span>file),<span class="at">stringsAsFactors=</span><span class="cn">FALSE</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  vars <span class="ot">&lt;-</span> <span class="fu">strsplit</span>(r<span class="sc">$</span>response_columns,<span class="st">&quot;;&quot;</span>,<span class="at">fixed=</span><span class="cn">TRUE</span>)[[<span class="dv">1</span><span class="dt">L</span>]]</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">data=</span>d, <span class="at">x=</span><span class="fu">as.matrix</span>(d[,vars,<span class="at">drop=</span><span class="cn">FALSE</span>]), <span class="at">registry=</span>r)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h1 id="part-i.-three-distinct-questions-about-component-number">Part I.
+Three distinct questions about component number</h1>
+<p>How many principal components should an agricultural researcher
+retain? There is no answer that follows from the number of measured
+traits alone. The researcher may want a compact score plot, a
+rank-constrained reconstruction, a useful feature representation for
+prediction, or evidence that the covariance structure exceeds an
+explicit null reference. These objectives can imply different dimensions
+even for the same dataset. The uncertainty of the component axes
+introduces a further question: whether a particular direction is
+identifiable under sampling variation. A direction that contributes to
+reconstruction can be unstable as a separately named axis. The review by
+<span class="citation" data-cites="JolliffeCadima2016">Jolliffe and
+Cadima (<a href="#ref-JolliffeCadima2016" role="doc-biblioref">2016</a>)</span> and the comparison by <span class="citation" data-cites="SaccentiCamacho2015">Saccenti and Camacho
+(<a href="#ref-SaccentiCamacho2015" role="doc-biblioref">2015</a>)</span> provide context for
+component-selection methods. Horn’s parallel analysis <span class="citation" data-cites="Horn1965">(<a href="#ref-Horn1965" role="doc-biblioref">Horn 1965</a>)</span> motivates comparison with a
+reference eigenspectrum rather than a fixed universal eigenvalue
+threshold.</p>
+<h2 id="learning-objectives-and-scope">Learning objectives and
+scope</h2>
+<p>This chapter distinguishes descriptive dimensionality, null-reference
+inference, out-of-sample reconstruction and sampling stability. It
+derives the cumulative and broken-stick criteria, discusses parallel
+analysis and standardized permutation inference, explains why masked
+reconstruction validation is not equivalent to held-out-row prediction,
+and introduces principal-angle bootstrap comparisons. Three contrasting
+cases use G01 for spectrum-based criteria, G07 for masking validation,
+and G11 together with the separated covariance fixture from 09A for
+sampling stability. G12 illustrates the high-dimensional rank problem.
+The 09A independent Monte Carlo pilot is interpreted without claiming
+that its intervals calibrate the R implementation. All data are
+synthetic.</p>
+<p>The classical geometry used in most of this chapter is centered and
+complete. Where standardized geometry is required, this is specified
+explicitly. A treatment label does not establish exchangeability. The
+G01 raw matrix is used in an illustrative column-permutation exercise,
+treating its rows as exchangeable for teaching the algorithm; this is
+not a design-based test of randomized treatment effects. Never
+circumvent an experimental-fit restriction by extracting a raw matrix
+and applying a generic procedure to a field trial for which the required
+exchangeability is absent.</p>
+<h1 id="part-ii.-descriptive-retention-and-null-spectra">Part II.
+Descriptive retention and null spectra</h1>
+<h2 id="cumulative-variation-and-the-scree-plot">Cumulative variation
+and the scree plot</h2>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>≥</mo><mi>⋯</mi><mo>≥</mo><msub><mi>λ</mi><mi>r</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda_1\geq\cdots\geq\lambda_r&gt;0</annotation></semantics></math>
+denote the positive eigenvalues of the covariance matrix in the
+specified geometry. A cumulative criterion selects the smallest
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+satisfying</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>h</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><msub><mi>λ</mi><mi>h</mi></msub></mrow><mrow><munderover><mo>∑</mo><mrow><mi>h</mi><mo>=</mo><mn>1</mn></mrow><mi>r</mi></munderover><msub><mi>λ</mi><mi>h</mi></msub></mrow></mfrac><mo>≥</mo><mi>τ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{\sum_{h=1}^{k}\lambda_h}{\sum_{h=1}^{r}\lambda_h}\geq\tau.
+</annotation></semantics></math></p>
+<p>The threshold
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>
+is chosen for a purpose. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>0.80</mn></mrow><annotation encoding="application/x-tex">\tau=0.80</annotation></semantics></math>,
+a rank-two approximation may suffice for an overview. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>0.95</mn></mrow><annotation encoding="application/x-tex">\tau=0.95</annotation></semantics></math>,
+more components may be required to represent variation in the same data.
+Neither threshold is a test that the discarded components consist of
+noise. The denominator must include all relevant variance, including
+omitted directions. In an ordinary correlation PCA it equals the number
+of active nonconstant variables. If an algorithm does not supply a valid
+variance partition, applying this rule to arbitrary reported latent
+variances may have no defensible meaning. The package restricts
+component-selection methods according to the fitted engine and
+experimental status.</p>
+<p>A scree plot displays ordered eigenvalues. A noticeable bend can
+indicate that early components capture a strong low-dimensional
+structure and later components add smaller amounts of variance. But the
+location of the bend depends on the spectrum and on how axes are drawn.
+A smooth decay has no unambiguous elbow. Two large nearly equal
+eigenvalues may describe a meaningful plane without a stable first
+direction. Treat a scree elbow as descriptive evidence, not a formal
+estimate of a unique biological rank.</p>
+<p>The Kaiser rule retains eigenvalues exceeding one in a unit-variance
+correlation PCA. One is the average eigenvalue of that geometry, not a
+universal noise variance. The rule changes meaning in covariance PCA, in
+weighted scatter with a different trace or in shrinkage PCA. At high
+dimension, random correlation matrices can have several eigenvalues
+greater than one. In a centered
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">n\times p</annotation></semantics></math>
+matrix with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">p&gt;n</annotation></semantics></math>,
+at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>
+sample eigenvalues can be positive, even if the population covariance
+has full rank. A numerical threshold cannot resolve the population rank
+without model assumptions.</p>
+<h2 id="the-broken-stick-reference">The broken-stick reference</h2>
+<p>Imagine dividing a unit-length stick at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p-1</annotation></semantics></math>
+independent uniform points and ordering the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+resulting lengths. The expected
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>th
+largest share is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>h</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>p</mi></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mi>h</mi></mrow><mi>p</mi></munderover><mfrac><mn>1</mn><mi>j</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+b_h=\frac1p\sum_{j=h}^{p}\frac1j.
+</annotation></semantics></math></p>
+<p>For four variables the shares are approximately 0.520833, 0.270833,
+0.145833 and 0.062500. They sum to one. The first share is higher than
+the equal allocation of 0.25 because the pieces have been ordered. The
+comparison is useful as a simple reference for a descending spectrum. It
+is not a permutation distribution generated under the actual data
+structure, and it does not establish a sampling-based false-positive
+rate. The ordered shares may be compared with observed proportions, but
+an isolated exceedance after an earlier failure should not automatically
+be interpreted as a contiguous stable principal subspace.</p>
+<h2 id="parallel-analysis">Parallel analysis</h2>
+<p>In a permutation reference, independently permute the rows of each
+active variable. This preserves each marginal distribution but destroys
+the original cross-variable pairing. For an ordinary complete matrix,
+recenter each permuted matrix, calculate its ordered eigenvalues and
+repeat
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+times. For each rank, compare the observed eigenvalue with the reference
+mean or a prespecified quantile. A Gaussian reference instead generates
+independent normal variables, with scale chosen to match the intended
+geometry. These references are not identical when marginal distributions
+depart from Gaussianity. The pcaLab <code>pca_parallel</code>
+implementation uses a strict exceedance of the selected reference
+quantile, with contiguous leading passes for the reported component
+count. If a fitted classical or randomized geometry is passed, the
+stored processed matrix is used; a raw numeric matrix is standardized
+internally. Specify which target was analyzed.</p>
+<p>Column permutations require a defensible null pairing and
+exchangeability. They do not preserve within-block or temporal
+dependence automatically. Permuting measurements individually within
+repeated observations would generally destroy the correlation caused by
+shared experimental units. In an experimental setting, the admissible
+randomizations depend on the scientific null hypothesis and the design.
+A treatment-label permutation within blocks may be appropriate for a
+treatment statistic, but it is not the same as independent column
+permutation for a covariance null. The package’s guard for experimental
+objects is an important safeguard, not an obstacle to be bypassed.</p>
+<h1 id="part-iii.-case-a-a-four-trait-spectrum-from-g01">Part III. Case
+A: a four-trait spectrum from G01</h1>
+<p>G01 has 24 synthetic rows and four quantitative traits. The
+standardized reference eigenvalues are approximately 3.124909, 0.604515,
+0.187675 and 0.082901. The first axis captures 78.12% and the first two
+capture 93.24%. Consequently a 75% cumulative threshold retains one
+axis, 80% retains two, and 95% retains three. This disagreement is
+entirely expected: the thresholds ask different compression questions.
+The Kaiser rule would retain one. The broken-stick reference also shows
+a clear excess on the leading axis. The visual scree bend is pronounced,
+but it does not show whether one axis can predict an external trait or
+whether the axis has a narrow sampling distribution.</p>
+<figure>
+<svg id="svg_19084dddc9adb88f0558" alt="Figure 1. Broken-stick expectations versus observed variance shares; not a significance test. Source: G01. Independent Python reference." width="525.072946pt" height="302.074375pt" viewBox="0 0 525.072946 302.074375">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+    <dc:date>2026-12-04T00:26:51.380799</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="svg_19084dddc9adb88f0558_figure_1">
+  <g id="svg_19084dddc9adb88f0558_patch_1">
+   <path d="M 0 302.074375 
+L 525.072946 302.074375 
+L 525.072946 0 
+L 0 0 
+z
+" style="fill: #ffffff" />
+  </g>
+  <g id="svg_19084dddc9adb88f0558_axes_1">
+   <g id="svg_19084dddc9adb88f0558_patch_2">
+    <path d="M 40.603125 264.518125 
+L 512.720498 264.518125 
+L 512.720498 22.318125 
+L 40.603125 22.318125 
+z
+" style="fill: #ffffff" />
+   </g>
+   <g id="svg_19084dddc9adb88f0558_patch_3">
+    <path d="M 62.063006 264.518125 
+L 101.717133 264.518125 
+L 101.717133 33.851458 
+L 62.063006 33.851458 
+z
+" clip-path="url(#p4f6d933aff)" style="fill: #0072b2" />
+   </g>
+   <g id="svg_19084dddc9adb88f0558_patch_4">
+    <path d="M 178.692791 264.518125 
+L 218.346919 264.518125 
+L 218.346919 219.895563 
+L 178.692791 219.895563 
+z
+" clip-path="url(#p4f6d933aff)" style="fill: #0072b2" />
+   </g>
+   <g id="svg_19084dddc9adb88f0558_patch_5">
+    <path d="M 295.322577 264.518125 
+L 334.976704 264.518125 
+L 334.976704 250.664786 
+L 295.322577 250.664786 
+z
+" clip-path="url(#p4f6d933aff)" style="fill: #0072b2" />
+   </g>
+   <g id="svg_19084dddc9adb88f0558_patch_6">
+    <path d="M 411.952363 264.518125 
+L 451.60649 264.518125 
+L 451.60649 258.398748 
+L 411.952363 258.398748 
+z
+" clip-path="url(#p4f6d933aff)" style="fill: #0072b2" />
+   </g>
+   <g id="svg_19084dddc9adb88f0558_patch_7">
+    <path d="M 101.717133 264.518125 
+L 141.37126 264.518125 
+L 141.37126 110.735862 
+L 101.717133 110.735862 
+z
+" clip-path="url(#p4f6d933aff)" style="fill: #d55e00" />
+   </g>
+   <g id="svg_19084dddc9adb88f0558_patch_8">
+    <path d="M 218.346919 264.518125 
+L 258.001046 264.518125 
+L 258.001046 184.551348 
+L 218.346919 184.551348 
+z
+" clip-path="url(#p4f6d933aff)" style="fill: #d55e00" />
+   </g>
+   <g id="svg_19084dddc9adb88f0558_patch_9">
+    <path d="M 334.976704 264.518125 
+L 374.630832 264.518125 
+L 374.630832 221.459091 
+L 334.976704 221.459091 
+z
+" clip-path="url(#p4f6d933aff)" style="fill: #d55e00" />
+   </g>
+   <g id="svg_19084dddc9adb88f0558_patch_10">
+    <path d="M 451.60649 264.518125 
+L 491.260617 264.518125 
+L 491.260617 246.064253 
+L 451.60649 246.064253 
+z
+" clip-path="url(#p4f6d933aff)" style="fill: #d55e00" />
+   </g>
+   <g id="svg_19084dddc9adb88f0558_matplotlib.axis_1">
+    <g id="svg_19084dddc9adb88f0558_xtick_1">
+     <g id="svg_19084dddc9adb88f0558_line2d_1">
+      <defs>
+       <path id="svg_19084dddc9adb88f0558_m462e4f3c1a" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8" />
+      </defs>
+      <g>
+       <use xlink:href="#svg_19084dddc9adb88f0558_m462e4f3c1a" x="43.40224" y="264.518125" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_19084dddc9adb88f0558_text_1">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="43.40224" y="279.116562" transform="rotate(-0 43.40224 279.116562)">0.5</text>
+     </g>
+    </g>
+    <g id="svg_19084dddc9adb88f0558_xtick_2">
+     <g id="svg_19084dddc9adb88f0558_line2d_2">
+      <g>
+       <use xlink:href="#svg_19084dddc9adb88f0558_m462e4f3c1a" x="101.717133" y="264.518125" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_19084dddc9adb88f0558_text_2">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="101.717133" y="279.116562" transform="rotate(-0 101.717133 279.116562)">1.0</text>
+     </g>
+    </g>
+    <g id="svg_19084dddc9adb88f0558_xtick_3">
+     <g id="svg_19084dddc9adb88f0558_line2d_3">
+      <g>
+       <use xlink:href="#svg_19084dddc9adb88f0558_m462e4f3c1a" x="160.032026" y="264.518125" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_19084dddc9adb88f0558_text_3">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="160.032026" y="279.116562" transform="rotate(-0 160.032026 279.116562)">1.5</text>
+     </g>
+    </g>
+    <g id="svg_19084dddc9adb88f0558_xtick_4">
+     <g id="svg_19084dddc9adb88f0558_line2d_4">
+      <g>
+       <use xlink:href="#svg_19084dddc9adb88f0558_m462e4f3c1a" x="218.346919" y="264.518125" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_19084dddc9adb88f0558_text_4">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="218.346919" y="279.116562" transform="rotate(-0 218.346919 279.116562)">2.0</text>
+     </g>
+    </g>
+    <g id="svg_19084dddc9adb88f0558_xtick_5">
+     <g id="svg_19084dddc9adb88f0558_line2d_5">
+      <g>
+       <use xlink:href="#svg_19084dddc9adb88f0558_m462e4f3c1a" x="276.661812" y="264.518125" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_19084dddc9adb88f0558_text_5">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="276.661812" y="279.116562" transform="rotate(-0 276.661812 279.116562)">2.5</text>
+     </g>
+    </g>
+    <g id="svg_19084dddc9adb88f0558_xtick_6">
+     <g id="svg_19084dddc9adb88f0558_line2d_6">
+      <g>
+       <use xlink:href="#svg_19084dddc9adb88f0558_m462e4f3c1a" x="334.976704" y="264.518125" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_19084dddc9adb88f0558_text_6">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="334.976704" y="279.116562" transform="rotate(-0 334.976704 279.116562)">3.0</text>
+     </g>
+    </g>
+    <g id="svg_19084dddc9adb88f0558_xtick_7">
+     <g id="svg_19084dddc9adb88f0558_line2d_7">
+      <g>
+       <use xlink:href="#svg_19084dddc9adb88f0558_m462e4f3c1a" x="393.291597" y="264.518125" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_19084dddc9adb88f0558_text_7">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="393.291597" y="279.116562" transform="rotate(-0 393.291597 279.116562)">3.5</text>
+     </g>
+    </g>
+    <g id="svg_19084dddc9adb88f0558_xtick_8">
+     <g id="svg_19084dddc9adb88f0558_line2d_8">
+      <g>
+       <use xlink:href="#svg_19084dddc9adb88f0558_m462e4f3c1a" x="451.60649" y="264.518125" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_19084dddc9adb88f0558_text_8">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="451.60649" y="279.116562" transform="rotate(-0 451.60649 279.116562)">4.0</text>
+     </g>
+    </g>
+    <g id="svg_19084dddc9adb88f0558_xtick_9">
+     <g id="svg_19084dddc9adb88f0558_line2d_9">
+      <g>
+       <use xlink:href="#svg_19084dddc9adb88f0558_m462e4f3c1a" x="509.921383" y="264.518125" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_19084dddc9adb88f0558_text_9">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="509.921383" y="279.116562" transform="rotate(-0 509.921383 279.116562)">4.5</text>
+     </g>
+    </g>
+    <g id="svg_19084dddc9adb88f0558_text_10">
+     <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="276.661812" y="292.794687" transform="rotate(-0 276.661812 292.794687)">Component</text>
+    </g>
+   </g>
+   <g id="svg_19084dddc9adb88f0558_matplotlib.axis_2">
+    <g id="svg_19084dddc9adb88f0558_ytick_1">
+     <g id="svg_19084dddc9adb88f0558_line2d_10">
+      <defs>
+       <path id="svg_19084dddc9adb88f0558_m51de624006" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8" />
+      </defs>
+      <g>
+       <use xlink:href="#svg_19084dddc9adb88f0558_m51de624006" x="40.603125" y="264.518125" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_19084dddc9adb88f0558_text_11">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="33.603125" y="268.317344" transform="rotate(-0 33.603125 268.317344)">0</text>
+     </g>
+    </g>
+    <g id="svg_19084dddc9adb88f0558_ytick_2">
+     <g id="svg_19084dddc9adb88f0558_line2d_11">
+      <g>
+       <use xlink:href="#svg_19084dddc9adb88f0558_m51de624006" x="40.603125" y="234.991931" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_19084dddc9adb88f0558_text_12">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="33.603125" y="238.791149" transform="rotate(-0 33.603125 238.791149)">10</text>
+     </g>
+    </g>
+    <g id="svg_19084dddc9adb88f0558_ytick_3">
+     <g id="svg_19084dddc9adb88f0558_line2d_12">
+      <g>
+       <use xlink:href="#svg_19084dddc9adb88f0558_m51de624006" x="40.603125" y="205.465736" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_19084dddc9adb88f0558_text_13">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="33.603125" y="209.264955" transform="rotate(-0 33.603125 209.264955)">20</text>
+     </g>
+    </g>
+    <g id="svg_19084dddc9adb88f0558_ytick_4">
+     <g id="svg_19084dddc9adb88f0558_line2d_13">
+      <g>
+       <use xlink:href="#svg_19084dddc9adb88f0558_m51de624006" x="40.603125" y="175.939542" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_19084dddc9adb88f0558_text_14">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="33.603125" y="179.73876" transform="rotate(-0 33.603125 179.73876)">30</text>
+     </g>
+    </g>
+    <g id="svg_19084dddc9adb88f0558_ytick_5">
+     <g id="svg_19084dddc9adb88f0558_line2d_14">
+      <g>
+       <use xlink:href="#svg_19084dddc9adb88f0558_m51de624006" x="40.603125" y="146.413347" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_19084dddc9adb88f0558_text_15">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="33.603125" y="150.212566" transform="rotate(-0 33.603125 150.212566)">40</text>
+     </g>
+    </g>
+    <g id="svg_19084dddc9adb88f0558_ytick_6">
+     <g id="svg_19084dddc9adb88f0558_line2d_15">
+      <g>
+       <use xlink:href="#svg_19084dddc9adb88f0558_m51de624006" x="40.603125" y="116.887153" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_19084dddc9adb88f0558_text_16">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="33.603125" y="120.686372" transform="rotate(-0 33.603125 120.686372)">50</text>
+     </g>
+    </g>
+    <g id="svg_19084dddc9adb88f0558_ytick_7">
+     <g id="svg_19084dddc9adb88f0558_line2d_16">
+      <g>
+       <use xlink:href="#svg_19084dddc9adb88f0558_m51de624006" x="40.603125" y="87.360958" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_19084dddc9adb88f0558_text_17">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="33.603125" y="91.160177" transform="rotate(-0 33.603125 91.160177)">60</text>
+     </g>
+    </g>
+    <g id="svg_19084dddc9adb88f0558_ytick_8">
+     <g id="svg_19084dddc9adb88f0558_line2d_17">
+      <g>
+       <use xlink:href="#svg_19084dddc9adb88f0558_m51de624006" x="40.603125" y="57.834764" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_19084dddc9adb88f0558_text_18">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="33.603125" y="61.633983" transform="rotate(-0 33.603125 61.633983)">70</text>
+     </g>
+    </g>
+    <g id="svg_19084dddc9adb88f0558_ytick_9">
+     <g id="svg_19084dddc9adb88f0558_line2d_18">
+      <g>
+       <use xlink:href="#svg_19084dddc9adb88f0558_m51de624006" x="40.603125" y="28.30857" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_19084dddc9adb88f0558_text_19">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="33.603125" y="32.107788" transform="rotate(-0 33.603125 32.107788)">80</text>
+     </g>
+    </g>
+    <g id="svg_19084dddc9adb88f0558_text_20">
+     <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="14.798438" y="143.418125" transform="rotate(-90 14.798438 143.418125)">Share (%)</text>
+    </g>
+   </g>
+   <g id="svg_19084dddc9adb88f0558_patch_11">
+    <path d="M 40.603125 264.518125 
+L 40.603125 22.318125 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square" />
+   </g>
+   <g id="svg_19084dddc9adb88f0558_patch_12">
+    <path d="M 40.603125 264.518125 
+L 512.720498 264.518125 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square" />
+   </g>
+   <g id="svg_19084dddc9adb88f0558_text_21">
+    <text style="font-weight: 700; font-size: 12px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="276.661812" y="16.318125" transform="rotate(-0 276.661812 16.318125)">A descriptive random-partition baseline</text>
+   </g>
+   <g id="svg_19084dddc9adb88f0558_legend_1">
+    <g id="svg_19084dddc9adb88f0558_patch_13">
+     <path d="M 412.561123 59.674375 
+L 505.720498 59.674375 
+Q 507.720498 59.674375 507.720498 57.674375 
+L 507.720498 29.318125 
+Q 507.720498 27.318125 505.720498 27.318125 
+L 412.561123 27.318125 
+Q 410.561123 27.318125 410.561123 29.318125 
+L 410.561123 57.674375 
+Q 410.561123 59.674375 412.561123 59.674375 
+z
+" style="fill: #ffffff; opacity: 0.8; stroke: #cccccc; stroke-linejoin: miter" />
+    </g>
+    <g id="svg_19084dddc9adb88f0558_patch_14">
+     <path d="M 414.561123 38.916562 
+L 434.561123 38.916562 
+L 434.561123 31.916562 
+L 414.561123 31.916562 
+z
+" style="fill: #0072b2" />
+    </g>
+    <g id="svg_19084dddc9adb88f0558_text_22">
+     <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: start" x="442.561123" y="38.916562" transform="rotate(-0 442.561123 38.916562)">Observed</text>
+    </g>
+    <g id="svg_19084dddc9adb88f0558_patch_15">
+     <path d="M 414.561123 53.594687 
+L 434.561123 53.594687 
+L 434.561123 46.594687 
+L 414.561123 46.594687 
+z
+" style="fill: #d55e00" />
+    </g>
+    <g id="svg_19084dddc9adb88f0558_text_23">
+     <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: start" x="442.561123" y="53.594687" transform="rotate(-0 442.561123 53.594687)">Broken stick</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="svg_19084dddc9adb88f0558_p4f6d933aff">
+   <rect x="40.603125" y="22.318125" width="472.117373" height="242.2" />
+  </clipPath>
+ </defs>
+</svg>
+<figcaption aria-hidden="true">Figure 1. Broken-stick expectations
+versus observed variance shares; not a significance test. Source: G01.
+Independent Python reference.</figcaption>
+</figure>
+<p>The independent Python parallel-reference calculation used 499 column
+permutations and the 95th percentile of each ordered null eigenvalue,
+using the median-unbiased quantile convention. The reference upper
+eigenvalues were approximately 1.798845, 1.275133, 0.996642 and
+0.745655. Only PC1 exceeded its corresponding upper reference. The
+reference is reproducible under the specified Python seed, but R and
+NumPy use different random-number streams, so exact equality of
+individual random permutations is not expected when the seed integer is
+the same. The deterministic observed spectrum should agree. The proper
+comparison for the random reference is its statistical behavior or an
+identical precomputed permutation index array.</p>
+<figure>
+<svg id="svg_c3e02cc93f2ccd8b1b6c" alt="Figure 2. 499 independent column permutations, fixed seed; descriptive independent reference, not pca_test. Source: G01 synthetic rows; exchangeability only for illustration. Independent Python reference." width="525.288942pt" height="302.074375pt" viewBox="0 0 525.288942 302.074375">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+    <dc:date>2026-12-04T00:26:51.299521</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="svg_c3e02cc93f2ccd8b1b6c_figure_1">
+  <g id="svg_c3e02cc93f2ccd8b1b6c_patch_1">
+   <path d="M 0 302.074375 
+L 525.288942 302.074375 
+L 525.288942 0 
+L 0 0 
+z
+" style="fill: #ffffff" />
+  </g>
+  <g id="svg_c3e02cc93f2ccd8b1b6c_axes_1">
+   <g id="svg_c3e02cc93f2ccd8b1b6c_patch_2">
+    <path d="M 43.78125 264.518125 
+L 518.088942 264.518125 
+L 518.088942 22.318125 
+L 43.78125 22.318125 
+z
+" style="fill: #ffffff" />
+   </g>
+   <g id="svg_c3e02cc93f2ccd8b1b6c_matplotlib.axis_1">
+    <g id="svg_c3e02cc93f2ccd8b1b6c_xtick_1">
+     <g id="svg_c3e02cc93f2ccd8b1b6c_line2d_1">
+      <defs>
+       <path id="svg_c3e02cc93f2ccd8b1b6c_mec3c3a16b7" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8" />
+      </defs>
+      <g>
+       <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_mec3c3a16b7" x="65.340691" y="264.518125" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_c3e02cc93f2ccd8b1b6c_text_1">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="65.340691" y="279.116562" transform="rotate(-0 65.340691 279.116562)">1.0</text>
+     </g>
+    </g>
+    <g id="svg_c3e02cc93f2ccd8b1b6c_xtick_2">
+     <g id="svg_c3e02cc93f2ccd8b1b6c_line2d_2">
+      <g>
+       <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_mec3c3a16b7" x="137.205492" y="264.518125" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_c3e02cc93f2ccd8b1b6c_text_2">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="137.205492" y="279.116562" transform="rotate(-0 137.205492 279.116562)">1.5</text>
+     </g>
+    </g>
+    <g id="svg_c3e02cc93f2ccd8b1b6c_xtick_3">
+     <g id="svg_c3e02cc93f2ccd8b1b6c_line2d_3">
+      <g>
+       <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_mec3c3a16b7" x="209.070294" y="264.518125" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_c3e02cc93f2ccd8b1b6c_text_3">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="209.070294" y="279.116562" transform="rotate(-0 209.070294 279.116562)">2.0</text>
+     </g>
+    </g>
+    <g id="svg_c3e02cc93f2ccd8b1b6c_xtick_4">
+     <g id="svg_c3e02cc93f2ccd8b1b6c_line2d_4">
+      <g>
+       <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_mec3c3a16b7" x="280.935096" y="264.518125" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_c3e02cc93f2ccd8b1b6c_text_4">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="280.935096" y="279.116562" transform="rotate(-0 280.935096 279.116562)">2.5</text>
+     </g>
+    </g>
+    <g id="svg_c3e02cc93f2ccd8b1b6c_xtick_5">
+     <g id="svg_c3e02cc93f2ccd8b1b6c_line2d_5">
+      <g>
+       <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_mec3c3a16b7" x="352.799898" y="264.518125" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_c3e02cc93f2ccd8b1b6c_text_5">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="352.799898" y="279.116562" transform="rotate(-0 352.799898 279.116562)">3.0</text>
+     </g>
+    </g>
+    <g id="svg_c3e02cc93f2ccd8b1b6c_xtick_6">
+     <g id="svg_c3e02cc93f2ccd8b1b6c_line2d_6">
+      <g>
+       <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_mec3c3a16b7" x="424.6647" y="264.518125" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_c3e02cc93f2ccd8b1b6c_text_6">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="424.6647" y="279.116562" transform="rotate(-0 424.6647 279.116562)">3.5</text>
+     </g>
+    </g>
+    <g id="svg_c3e02cc93f2ccd8b1b6c_xtick_7">
+     <g id="svg_c3e02cc93f2ccd8b1b6c_line2d_7">
+      <g>
+       <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_mec3c3a16b7" x="496.529502" y="264.518125" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_c3e02cc93f2ccd8b1b6c_text_7">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="496.529502" y="279.116562" transform="rotate(-0 496.529502 279.116562)">4.0</text>
+     </g>
+    </g>
+    <g id="svg_c3e02cc93f2ccd8b1b6c_text_8">
+     <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="280.935096" y="292.794687" transform="rotate(-0 280.935096 292.794687)">Component</text>
+    </g>
+   </g>
+   <g id="svg_c3e02cc93f2ccd8b1b6c_matplotlib.axis_2">
+    <g id="svg_c3e02cc93f2ccd8b1b6c_ytick_1">
+     <g id="svg_c3e02cc93f2ccd8b1b6c_line2d_8">
+      <defs>
+       <path id="svg_c3e02cc93f2ccd8b1b6c_m2635259f22" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8" />
+      </defs>
+      <g>
+       <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_m2635259f22" x="43.78125" y="259.509443" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_c3e02cc93f2ccd8b1b6c_text_9">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="36.78125" y="263.308661" transform="rotate(-0 36.78125 263.308661)">0.0</text>
+     </g>
+    </g>
+    <g id="svg_c3e02cc93f2ccd8b1b6c_ytick_2">
+     <g id="svg_c3e02cc93f2ccd8b1b6c_line2d_9">
+      <g>
+       <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_m2635259f22" x="43.78125" y="223.319231" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_c3e02cc93f2ccd8b1b6c_text_10">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="36.78125" y="227.11845" transform="rotate(-0 36.78125 227.11845)">0.5</text>
+     </g>
+    </g>
+    <g id="svg_c3e02cc93f2ccd8b1b6c_ytick_3">
+     <g id="svg_c3e02cc93f2ccd8b1b6c_line2d_10">
+      <g>
+       <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_m2635259f22" x="43.78125" y="187.129019" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_c3e02cc93f2ccd8b1b6c_text_11">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="36.78125" y="190.928238" transform="rotate(-0 36.78125 190.928238)">1.0</text>
+     </g>
+    </g>
+    <g id="svg_c3e02cc93f2ccd8b1b6c_ytick_4">
+     <g id="svg_c3e02cc93f2ccd8b1b6c_line2d_11">
+      <g>
+       <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_m2635259f22" x="43.78125" y="150.938808" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_c3e02cc93f2ccd8b1b6c_text_12">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="36.78125" y="154.738026" transform="rotate(-0 36.78125 154.738026)">1.5</text>
+     </g>
+    </g>
+    <g id="svg_c3e02cc93f2ccd8b1b6c_ytick_5">
+     <g id="svg_c3e02cc93f2ccd8b1b6c_line2d_12">
+      <g>
+       <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_m2635259f22" x="43.78125" y="114.748596" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_c3e02cc93f2ccd8b1b6c_text_13">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="36.78125" y="118.547815" transform="rotate(-0 36.78125 118.547815)">2.0</text>
+     </g>
+    </g>
+    <g id="svg_c3e02cc93f2ccd8b1b6c_ytick_6">
+     <g id="svg_c3e02cc93f2ccd8b1b6c_line2d_13">
+      <g>
+       <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_m2635259f22" x="43.78125" y="78.558384" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_c3e02cc93f2ccd8b1b6c_text_14">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="36.78125" y="82.357603" transform="rotate(-0 36.78125 82.357603)">2.5</text>
+     </g>
+    </g>
+    <g id="svg_c3e02cc93f2ccd8b1b6c_ytick_7">
+     <g id="svg_c3e02cc93f2ccd8b1b6c_line2d_14">
+      <g>
+       <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_m2635259f22" x="43.78125" y="42.368172" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_c3e02cc93f2ccd8b1b6c_text_15">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="36.78125" y="46.167391" transform="rotate(-0 36.78125 46.167391)">3.0</text>
+     </g>
+    </g>
+    <g id="svg_c3e02cc93f2ccd8b1b6c_text_16">
+     <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="14.798438" y="143.418125" transform="rotate(-90 14.798438 143.418125)">Eigenvalue</text>
+    </g>
+   </g>
+   <g id="svg_c3e02cc93f2ccd8b1b6c_line2d_15">
+    <path d="M 65.340691 33.327216 
+L 209.070294 215.754397 
+L 352.799898 245.92543 
+L 496.529502 253.509034 
+" clip-path="url(#p15b34a8355)" style="fill: none; stroke: #0072b2; stroke-width: 1.5; stroke-linecap: square" />
+    <defs>
+     <path id="svg_c3e02cc93f2ccd8b1b6c_m274dc07edd" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #0072b2" />
+    </defs>
+    <g clip-path="url(#p15b34a8355)">
+     <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_m274dc07edd" x="65.340691" y="33.327216" style="fill: #0072b2; stroke: #0072b2" />
+     <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_m274dc07edd" x="209.070294" y="215.754397" style="fill: #0072b2; stroke: #0072b2" />
+     <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_m274dc07edd" x="352.799898" y="245.92543" style="fill: #0072b2; stroke: #0072b2" />
+     <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_m274dc07edd" x="496.529502" y="253.509034" style="fill: #0072b2; stroke: #0072b2" />
+    </g>
+   </g>
+   <g id="svg_c3e02cc93f2ccd8b1b6c_line2d_16">
+    <path d="M 65.340691 152.193903 
+L 209.070294 179.117431 
+L 352.799898 198.429812 
+L 496.529502 218.774931 
+" clip-path="url(#p15b34a8355)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #7b8794; stroke-width: 1.5" />
+    <defs>
+     <path id="svg_c3e02cc93f2ccd8b1b6c_m980143a664" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #7b8794" />
+    </defs>
+    <g clip-path="url(#p15b34a8355)">
+     <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_m980143a664" x="65.340691" y="152.193903" style="fill: #7b8794; stroke: #7b8794" />
+     <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_m980143a664" x="209.070294" y="179.117431" style="fill: #7b8794; stroke: #7b8794" />
+     <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_m980143a664" x="352.799898" y="198.429812" style="fill: #7b8794; stroke: #7b8794" />
+     <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_m980143a664" x="496.529502" y="218.774931" style="fill: #7b8794; stroke: #7b8794" />
+    </g>
+   </g>
+   <g id="svg_c3e02cc93f2ccd8b1b6c_line2d_17">
+    <path d="M 65.340691 129.308297 
+L 209.070294 167.214807 
+L 352.799898 187.372076 
+L 496.529502 205.538588 
+" clip-path="url(#p15b34a8355)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #d55e00; stroke-width: 1.5" />
+    <defs>
+     <path id="svg_c3e02cc93f2ccd8b1b6c_ma04e81aad0" d="M -3 3 
+L 3 3 
+L 3 -3 
+L -3 -3 
+z
+" style="stroke: #d55e00; stroke-linejoin: miter" />
+    </defs>
+    <g clip-path="url(#p15b34a8355)">
+     <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_ma04e81aad0" x="65.340691" y="129.308297" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter" />
+     <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_ma04e81aad0" x="209.070294" y="167.214807" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter" />
+     <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_ma04e81aad0" x="352.799898" y="187.372076" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter" />
+     <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_ma04e81aad0" x="496.529502" y="205.538588" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter" />
+    </g>
+   </g>
+   <g id="svg_c3e02cc93f2ccd8b1b6c_patch_3">
+    <path d="M 43.78125 264.518125 
+L 43.78125 22.318125 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square" />
+   </g>
+   <g id="svg_c3e02cc93f2ccd8b1b6c_patch_4">
+    <path d="M 43.78125 264.518125 
+L 518.088942 264.518125 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square" />
+   </g>
+   <g id="svg_c3e02cc93f2ccd8b1b6c_text_17">
+    <text style="font-weight: 700; font-size: 12px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="280.935096" y="16.318125" transform="rotate(-0 280.935096 16.318125)">Column-permutation reference spectrum</text>
+   </g>
+   <g id="svg_c3e02cc93f2ccd8b1b6c_legend_1">
+    <g id="svg_c3e02cc93f2ccd8b1b6c_patch_5">
+     <path d="M 380.36863 74.3525 
+L 511.088942 74.3525 
+Q 513.088942 74.3525 513.088942 72.3525 
+L 513.088942 29.318125 
+Q 513.088942 27.318125 511.088942 27.318125 
+L 380.36863 27.318125 
+Q 378.36863 27.318125 378.36863 29.318125 
+L 378.36863 72.3525 
+Q 378.36863 74.3525 380.36863 74.3525 
+z
+" style="fill: #ffffff; opacity: 0.8; stroke: #cccccc; stroke-linejoin: miter" />
+    </g>
+    <g id="svg_c3e02cc93f2ccd8b1b6c_line2d_18">
+     <path d="M 382.36863 35.416562 
+L 392.36863 35.416562 
+L 402.36863 35.416562 
+" style="fill: none; stroke: #0072b2; stroke-width: 1.5; stroke-linecap: square" />
+     <g>
+      <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_m274dc07edd" x="392.36863" y="35.416562" style="fill: #0072b2; stroke: #0072b2" />
+     </g>
+    </g>
+    <g id="svg_c3e02cc93f2ccd8b1b6c_text_18">
+     <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: start" x="410.36863" y="38.916562" transform="rotate(-0 410.36863 38.916562)">Observed</text>
+    </g>
+    <g id="svg_c3e02cc93f2ccd8b1b6c_line2d_19">
+     <path d="M 382.36863 50.094687 
+L 392.36863 50.094687 
+L 402.36863 50.094687 
+" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #7b8794; stroke-width: 1.5" />
+     <g>
+      <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_m980143a664" x="392.36863" y="50.094687" style="fill: #7b8794; stroke: #7b8794" />
+     </g>
+    </g>
+    <g id="svg_c3e02cc93f2ccd8b1b6c_text_19">
+     <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: start" x="410.36863" y="53.594687" transform="rotate(-0 410.36863 53.594687)">Null mean</text>
+    </g>
+    <g id="svg_c3e02cc93f2ccd8b1b6c_line2d_20">
+     <path d="M 382.36863 64.772812 
+L 392.36863 64.772812 
+L 402.36863 64.772812 
+" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #d55e00; stroke-width: 1.5" />
+     <g>
+      <use xlink:href="#svg_c3e02cc93f2ccd8b1b6c_ma04e81aad0" x="392.36863" y="64.772812" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter" />
+     </g>
+    </g>
+    <g id="svg_c3e02cc93f2ccd8b1b6c_text_20">
+     <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: start" x="410.36863" y="68.272812" transform="rotate(-0 410.36863 68.272812)">Null 95th percentile</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="svg_c3e02cc93f2ccd8b1b6c_p15b34a8355">
+   <rect x="43.78125" y="22.318125" width="474.307692" height="242.2" />
+  </clipPath>
+ </defs>
+</svg>
+<figcaption aria-hidden="true">Figure 2. 499 independent column
+permutations, fixed seed; descriptive independent reference, not
+pca_test. Source: G01 synthetic rows; exchangeability only for
+illustration. Independent Python reference.</figcaption>
+</figure>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>g1 <span class="ot">&lt;-</span> <span class="fu">get_case</span>(<span class="st">&quot;G01&quot;</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> g1<span class="sc">$</span>x</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">pca_fit</span>(X, <span class="at">center=</span><span class="cn">TRUE</span>, <span class="at">scale=</span><span class="cn">TRUE</span>, <span class="at">ncomp=</span><span class="dv">4</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">pca_broken_stick</span>(<span class="fu">ncol</span>(X))</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">pca_ncomp</span>(fit, <span class="at">methods=</span><span class="fu">c</span>(<span class="st">&quot;scree&quot;</span>,<span class="st">&quot;cumulative&quot;</span>,<span class="st">&quot;kaiser&quot;</span>,<span class="st">&quot;broken_stick&quot;</span>),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>          <span class="at">cumulative_threshold=</span>.<span class="dv">80</span>)<span class="sc">$</span>recommendations</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">pca_ncomp</span>(fit, <span class="at">methods=</span><span class="st">&quot;cumulative&quot;</span>, <span class="at">cumulative_threshold=</span>.<span class="dv">95</span>)<span class="sc">$</span>recommendations</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">pca_teach_ncomp</span>(X,<span class="at">nperm=</span><span class="dv">49</span>)<span class="sc">$</span>data</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>pa <span class="ot">&lt;-</span> <span class="fu">pca_parallel</span>(fit, <span class="at">nperm=</span><span class="dv">499</span>, <span class="at">null=</span><span class="st">&quot;permutation&quot;</span>, <span class="at">quantile=</span>.<span class="dv">95</span>, <span class="at">seed=</span><span class="dv">303</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>pa<span class="sc">$</span>observed; pa<span class="sc">$</span>null_upper; pa<span class="sc">$</span>k</span></code></pre></div>
+<h2 id="permutation-inference-is-a-separate-question">Permutation
+inference is a separate question</h2>
+<p>PCAtest-style analysis <span class="citation" data-cites="Camargo2022">(<a href="#ref-Camargo2022" role="doc-biblioref">Camargo 2022</a>)</span> uses permutation
+references for global structure, ordered roots and variable-component
+associations. In pcaLab, <code>pca_test</code> rebuilds standardized
+classical geometry from the supplied raw matrix or the original data in
+a classical fit. It does not simply test the covariance geometry of an
+arbitrary unscaled fit. A global statistic based on departures of
+eigenvalues from one or on the concentration of the correlation spectrum
+summarizes overall association. The axis tests compare ordered roots
+with their null analogues. Variable tests compare statistics derived
+from loading coefficients or correlations. These tests address reference
+distributions under the stated null, not the importance of a variable
+for a response that was never included in the objective.</p>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+simulated null statistics are at least as extreme as the observed
+statistic, use the Monte Carlo correction</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo>=</mo><mfrac><mrow><mi>b</mi><mo>+</mo><mn>1</mn></mrow><mrow><mi>B</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\widehat p=\frac{b+1}{B+1}.
+</annotation></semantics></math></p>
+<p>With 19 permutations, the smallest possible reported value is 0.05.
+With 999, it is 0.001. A zero should not be printed simply because no
+simulated statistic exceeded the observed one. Monte Carlo uncertainty
+remains even with many permutations. Report the reference generation and
+number of attempts, the tail definition and the multiplicity adjustment.
+When many variables and components are examined, a collection of raw
+small p-values does not automatically establish a coherent scientific
+pattern. A correction such as Holm or Benjamini-Hochberg addresses a
+specified family of hypotheses; it does not protect against repeated ad
+hoc changes to the active variables and preprocessing.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>pt <span class="ot">&lt;-</span> <span class="fu">pca_test</span>(fit, <span class="at">nperm=</span><span class="dv">999</span>, <span class="at">alpha=</span>.<span class="dv">05</span>, <span class="at">variable_tests=</span><span class="cn">TRUE</span>,</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>               <span class="at">adjust=</span><span class="st">&quot;BH&quot;</span>, <span class="at">seed=</span><span class="dv">304</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>pt<span class="sc">$</span>global</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>pt<span class="sc">$</span>axes</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">pca_associate</span>(fit, <span class="at">test=</span>pt)</span></code></pre></div>
+<p>The example is an algorithmic demonstration on synthetic rows, not a
+formal treatment test. If the research objective is to compare treatment
+effects across multiple outcomes, choose a design-aware statistic and
+reference law; use the experimental chapters for the appropriate design
+contract. It is possible for a covariance structure to be statistically
+unusual under independent-column permutations and simultaneously
+irrelevant to the treatment contrast of interest. Conversely, a weak
+global covariance signal does not imply the absence of treatment effects
+in individual outcomes.</p>
+<h1 id="part-iv.-case-b-masked-reconstruction-and-validation-leakage">Part
+IV. Case B: masked reconstruction and validation leakage</h1>
+<h2 id="training-loss-versus-validation-loss">Training loss versus
+validation loss</h2>
+<p>The squared reconstruction loss decreases monotonically as more
+singular directions are retained. Full-rank training reconstruction is
+exact, so the rank minimizing training error is uninformative for
+dimensionality reduction. Validation introduces information not supplied
+to the fit. One approach with a complete reference matrix masks a subset
+of observed entries, estimates a low-rank representation using the
+remaining entries, reconstructs the masked values and compares them to
+their known truth. A different approach holds out whole observations and
+projects them using a frozen training fit. These approaches answer
+different questions. Masked reconstruction assesses the ability to
+recover entries given partial information about the same rows.
+Held-out-row projection assesses a representation or reconstruction in
+unseen rows, but reconstruction of a fully observed row from its own
+scores does not test missing-entry prediction. If the purpose is
+external response prediction, validate the entire supervised pipeline on
+held-out independent units.</p>
+<h2 id="leakage-from-preprocessing">Leakage from preprocessing</h2>
+<p>If the global mean and standard deviation are calculated before
+masking, the values subsequently held out have already influenced the
+geometry. This is a form of validation leakage when the goal is genuine
+missing-cell prediction. Inspecting the current code reveals that
+<code>pca_cv</code> uses the processed matrix from a fitted object or
+globally preprocesses a numeric input before masking. Its reported
+masked reconstruction score is a useful internal diagnostic of a fixed
+geometry, not a strictly leakage-free estimate of prospective
+performance. The distinction is documented here rather than silently
+modifying the estimator. Chapter 18 develops validation designs in more
+detail.</p>
+<p>A stricter educational baseline begins with the raw matrix, generates
+a common mask for all candidate ranks, calculates each mean and scale
+only from unmasked entries, then initializes the missing processed
+values. The iterative SVD approximation updates only held-out cells
+while keeping observed values fixed. After convergence or a declared
+iteration limit, compute error only on the originally masked values. If
+scales differ among variables, a training-scaled error permits
+comparisons in a standardized metric. Original-unit error should
+additionally be reported per variable when the application concerns
+agronomic tolerances. Never score naturally missing cells with no known
+truth. Report masks that fully remove a row or column, and do not
+quietly discard failed fits without reporting denominators.</p>
+<figure>
+<svg id="svg_b02c4e318adb811fb361" alt="Figure 3. Common random masks; preprocessing uses observed cells only. Thirty attempts; accepted masks have no fully absent row or column. Source: G07, independent iterative SVD baseline. Independent Python reference." width="525.358173pt" height="302.074375pt" viewBox="0 0 525.358173 302.074375">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+    <dc:date>2026-12-04T00:26:51.680609</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="svg_b02c4e318adb811fb361_figure_1">
+  <g id="svg_b02c4e318adb811fb361_patch_1">
+   <path d="M 0 302.074375 
+L 525.358173 302.074375 
+L 525.358173 0 
+L 0 0 
+z
+" style="fill: #ffffff" />
+  </g>
+  <g id="svg_b02c4e318adb811fb361_axes_1">
+   <g id="svg_b02c4e318adb811fb361_patch_2">
+    <path d="M 43.78125 264.518125 
+L 518.158173 264.518125 
+L 518.158173 22.318125 
+L 43.78125 22.318125 
+z
+" style="fill: #ffffff" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_matplotlib.axis_1">
+    <g id="svg_b02c4e318adb811fb361_xtick_1">
+     <g id="svg_b02c4e318adb811fb361_line2d_1">
+      <defs>
+       <path id="svg_b02c4e318adb811fb361_m5fd161b93a" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8" />
+      </defs>
+      <g>
+       <use xlink:href="#svg_b02c4e318adb811fb361_m5fd161b93a" x="103.078365" y="264.518125" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_b02c4e318adb811fb361_text_1">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="103.078365" y="279.116562" transform="rotate(-0 103.078365 279.116562)">1</text>
+     </g>
+    </g>
+    <g id="svg_b02c4e318adb811fb361_xtick_2">
+     <g id="svg_b02c4e318adb811fb361_line2d_2">
+      <g>
+       <use xlink:href="#svg_b02c4e318adb811fb361_m5fd161b93a" x="221.672596" y="264.518125" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_b02c4e318adb811fb361_text_2">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="221.672596" y="279.116562" transform="rotate(-0 221.672596 279.116562)">2</text>
+     </g>
+    </g>
+    <g id="svg_b02c4e318adb811fb361_xtick_3">
+     <g id="svg_b02c4e318adb811fb361_line2d_3">
+      <g>
+       <use xlink:href="#svg_b02c4e318adb811fb361_m5fd161b93a" x="340.266827" y="264.518125" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_b02c4e318adb811fb361_text_3">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="340.266827" y="279.116562" transform="rotate(-0 340.266827 279.116562)">3</text>
+     </g>
+    </g>
+    <g id="svg_b02c4e318adb811fb361_xtick_4">
+     <g id="svg_b02c4e318adb811fb361_line2d_4">
+      <g>
+       <use xlink:href="#svg_b02c4e318adb811fb361_m5fd161b93a" x="458.861058" y="264.518125" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_b02c4e318adb811fb361_text_4">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="458.861058" y="279.116562" transform="rotate(-0 458.861058 279.116562)">4</text>
+     </g>
+    </g>
+    <g id="svg_b02c4e318adb811fb361_text_5">
+     <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="280.969712" y="292.794687" transform="rotate(-0 280.969712 292.794687)">Retained rank</text>
+    </g>
+   </g>
+   <g id="svg_b02c4e318adb811fb361_matplotlib.axis_2">
+    <g id="svg_b02c4e318adb811fb361_ytick_1">
+     <g id="svg_b02c4e318adb811fb361_line2d_5">
+      <defs>
+       <path id="svg_b02c4e318adb811fb361_m0239ade8e5" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8" />
+      </defs>
+      <g>
+       <use xlink:href="#svg_b02c4e318adb811fb361_m0239ade8e5" x="43.78125" y="249.407302" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_b02c4e318adb811fb361_text_6">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="36.78125" y="253.206521" transform="rotate(-0 36.78125 253.206521)">0.2</text>
+     </g>
+    </g>
+    <g id="svg_b02c4e318adb811fb361_ytick_2">
+     <g id="svg_b02c4e318adb811fb361_line2d_6">
+      <g>
+       <use xlink:href="#svg_b02c4e318adb811fb361_m0239ade8e5" x="43.78125" y="213.14392" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_b02c4e318adb811fb361_text_7">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="36.78125" y="216.943139" transform="rotate(-0 36.78125 216.943139)">0.4</text>
+     </g>
+    </g>
+    <g id="svg_b02c4e318adb811fb361_ytick_3">
+     <g id="svg_b02c4e318adb811fb361_line2d_7">
+      <g>
+       <use xlink:href="#svg_b02c4e318adb811fb361_m0239ade8e5" x="43.78125" y="176.880538" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_b02c4e318adb811fb361_text_8">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="36.78125" y="180.679757" transform="rotate(-0 36.78125 180.679757)">0.6</text>
+     </g>
+    </g>
+    <g id="svg_b02c4e318adb811fb361_ytick_4">
+     <g id="svg_b02c4e318adb811fb361_line2d_8">
+      <g>
+       <use xlink:href="#svg_b02c4e318adb811fb361_m0239ade8e5" x="43.78125" y="140.617156" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_b02c4e318adb811fb361_text_9">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="36.78125" y="144.416375" transform="rotate(-0 36.78125 144.416375)">0.8</text>
+     </g>
+    </g>
+    <g id="svg_b02c4e318adb811fb361_ytick_5">
+     <g id="svg_b02c4e318adb811fb361_line2d_9">
+      <g>
+       <use xlink:href="#svg_b02c4e318adb811fb361_m0239ade8e5" x="43.78125" y="104.353774" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_b02c4e318adb811fb361_text_10">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="36.78125" y="108.152993" transform="rotate(-0 36.78125 108.152993)">1.0</text>
+     </g>
+    </g>
+    <g id="svg_b02c4e318adb811fb361_ytick_6">
+     <g id="svg_b02c4e318adb811fb361_line2d_10">
+      <g>
+       <use xlink:href="#svg_b02c4e318adb811fb361_m0239ade8e5" x="43.78125" y="68.090392" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_b02c4e318adb811fb361_text_11">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="36.78125" y="71.88961" transform="rotate(-0 36.78125 71.88961)">1.2</text>
+     </g>
+    </g>
+    <g id="svg_b02c4e318adb811fb361_ytick_7">
+     <g id="svg_b02c4e318adb811fb361_line2d_11">
+      <g>
+       <use xlink:href="#svg_b02c4e318adb811fb361_m0239ade8e5" x="43.78125" y="31.82701" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_b02c4e318adb811fb361_text_12">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="36.78125" y="35.626228" transform="rotate(-0 36.78125 35.626228)">1.4</text>
+     </g>
+    </g>
+    <g id="svg_b02c4e318adb811fb361_text_13">
+     <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="14.798438" y="143.418125" transform="rotate(-90 14.798438 143.418125)">Held-out scaled MSE</text>
+    </g>
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_12">
+    <path d="M 76.394663 175.330262 
+L 129.762067 175.330262 
+L 129.762067 132.327215 
+L 76.394663 132.327215 
+L 76.394663 175.330262 
+" clip-path="url(#pbbe426a3df)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_13">
+    <path d="M 103.078365 175.330262 
+L 103.078365 218.61125 
+" clip-path="url(#pbbe426a3df)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_14">
+    <path d="M 103.078365 132.327215 
+L 103.078365 117.258531 
+" clip-path="url(#pbbe426a3df)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_15">
+    <path d="M 89.736514 218.61125 
+L 116.420216 218.61125 
+" clip-path="url(#pbbe426a3df)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_16">
+    <path d="M 89.736514 117.258531 
+L 116.420216 117.258531 
+" clip-path="url(#pbbe426a3df)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_17">
+    <defs>
+     <path id="svg_b02c4e318adb811fb361_mfd1a9c4774" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #000000" />
+    </defs>
+    <g clip-path="url(#pbbe426a3df)">
+     <use xlink:href="#svg_b02c4e318adb811fb361_mfd1a9c4774" x="103.078365" y="33.327216" style="fill-opacity: 0; stroke: #000000" />
+     <use xlink:href="#svg_b02c4e318adb811fb361_mfd1a9c4774" x="103.078365" y="59.391705" style="fill-opacity: 0; stroke: #000000" />
+    </g>
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_18">
+    <path d="M 194.988894 229.924188 
+L 248.356298 229.924188 
+L 248.356298 198.642516 
+L 194.988894 198.642516 
+L 194.988894 229.924188 
+" clip-path="url(#pbbe426a3df)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_19">
+    <path d="M 221.672596 229.924188 
+L 221.672596 238.851519 
+" clip-path="url(#pbbe426a3df)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_20">
+    <path d="M 221.672596 198.642516 
+L 221.672596 154.557371 
+" clip-path="url(#pbbe426a3df)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_21">
+    <path d="M 208.330745 238.851519 
+L 235.014447 238.851519 
+" clip-path="url(#pbbe426a3df)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_22">
+    <path d="M 208.330745 154.557371 
+L 235.014447 154.557371 
+" clip-path="url(#pbbe426a3df)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_23">
+    <g clip-path="url(#pbbe426a3df)">
+     <use xlink:href="#svg_b02c4e318adb811fb361_mfd1a9c4774" x="221.672596" y="101.419467" style="fill-opacity: 0; stroke: #000000" />
+    </g>
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_24">
+    <path d="M 313.583125 238.15119 
+L 366.950529 238.15119 
+L 366.950529 215.42233 
+L 313.583125 215.42233 
+L 313.583125 238.15119 
+" clip-path="url(#pbbe426a3df)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_25">
+    <path d="M 340.266827 238.15119 
+L 340.266827 253.509034 
+" clip-path="url(#pbbe426a3df)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_26">
+    <path d="M 340.266827 215.42233 
+L 340.266827 182.129139 
+" clip-path="url(#pbbe426a3df)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_27">
+    <path d="M 326.924976 253.509034 
+L 353.608678 253.509034 
+" clip-path="url(#pbbe426a3df)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_28">
+    <path d="M 326.924976 182.129139 
+L 353.608678 182.129139 
+" clip-path="url(#pbbe426a3df)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_29">
+    <g clip-path="url(#pbbe426a3df)">
+     <use xlink:href="#svg_b02c4e318adb811fb361_mfd1a9c4774" x="340.266827" y="174.810238" style="fill-opacity: 0; stroke: #000000" />
+     <use xlink:href="#svg_b02c4e318adb811fb361_mfd1a9c4774" x="340.266827" y="154.813735" style="fill-opacity: 0; stroke: #000000" />
+    </g>
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_30">
+    <path d="M 432.177356 171.898762 
+L 485.54476 171.898762 
+L 485.54476 101.774934 
+L 432.177356 101.774934 
+L 432.177356 171.898762 
+" clip-path="url(#pbbe426a3df)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_31">
+    <path d="M 458.861058 171.898762 
+L 458.861058 216.914461 
+" clip-path="url(#pbbe426a3df)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_32">
+    <path d="M 458.861058 101.774934 
+L 458.861058 37.940646 
+" clip-path="url(#pbbe426a3df)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_33">
+    <path d="M 445.519207 216.914461 
+L 472.202909 216.914461 
+" clip-path="url(#pbbe426a3df)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_34">
+    <path d="M 445.519207 37.940646 
+L 472.202909 37.940646 
+" clip-path="url(#pbbe426a3df)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_35"></g>
+   <g id="svg_b02c4e318adb811fb361_line2d_36">
+    <path d="M 76.394663 155.435864 
+L 129.762067 155.435864 
+" clip-path="url(#pbbe426a3df)" style="fill: none; stroke: #ff7f0e" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_37">
+    <defs>
+     <path id="svg_b02c4e318adb811fb361_mb88ce6be21" d="M 0 -3 
+L -3 3 
+L 3 3 
+z
+" style="stroke: #2ca02c; stroke-linejoin: miter" />
+    </defs>
+    <g clip-path="url(#pbbe426a3df)">
+     <use xlink:href="#svg_b02c4e318adb811fb361_mb88ce6be21" x="103.078365" y="151.453984" style="fill: #2ca02c; stroke: #2ca02c; stroke-linejoin: miter" />
+    </g>
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_38">
+    <path d="M 194.988894 215.52072 
+L 248.356298 215.52072 
+" clip-path="url(#pbbe426a3df)" style="fill: none; stroke: #ff7f0e" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_39">
+    <g clip-path="url(#pbbe426a3df)">
+     <use xlink:href="#svg_b02c4e318adb811fb361_mb88ce6be21" x="221.672596" y="207.911625" style="fill: #2ca02c; stroke: #2ca02c; stroke-linejoin: miter" />
+    </g>
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_40">
+    <path d="M 313.583125 226.79384 
+L 366.950529 226.79384 
+" clip-path="url(#pbbe426a3df)" style="fill: none; stroke: #ff7f0e" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_41">
+    <g clip-path="url(#pbbe426a3df)">
+     <use xlink:href="#svg_b02c4e318adb811fb361_mb88ce6be21" x="340.266827" y="221.984834" style="fill: #2ca02c; stroke: #2ca02c; stroke-linejoin: miter" />
+    </g>
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_42">
+    <path d="M 432.177356 134.961936 
+L 485.54476 134.961936 
+" clip-path="url(#pbbe426a3df)" style="fill: none; stroke: #ff7f0e" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_line2d_43">
+    <g clip-path="url(#pbbe426a3df)">
+     <use xlink:href="#svg_b02c4e318adb811fb361_mb88ce6be21" x="458.861058" y="133.421717" style="fill: #2ca02c; stroke: #2ca02c; stroke-linejoin: miter" />
+    </g>
+   </g>
+   <g id="svg_b02c4e318adb811fb361_patch_3">
+    <path d="M 43.78125 264.518125 
+L 43.78125 22.318125 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_patch_4">
+    <path d="M 43.78125 264.518125 
+L 518.158173 264.518125 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square" />
+   </g>
+   <g id="svg_b02c4e318adb811fb361_text_14">
+    <text style="font-weight: 700; font-size: 12px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="280.969712" y="16.318125" transform="rotate(-0 280.969712 16.318125)">Mask-first reconstruction validation</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="svg_b02c4e318adb811fb361_pbbe426a3df">
+   <rect x="43.78125" y="22.318125" width="474.376923" height="242.2" />
+  </clipPath>
+ </defs>
+</svg>
+<figcaption aria-hidden="true">Figure 3. Common random masks;
+preprocessing uses observed cells only. Thirty attempts; accepted masks
+have no fully absent row or column. Source: G07, independent iterative
+SVD baseline. Independent Python reference.</figcaption>
+</figure>
+<p>For the independent G07 example, 30 common random masks were
+attempted at approximately 12% of cells. The accepted masks have no
+entirely missing row or column. The mean scaled MSEs at ranks one
+through four are 0.740233, 0.428857, 0.351241 and 0.839684. In this
+pilot, rank three minimizes mean held-out error. Rank four is worse,
+despite its lower training error. The distributions across masks
+overlap; the mean alone does not establish a statistically unique best
+rank. The iterative procedure is a simple baseline with a fixed
+iteration limit and not a validation of the package’s internal EM or CV
+implementation. The choice of missing pattern matters: random entry
+masking does not evaluate a complete missing assay or a whole new farm.
+If the deployment will involve structured missingness, build masks
+resembling that deployment and examine the errors separately by
+mechanism and trait.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>X7 <span class="ot">&lt;-</span> <span class="fu">get_case</span>(<span class="st">&quot;G07&quot;</span>)<span class="sc">$</span>x</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>mask <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="cn">FALSE</span>,<span class="fu">nrow</span>(X7),<span class="fu">ncol</span>(X7))</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">305</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="cf">repeat</span> {</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  mask[] <span class="ot">&lt;-</span> <span class="cn">FALSE</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  mask[<span class="fu">sample.int</span>(<span class="fu">length</span>(mask),<span class="fu">round</span>(.<span class="dv">12</span><span class="sc">*</span><span class="fu">length</span>(mask)))] <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(<span class="fu">all</span>(<span class="fu">rowSums</span>(<span class="sc">!</span>mask)<span class="sc">&gt;</span><span class="dv">0</span>)<span class="sc">&amp;&amp;</span><span class="fu">all</span>(<span class="fu">colSums</span>(<span class="sc">!</span>mask)<span class="sc">&gt;</span><span class="dv">1</span>)) <span class="cf">break</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(X7); Y[mask] <span class="ot">&lt;-</span> <span class="cn">NA_real_</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>mu <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(Y,<span class="at">na.rm=</span><span class="cn">TRUE</span>); sig <span class="ot">&lt;-</span> <span class="fu">apply</span>(Y,<span class="dv">2</span>,sd,<span class="at">na.rm=</span><span class="cn">TRUE</span>)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>Z <span class="ot">&lt;-</span> <span class="fu">sweep</span>(<span class="fu">sweep</span>(Y,<span class="dv">2</span>,mu,<span class="st">&quot;-&quot;</span>),<span class="dv">2</span>,sig,<span class="st">&quot;/&quot;</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>mask_loss <span class="ot">&lt;-</span> <span class="cf">function</span>(k) {</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  A <span class="ot">&lt;-</span> Z; A[mask] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (it <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">80</span>) {</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    s <span class="ot">&lt;-</span> <span class="fu">svd</span>(A,<span class="at">nu=</span>k,<span class="at">nv=</span>k)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    rec <span class="ot">&lt;-</span> s<span class="sc">$</span>u <span class="sc">%*%</span> <span class="fu">diag</span>(s<span class="sc">$</span>d[<span class="fu">seq_len</span>(k)],k) <span class="sc">%*%</span> <span class="fu">t</span>(s<span class="sc">$</span>v)</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    delta <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">sum</span>((A[mask]<span class="sc">-</span>rec[mask])<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    A[mask] <span class="ot">&lt;-</span> rec[mask]</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span>(delta<span class="sc">&lt;</span><span class="fl">1e-7</span>) <span class="cf">break</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>  truth <span class="ot">&lt;-</span> <span class="fu">sweep</span>(<span class="fu">sweep</span>(<span class="fu">as.matrix</span>(X7),<span class="dv">2</span>,mu,<span class="st">&quot;-&quot;</span>),<span class="dv">2</span>,sig,<span class="st">&quot;/&quot;</span>)</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mean</span>((truth[mask]<span class="sc">-</span>rec[mask])<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,mask_loss)</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Separate package diagnostic: fixed processed geometry, not the same protocol.</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="fu">pca_cv</span>(X7, <span class="at">kmax=</span><span class="dv">4</span>, <span class="at">repeats=</span><span class="dv">20</span>, <span class="at">holdout=</span>.<span class="dv">12</span>, <span class="at">seed=</span><span class="dv">305</span>)<span class="sc">$</span>table</span></code></pre></div>
+<p>The R code illustrates one mask; the independent figure summarizes 30
+attempts. The two random-number generators need not select identical
+cells. For exact cross-language comparison, save the mask indices and
+use them in both implementations. Choose an iteration and convergence
+policy before comparing ranks. If the difference in loss between ranks
+is small, consider selecting the simpler representation, but record the
+rule and the uncertainty of the difference. A nominal one-standard-error
+rule computed across overlapping masks is a heuristic, not an
+independent-sample confidence interval for future farms.</p>
+<h1 id="part-v.-case-c-sampling-stability-of-axes-and-planes">Part V.
+Case C: sampling stability of axes and planes</h1>
+<h2 id="sign-swapping-and-rotation">Sign, swapping and rotation</h2>
+<p>A bootstrap distribution is defined by a resampling scheme and a
+statistic recomputed in each resample. Under an independent-row
+assumption, one can draw
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+row indices with replacement and refit PCA. In experimental data, whole
+blocks, whole units or strata may instead be appropriate; these choices
+are the topic of Chapter 23. Treating dependent repeated observations as
+independent rows can severely distort uncertainty. An axis can flip sign
+between fits, and when eigenvalues are close it may swap rank or rotate
+continuously within a nearly degenerate subspace. Averaging raw loading
+coefficients without alignment can therefore produce misleading
+cancellation.</p>
+<p>A sign-invariant comparison of two leading unit directions is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>1</mn></msub><mo>=</mo><mo>arccos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><msubsup><mi>v</mi><mn>1</mn><mi>⊤</mi></msubsup><msubsup><mi>v</mi><mn>1</mn><mo>*</mo></msubsup><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\theta_1=\arccos\left(|v_1^\top v_1^*|\right).
+</annotation></semantics></math></p>
+<p>For two-dimensional subspaces, let the singular values of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>V</mi><mn>2</mn><mi>⊤</mi></msubsup><msubsup><mi>V</mi><mn>2</mn><mo>*</mo></msubsup></mrow><annotation encoding="application/x-tex">V_2^\top V_2^*</annotation></semantics></math>
+be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mn>1</mn></msub><mo>≥</mo><msub><mi>σ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\sigma_1\geq\sigma_2</annotation></semantics></math>.
+The largest principal angle is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>arccos</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>σ</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\arccos(\sigma_2)</annotation></semantics></math>
+with values in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>π</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,\pi/2]</annotation></semantics></math>.
+A stable plane can coexist with an unstable first direction. The
+distance of its projector is invariant to any orthogonal rotation inside
+the plane. Component-level uncertainty requires careful matching and
+eligibility. Orthogonal Procrustes rotation may align an entire block
+for geometric comparison, but a rotated coordinate should not
+automatically inherit the ordered eigenvalue or interpretation of an
+individual original eigenvector. The bootstrap literature, including
+<span class="citation" data-cites="Fisher2016">Fisher et al. (<a href="#ref-Fisher2016" role="doc-biblioref">2016</a>)</span> and its <a href="https://doi.org/10.1080/01621459.2016.1270064">published
+correction</a>, motivates computationally efficient and mathematically
+careful treatment of loading variability.</p>
+<figure>
+<svg id="svg_d1ed30edc62cf5fe64e4" alt="Figure 4. 250 iid row bootstrap samples per fixture. Axis sign is ignored; plane uses the largest principal angle. Source: 09A separated covariance fixture and G11. Independent Python reference." width="525.433894pt" height="302.043293pt" viewBox="0 0 525.433894 302.043293">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+    <dc:date>2026-12-04T00:26:51.863329</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="svg_d1ed30edc62cf5fe64e4_figure_1">
+  <g id="svg_d1ed30edc62cf5fe64e4_patch_1">
+   <path d="M 0 302.043293 
+L 525.433894 302.043293 
+L 525.433894 0 
+L 0 0 
+z
+" style="fill: #ffffff" />
+  </g>
+  <g id="svg_d1ed30edc62cf5fe64e4_axes_1">
+   <g id="svg_d1ed30edc62cf5fe64e4_patch_2">
+    <path d="M 40.603125 266.967356 
+L 518.233894 266.967356 
+L 518.233894 22.318125 
+L 40.603125 22.318125 
+z
+" style="fill: #ffffff" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_matplotlib.axis_1">
+    <g id="svg_d1ed30edc62cf5fe64e4_xtick_1">
+     <g id="svg_d1ed30edc62cf5fe64e4_line2d_1">
+      <defs>
+       <path id="svg_d1ed30edc62cf5fe64e4_mf6a3908ae5" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8" />
+      </defs>
+      <g>
+       <use xlink:href="#svg_d1ed30edc62cf5fe64e4_mf6a3908ae5" x="100.306971" y="266.967356" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_d1ed30edc62cf5fe64e4_text_1">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;" transform="translate(74.48744 281.565793)">Separated</text>
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;" transform="translate(90.619471 292.763606)">PC1</text>
+     </g>
+    </g>
+    <g id="svg_d1ed30edc62cf5fe64e4_xtick_2">
+     <g id="svg_d1ed30edc62cf5fe64e4_line2d_2">
+      <g>
+       <use xlink:href="#svg_d1ed30edc62cf5fe64e4_mf6a3908ae5" x="219.714663" y="266.967356" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_d1ed30edc62cf5fe64e4_text_2">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;" transform="translate(193.895132 281.565793)">Separated</text>
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;" transform="translate(205.842007 292.763606)">plane</text>
+     </g>
+    </g>
+    <g id="svg_d1ed30edc62cf5fe64e4_xtick_3">
+     <g id="svg_d1ed30edc62cf5fe64e4_line2d_3">
+      <g>
+       <use xlink:href="#svg_d1ed30edc62cf5fe64e4_mf6a3908ae5" x="339.122356" y="266.967356" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_d1ed30edc62cf5fe64e4_text_3">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;" transform="translate(319.170793 281.565793)">Near tie</text>
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;" transform="translate(329.434856 292.763606)">PC1</text>
+     </g>
+    </g>
+    <g id="svg_d1ed30edc62cf5fe64e4_xtick_4">
+     <g id="svg_d1ed30edc62cf5fe64e4_line2d_4">
+      <g>
+       <use xlink:href="#svg_d1ed30edc62cf5fe64e4_mf6a3908ae5" x="458.530048" y="266.967356" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_d1ed30edc62cf5fe64e4_text_4">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;" transform="translate(438.578486 281.565793)">Near tie</text>
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;" transform="translate(444.657392 292.763606)">plane</text>
+     </g>
+    </g>
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_matplotlib.axis_2">
+    <g id="svg_d1ed30edc62cf5fe64e4_ytick_1">
+     <g id="svg_d1ed30edc62cf5fe64e4_line2d_5">
+      <defs>
+       <path id="svg_d1ed30edc62cf5fe64e4_mc00d3668ca" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8" />
+      </defs>
+      <g>
+       <use xlink:href="#svg_d1ed30edc62cf5fe64e4_mc00d3668ca" x="40.603125" y="257.579277" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_d1ed30edc62cf5fe64e4_text_5">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="33.603125" y="261.378496" transform="rotate(-0 33.603125 261.378496)">0</text>
+     </g>
+    </g>
+    <g id="svg_d1ed30edc62cf5fe64e4_ytick_2">
+     <g id="svg_d1ed30edc62cf5fe64e4_line2d_6">
+      <g>
+       <use xlink:href="#svg_d1ed30edc62cf5fe64e4_mc00d3668ca" x="40.603125" y="207.44918" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_d1ed30edc62cf5fe64e4_text_6">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="33.603125" y="211.248399" transform="rotate(-0 33.603125 211.248399)">20</text>
+     </g>
+    </g>
+    <g id="svg_d1ed30edc62cf5fe64e4_ytick_3">
+     <g id="svg_d1ed30edc62cf5fe64e4_line2d_7">
+      <g>
+       <use xlink:href="#svg_d1ed30edc62cf5fe64e4_mc00d3668ca" x="40.603125" y="157.319083" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_d1ed30edc62cf5fe64e4_text_7">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="33.603125" y="161.118302" transform="rotate(-0 33.603125 161.118302)">40</text>
+     </g>
+    </g>
+    <g id="svg_d1ed30edc62cf5fe64e4_ytick_4">
+     <g id="svg_d1ed30edc62cf5fe64e4_line2d_8">
+      <g>
+       <use xlink:href="#svg_d1ed30edc62cf5fe64e4_mc00d3668ca" x="40.603125" y="107.188986" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_d1ed30edc62cf5fe64e4_text_8">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="33.603125" y="110.988205" transform="rotate(-0 33.603125 110.988205)">60</text>
+     </g>
+    </g>
+    <g id="svg_d1ed30edc62cf5fe64e4_ytick_5">
+     <g id="svg_d1ed30edc62cf5fe64e4_line2d_9">
+      <g>
+       <use xlink:href="#svg_d1ed30edc62cf5fe64e4_mc00d3668ca" x="40.603125" y="57.058889" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_d1ed30edc62cf5fe64e4_text_9">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="33.603125" y="60.858108" transform="rotate(-0 33.603125 60.858108)">80</text>
+     </g>
+    </g>
+    <g id="svg_d1ed30edc62cf5fe64e4_text_10">
+     <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="14.798438" y="144.64274" transform="rotate(-90 14.798438 144.64274)">Angle (degrees)</text>
+    </g>
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_10">
+    <path d="M 73.44024 246.274892 
+L 127.173702 246.274892 
+L 127.173702 235.200219 
+L 73.44024 235.200219 
+L 73.44024 246.274892 
+" clip-path="url(#pe4fe5cac24)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_11">
+    <path d="M 100.306971 246.274892 
+L 100.306971 255.846936 
+" clip-path="url(#pe4fe5cac24)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_12">
+    <path d="M 100.306971 235.200219 
+L 100.306971 220.396892 
+" clip-path="url(#pe4fe5cac24)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_13">
+    <path d="M 86.873606 255.846936 
+L 113.740337 255.846936 
+" clip-path="url(#pe4fe5cac24)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_14">
+    <path d="M 86.873606 220.396892 
+L 113.740337 220.396892 
+" clip-path="url(#pe4fe5cac24)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_15">
+    <defs>
+     <path id="svg_d1ed30edc62cf5fe64e4_ma632a584e9" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #000000" />
+    </defs>
+    <g clip-path="url(#pe4fe5cac24)">
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_ma632a584e9" x="100.306971" y="207.125103" style="fill-opacity: 0; stroke: #000000" />
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_ma632a584e9" x="100.306971" y="185.798149" style="fill-opacity: 0; stroke: #000000" />
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_ma632a584e9" x="100.306971" y="217.560743" style="fill-opacity: 0; stroke: #000000" />
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_ma632a584e9" x="100.306971" y="214.111467" style="fill-opacity: 0; stroke: #000000" />
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_ma632a584e9" x="100.306971" y="211.722458" style="fill-opacity: 0; stroke: #000000" />
+    </g>
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_16">
+    <path d="M 192.847933 241.551953 
+L 246.581394 241.551953 
+L 246.581394 223.117256 
+L 192.847933 223.117256 
+L 192.847933 241.551953 
+" clip-path="url(#pe4fe5cac24)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_17">
+    <path d="M 219.714663 241.551953 
+L 219.714663 254.370125 
+" clip-path="url(#pe4fe5cac24)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_18">
+    <path d="M 219.714663 223.117256 
+L 219.714663 196.295941 
+" clip-path="url(#pe4fe5cac24)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_19">
+    <path d="M 206.281298 254.370125 
+L 233.148029 254.370125 
+" clip-path="url(#pe4fe5cac24)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_20">
+    <path d="M 206.281298 196.295941 
+L 233.148029 196.295941 
+" clip-path="url(#pe4fe5cac24)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_21">
+    <g clip-path="url(#pe4fe5cac24)">
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_ma632a584e9" x="219.714663" y="177.801302" style="fill-opacity: 0; stroke: #000000" />
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_ma632a584e9" x="219.714663" y="188.561621" style="fill-opacity: 0; stroke: #000000" />
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_ma632a584e9" x="219.714663" y="194.728611" style="fill-opacity: 0; stroke: #000000" />
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_ma632a584e9" x="219.714663" y="190.217565" style="fill-opacity: 0; stroke: #000000" />
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_ma632a584e9" x="219.714663" y="165.931362" style="fill-opacity: 0; stroke: #000000" />
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_ma632a584e9" x="219.714663" y="165.673124" style="fill-opacity: 0; stroke: #000000" />
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_ma632a584e9" x="219.714663" y="190.135063" style="fill-opacity: 0; stroke: #000000" />
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_ma632a584e9" x="219.714663" y="129.182438" style="fill-opacity: 0; stroke: #000000" />
+    </g>
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_22">
+    <path d="M 312.255625 207.17115 
+L 365.989087 207.17115 
+L 365.989087 92.55986 
+L 312.255625 92.55986 
+L 312.255625 207.17115 
+" clip-path="url(#pe4fe5cac24)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_23">
+    <path d="M 339.122356 207.17115 
+L 339.122356 254.352382 
+" clip-path="url(#pe4fe5cac24)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_24">
+    <path d="M 339.122356 92.55986 
+L 339.122356 33.438545 
+" clip-path="url(#pe4fe5cac24)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_25">
+    <path d="M 325.68899 254.352382 
+L 352.555721 254.352382 
+" clip-path="url(#pe4fe5cac24)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_26">
+    <path d="M 325.68899 33.438545 
+L 352.555721 33.438545 
+" clip-path="url(#pe4fe5cac24)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_27"></g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_28">
+    <path d="M 431.663317 241.780338 
+L 485.396779 241.780338 
+L 485.396779 228.785285 
+L 431.663317 228.785285 
+L 431.663317 241.780338 
+" clip-path="url(#pe4fe5cac24)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_29">
+    <path d="M 458.530048 241.780338 
+L 458.530048 254.282179 
+" clip-path="url(#pe4fe5cac24)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_30">
+    <path d="M 458.530048 228.785285 
+L 458.530048 209.300748 
+" clip-path="url(#pe4fe5cac24)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_31">
+    <path d="M 445.096683 254.282179 
+L 471.963413 254.282179 
+" clip-path="url(#pe4fe5cac24)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_32">
+    <path d="M 445.096683 209.300748 
+L 471.963413 209.300748 
+" clip-path="url(#pe4fe5cac24)" style="fill: none; stroke: #000000; stroke-linecap: square" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_33">
+    <g clip-path="url(#pe4fe5cac24)">
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_ma632a584e9" x="458.530048" y="199.283361" style="fill-opacity: 0; stroke: #000000" />
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_ma632a584e9" x="458.530048" y="194.304355" style="fill-opacity: 0; stroke: #000000" />
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_ma632a584e9" x="458.530048" y="205.351981" style="fill-opacity: 0; stroke: #000000" />
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_ma632a584e9" x="458.530048" y="206.314394" style="fill-opacity: 0; stroke: #000000" />
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_ma632a584e9" x="458.530048" y="205.597726" style="fill-opacity: 0; stroke: #000000" />
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_ma632a584e9" x="458.530048" y="208.726839" style="fill-opacity: 0; stroke: #000000" />
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_ma632a584e9" x="458.530048" y="206.410459" style="fill-opacity: 0; stroke: #000000" />
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_ma632a584e9" x="458.530048" y="203.51897" style="fill-opacity: 0; stroke: #000000" />
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_ma632a584e9" x="458.530048" y="202.439605" style="fill-opacity: 0; stroke: #000000" />
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_ma632a584e9" x="458.530048" y="195.551576" style="fill-opacity: 0; stroke: #000000" />
+    </g>
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_34">
+    <path d="M 73.44024 242.032123 
+L 127.173702 242.032123 
+" clip-path="url(#pe4fe5cac24)" style="fill: none; stroke: #ff7f0e" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_35">
+    <defs>
+     <path id="svg_d1ed30edc62cf5fe64e4_m8c13e09c4b" d="M 0 -3 
+L -3 3 
+L 3 3 
+z
+" style="stroke: #2ca02c; stroke-linejoin: miter" />
+    </defs>
+    <g clip-path="url(#pe4fe5cac24)">
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_m8c13e09c4b" x="100.306971" y="240.108544" style="fill: #2ca02c; stroke: #2ca02c; stroke-linejoin: miter" />
+    </g>
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_36">
+    <path d="M 192.847933 234.706237 
+L 246.581394 234.706237 
+" clip-path="url(#pe4fe5cac24)" style="fill: none; stroke: #ff7f0e" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_37">
+    <g clip-path="url(#pe4fe5cac24)">
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_m8c13e09c4b" x="219.714663" y="230.36645" style="fill: #2ca02c; stroke: #2ca02c; stroke-linejoin: miter" />
+    </g>
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_38">
+    <path d="M 312.255625 156.399734 
+L 365.989087 156.399734 
+" clip-path="url(#pe4fe5cac24)" style="fill: none; stroke: #ff7f0e" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_39">
+    <g clip-path="url(#pe4fe5cac24)">
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_m8c13e09c4b" x="339.122356" y="149.447554" style="fill: #2ca02c; stroke: #2ca02c; stroke-linejoin: miter" />
+    </g>
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_40">
+    <path d="M 431.663317 235.629355 
+L 485.396779 235.629355 
+" clip-path="url(#pe4fe5cac24)" style="fill: none; stroke: #ff7f0e" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_line2d_41">
+    <g clip-path="url(#pe4fe5cac24)">
+     <use xlink:href="#svg_d1ed30edc62cf5fe64e4_m8c13e09c4b" x="458.530048" y="234.175809" style="fill: #2ca02c; stroke: #2ca02c; stroke-linejoin: miter" />
+    </g>
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_patch_3">
+    <path d="M 40.603125 266.967356 
+L 40.603125 22.318125 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_patch_4">
+    <path d="M 40.603125 266.967356 
+L 518.233894 266.967356 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square" />
+   </g>
+   <g id="svg_d1ed30edc62cf5fe64e4_text_11">
+    <text style="font-weight: 700; font-size: 12px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="279.41851" y="16.318125" transform="rotate(-0 279.41851 16.318125)">Axis and plane bootstrap stability</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="svg_d1ed30edc62cf5fe64e4_pe4fe5cac24">
+   <rect x="40.603125" y="22.318125" width="477.630769" height="244.649231" />
+  </clipPath>
+ </defs>
+</svg>
+<figcaption aria-hidden="true">Figure 4. 250 iid row bootstrap samples
+per fixture. Axis sign is ignored; plane uses the largest principal
+angle. Source: 09A separated covariance fixture and G11. Independent
+Python reference.</figcaption>
+</figure>
+<p>The independent bootstrap used 250 iid row resamples for each of two
+covariance fixtures. The median sign-invariant first-axis angle was 6.20
+degrees in the separated fixture and 40.37 degrees in G11, the near-tie
+fixture. The median largest plane angles were 9.13 and 8.76 degrees,
+respectively. These are descriptive comparisons for those specific
+matrices, not universal thresholds for axis stability. Their contrast
+illustrates why reporting only eigenvalue intervals can conceal
+substantial uncertainty in interpretation. G11 is a covariance fixture:
+changing to correlation PCA would define a different example.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>x11 <span class="ot">&lt;-</span> <span class="fu">get_case</span>(<span class="st">&quot;G11&quot;</span>)<span class="sc">$</span>x</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>f11 <span class="ot">&lt;-</span> <span class="fu">pca_fit</span>(x11, <span class="at">scale=</span><span class="cn">FALSE</span>, <span class="at">ncomp=</span><span class="dv">4</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>s11 <span class="ot">&lt;-</span> <span class="fu">pca_stability</span>(f11, <span class="at">nboot=</span><span class="dv">250</span>, <span class="at">kmax=</span><span class="dv">2</span>, <span class="at">seed=</span><span class="dv">306</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>s11<span class="sc">$</span>summary</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Ordinary row bootstrap under the independent-row teaching assumption.</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>b11 <span class="ot">&lt;-</span> <span class="fu">pca_boot</span>(f11, <span class="at">nboot=</span><span class="dv">199</span>, <span class="at">seed=</span><span class="dv">306</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(b11, <span class="at">max.level=</span><span class="dv">1</span>)</span></code></pre></div>
+<p>The more recent design-aware APIs provide separate bootstrap
+planning, refitting, alignment and variable-level summaries. They
+require an explicit scheme and an assessment of exchangeability. The
+simple <code>pca_boot</code> workflow illustrated here should not
+substitute for those methods when the active fit carries experimental
+structure. Chapter 24 discusses the alignment contract in detail,
+including optimal matching, signs, spectral ambiguity and the
+distinction between basis rotation and stable subspaces.</p>
+<h2 id="conditional-reporting-and-the-pilot-coverage-evidence">Conditional
+reporting and the pilot coverage evidence</h2>
+<p>A bootstrap interval is not necessarily available for every simulated
+dataset or every resample. Suppose that out of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+simulated datasets,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+emit an interval and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+emitted intervals include the known population target. Then the
+conditional coverage is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">c/m</annotation></semantics></math>,
+the reporting rate is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>/</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">m/M</annotation></semantics></math>,
+and the joint emission-and-coverage probability is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>/</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">c/M</annotation></semantics></math>.
+They are linked by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>/</mi><mi>M</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mi>/</mi><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mi>/</mi><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">c/M=(m/M)(c/m)</annotation></semantics></math>,
+provided
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m&gt;0</annotation></semantics></math>.
+A procedure that rarely emits an interval can have high conditional
+coverage and low joint coverage. Both denominators must be recorded. The
+same principle applies to conditional frequencies of variable selection
+over eligible resamples.</p>
+<figure>
+<svg id="svg_1ee8d65ecba674a24b5a" alt="Figure 5. Previously executed 09A pilot: conditional coverage and joint emission/coverage have different denominators. Source: 09A pilot_summary.csv. Independent Python reference." width="525.634856pt" height="302.631183pt" viewBox="0 0 525.634856 302.631183">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type>
+    <dc:date>2026-12-04T00:26:51.933791</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="svg_1ee8d65ecba674a24b5a_figure_1">
+  <g id="svg_1ee8d65ecba674a24b5a_patch_1">
+   <path d="M 0 302.631183 
+L 525.634856 302.631183 
+L 525.634856 0 
+L 0 0 
+z
+" style="fill: #ffffff" />
+  </g>
+  <g id="svg_1ee8d65ecba674a24b5a_axes_1">
+   <g id="svg_1ee8d65ecba674a24b5a_patch_2">
+    <path d="M 46.965625 271.730433 
+L 518.434856 271.730433 
+L 518.434856 22.318125 
+L 46.965625 22.318125 
+z
+" style="fill: #ffffff" />
+   </g>
+   <g id="svg_1ee8d65ecba674a24b5a_patch_3">
+    <path d="M 68.396045 271.730433 
+L 107.995733 271.730433 
+L 107.995733 59.927917 
+L 68.396045 59.927917 
+z
+" clip-path="url(#pd6b4dc5f0d)" style="fill: #0072b2" />
+   </g>
+   <g id="svg_1ee8d65ecba674a24b5a_patch_4">
+    <path d="M 184.865716 271.730433 
+L 224.465405 271.730433 
+L 224.465405 36.278547 
+L 184.865716 36.278547 
+z
+" clip-path="url(#pd6b4dc5f0d)" style="fill: #0072b2" />
+   </g>
+   <g id="svg_1ee8d65ecba674a24b5a_patch_5">
+    <path d="M 301.335388 271.730433 
+L 340.935076 271.730433 
+L 340.935076 48.051141 
+L 301.335388 48.051141 
+z
+" clip-path="url(#pd6b4dc5f0d)" style="fill: #0072b2" />
+   </g>
+   <g id="svg_1ee8d65ecba674a24b5a_patch_6">
+    <path d="M 417.805059 271.730433 
+L 457.404748 271.730433 
+L 457.404748 57.948455 
+L 417.805059 57.948455 
+z
+" clip-path="url(#pd6b4dc5f0d)" style="fill: #0072b2" />
+   </g>
+   <g id="svg_1ee8d65ecba674a24b5a_patch_7">
+    <path d="M 107.995733 271.730433 
+L 147.595421 271.730433 
+L 147.595421 59.927917 
+L 107.995733 59.927917 
+z
+" clip-path="url(#pd6b4dc5f0d)" style="fill: #d55e00" />
+   </g>
+   <g id="svg_1ee8d65ecba674a24b5a_patch_8">
+    <path d="M 224.465405 271.730433 
+L 264.065093 271.730433 
+L 264.065093 48.051141 
+L 224.465405 48.051141 
+z
+" clip-path="url(#pd6b4dc5f0d)" style="fill: #d55e00" />
+   </g>
+   <g id="svg_1ee8d65ecba674a24b5a_patch_9">
+    <path d="M 340.935076 271.730433 
+L 380.534765 271.730433 
+L 380.534765 48.051141 
+L 340.935076 48.051141 
+z
+" clip-path="url(#pd6b4dc5f0d)" style="fill: #d55e00" />
+   </g>
+   <g id="svg_1ee8d65ecba674a24b5a_patch_10">
+    <path d="M 457.404748 271.730433 
+L 497.004436 271.730433 
+L 497.004436 57.948455 
+L 457.404748 57.948455 
+z
+" clip-path="url(#pd6b4dc5f0d)" style="fill: #d55e00" />
+   </g>
+   <g id="svg_1ee8d65ecba674a24b5a_matplotlib.axis_1">
+    <g id="svg_1ee8d65ecba674a24b5a_xtick_1">
+     <g id="svg_1ee8d65ecba674a24b5a_line2d_1">
+      <defs>
+       <path id="svg_1ee8d65ecba674a24b5a_m6517c544fe" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8" />
+      </defs>
+      <g>
+       <use xlink:href="#svg_1ee8d65ecba674a24b5a_m6517c544fe" x="107.995733" y="271.730433" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_1ee8d65ecba674a24b5a_text_1">
+      <text style="font-size: 8px; font-family: &#39;DejaVu Sans&#39;" transform="translate(92.034483 284.809183)">Near tie</text>
+      <text style="font-size: 8px; font-family: &#39;DejaVu Sans&#39;" transform="translate(81.283233 293.767433)">Communality</text>
+     </g>
+    </g>
+    <g id="svg_1ee8d65ecba674a24b5a_xtick_2">
+     <g id="svg_1ee8d65ecba674a24b5a_line2d_2">
+      <g>
+       <use xlink:href="#svg_1ee8d65ecba674a24b5a_m6517c544fe" x="224.465405" y="271.730433" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_1ee8d65ecba674a24b5a_text_2">
+      <text style="font-size: 8px; font-family: &#39;DejaVu Sans&#39;" transform="translate(208.504155 284.809183)">Near tie</text>
+      <text style="font-size: 8px; font-family: &#39;DejaVu Sans&#39;" transform="translate(191.20228 293.767433)">PC1 contribution</text>
+     </g>
+    </g>
+    <g id="svg_1ee8d65ecba674a24b5a_xtick_3">
+     <g id="svg_1ee8d65ecba674a24b5a_line2d_3">
+      <g>
+       <use xlink:href="#svg_1ee8d65ecba674a24b5a_m6517c544fe" x="340.935076" y="271.730433" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_1ee8d65ecba674a24b5a_text_3">
+      <text style="font-size: 8px; font-family: &#39;DejaVu Sans&#39;" transform="translate(320.279451 284.809183)">Separated</text>
+      <text style="font-size: 8px; font-family: &#39;DejaVu Sans&#39;" transform="translate(314.222576 293.767433)">Communality</text>
+     </g>
+    </g>
+    <g id="svg_1ee8d65ecba674a24b5a_xtick_4">
+     <g id="svg_1ee8d65ecba674a24b5a_line2d_4">
+      <g>
+       <use xlink:href="#svg_1ee8d65ecba674a24b5a_m6517c544fe" x="457.404748" y="271.730433" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_1ee8d65ecba674a24b5a_text_4">
+      <text style="font-size: 8px; font-family: &#39;DejaVu Sans&#39;" transform="translate(436.749123 284.809183)">Separated</text>
+      <text style="font-size: 8px; font-family: &#39;DejaVu Sans&#39;" transform="translate(424.141623 293.767433)">PC1 contribution</text>
+     </g>
+    </g>
+   </g>
+   <g id="svg_1ee8d65ecba674a24b5a_matplotlib.axis_2">
+    <g id="svg_1ee8d65ecba674a24b5a_ytick_1">
+     <g id="svg_1ee8d65ecba674a24b5a_line2d_5">
+      <defs>
+       <path id="svg_1ee8d65ecba674a24b5a_m95b79f4223" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8" />
+      </defs>
+      <g>
+       <use xlink:href="#svg_1ee8d65ecba674a24b5a_m95b79f4223" x="46.965625" y="271.730433" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_1ee8d65ecba674a24b5a_text_5">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="39.965625" y="275.529651" transform="rotate(-0 39.965625 275.529651)">0</text>
+     </g>
+    </g>
+    <g id="svg_1ee8d65ecba674a24b5a_ytick_2">
+     <g id="svg_1ee8d65ecba674a24b5a_line2d_6">
+      <g>
+       <use xlink:href="#svg_1ee8d65ecba674a24b5a_m95b79f4223" x="46.965625" y="224.223326" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_1ee8d65ecba674a24b5a_text_6">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="39.965625" y="228.022545" transform="rotate(-0 39.965625 228.022545)">20</text>
+     </g>
+    </g>
+    <g id="svg_1ee8d65ecba674a24b5a_ytick_3">
+     <g id="svg_1ee8d65ecba674a24b5a_line2d_7">
+      <g>
+       <use xlink:href="#svg_1ee8d65ecba674a24b5a_m95b79f4223" x="46.965625" y="176.71622" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_1ee8d65ecba674a24b5a_text_7">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="39.965625" y="180.515439" transform="rotate(-0 39.965625 180.515439)">40</text>
+     </g>
+    </g>
+    <g id="svg_1ee8d65ecba674a24b5a_ytick_4">
+     <g id="svg_1ee8d65ecba674a24b5a_line2d_8">
+      <g>
+       <use xlink:href="#svg_1ee8d65ecba674a24b5a_m95b79f4223" x="46.965625" y="129.209114" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_1ee8d65ecba674a24b5a_text_8">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="39.965625" y="133.008333" transform="rotate(-0 39.965625 133.008333)">60</text>
+     </g>
+    </g>
+    <g id="svg_1ee8d65ecba674a24b5a_ytick_5">
+     <g id="svg_1ee8d65ecba674a24b5a_line2d_9">
+      <g>
+       <use xlink:href="#svg_1ee8d65ecba674a24b5a_m95b79f4223" x="46.965625" y="81.702008" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_1ee8d65ecba674a24b5a_text_9">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="39.965625" y="85.501227" transform="rotate(-0 39.965625 85.501227)">80</text>
+     </g>
+    </g>
+    <g id="svg_1ee8d65ecba674a24b5a_ytick_6">
+     <g id="svg_1ee8d65ecba674a24b5a_line2d_10">
+      <g>
+       <use xlink:href="#svg_1ee8d65ecba674a24b5a_m95b79f4223" x="46.965625" y="34.194902" style="stroke: #000000; stroke-width: 0.8" />
+      </g>
+     </g>
+     <g id="svg_1ee8d65ecba674a24b5a_text_10">
+      <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: end" x="39.965625" y="37.99412" transform="rotate(-0 39.965625 37.99412)">100</text>
+     </g>
+    </g>
+    <g id="svg_1ee8d65ecba674a24b5a_text_11">
+     <text style="font-size: 10px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="14.798438" y="147.024279" transform="rotate(-90 14.798438 147.024279)">Percentage</text>
+    </g>
+   </g>
+   <g id="svg_1ee8d65ecba674a24b5a_line2d_11">
+    <path d="M 46.965625 46.071678 
+L 518.434856 46.071678 
+" clip-path="url(#pd6b4dc5f0d)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #7b8794; stroke-width: 1.5" />
+   </g>
+   <g id="svg_1ee8d65ecba674a24b5a_patch_11">
+    <path d="M 46.965625 271.730433 
+L 46.965625 22.318125 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square" />
+   </g>
+   <g id="svg_1ee8d65ecba674a24b5a_patch_12">
+    <path d="M 46.965625 271.730433 
+L 518.434856 271.730433 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square" />
+   </g>
+   <g id="svg_1ee8d65ecba674a24b5a_text_12">
+    <text style="font-weight: 700; font-size: 12px; font-family: &#39;DejaVu Sans&#39;; text-anchor: middle" x="282.70024" y="16.318125" transform="rotate(-0 282.70024 16.318125)">Pilot coverage is not uniformly nominal</text>
+   </g>
+   <g id="svg_1ee8d65ecba674a24b5a_legend_1">
+    <g id="svg_1ee8d65ecba674a24b5a_patch_13">
+     <path d="M 403.174856 52.203125 
+L 512.834856 52.203125 
+Q 514.434856 52.203125 514.434856 50.603125 
+L 514.434856 27.918125 
+Q 514.434856 26.318125 512.834856 26.318125 
+L 403.174856 26.318125 
+Q 401.574856 26.318125 401.574856 27.918125 
+L 401.574856 50.603125 
+Q 401.574856 52.203125 403.174856 52.203125 
+z
+" style="fill: #ffffff; opacity: 0.8; stroke: #cccccc; stroke-linejoin: miter" />
+    </g>
+    <g id="svg_1ee8d65ecba674a24b5a_patch_14">
+     <path d="M 404.774856 35.596875 
+L 420.774856 35.596875 
+L 420.774856 29.996875 
+L 404.774856 29.996875 
+z
+" style="fill: #0072b2" />
+    </g>
+    <g id="svg_1ee8d65ecba674a24b5a_text_13">
+     <text style="font-size: 8px; font-family: &#39;DejaVu Sans&#39;; text-anchor: start" x="427.174856" y="35.596875" transform="rotate(-0 427.174856 35.596875)">Conditional</text>
+    </g>
+    <g id="svg_1ee8d65ecba674a24b5a_patch_15">
+     <path d="M 404.774856 47.339375 
+L 420.774856 47.339375 
+L 420.774856 41.739375 
+L 404.774856 41.739375 
+z
+" style="fill: #d55e00" />
+    </g>
+    <g id="svg_1ee8d65ecba674a24b5a_text_14">
+     <text style="font-size: 8px; font-family: &#39;DejaVu Sans&#39;; text-anchor: start" x="427.174856" y="47.339375" transform="rotate(-0 427.174856 47.339375)">Emission &amp; coverage</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="svg_1ee8d65ecba674a24b5a_pd6b4dc5f0d">
+   <rect x="46.965625" y="22.318125" width="471.469231" height="249.412308" />
+  </clipPath>
+ </defs>
+</svg>
+<figcaption aria-hidden="true">Figure 5. Previously executed 09A pilot:
+conditional coverage and joint emission/coverage have different
+denominators. Source: 09A pilot_summary.csv. Independent Python
+reference.</figcaption>
+</figure>
+<p>The prior 09A independent Gaussian pilot used 120 simulated datasets
+per spectral scenario, with 199 bootstrap resamples per dataset. The
+separated case yielded 90% conditional coverage for the first variable’s
+PC1 contribution and 94.17% for its two-axis communality. The near-tie
+case emitted 114 contribution intervals and covered the target in 113,
+giving conditional coverage 99.12% but joint emission and coverage
+94.17%. The near-tie communality had conditional coverage 89.17%. These
+values do not establish that the near-tie individual contribution is
+well identified; broad intervals and eligibility rules may explain the
+apparently high conditional coverage. The pilot is not a calibration
+study of the package’s R intervals and does not cover dependent
+experimental resampling. Monte Carlo error is substantial with 120
+replicates. For research-level calibration, increase independent
+simulation replication, vary sample size and spectral gaps, record
+interval widths and failures, and evaluate under plausible dependent
+designs.</p>
+<h1 id="part-vi.-decision-rules-pitfalls-and-exercises">Part VI.
+Decision rules, pitfalls and exercises</h1>
+<h2 id="a-practical-decision-record">A practical decision record</h2>
+<p>Start by declaring the intended use of the component representation.
+For a descriptive score plot, show the variance captured and assess
+whether the omitted geometry matters. For rank selection aimed at
+reconstruction, predefine a validation loss and realistic mask or
+holdout. For evidence against an independence reference, specify the
+null and exchangeability. For interpretation of individual variables,
+evaluate axis stability, representation and multiplicity separately.
+Keep the complete selection ledger, including criteria that disagree. Do
+not compute a majority vote over incompatible criteria and present it as
+a statistically validated optimum. A component retained for prediction
+may lack stable individual loadings; a stable component may add little
+predictive value. These are scientifically meaningful outcomes.</p>
+<p>High-dimensional data require special attention. A Marchenko-Pastur
+upper edge can be written as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msqrt><mi>γ</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma^2(1+\sqrt{\gamma})^2</annotation></semantics></math>
+under an ideal isotropic noise asymptotic with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>/</mi><mi>n</mi><mo>→</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">p/n\to\gamma</annotation></semantics></math>.
+The actual ratio, centering convention and noise estimate matter.
+Correlation, structured noise, non-Gaussianity and finite sample size
+can alter the reference. It is not a universal significance cutoff. A
+PPCA-BIC criterion is a model-selection criterion under a likelihood and
+a parameter-count convention, not an independent-column test. The number
+of free parameters must account for rotational nonidentifiability of the
+loading matrix. Methods implemented in the package have
+geometry-specific eligibility, and Chapter 05 treats probabilistic
+assumptions explicitly.</p>
+<h2 id="common-errors-and-scientific-reporting">Common errors and
+scientific reporting</h2>
+<p>Avoid selecting the first two components solely because a journal
+figure needs two axes. A two-axis figure can be shown even if a
+three-axis representation is selected; report the fraction omitted. Do
+not interpret an ordinary permutation p-value as a treatment p-value. Do
+not calculate preprocessing parameters using future observations if the
+claimed target is prospective performance. Do not interpret the sign of
+a bootstrap loading across unmatched axes. Do not present a
+non-significant reference result as proof of no structure. Record the
+number of attempts, valid fits and eligible axes; if an interval is
+suppressed, explain why. Save seeds, code and numerical outputs, not
+only a screenshot of the final graph.</p>
+<h2 id="exact-global-statistics-and-the-scope-of-multiplicity-adjustment">Exact
+global statistics and the scope of multiplicity adjustment</h2>
+<p>For a full standardized correlation matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>,
+including zero eigenvalues if necessary, the spectral sum
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∑</mo><mrow><mi>h</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></msubsup><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>λ</mi><mi>h</mi></msub><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sum_{h=1}^{p}(\lambda_h-1)^2</annotation></semantics></math>
+equals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>tr</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo>−</mo><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{tr}((R-I)^2)</annotation></semantics></math>.
+Because the diagonal entries of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>−</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">R-I</annotation></semantics></math>
+vanish, this trace equals the sum of squared off-diagonal correlations.
+Thus a global statistic based on the full spectrum is sensitive to
+overall pairwise linear association, not a specific causal network. Its
+normalized square root can be expressed as the root mean square
+off-diagonal correlation. This identity also clarifies why a
+rank-deficient matrix requires care: omitting null roots from a sum of
+squared departures from one omits contributions of one per null
+direction.</p>
+<p>The current <code>pca_test</code> code computes Psi as the sum of
+squared departures from one over its retained spectral sequence and Phi
+as the square root of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mo>∑</mo><msubsup><mi>λ</mi><mi>h</mi><mn>2</mn></msubsup><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(\sum\lambda_h^2-p)/(p(p-1))</annotation></semantics></math>,
+floored at zero. The reported axis flag requires both global p-values
+and the corresponding ordered-root p-value to be strictly below alpha.
+For a wide matrix, the returned spectral sequence is limited by the
+centered rank ceiling; therefore the exact full-spectrum identity for
+Psi must not be asserted without including the omitted null roots. The
+implementation’s null procedure uses the same spectral sequence. A
+variable loading-index statistic is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>v</mi><mrow><mi>j</mi><mi>h</mi></mrow><mn>2</mn></msubsup><msubsup><mi>λ</mi><mi>h</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">v_{jh}^2\lambda_h^2</annotation></semantics></math>
+and the correlation statistic uses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><msqrt><msub><mi>λ</mi><mi>h</mi></msub></msqrt><msub><mi>v</mi><mrow><mi>j</mi><mi>h</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|\sqrt{\lambda_h}v_{jh}|</annotation></semantics></math>.
+These tests are not interchangeable with the contribution
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><msubsup><mi>v</mi><mrow><mi>j</mi><mi>h</mi></mrow><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">100v_{jh}^2</annotation></semantics></math>.
+The variable-level adjustments are applied separately within each axis
+and statistic, not jointly over all axes, metrics or candidate analyses.
+A scientific report must identify the family actually controlled.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>R <span class="ot">&lt;-</span> <span class="fu">cor</span>(<span class="fu">get_case</span>(<span class="st">&quot;G01&quot;</span>)<span class="sc">$</span>x)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>e <span class="ot">&lt;-</span> <span class="fu">eigen</span>(R,<span class="at">symmetric=</span><span class="cn">TRUE</span>)<span class="sc">$</span>values</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>psi <span class="ot">&lt;-</span> <span class="fu">sum</span>((e<span class="dv">-1</span>)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">abs</span>(psi<span class="sc">-</span><span class="fu">sum</span>((R<span class="sc">-</span><span class="fu">diag</span>(<span class="fu">ncol</span>(R)))<span class="sc">^</span><span class="dv">2</span>))<span class="sc">&lt;</span><span class="fl">1e-8</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>pt<span class="sc">$</span>variable_correlation_q</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>pt<span class="sc">$</span>variable_index_q</span></code></pre></div>
+<p>The full-spectrum check uses G01, where the rank ceiling exceeds the
+number of variables, and is a deterministic algebraic identity. This
+also demonstrates how to avoid interpreting a software field from its
+name alone. In the legacy ordinary bootstrap, the implementation
+resamples the already processed matrix and refits with the original
+scaling encoded in that matrix; the refit recenters where appropriate.
+That conditional preprocessing scheme differs from resampling raw
+observations and re-estimating scaling in each replicate. Report which
+scheme is used, and prefer the design-aware bootstrap when the
+scientific target includes that source of variability. A confidence
+interval for an ordered eigenvalue, one for a matched coefficient and
+one for a whole subspace have different targets. Do not use their
+apparent agreement as proof that all scientific uncertainties are
+represented.</p>
+<h2 id="exercises-and-worked-solutions">Exercises and worked
+solutions</h2>
+<p><strong>Exercise 1 (conceptual).</strong> Why can the Kaiser and
+cumulative criteria disagree for G01?</p>
+<p><strong>Solution.</strong> The Kaiser rule compares each eigenvalue
+with the mean unit variance of one, whereas cumulative retention
+compares a sum with a user-chosen fraction of total variance. PC1
+exceeds one and captures about 78.12%; a target of 90% requires a second
+axis even though its eigenvalue is below one. Neither rule alone
+estimates an objectively true biological dimension.</p>
+<p><strong>Exercise 2 (conceptual).</strong> A blocked experiment has
+six observations per treatment. Is independent column permutation of all
+plots automatically valid for a treatment-effect test?</p>
+<p><strong>Solution.</strong> No. Independent permutations disrupt the
+pairing of measured variables and may ignore block dependence. A
+treatment-effect statistic must have a null randomization appropriate to
+the design. A generic covariance-structure permutation answers a
+different question even when exchangeability is plausible.</p>
+<p><strong>Exercise 3 (conceptual).</strong> Why can an axis angle be
+large while a plane angle remains small?</p>
+<p><strong>Solution.</strong> The first two vectors may rotate within an
+approximately fixed two-dimensional subspace when their eigenvalues are
+close. Individual directions are then hard to identify, but the plane
+may be stable relative to the other directions. Compare projectors or
+principal angles before interpreting named axes separately.</p>
+<p><strong>Exercise 4 (computational).</strong> With 199 permutation
+attempts, four simulated statistics are at least as extreme as the
+observed one. Calculate the corrected p-value and the smallest possible
+corrected value.</p>
+<p><strong>Solution.</strong> The p-value is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>199</mn><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.025</mn></mrow><annotation encoding="application/x-tex">(4+1)/(199+1)=0.025</annotation></semantics></math>.
+The smallest possible value is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>200</mn><mo>=</mo><mn>0.005</mn></mrow><annotation encoding="application/x-tex">1/200=0.005</annotation></semantics></math>.
+These are Monte Carlo values conditional on the null generation and
+statistic, not exact probabilities of the scientific hypothesis.</p>
+<p><strong>Exercise 5 (computational).</strong> In 120 independent
+simulations an interval is emitted 114 times and covers 113 times.
+Calculate reporting rate, conditional coverage and joint emission and
+coverage.</p>
+<p><strong>Solution.</strong> The reporting rate is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>114</mn><mi>/</mi><mn>120</mn><mo>=</mo><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">114/120=95\%</annotation></semantics></math>,
+the conditional coverage is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>113</mn><mi>/</mi><mn>114</mn><mo>≈</mo><mn>99.12</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">113/114\approx99.12\%</annotation></semantics></math>,
+and joint emission and coverage is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>113</mn><mi>/</mi><mn>120</mn><mo>≈</mo><mn>94.17</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">113/120\approx94.17\%</annotation></semantics></math>.
+Reporting the conditional value alone hides the six samples without an
+interval. This is the situation in the near-tie contribution pilot
+above.</p>
+<h2 id="reproducibility-and-where-to-continue">Reproducibility and where
+to continue</h2>
+<p>The independent figures use recorded seeds, registry data and the 09A
+pilot results. They are not R outputs. The local R script includes
+descriptive selection, null references, a transparent masking baseline
+and a simple bootstrap example. Use Chapter 18 for dimensionality
+validation, Chapter 19 for inference, and Chapters 23–26 for
+design-aware bootstrap and conditional interpretation. The functions
+<code>pca_ncomp</code>, <code>pca_parallel</code>,
+<code>pca_broken_stick</code>, <code>pca_cv</code>,
+<code>pca_test</code>, <code>pca_boot</code>,
+<code>pca_stability</code>, <code>pca_associate</code> and
+<code>pca_teach_ncomp</code> provide documented entry points; their
+execution and optional plotting remain subject to local validation.</p>
+<h1 id="extended-investigation.-design-null-distributions-and-the-cost-of-choosing-a-rank">Extended
+investigation. Design, null distributions and the cost of choosing a
+rank</h1>
+<h2 id="the-null-experiment-must-preserve-the-structure-that-is-not-being-tested">The
+null experiment must preserve the structure that is not being
+tested</h2>
+<p>Parallel analysis and permutation tests both compare a measured
+spectrum with a reference distribution. They need not represent the same
+inferential question. A common null construction independently permutes
+each variable across the observation rows. This preserves the marginal
+distributions and removes the original matching of variable values
+across rows. Under independent identically distributed observations and
+a null of mutual independence of the columns, such a construction can
+provide an exchangeable reference for statistics of joint structure. The
+null is not simply that every pairwise linear correlation is zero.
+Nonlinear dependence can remain under zero covariance, and an
+independence-based permutation reference is not generally calibrated for
+that larger class of null distributions. State explicitly which
+randomization is justified by the design or stochastic model.</p>
+<p>In an agricultural experiment, variation can be induced by a shared
+block effect or by the allocation of treatments. If the observed
+measurements have different distributions across blocks, freely
+permuting every column across all plots removes the block structure as
+well as the matching of responses. This is not an innocuous choice. It
+changes the reference question from within-block association to
+association in a hypothetical sample with the observed margins but
+without the original block-specific composition. Independently permuting
+each response within a block preserves the marginal values assigned to
+that block, though it still destroys alignment of the responses at the
+individual plot level. It could be appropriate under a null of
+independent response assignments within each exchangeability stratum. It
+is not automatically appropriate when fixed treatment effects are
+present or when observations are nested at a more complex level. Even a
+within-block permutation must be justified.</p>
+<p>The G02 teaching dataset makes this contrast concrete. The data
+contain five treatment profiles in each of six blocks and four generic
+active responses. In a separate Python reference experiment, both
+permutation schemes start with the same standardized matrix and
+calculate its largest covariance eigenvalue. The observed value is
+approximately 1.963788. Under 399 independently generated unrestricted
+column permutations, the estimated ninety-fifth percentile of the
+leading eigenvalue is 1.697203. Under 399 independent column
+permutations restricted within the six blocks, the corresponding
+percentile is 1.611339. The Monte Carlo exceedance probabilities
+calculated with the plus-one rule are both 0.0025, because neither
+simulation ensemble produced a value as large as the observed one. The
+numerical agreement of the two reported probabilities does not establish
+that the reference distributions are interchangeable. Their upper
+quantiles differ, and the finite resolution prevents distinguishing tail
+probabilities smaller than one over four hundred.</p>
+<p>This example is deliberately not presented as a treatment
+randomization test. The observed fixture has a treatment structure, and
+neither of these column-wise schemes is guaranteed to represent the null
+of no treatment effect. A scientifically appropriate test of treatment
+effects would start from the actual experimental allocation and a
+statistic measuring the designated effect, rather than permuting each
+active response independently. For a randomized block design with
+complete blocks, the joint response vector would remain associated with
+the same plot while treatment allocations are permuted within the
+allowable randomization structure. For a split-plot design, the water
+treatment, for example, may need to be permuted at the whole-plot level,
+with a separate scheme for subplots. It is inappropriate to use
+unrestricted row shuffling merely because it is supported by a generic
+permutation function. The main package inference chapter will
+distinguish the analysis of overall component structure from the
+analysis of experimental contrasts.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>gb <span class="ot">&lt;-</span> <span class="fu">get_case</span>(<span class="st">&#39;G02&#39;</span>); zb <span class="ot">&lt;-</span> <span class="fu">scale</span>(gb<span class="sc">$</span>x)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>stat_pc1 <span class="ot">&lt;-</span> <span class="cf">function</span>(z) <span class="fu">svd</span>(z,<span class="at">nu=</span><span class="dv">0</span>,<span class="at">nv=</span><span class="dv">0</span>)<span class="sc">$</span>d[<span class="dv">1</span>]<span class="sc">^</span><span class="dv">2</span><span class="sc">/</span>(<span class="fu">nrow</span>(z)<span class="sc">-</span><span class="dv">1</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>observed <span class="ot">&lt;-</span> <span class="fu">stat_pc1</span>(zb)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">92103</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>null_free <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">399</span>,<span class="fu">stat_pc1</span>(<span class="fu">apply</span>(zb,<span class="dv">2</span>,sample)))</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>null_block <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">399</span>, {</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  q <span class="ot">&lt;-</span> zb</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (b <span class="cf">in</span> <span class="fu">unique</span>(gb<span class="sc">$</span>data<span class="sc">$</span>block)) {</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    ix <span class="ot">&lt;-</span> <span class="fu">which</span>(gb<span class="sc">$</span>data<span class="sc">$</span>block<span class="sc">==</span>b)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (j <span class="cf">in</span> <span class="fu">seq_len</span>(<span class="fu">ncol</span>(q))) q[ix,j] <span class="ot">&lt;-</span> <span class="fu">sample</span>(zb[ix,j])</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_pc1</span>(q)</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Independent R draws: exact quantiles need not match NumPy draws.</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">free=</span><span class="fu">c</span>(<span class="at">q95=</span><span class="fu">unname</span>(<span class="fu">quantile</span>(null_free,.<span class="dv">95</span>)),</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">p=</span>(<span class="dv">1</span><span class="sc">+</span><span class="fu">sum</span>(null_free<span class="sc">&gt;=</span>observed))<span class="sc">/</span><span class="dv">400</span>),</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">block=</span><span class="fu">c</span>(<span class="at">q95=</span><span class="fu">unname</span>(<span class="fu">quantile</span>(null_block,.<span class="dv">95</span>)),</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">p=</span>(<span class="dv">1</span><span class="sc">+</span><span class="fu">sum</span>(null_block<span class="sc">&gt;=</span>observed))<span class="sc">/</span><span class="dv">400</span>))</span></code></pre></div>
+<p>This recipe is a base R illustration, not an assertion that the
+package’s inference function implements the restricted scheme. The
+random draws differ across the two programming environments. A strict
+numerical comparison of the two implementations would require sharing
+the same permutation indices and verifying the resulting statistics draw
+by draw. That level of comparison is appropriate for software
+validation; approximate agreement of quantiles alone is not a sufficient
+unit test. For statistical interpretation, however, independently
+simulated reference ensembles may be compared as estimates of their
+respective null distributions, provided Monte Carlo variability is
+acknowledged. Recording the seed and the number of simulations is
+necessary but does not ensure reproducibility across different random
+number generators.</p>
+<h2 id="sequential-retention-decisions-and-the-multiplicity-problem">Sequential
+retention decisions and the multiplicity problem</h2>
+<p>Suppose an investigator calculates a separate null reference for each
+of the four ordered eigenvalues. Comparing each observed eigenvalue with
+a ninety-fifth percentile is not equivalent to a joint statement that
+all retained components are significant at a five percent familywise
+level. The ordered eigenvalues are dependent because their sum is fixed
+in a correlation analysis and their order constrains their joint
+distribution. Furthermore, a later eigenvalue can exceed its null
+quantile even when an earlier one does not. A rule that retains a
+contiguous leading set and stops at the first failure has a different
+interpretation from a rule that selects every crossing independently.
+The choice must be specified in advance.</p>
+<p>One possible teaching design is to define a global statistic such as
+the largest eigenvalue and test only that predeclared statistic. The
+result concerns departure of the largest variance direction from its
+null reference. It does not provide a test of the second eigenvalue
+after the first direction has been estimated, nor does it justify
+selecting all variables with large coefficients on the first axis.
+Another design is to define a joint maximum over standardized statistics
+for several ordered eigenvalues, then obtain its reference distribution
+by recomputing the entire statistic in each admissible permutation.
+Standardization itself needs a stable definition that is applied
+consistently to the observed and permuted statistics. A stepwise
+procedure can also be constructed, but its error control depends on the
+null structure and the validity of the sequential resampling procedure.
+None of these inferential constructions follows merely from drawing
+horizontal lines on a scree plot.</p>
+<p>For a descriptive analysis, a simple cumulative variance threshold
+may be adequate when the intended purpose is data compression. The
+report should call it a descriptive threshold. A parallel-analysis
+crossing is evidence relative to a particular reference model, not a
+guarantee that the retained axes are reproducible in new experiments. A
+prediction-based rank decision is a tuning operation, not necessarily a
+hypothesis test. These three decisions can disagree for good scientific
+reasons. If a low-variance nutrient contrast predicts an important
+response, a prediction-based method may retain more axes than a
+descriptive variance threshold. If high variance is driven by a single
+poorly measured feature, a null spectrum might detect strong joint
+variation even though the resulting direction is not useful for
+predicting the desired outcome.</p>
+<p>The finite number of resamples also limits the resolution of any
+Monte Carlo probability. With 399 permutations, a reported value of
+0.0025 is the smallest positive value from the plus-one construction. It
+should not be rewritten as zero or as a stronger inequality than the
+design can support. When a decision depends on a threshold close to the
+observed Monte Carlo estimate, increase the number of resamples under
+the same predeclared scheme and quantify simulation uncertainty.
+Repeating simulations until a desired significance decision appears
+changes the decision procedure and can compromise its interpretation. A
+transparent notebook records the original rule and any predetermined
+criterion for increasing the simulation budget.</p>
+<h2 id="validation-of-the-entire-pipeline-rather-than-validation-of-the-final-matrix">Validation
+of the entire pipeline rather than validation of the final matrix</h2>
+<p>The masked reconstruction experiment in the main chapter addresses a
+specific question: how accurately can an incomplete measurement be
+reconstructed from other observed entries? A different question is
+whether a PCA-based score or prediction is useful on a new plot. For
+that problem the appropriate split is at the observation or independent
+experimental-unit level. One must train preprocessing, directions, rank
+selection, any variable screening and any downstream regression or
+classifier using only the training units. In an outer validation split,
+the test observations are projected using the training parameters. It is
+not necessary to refit a PCA to the test observations, and doing so
+would place them in a different coordinate system. If a supervised model
+uses the score coordinates, the same score convention must be maintained
+in the test set.</p>
+<p>Nested validation separates the assessment of a tuning rule from the
+final assessment of its generalization performance. In each outer
+training set, divide the training units into inner folds. Fit
+preprocessing and candidate ranks independently within each inner
+training fold, compute the relevant loss on the inner validation units,
+and select the rank according to a rule fixed before evaluating the
+outer test set. Then fit the entire selected pipeline on the outer
+training data and evaluate it once on the outer test data. Repeat over
+the outer folds. The resulting loss estimates the performance of the
+rank-selection procedure, not merely the performance of a single rank
+chosen using all data. In small experiments, this procedure can be noisy
+because the inner fits may have few independent units. The solution is
+to describe that uncertainty, not to treat the same observations as
+independent twice.</p>
+<p>A useful example is prediction of yield from nutrient concentrations
+in G07. A regression on PCA scores could be compared with a direct
+regression on the active features, with the comparison performed inside
+a common resampling design. The response must not be included as an
+active PCA variable. The rank should be chosen by the prediction loss if
+prediction is the stated goal; an analysis designed to compress
+nutrients may choose a different rank. If the dataset represents
+repeated measurements from plants, a row-based split could leak
+plant-specific information across the folds. When data come from
+multiple environments, the validation structure should approximate the
+intended target environment rather than randomly mixing every
+observation. The synthetic G07 dataset is observational and does not
+contain a real site or plot hierarchy, so it cannot demonstrate a valid
+blocked predictive study by itself.</p>
+<p>It is tempting to compare methods after selecting the rank separately
+for each on the full dataset, then evaluate the apparent accuracy of the
+resulting fits. This produces a comparison of optimized training
+outcomes, not a fair assessment of prediction. Even a preprocessing
+choice such as standardizing the columns can have a substantial effect
+when the test sample contains an unusually large value. If the scaling
+factor was calculated from the whole dataset, the training geometry has
+already been influenced by that test observation. For a meaningful
+benchmark, freeze the splits, use the same loss definition, state which
+model choices are tuned, and report failures or inadmissible ranks
+rather than replacing them silently. When the scientific goal is
+inference rather than prediction, use the relevant design-based
+inferential procedure instead of treating cross-validation as a
+substitute for it.</p>
+<h2 id="distinguish-failure-to-identify-an-axis-from-failure-to-estimate-a-subspace">Distinguish
+failure to identify an axis from failure to estimate a subspace</h2>
+<p>A bootstrap sample is not simply another exact copy of the original
+sample. Its covariance eigenvalues and eigenvectors fluctuate, and near
+ties can cause substantial movement of individual directions. Alignment
+corrects representational ambiguities but cannot create identification
+that the data lack. Suppose the first two population eigenvalues are
+identical and separated from the third. An arbitrary direction in their
+common eigenspace has the same population objective as any other. A
+particular first eigenvector computed in the observed sample is then a
+sample-dependent orientation, not an identifiable population vector. A
+bootstrap interval for its coefficient may be computationally well
+defined after alignment to the sample, yet its interpretation as an
+interval for a unique population first direction is questionable.</p>
+<p>The projector onto the common eigenspace may remain identifiable. A
+rotation-invariant variable representation is the diagonal of that
+projector, equal to the sum of squared coefficients for the variables
+across the tied block. Another rotation-invariant summary is the squared
+distance of a standardized observation from the retained subspace. These
+summaries do not depend on assigning a particular axis label inside the
+plane. By contrast, an axis-specific variable selection rule can change
+substantially when the plane is rotated. When reporting a selection
+frequency under bootstrap alignment, the target is the frequency of a
+procedure under an explicitly defined reference and eligibility rule; it
+is not the probability that a variable is truly relevant to the
+biological process. A broad range of possible directions within an
+eigenspace may be a reason to report block-level summaries instead.</p>
+<p>The 09A pilot illustrates why missing intervals should not disappear
+from the denominator. In the near-tie setting, the contribution interval
+was emitted in only 114 of 120 samples, and 113 of those intervals
+covered the chosen population target. Reporting only 113 divided by 114
+makes the procedure look almost perfectly calibrated, whereas reporting
+the joint probability of emission and coverage gives 113 divided by 120.
+Both values are meaningful, but they answer different questions. In a
+real scientific workflow, a procedure that often declines to give an
+axis-specific interval may be appropriately cautious. A low issuance
+rate, however, limits the usefulness of that procedure for a question
+that requires a numerical interval. The researcher should decide whether
+a subspace-level target can address the scientific objective more
+directly.</p>
+<h2 id="a-decision-table-that-a-reviewer-can-reproduce">A decision table
+that a reviewer can reproduce</h2>
+<p>Before selecting a final rank, assemble a record of the scientific
+objective, the geometry, the candidate ranks, the reference distribution
+or resampling scheme, and the rules used when components are
+indistinguishable. Report whether the selection was decided before or
+after examining associations with supplementary variables. If multiple
+candidate ranks were compared, include the losses or diagnostic criteria
+for all admissible candidates rather than showing only the selected
+rank. When an axis is omitted because it fails an eligibility criterion,
+distinguish that decision from an axis that has a negligible estimated
+variance. A direction may explain appreciable variance but still be too
+poorly identified for coefficient-level interpretation.</p>
+<p>The distinction between a mathematically permissible rank and a
+scientifically useful rank is central to this chapter. The centered data
+matrix sets an algebraic upper bound. The intended task and the quality
+of measurement impose additional constraints. No fixed rule such as an
+eigenvalue exceeding one, a particular cumulative percentage, or a
+particular permutation quantile is appropriate for every objective. A
+defensible choice combines transparent descriptive evidence with
+validation or inference suitable for the question. The accompanying R
+examples are recipes for implementing these ideas; until they have been
+executed in the target environment, only the independent Python
+reference results should be described as numerical findings of this
+edition.</p>
+<h1 id="references">References</h1>
+<p><a href="index.html">Collection index</a> · <a href="v02-classical-preprocessing-interpretation.html">Previous
+chapter</a> · <a href="v04-diagnostics-robust-sparse-rpca.html">Next
+chapter</a> · <a href="v00-start-here-integrated-workflow.html">Integrated
+tutorial</a></p>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-Camargo2022" class="csl-entry" role="listitem">
+Camargo, Arley. 2022. <span>“PCAtest: Testing the Statistical
+Significance of Principal Component Analysis in r.”</span>
+<em>PeerJ</em> 10: e12967. <a href="https://doi.org/10.7717/peerj.12967">https://doi.org/10.7717/peerj.12967</a>.
+</div>
+<div id="ref-Fisher2016" class="csl-entry" role="listitem">
+Fisher, Aaron, Brian Caffo, Brian Schwartz, and Vadim Zipunnikov. 2016.
+<span>“Fast, Exact Bootstrap Principal Component Analysis for p &gt; 1
+Million.”</span> <em>Journal of the American Statistical
+Association</em> 111 (514): 846–60. <a href="https://doi.org/10.1080/01621459.2015.1062383">https://doi.org/10.1080/01621459.2015.1062383</a>.
+</div>
+<div id="ref-Horn1965" class="csl-entry" role="listitem">
+Horn, John L. 1965. <span>“A Rationale and Test for the Number of
+Factors in Factor Analysis.”</span> <em>Psychometrika</em> 30: 179–85.
+<a href="https://doi.org/10.1007/BF02289447">https://doi.org/10.1007/BF02289447</a>.
+</div>
+<div id="ref-JolliffeCadima2016" class="csl-entry" role="listitem">
+Jolliffe, Ian T., and Jorge Cadima. 2016. <span>“Principal Component
+Analysis: A Review and Recent Developments.”</span> <em>Philosophical
+Transactions of the Royal Society A</em> 374: 20150202. <a href="https://doi.org/10.1098/rsta.2015.0202">https://doi.org/10.1098/rsta.2015.0202</a>.
+</div>
+<div id="ref-SaccentiCamacho2015" class="csl-entry" role="listitem">
+Saccenti, Edoardo, and Jose Camacho. 2015. <span>“Determining the Number
+of Components in Principal Components Analysis: A Comparison of
+Statistical, Crossvalidation and Approximated Methods.”</span>
+<em>Chemometrics and Intelligent Laboratory Systems</em> 149: 99–116. <a href="https://doi.org/10.1016/j.chemolab.2015.10.006">https://doi.org/10.1016/j.chemolab.2015.10.006</a>.
+</div>
+</div>
+</body>
+</html>

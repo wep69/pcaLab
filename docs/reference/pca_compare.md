@@ -45,34 +45,12 @@ Method comparison table plus pairwise subspace-angle summaries.
 ``` r
 # Compare classical and weighted PCA on common metrics
 pca_compare(iris[, 1:4], methods = c("classical", "weighted"))
-#> $models
-#> $models$classical
-#> pcaLab fit
-#>   Method: classical
-#>   Observations: 150
-#>   Variables: 4
-#>   Components retained: 2
-#>   Variance explained by retained components: 95.8%
-#> 
-#> $models$weighted
-#> pcaLab fit
-#>   Method: weighted
-#>   Observations: 150
-#>   Variables: 4
-#>   Components retained: 2
-#>   Variance partition: not defined for this engine
-#> 
-#> 
-#> $metrics
-#>       model    method ncomp retained_variance reconstruction_rmse
-#> 1 classical classical     2         0.9581321           0.2039333
-#> 2  weighted  weighted     2                NA           0.2039333
-#>   loading_sparsity
-#> 1                0
-#> 2                0
-#> 
-#> $subspace_angles
-#>     model_a  model_b k max_angle mean_angle
-#> 1 classical weighted 2         0          0
-#> 
+
+# Compare previously fitted models at different retained ranks.
+a <- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 2)
+b <- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 3)
+pca_compare(list(rank2 = a, rank3 = b))
+# Compare classical and randomized engines at a common rank.
+set.seed(7)
+pca_compare(iris[, 1:4], methods = c("classical", "randomized"), ncomp = 2)
 ```

@@ -25,7 +25,7 @@ pca_stability(
 for an explicitly requested local Euclidean-PCA sensitivity analysis.}
 }
 \value{
-Stability summaries based on aligned loading similarity and principal angles.
+Stability summaries based on matched loading similarity and principal angles of leading spectral subspaces.
 }
 \description{
 Assess component and subspace stability
@@ -34,4 +34,12 @@ Assess component and subspace stability
 fit <- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 3)
 st <- pca_stability(fit, nboot = 40, seed = 1)
 st$summary
+
+# Assess only the leading one-dimensional subspace.
+pca_stability(fit, kmax = 1, nboot = 30, seed = 7)$summary
+# Covariance PCA instead of standardized PCA.
+f2 <- pca_fit(iris[, 1:4], scale = FALSE, ncomp = 2)
+pca_stability(f2, nboot = 30, refit = "classical", seed = 7)$summary
 }
+
+\note{Individual experimental fits are rejected until design-aware inference or resampling is implemented.}

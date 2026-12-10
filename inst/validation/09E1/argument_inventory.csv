@@ -1,0 +1,597 @@
+function,argument,description_rd
+pca_fit,data,"Numeric matrix/data frame, or a \code{pca_data} object for ordinary matrix engines. Specialized engines use their documented input."
+pca_fit,method,PCA engine. See \code{pca_capabilities()}.
+pca_fit,center,Logical; center variables before fitting.
+pca_fit,scale,Scaling method accepted by \code{pca_preprocess()}.
+pca_fit,ncomp,Number of retained components. \code{NULL} uses the maximum meaningful rank for most engines.
+pca_fit,transform,"Optional element-wise preprocessing transformation: \code{""none""}, \code{""log1p""}, or \code{""sqrt""}. Specialized data-type engines may require \code{""none""}."
+pca_fit,weights,Optional observation weights for weighted PCA.
+pca_fit,...,Engine-specific arguments.
+pca_fit,x,A \code{pca_fit} object.
+pca_fit,object,A \code{pca_fit} object.
+pca_fit,original_scale,Return residuals in the original measurement scale.
+pca_fit,newdata,"New observations with the original variables. Named columns must match the training variables; unnamed matrices are allowed only for the canonical V1, V2, ... naming convention."
+pca_preprocess,data,"Numeric matrix or data frame, or a validated \code{pca_data} object."
+pca_preprocess,center,Logical; subtract column means.
+pca_preprocess,scale,"Scaling method: \code{FALSE}, \code{TRUE}, \code{""none""}, \code{""uv""}, \code{""pareto""},
+\code{""range""}, or \code{""vast""}."
+pca_preprocess,transform,"Optional \code{""none""}, \code{""log1p""}, or \code{""sqrt""} transformation."
+pca_preprocess,na_action,"\code{""keep""}, \code{""omit""}, or \code{""fail""}."
+pca_reconstruct,fit,A \code{pca_fit} object.
+pca_reconstruct,ncomp,Number of components to use.
+pca_reconstruct,original_scale,Return reconstruction in original measurement scale.
+pca_doctor,data,Numeric matrix or data frame.
+pca_doctor,scale,Whether to standardize for the diagnostic PCA.
+pca_doctor,nonlinear_check,Logical; calculate simple squared-correlation curvature diagnostics.
+pca_ncomp,x,A \code{pca_fit} object or numeric data.
+pca_ncomp,methods,"Any subset of \code{""scree""}, \code{""cumulative""}, \code{""kaiser""}, \code{""broken_stick""},
+\code{""parallel""}, \code{""permutation""}, \code{""rmt""}, \code{""cv""}, \code{""stability""}, \code{""ppca_bic""},
+and \code{""engine_cv""}, or \code{""all""}. \code{""engine_cv""} is currently implemented for logistic PCA."
+pca_ncomp,cumulative_threshold,Variance threshold for the cumulative criterion.
+pca_ncomp,nperm,Number of permutations/reference datasets for stochastic criteria.
+pca_ncomp,nboot,Bootstrap resamples for stability criterion.
+pca_ncomp,cv_folds,Number of folds for engine-specific cross-validation when available.
+pca_ncomp,seed,Optional seed.
+pca_parallel,x,A \code{pca_fit} object or numeric data.
+pca_parallel,nperm,Number of random reference datasets.
+pca_parallel,quantile,"Reference quantile, usually 0.95."
+pca_parallel,null,"\code{""permutation""} preserves marginal distributions; \code{""normal""} simulates independent Gaussian variables."
+pca_parallel,seed,Optional random seed.
+pca_cv,x,A \code{pca_fit} object or numeric data.
+pca_cv,kmax,Maximum number of candidate components.
+pca_cv,repeats,Number of random masking repeats.
+pca_cv,holdout,Fraction of matrix cells held out per repeat.
+pca_cv,seed,Optional random seed.
+pca_broken_stick,p,Number of components/dimensions.
+pca_cluster,x,A \code{pca_fit} object or numeric matrix.
+pca_cluster,method,"Clustering method: \code{""kmeans""}, \code{""pam""},
+\code{""hclust""}, \code{""mclust""}, \code{""dbscan""}, \code{""clara""}, \code{""hdbscan""}, or \code{""fuzzy""}."
+pca_cluster,k,"Number of clusters. If \code{NULL}, a default of 3 is used for partition methods. For density methods leave k NULL."
+pca_cluster,dims,Integer vector of score/component indices to use.
+pca_cluster,nstart,Number of random starts for k-means.
+pca_cluster,...,Additional arguments passed to the method.
+pca_cluster_boundary,x,A \code{pca_fit} object or numeric matrix.
+pca_cluster_boundary,clustering,Integer cluster membership vector.
+pca_cluster_boundary,method,"Boundary method: \code{""ellipse""}, \code{""convex""}, or
+\code{""svm""}."
+pca_cluster_boundary,level,Confidence level for Mahalanobis ellipses (default 0.95).
+pca_cluster_boundary,dims,Integer vector of score/component indices (default 1:2).
+pca_cluster_boundary,npoints,Number of points per ellipse curve.
+pca_cluster_compare,x,A pca_fit or numeric matrix.
+pca_cluster_compare,methods,Distinct supported method names.
+pca_cluster_compare,k,Fixed k for non-density candidates; density methods detect k.
+pca_cluster_compare,dims,Selected PC indices.
+pca_cluster_compare,nstart,Random starts for k-means and fuzzy c-means.
+pca_cluster_compare,indices,"Metric names, including dunn, davies_bouldin, bic, icl and fuzzy indices. BIC is an alias for bic."
+pca_cluster_compare,...,"Common space, seed, max_dist_bytes, named options or method_options (named list of per-method argument lists)."
+pca_cluster_evaluate,x,A pca_fit or numeric matrix.
+pca_cluster_evaluate,method,"kmeans, pam, hclust, mclust, clara or fuzzy."
+pca_cluster_evaluate,k_range,Candidate integers. One is allowed for mixtures only.
+pca_cluster_evaluate,nstart,Random starts for k-means and fuzzy c-means.
+pca_cluster_evaluate,B,Gap reference simulations; zero disables gap.
+pca_cluster_evaluate,dims,Selected PC indices.
+pca_cluster_evaluate,...,"Named engine options and common space, seed and max_dist_bytes."
+pca_cluster_labels,x,A \code{pca_fit} object or numeric matrix.
+pca_cluster_labels,clustering,Integer cluster membership vector.
+pca_cluster_labels,type,"Label type: \code{""observation""}, \code{""mean""}, \code{""group""},
+or \code{""external""}."
+pca_cluster_labels,labels,"Character vector of custom labels (only used when
+\code{type = ""external""})."
+pca_cluster_labels,dims,Integer vector of score/component indices used.
+pca_cluster_report,x,A pca_fit or numeric matrix.
+pca_cluster_report,clustering,Optional fitted pca_cluster or legacy complete label vector.
+pca_cluster_report,method,Clustering method.
+pca_cluster_report,k_range,Candidate k values.
+pca_cluster_report,dims,Selected PC indices.
+pca_cluster_report,k_eval_only,Legacy logical flag adding an evaluation note.
+pca_cluster_report,...,"Engine options and common B, space, seed and max_dist_bytes."
+pca_cluster_stability,x,A nonexperimental PCA fit or numeric matrix.
+pca_cluster_stability,method,Clustering method.
+pca_cluster_stability,k,Fixed number of groups; omit for density or height cuts.
+pca_cluster_stability,dims,Selected dimensions.
+pca_cluster_stability,nboot,Number of iid row bootstrap attempts.
+pca_cluster_stability,seed,Optional local RNG seed.
+pca_cluster_stability,...,"Named engine options, plus space, min_pair_count and max_consensus_bytes."
+pca_cluster_stability,control,Optional execution settings from \code{pca_boot_control}; use a named argument after \code{...}.
+pca_test,x,A \code{pca_fit} object or numeric data.
+pca_test,nperm,Number of column-wise random permutations.
+pca_test,alpha,Significance level.
+pca_test,variable_tests,Test loading indices and variable-PC correlations.
+pca_test,adjust,Multiple-testing method for variable-level p-values.
+pca_test,seed,Optional seed.
+pca_boot,fit,A fitted \code{pca_fit} object with loadings.
+pca_boot,nboot,Number of bootstrap resamples.
+pca_boot,refit,"\code{""same""} attempts the same linear engine; \code{""classical""} evaluates stability of the local PCA geometry."
+pca_boot,conf,Confidence level.
+pca_boot,seed,Optional seed.
+pca_stability,fit,A \code{pca_fit} object.
+pca_stability,nboot,Number of bootstrap resamples.
+pca_stability,kmax,Largest nested subspace dimension assessed.
+pca_stability,seed,Optional seed.
+pca_stability,refit,"Bootstrap refit target: \code{""same""} for supported engines or \code{""classical""}
+for an explicitly requested local Euclidean-PCA sensitivity analysis."
+pca_associate,fit,A \code{pca_fit} object.
+pca_associate,test,Optional result from \code{pca_test()}.
+pca_associate,boot,Optional result from \code{pca_boot()}.
+pca_associate,alpha,FDR threshold.
+pca_associate,min_sign_stability,Minimum bootstrap sign stability for the combined flag.
+pca_diagnose,fit,A \code{pca_fit} object.
+pca_diagnose,level,Reference probability for score-distance and orthogonal-distance cutoffs.
+pca_compare,fits,"Named list of \code{pca_fit} objects, or raw data plus \code{methods}."
+pca_compare,methods,Methods to fit when \code{fits} is raw data.
+pca_compare,ncomp,Number of retained components for new fits.
+pca_compare,center,Center variables for new fits.
+pca_compare,scale,Scale variables for new fits.
+pca_group,fit,A \code{pca_fit} object.
+pca_group,group,Group/treatment label with one value per fitted observation.
+pca_group,dims,Two principal-component indices.
+pca_group,region,"\code{""mean_chisq""}, \code{""data_chisq""}, \code{""bootstrap""}, \code{""circle_chisq""}, or \code{""none""}."
+pca_group,level,Confidence/content level.
+pca_group,nboot,Bootstrap replicates for centroid regions.
+pca_group,npoints,Number of points per region curve.
+pca_group,seed,Optional seed.
+pca_supplementary,fit,A linear \code{pca_fit} object.
+pca_supplementary,observations,Optional new observations with original variables.
+pca_supplementary,variables,Optional matrix of supplementary variables measured on the original observations.
+pca_plot,fit,A \code{pca_fit} object.
+pca_plot,type,"Figure type: scree, cumulative, scores, loadings, correlation_circle,
+contributions, cos2, biplot, diagnostics, bootstrap_loadings, eigen_ci, inference_axes, dimension_selection, trajectory, eigenfunctions, reconstruction, or scores3d."
+pca_plot,dims,Component indices used by two-dimensional figures.
+pca_plot,component,Component used by one-dimensional variable summaries.
+pca_plot,group,Optional supplementary group labels for score plots.
+pca_plot,labels,Label observations/variables where meaningful.
+pca_plot,group_region,Optional result from \code{pca_group()}.
+pca_plot,bootstrap,Optional result from \code{pca_boot()} for bootstrap-based plots.
+pca_plot,selection,Optional result from \code{pca_ncomp()} for dimensionality-selection plots.
+pca_plot,inference,Optional result from \code{pca_test()} for inferential plots.
+pca_plot,base_size,Publication-theme base font size.
+pca_plot,style,Optional specification from \code{pca_plot_style()}; overrides base_size.
+pca_export_plot,plot,ggplot object.
+pca_export_plot,filename,Output file; extension determines format.
+pca_export_plot,width,Width in inches.
+pca_export_plot,height,Height in inches.
+pca_export_plot,dpi,Resolution for raster formats.
+pca_theme_publication,base_size,Base font size.
+pca_theme_publication,base_family,Font family; empty uses the graphics-device default.
+pca_table,fit,A \code{pca_fit} object.
+pca_table,type,"\code{""eigenvalues""}, \code{""loadings""}, \code{""scores""}, \code{""variables""},
+\code{""diagnostics""}, \code{""preprocessing""}, \code{""ncomp""}, \code{""inference_global""},
+\code{""inference_axes""}, \code{""bootstrap_eigenvalues""}, or \code{""associations""}."
+pca_table,component,Optional component for variable summaries.
+pca_table,selection,"Optional result from \code{pca_ncomp()} used by \code{type = ""ncomp""}."
+pca_table,inference,Optional result from \code{pca_test()}.
+pca_table,bootstrap,Optional result from \code{pca_boot()}.
+pca_table,association,Optional result from \code{pca_associate()}.
+pca_table,format,"\code{""data.frame""} or \code{""gt""}."
+pca_report,fit,A \code{pca_fit} object.
+pca_report,file,Optional output path. Markdown is always supported; \code{.html} requires rmarkdown.
+pca_report,include_diagnostics,Include diagnostic table.
+pca_report,include_variable_table,Include a variable summary for the first component.
+pca_report,inference,Optional result from \code{pca_test()}.
+pca_report,selection,Optional result from \code{pca_ncomp()}.
+pca_report,bootstrap,Optional result from \code{pca_boot()}.
+pca_teach_app,launch.browser,Passed to \code{shiny::runApp()}.
+pca_teach_app,...,Additional arguments passed to \code{shiny::runApp()}.
+pca_export_table,table,"A data frame, or an object returned by \code{pca_table(..., format=""data.frame"")}."
+pca_export_table,filename,"Destination. Supported extensions are csv, tsv, md, tex, xlsx, html, and docx."
+pca_export_table,digits,Numeric display precision for text formats.
+pca_tour,fit,A \code{pca_fit} object with explicit loadings.
+pca_tour,type,"\code{""grand""}, \code{""guided""}, \code{""local""}, \code{""radial""}, or \code{""history""}."
+pca_tour,dims,"Starting PCA dimensions, usually c(1,2)."
+pca_tour,group,Optional point grouping for display.
+pca_tour,angle,Local-tour angular radius.
+pca_tour,variable,Variable index used by radial tour.
+pca_tour,max_frames,Maximum interactive frames.
+pca_tour,save_history,Return a saved basis history instead of animating.
+pca_tour,gif_file,"Optional GIF destination; when supplied, render the saved tour history to a GIF."
+pca_tour,...,Additional arguments passed to tourr animation/history functions.
+pca_tour_compare,fit,A \code{pca_fit} object.
+pca_tour_compare,dims,PCA dimensions used as the reference projection.
+pca_tour_compare,max_bases,Number of saved bases per tour.
+pca_tour_compare,angle,Local-tour radius.
+pca_teach_rotation,data,Two-column numeric data; a simple example is generated when NULL.
+pca_teach_rotation,angle,Rotation angle in degrees.
+pca_teach_variance,data,Two-column numeric data.
+pca_teach_variance,angles,Candidate angles in degrees.
+pca_teach_eigen,data,Numeric data.
+pca_teach_eigen,scale,Standardize before building the covariance/correlation matrix.
+pca_teach_svd,data,Numeric data.
+pca_teach_svd,scale,Standardize variables.
+pca_teach_scores,fit,Optional PCA fit.
+pca_teach_loadings,fit,Optional PCA fit.
+pca_teach_reconstruction,fit,Optional PCA fit.
+pca_teach_scaling,data,Optional numeric data.
+pca_teach_ncomp,data,Optional numeric data.
+pca_teach_ncomp,nperm,Number of reference datasets for the demonstration.
+pca_teach_biplot,fit,Optional PCA fit.
+pca_teach_biplot,dims,Two components.
+pca_asca,data,Numeric response matrix or \code{pca_data}. Complete finite responses required.
+pca_asca,formula,One-sided fixed-effects formula with intercept and hierarchical named terms. Use factors for categorical variables.
+pca_asca,design,Design data frame (legacy positional rows) or keyed \code{pca_design}.
+pca_asca,ncomp,"Maximum retained components per term, capped at numerical rank."
+pca_asca,scale,Global response scaling before decomposition.
+pca_asca,nperm,Number of approximate Type III reduced-model residual permutations; zero disables tests.
+pca_asca,seed,"Optional nonnegative integer seed, restored on exit."
+pca_asca,engine,"Auto-select by model-matrix orthogonality and random groups, or choose classical ASCA, ASCA+ OLS, or the random-intercept RM-ASCA+ candidate."
+pca_asca,ss_type,"Hypothesis sums of squares I, II or III for fixed models. Type I uses formula order, II excludes higher-order terms containing the tested term, III adjusts for all remaining terms with sum coding. Mixed models have no hypothesis SS."
+pca_asca,random,"Explicit random-intercept grouping columns, with globally unique identifiers; requires lme4."
+pca_asca,permutation_blocks,Optional single metadata column for within-stratum permutations.
+pca_asca,exchangeable,Explicit confirmation that the proposed exchangeability assumptions have been reviewed. Not a validation of them. Required for keyed permutation calls.
+pca_multiblock,blocks,Named list of numeric matrices sharing the same observations.
+pca_multiblock,ncomp,Number of consensus components.
+pca_multiblock,block_scale,"\code{""frobenius""}, \code{""first_singular""}, or \code{""none""}."
+pca_multiblock,center,Center each block.
+pca_multiblock,scale,Variable scaling within each block.
+pca_multiblock,transform,Optional element-wise transformation applied within each block.
+pca_incremental_init,p,Number of variables.
+pca_incremental_init,center,Center data in the final model.
+pca_incremental_init,scale,Scale data to unit variance in the final model.
+pca_incremental_update,state,Incremental state.
+pca_incremental_update,batch,Numeric matrix with the same variables.
+pca_incremental_finalize,state,Incremental state.
+pca_incremental_finalize,ncomp,Number of components.
+pca_simulate,n,Number of observations.
+pca_simulate,p,Number of variables.
+pca_simulate,rank,Latent rank.
+pca_simulate,eigenvalues,Latent signal variances.
+pca_simulate,noise,Standard deviation of isotropic noise.
+pca_simulate,casewise,Fraction of rows contaminated.
+pca_simulate,cellwise,Fraction of individual cells contaminated.
+pca_simulate,nonlinear,"If TRUE, append a curved relationship to the first variables."
+pca_simulate,seed,Random seed.
+pca_example_agronomy,seed,Random seed.
+pca_data,data,"Numeric matrix or data frame, at least two rows and one column."
+pca_data,observation_id,Optional unique row identifiers; defaults to row names or generated identifiers.
+pca_data,metadata,Optional data frame with key \code{observation_id}.
+pca_data,variable_metadata,Optional data frame with key \code{variable_id} matching the response column names.
+pca_data,missing,"Policy \code{""keep""} or \code{""fail""}; no rows are removed."
+pca_data,constant,"Policy \code{""flag""} or \code{""fail""} for constant variables or variables with fewer than two observed values. Entirely missing variables are always rejected."
+pca_data,x,A \code{pca_data} object.
+pca_data,...,Unused.
+pca_validate_data,object,A \code{pca_data} object.
+pca_design,data,A \code{pca_data} contract or metadata data frame with unique \code{observation_id} keys.
+pca_design,treatment,"Names of categorical treatment columns; numeric labels are treated as levels, not continuous effects."
+pca_design,block,Optional block column.
+pca_design,design,"Design label: completely randomized (CRD), randomized complete block (RCBD), factorial, split-plot, repeated measures or custom."
+pca_design,unit,"Optional column with globally unique experimental-unit labels (repeated rows of a unit share its label). If absent, observation identifiers are assumed to identify units, and this assumption is flagged."
+pca_design,time,"Optional finite numeric, Date or ordered-factor time column."
+pca_design,"fixed,random",Names of disjoint fixed and random factors. Each treatment factor must be declared in one of these.
+pca_design,within,Treatment factors permitted to vary within experimental units.
+pca_design,nested,Named list mapping globally identified child levels to one or more parent columns. Qualify reused child labels by their parents before constructing the contract.
+pca_design,crossed,List of character vectors of declared crossed factors. Missing observed combinations are flagged.
+pca_design,replicate,"Optional replicate label, constant within unit. Labels do not establish independence."
+pca_design,whole_plot,Optional globally identified whole-plot column. Subplot units must belong to one whole plot.
+pca_design,whole_plot_factors,Treatment factors assigned at whole-plot level.
+pca_design,x,A design contract.
+pca_design,...,Unused.
+pca_validate_design,object,A \code{pca_design} object.
+pca_validate_design,data,Optional keyed metadata or \code{pca_data} object to check for matching keys and metadata values. Extra metadata columns are allowed.
+pca_design_audit,object,A \code{pca_design} object.
+pca_object_audit,fit,A pca_fit object (including legacy S3 fits).
+pca_upgrade_fit,fit,A classical or incremental pca_fit object.
+pca_attach_design,fit,A classical pca_fit object.
+pca_attach_design,design,A validated pca_design object.
+pca_attach_design,data,"Optional pca_data contract, required if the original fit was not constructed from one. The raw matrix must exactly match the stored fit."
+pca_experiment,data,"Validated pca_data contract with complete, nonconstant variables."
+pca_experiment,design,Compatible pca_design contract.
+pca_experiment,level,"""individual"", ""means"", ""weighted_means"" or ""adjusted_means""."
+pca_experiment,method,"Only ""classical"" is currently implemented."
+pca_experiment,center,Must be TRUE.
+pca_experiment,scale,Scaling method accepted by pca_preprocess; defaults to unit variance.
+pca_experiment,ncomp,Optional positive integer not exceeding the structural rank limit.
+pca_experiment,transform,"Element-wise transformation accepted by pca_fit, applied after aggregation."
+pca_experiment,weights,Within-cell weights for weighted_means; see \code{pca_aggregate}.
+pca_experiment,"formula, random, marginal_weights, at",Model settings for adjusted_means; see \code{pca_adjusted_means}.
+pca_experiment,unit_policy,Handling of multiple rows in a unit and cell; see \code{pca_aggregate}.
+pca_experiment_scores,fit,Fit created by pca_experiment.
+pca_aggregate,data,Validated pca_data contract with complete responses.
+pca_aggregate,design,Compatible pca_design contract.
+pca_aggregate,weights,"NULL, one numeric metadata column name, or a positive finite numeric vector named by all observation IDs."
+pca_aggregate,unit_policy,"Policy for multiple rows per unit/cell: error (default), equal_units, or equal_rows."
+pca_adjusted_means,data,Complete pca_data contract.
+pca_adjusted_means,design,Compatible pca_design contract.
+pca_adjusted_means,formula,Explicit one-sided fixed formula containing declared fixed factors and treatment/time columns. Plain metadata terms and interactions only.
+pca_adjusted_means,random,Declared grouping columns for random intercepts.
+pca_adjusted_means,marginal_weights,Equal or proportional factor weights in the reference grid.
+pca_adjusted_means,at,Named list of scalar numeric covariate reference values within observed ranges; other numeric covariates default to their overall means.
+pca_within_between,data,Numeric matrix or pca_data contract.
+pca_within_between,design,Keyed pca_design with explicit experimental unit.
+pca_within_between,scale,Global scaling before decomposition.
+pca_within_between,ncomp,Maximum components per matrix.
+pca_asca_scores,fit,Current-schema pca_asca object.
+pca_asca_scores,term,Nonzero-rank effect name.
+pca_asca_scores,reference,"""residual"", ""random"" (combined conditional random effects), or another named term."
+pca_asca_scores,exploratory,Explicit opt-in for untested or nonsignificant effects or nonstandard references.
+pca_project_replicates,fit,"Experimental PCA at means, weighted_means or adjusted_means level."
+pca_project_replicates,ncomp,Number of retained components to project.
+pca_project_centroids,fit,Experimental PCA at individual level.
+pca_project_centroids,weights,Optional within-cell weights; see pca_aggregate.
+pca_project_centroids,unit_policy,Handling of repeated rows within unit and cell; see pca_aggregate.
+pca_project_centroids,ncomp,Number of retained components to project.
+pca_compare_levels,fits,Named list of at least two classical experimental PCA fits.
+pca_compare_levels,ncomp,Common number of retained components (default: minimum retained).
+pca_compare_levels,tol,Relative singular-value tolerance for score rank checks.
+pca_cluster_hierarchical,x,A pca_fit object or real numeric matrix/data frame.
+pca_cluster_hierarchical,k,"Number of groups (one through n). Defaults to min(3, n-1) if height is absent."
+pca_cluster_hierarchical,dims,Distinct positive component indices for score space.
+pca_cluster_hierarchical,linkage,"Ward.D2, average (UPGMA), complete, single or mcquitty (WPGMA)."
+pca_cluster_hierarchical,distance,"Euclidean, Manhattan, maximum, Canberra or Minkowski distance."
+pca_cluster_hierarchical,minkowski_p,"Minkowski exponent, at least one (default two)."
+pca_cluster_hierarchical,height,"Optional finite nonnegative tree cut height, mutually exclusive with k."
+pca_cluster_hierarchical,space,"Scores (or supplied matrix), or the stored preprocessed variables of a classical fit."
+pca_cluster_hierarchical,max_dist_bytes,"Approximate workspace budget in bytes, four condensed distance vectors; not a guarantee of total process memory."
+pca_cluster_partition,x,A pca_fit or numeric matrix/data frame.
+pca_cluster_partition,k,"Requested number of groups, less than the row count."
+pca_cluster_partition,method,"K-means, PAM or CLARA."
+pca_cluster_partition,dims,Distinct positive component indices.
+pca_cluster_partition,metric,Euclidean or Manhattan; k-means requires Euclidean.
+pca_cluster_partition,space,Scores or stored preprocessed classical PCA variables.
+pca_cluster_partition,nstart,Number of random starts for k-means.
+pca_cluster_partition,seed,"Optional local seed, restoring the caller's RNG state."
+pca_cluster_partition,silhouette,Whether to compute exact silhouettes when feasible.
+pca_cluster_partition,max_dist_bytes,Approximate four-vector distance workspace budget.
+pca_cluster_partition,...,"Named engine options: k-means algorithm, iter.max, trace;
+PAM medoids, do.swap, trace.lev, variant, pamonce;
+CLARA samples, sampsize, trace, pamLike, correct.d."
+pca_cluster_density,x,A pca_fit or numeric matrix/data frame.
+pca_cluster_density,method,DBSCAN or HDBSCAN.
+pca_cluster_density,eps,"Positive finite radius, required only for DBSCAN."
+pca_cluster_density,minPts,"Minimum points parameter, including the point itself."
+pca_cluster_density,dims,Distinct positive component indices.
+pca_cluster_density,space,Scores or stored preprocessed classical PCA variables.
+pca_cluster_density,borderPoints,Include DBSCAN border points; FALSE requests DBSCAN*. Omit for HDBSCAN.
+pca_cluster_density,silhouette,Compute exact silhouette for non-noise rows when feasible.
+pca_cluster_density,max_dist_bytes,Approximate distance workspace budget; not a total memory bound.
+pca_cluster_probabilistic,x,A pca_fit or real numeric matrix/data frame.
+pca_cluster_probabilistic,k,"Fixed number of Gaussian mixture components, at least one."
+pca_cluster_probabilistic,dims,Selected PC indices.
+pca_cluster_probabilistic,space,Scores or stored preprocessed classical PCA variables.
+pca_cluster_probabilistic,seed,Optional local RNG seed.
+pca_cluster_probabilistic,silhouette,Compute descriptive hard-partition silhouette.
+pca_cluster_probabilistic,max_dist_bytes,Approximate distance workspace budget.
+pca_cluster_probabilistic,...,"Named Mclust options: modelNames, prior, control, initialization,
+warn, verbose. Noise initialization and cached BIC fits are not supported."
+pca_cluster_fuzzy,x,A pca_fit or real numeric matrix/data frame.
+pca_cluster_fuzzy,k,"Number of fuzzy groups, at least two and less than row count."
+pca_cluster_fuzzy,dims,Selected PC indices.
+pca_cluster_fuzzy,space,Scores or stored preprocessed classical PCA variables.
+pca_cluster_fuzzy,m,Fuzzifier greater than one.
+pca_cluster_fuzzy,nstart,Number of random initializations.
+pca_cluster_fuzzy,iter.max,Maximum iterations per initialization.
+pca_cluster_fuzzy,reltol,Positive engine stopping tolerance.
+pca_cluster_fuzzy,seed,Optional local RNG seed.
+pca_cluster_fuzzy,silhouette,Compute hard-partition silhouette when defined.
+pca_cluster_fuzzy,max_dist_bytes,Approximate distance workspace budget.
+pca_cluster_validate,clustering,A fitted pca_cluster object.
+pca_cluster_validate,max_dist_bytes,Approximate distance workspace budget in bytes.
+pca_cluster_grid,x,A pca_fit or numeric matrix/data frame.
+pca_cluster_grid,candidates,"Uniquely named list of argument lists for pca_cluster. Supply method and k, or density parameters; common options belong to the grid."
+pca_cluster_grid,dims,Selected PC indices.
+pca_cluster_grid,space,Scores or preprocessed variables.
+pca_cluster_grid,seed,Optional local RNG seed.
+pca_cluster_grid,max_dist_bytes,Approximate distance workspace budget per candidate.
+pca_variable_metrics,fit,"Centered, unweighted classical pca_fit, including experimental fits."
+pca_variable_metrics,components,Strictly increasing retained component indices.
+pca_variable_metrics,tolerance,"Relative numerical tolerance for geometry checks (positive, at most 1e-4)."
+pca_ovalles_collins,fit,"Centered unweighted classical PCA of processed variables with unit sample variance, including experimental mean profiles."
+pca_ovalles_collins,components,Strictly increasing retained positive component indices.
+pca_ovalles_collins,cutoff,Finite scalar from 0.50 to 0.70 inclusive. The original is 0.50.
+pca_ovalles_collins,tolerance,"Numerical geometry and boundary diagnostic tolerance, positive and at most 1e-4."
+pca_oc_sensitivity,fit,"Centered classical correlation PCA, including experimental mean profiles."
+pca_oc_sensitivity,components,Strictly increasing retained positive component indices.
+pca_oc_sensitivity,step,Grid increment between 0.0002 and 0.20 when \code{cutoffs} is NULL. Default 0.01.
+pca_oc_sensitivity,cutoffs,"Optional strictly increasing finite values in [0.50, 0.70]. Both endpoints are included automatically. Overrides step. At most 1001 grid values including endpoints."
+pca_oc_sensitivity,tolerance,"Geometry and near-boundary diagnostic tolerance, positive and at most 1e-4."
+pca_variable_rank,fit,Centered classical PCA fit.
+pca_variable_rank,components,Strictly increasing positive retained component indices.
+pca_variable_rank,criterion,Ranking criterion. Persistence and consensus require correlation PCA.
+pca_variable_rank,tolerance,Geometry and boundary diagnostic tolerance.
+pca_variable_redundancy,fit,Centered classical PCA fit.
+pca_variable_redundancy,components,Positive retained axes for representative ranking.
+pca_variable_redundancy,threshold,"Minimum absolute Pearson correlation within each group, in (0,1]."
+pca_variable_redundancy,criterion,Representative ranking criterion; see \code{pca_variable_rank}.
+pca_variable_redundancy,tolerance,Geometry tolerance.
+pca_variable_redundancy,max_variables,Maximum permitted number of variables before constructing the correlation matrix.
+pca_variable_consensus,fits,Uniquely named nonempty list of classical correlation PCA fits. Multiple fits must be experimental and share identical source data and design contracts and ordered variable identities.
+pca_variable_consensus,components,Common positive retained indices; NULL uses all indices through the minimum retained count. Select positive axes explicitly when needed.
+pca_variable_consensus,cutoff,Ovalles-Collins cutoff from 0.50 to 0.70.
+pca_variable_consensus,tolerance,Geometry and boundary tolerance.
+pca_boot_plan,fit,Centered classical PCA or pca_experiment fit.
+pca_boot_plan,scheme,"Explicit sampling scheme: iid, stratified, unit, block, whole_plot."
+pca_boot_plan,confirm,TRUE only after reviewing exchangeability of sampling units.
+pca_boot_sample,plan,A plan from pca_boot_plan.
+pca_boot_sample,seed,Optional nonnegative integer seed; restores caller RNG state when supplied.
+pca_boot_design,plan,A validated pca_boot_plan.
+pca_boot_design,nboot,Number of attempted samples (no replacement of failed attempts).
+pca_boot_design,seed,Optional nonnegative integer seed.
+pca_boot_design,keep_fits,Keep complete successful fits in addition to compact geometry.
+pca_boot_design,control,Optional execution settings from \code{pca_boot_control}.
+pca_align_draw,fit,Reference centered classical PCA fit.
+pca_align_draw,draw,One valid compact draw from pca_boot_design.
+pca_align_draw,gap_tol,Relative eigengap at or below which axes are flagged.
+pca_align_draw,min_similarity,Minimum absolute matched eigenvector inner product.
+pca_boot_align,boot,Raw pca_design_bootstrap from pca_boot_design.
+pca_boot_align,gap_tol,Relative adjacent eigengap diagnostic.
+pca_boot_align,min_similarity,Minimum matched-axis similarity.
+pca_boot_align,control,Optional execution settings from \code{pca_boot_control}.
+pca_boot_variable_metrics,aligned,Output of \code{pca_boot_align}.
+pca_boot_variable_metrics,components,Strictly increasing positive retained indices.
+pca_boot_variable_metrics,conf,"Nominal percentile interval level, strictly between zero and one."
+pca_boot_variable_metrics,min_valid,"Minimum eligible draws for reporting intervals, at least two."
+pca_boot_variable_metrics,min_fraction,Minimum eligible fraction of all attempted draws.
+pca_boot_oc,aligned,Output of \code{pca_boot_align} for classical correlation PCA.
+pca_boot_oc,components,Strictly increasing positive retained indices.
+pca_boot_oc,step,Grid increment (default 0.01).
+pca_boot_oc,cutoffs,Optional strictly increasing custom grid; endpoints added.
+pca_boot_oc,conf,Nominal percentile interval level for thresholds and margins.
+pca_boot_oc,min_valid,"Minimum eligible draws for reporting intervals, at least two."
+pca_boot_oc,min_fraction,Minimum eligible fraction of attempted draws.
+pca_boot_oc,tolerance,Geometry tolerance for unit sample variance.
+pca_boot_cluster,boot,A pca_design_bootstrap from pca_boot_design.
+pca_boot_cluster,method,Clustering method accepted by pca_cluster.
+pca_boot_cluster,k,Fixed number of groups; omit for density or height cuts.
+pca_boot_cluster,dims,Selected spectral-order score indices.
+pca_boot_cluster,space,Scores or preprocessed variables (requires keep_fits=TRUE).
+pca_boot_cluster,seed,Optional local RNG seed for clustering starts.
+pca_boot_cluster,min_pair_count,Minimum jointly grouped attempts for consensus.
+pca_boot_cluster,max_consensus_bytes,Approximate workspace budget.
+pca_boot_cluster,...,"Named clustering options, fixed across attempts."
+pca_boot_cluster,control,Optional execution settings from \code{pca_boot_control}; use a named argument after \code{...}.
+pca_cluster_consensus,partitions,"Numeric matrix of nonnegative integer labels (rows are original IDs, columns attempts). Zero is noise; NA is unavailable."
+pca_cluster_consensus,reference,Optional vector of original nonnegative integer labels in row order.
+pca_cluster_consensus,present,"Optional logical matrix recording sampling presence, including conflicts."
+pca_cluster_consensus,min_pair_count,Minimum jointly grouped attempts for a reported consensus entry.
+pca_cluster_consensus,max_consensus_bytes,"Approximate workspace budget, not a process memory guarantee."
+pca_boot_control,workers,Positive integer number of local R processes; one is sequential.
+pca_boot_control,batch_size,Maximum number of attempts transferred per batch.
+pca_boot_control,max_result_bytes,Approximate cumulative task-result budget in bytes (Inf disables).
+pca_boot_control,keep_projections,Retain rotated scores and loadings for each aligned subspace.
+pca_plot_style,preset,"Target layout. Double column: 180 x 120 mm, 11 pt, 600 dpi. Single column: 85 x 65 mm, 9 pt, 600 dpi. Presentation: 254 x 142.875 mm, 16 pt, 150 dpi."
+pca_plot_style,base_size,Optional font size in points.
+pca_plot_style,base_family,Font family; empty uses the device default.
+pca_plot_style,palette,Categorical palette.
+pca_plot_style,legend_position,Legend location.
+pca_plot_style,"width_mm,height_mm",Intended output dimensions in millimetres.
+pca_plot_style,dpi,Raster resolution.
+pca_plot_palette,levels,Unique nonempty character category labels in intended order.
+pca_plot_palette,palette,"Okabe-Ito-based palette with three darkened colours, or grayscale."
+pca_style_plot,plot,A ggplot or Plotly object.
+pca_style_plot,style,A specification from \code{pca_plot_style()}.
+pca_style_plot,categories,Optional full category universe for discrete scales (ggplot only).
+pca_style_plot,aesthetics,"Discrete aesthetics to replace, from colour, fill and shape."
+pca_experiment_plot_data,fit,Classical experimental PCA fit.
+pca_experiment_plot_data,dims,Two distinct retained component indices.
+pca_experiment_plot_data,view,"Active rows, combined observations and profiles, observations only, or profiles only."
+pca_experiment_plot_data,profile,"Projected original-scale means (or fitted adjusted profiles), or centroids of projected scores."
+pca_experiment_plot_data,group,Treatment/time columns; NULL uses treatment factors; character(0) pools categories.
+pca_experiment_plot_data,"weights,unit_policy",Aggregation settings for supplementary profiles of individual fits.
+pca_experiment_plot_data,links,Connect observations to their displayed profile in combined view.
+pca_experiment_plot_data,trajectory,Connect successive observed occasions within each unit; reject duplicate unit/time.
+pca_experiment_plot_data,region,"None, convex hull or descriptive covariance ellipse of displayed observations."
+pca_experiment_plot_data,mass,"Nominal Gaussian content for ellipse, not a confidence level."
+pca_plot_experiment,fit,Classical experimental PCA fit.
+pca_plot_experiment,...,Arguments to pca_experiment_plot_data.
+pca_plot_experiment,style,Local editorial style.
+pca_plot_experiment,labels,"Label none, profiles, or all points by ID."
+pca_plot_experiment_compare,fits,Uniquely named list of fits sharing identical source contracts.
+pca_plot_experiment_compare,...,"Arguments to pca_plot_experiment, common to all panels."
+pca_plot_experiment_compare,style,Local editorial style.
+pca_plot_experiment_compare,draw,Draw panels on current device.
+pca_plot_experiment_compare,ncol,Number of panel columns.
+pca_cluster_plot_data,object,"A fitted pca_cluster, a consensus/stability result, or a candidate evaluation/grid/comparison result, depending on type."
+pca_cluster_plot_data,type,"View to prepare. Scores, distance, silhouette, membership, ambiguity and outlier use fitted cluster objects; consensus, support, Jaccard, agreement, stability and noise use bootstrap consensus results. Dendrogram accepts either with a stored tree. Evaluation uses a candidate table."
+pca_cluster_plot_data,dims,"Two distinct positions in the actual clustered matrix, not indices in the original full PCA."
+pca_cluster_plot_data,region,"None, convex hull or descriptive covariance ellipse for grouped rows only."
+pca_cluster_plot_data,mass,"Nominal Gaussian content of an ellipse, not a confidence level."
+pca_cluster_plot_data,order,"Ordering for square heatmaps; cluster requires reference labels, tree requires a stored tree."
+pca_cluster_plot_data,metric,"Numeric candidate metric for evaluation; ari, vi or coverage for agreement (default ari when omitted)."
+pca_cluster_plot_data,max_cells,Maximum number of heatmap cells.
+pca_cluster_plot_data,max_dist_bytes,Approximate distance workspace budget.
+pca_plot_cluster,object,Stored result compatible with the selected view.
+pca_plot_cluster,type,View as in pca_cluster_plot_data.
+pca_plot_cluster,...,Arguments to pca_cluster_plot_data.
+pca_plot_cluster,style,Local editorial style.
+pca_plot_cluster,labels,"Show row labels in scores, tree or heatmap views."
+pca_plot_cluster,centers,Show arithmetic centers of grouped rows in the score view.
+pca_plot_cluster_compare,objects,Uniquely named list of at least two compatible clustering results.
+pca_plot_cluster_compare,...,Common arguments to pca_plot_cluster.
+pca_plot_cluster_compare,style,Local editorial style.
+pca_plot_cluster_compare,draw,Draw a grid of panels on the current device.
+pca_plot_cluster_compare,ncol,Number of columns in the drawn layout.
+pca_variable_plot_data,object,"Centered classical PCA fit, output of \code{pca_boot_variable_metrics()}, or named list of fits for consensus."
+pca_variable_plot_data,type,"Dot, heatmap, Pareto, rank, redundancy, consensus or bootstrap eligibility view."
+pca_variable_plot_data,metric,"Axis: eigenvector, covariance_loading, correlation_loading, cos2 or contribution_pct. Subspace: captured_variance, communality, subspace_contribution_pct or mean_axis_contribution_pct. NULL selects percent contribution."
+pca_variable_plot_data,scope,Individual axes or leading spectral subspaces.
+pca_variable_plot_data,components,Strictly increasing available indices. NULL selects all. For rank and redundancy these are the selected axes; subspace graphics use prefixes 1:k.
+pca_variable_plot_data,criterion,Ranking criterion for rank and redundancy.
+pca_variable_plot_data,threshold,Minimum absolute correlation for redundancy grouping.
+pca_variable_plot_data,max_cells,Maximum displayed rows or matrix cells.
+pca_plot_variable,object,Input accepted by \code{pca_variable_plot_data()}.
+pca_plot_variable,type,Graphical view.
+pca_plot_variable,...,Arguments passed to \code{pca_variable_plot_data()}.
+pca_plot_variable,style,Local editorial style.
+pca_plot_variable_compare,objects,Uniquely named list of at least two fits or bootstrap summaries.
+pca_plot_variable_compare,...,Common arguments passed to \code{pca_plot_variable()}.
+pca_plot_variable_compare,style,Local editorial style.
+pca_plot_variable_compare,draw,Draw a grid of panels on the current device.
+pca_plot_variable_compare,ncol,Number of panel columns.
+pca_oc_plot_data,object,Classical correlation PCA fit or result of \code{pca_boot_oc()}.
+pca_oc_plot_data,type,Graphical view. Threshold and margin require axis scope. Persistence and count require an original fit; frequency and eligibility require bootstrap results.
+pca_oc_plot_data,components,"Strictly increasing available axis indices, or NULL for all. Joint bootstrap summaries require all axes originally requested."
+pca_oc_plot_data,cutoff,"Fixed-view cutoff in [0.50, 0.70]. Must exactly match a stored grid value for bootstrap results."
+pca_oc_plot_data,metric,"Threshold display scale: absolute unit eigenvector, percent contribution or absolute correlation."
+pca_oc_plot_data,scope,Per-axis or joint variable summary.
+pca_oc_plot_data,rule,"Joint selection rule, any or all axes."
+pca_oc_plot_data,step,"Grid increment for deterministic sensitivity, ignored for bootstrap results."
+pca_oc_plot_data,max_cells,Maximum output rows.
+pca_plot_oc,object,Input accepted by \code{pca_oc_plot_data()}.
+pca_plot_oc,type,Graphical view.
+pca_plot_oc,...,Arguments to \code{pca_oc_plot_data()}.
+pca_plot_oc,style,Local editorial style.
+pca_plot_oc_compare,objects,Uniquely named list of at least two fits or bootstrap summaries.
+pca_plot_oc_compare,...,Common arguments to \code{pca_plot_oc()}.
+pca_plot_oc_compare,style,Editorial style.
+pca_plot_oc_compare,draw,Draw panels on the current device.
+pca_plot_oc_compare,ncol,Number of columns.
+pca_3d_data,object,"Centered classical PCA fit, experimental PCA fit, or stored clustering result for clusters."
+pca_3d_data,type,One of the six graphical families.
+pca_3d_data,dims,"Three distinct retained PC indices; for clusters, positions in the actual clustering matrix."
+pca_3d_data,group,"For scores and biplot, one category per active row in stored order (names, if supplied, must match row IDs). For experimental and trajectory, treatment/time columns as in \code{pca_experiment_plot_data()}."
+pca_3d_data,"view,profile,weights,unit_policy,links","Experimental projection options as in \code{pca_experiment_plot_data()}. Use view=""observations"" for trajectories without profiles."
+pca_3d_data,metric,Variable coordinate metric for loadings.
+pca_3d_data,vector_scale,Positive explicit visual multiplier of eigenvector rays for biplot.
+pca_3d_data,max_points,"Maximum number of displayed points, checked before plotting."
+pca_plot_3d,object,Input for \code{pca_3d_data()} or a prepared pca_3d_data object.
+pca_plot_3d,type,Graphical family; ignored for prepared data.
+pca_plot_3d,...,Arguments for data preparation; omit with prepared data.
+pca_plot_3d,style,Local editorial style.
+pca_plot_3d,alpha,"Scalar marker opacity in (0,1]."
+pca_plot_3d,labels,Show point labels in addition to hover details.
+pca_plot_3d,aspect,Data-proportional or cube display. Cube mode does not preserve distance proportions.
+pca_plot_3d_static,object,Input for \code{pca_3d_data()} or prepared 3D plot data.
+pca_plot_3d_static,type,Graphical family; ignored for prepared data.
+pca_plot_3d_static,...,Arguments for data preparation; omit with prepared data.
+pca_plot_3d_static,style,Local editorial style.
+pca_plot_3d_static,labels,Show point labels.
+pca_plot_3d_static,draw,Draw the three panels on the current device.
+pca_export_figure,plot,"A ggplot, grid grob, list of ggplots (one page), or Plotly widget for HTML only."
+pca_export_figure,filename,Destination filename with supported extension; parent directory must exist.
+pca_export_figure,style,"Intended physical dimensions, raster DPI and background from pca_plot_style(). Does not restyle an existing plot."
+pca_export_figure,ncol,Number of columns for a panel list.
+pca_export_figure,max_pixels,"Maximum requested raster pixel count, not a RAM limit."
+pca_export_batch,plots,"Uniquely named list; each name is a destination filename including extension, without directory components."
+pca_export_batch,directory,Existing destination directory.
+pca_export_batch,style,Shared editorial specification.
+pca_export_batch,ncol,Number of columns for panel lists.
+pca_export_batch,max_pixels,Maximum raster pixel count per output.
+pca_graphic_audit,filename,"Path to a PDF, SVG, PNG, TIFF or HTML figure."
+pca_graphic_audit,style,Optional intended editorial specification.
+pca_explorer_analyze,data,Data frame; selected responses must be complete finite numeric columns (numeric strings accepted).
+pca_explorer_analyze,settings,Named list of Explorer settings. Required: variables (response names).
+pca_explorer_app,launch.browser,Open a browser when running the app.
+pca_explorer_app,...,Arguments passed to shiny::runApp for local use.
+pca_explorer_app,run,"If FALSE, return a Shiny application object without starting a server."
+pca_teach_lab_data,scenario,"Constructed balanced block data, unit conversion, or injected extreme yield observation."
+pca_teach_lab_data,standardize,Logical; use correlation rather than covariance PCA.
+pca_teach_lab_data,angle,Projection angle in degrees in the first two processed traits.
+pca_teach_lab_data,rank,Reconstruction rank from 1 to 4.
+pca_teach_lab_data,cutoff,Ovalles-Collins cutoff from 0.50 to 0.70.
+pca_teach_lab_data,k,"Number of Ward groups from 2 to 4, using PC1 and PC2."
+pca_teach_lab_data,level,Individual plots or treatment means for the active analysis and bootstrap.
+pca_teach_lab_data,nboot,Zero or 10 to 200 bootstrap attempts.
+pca_teach_lab_data,seed,Integer bootstrap seed.
+pca_teach_lab_app,launch.browser,Open a browser when running the application.
+pca_teach_lab_app,...,Arguments passed to shiny::runApp.
+pca_teach_lab_app,run,Return a Shiny application object without launching the server if FALSE.
+pca_report_data,object,A pca_fit or pca_explorer_result from a trusted local analysis.
+pca_report_data,title,Plain-text report title.
+pca_report_data,profile,Scientific or teaching interpretation notes.
+pca_report_data,include_observations,Include observation-level tables. Defaults to FALSE.
+pca_report_render,report,A pca_scientific_report.
+pca_report_render,file,"New destination ending in html, docx, pdf or md."
+pca_report_render,figures,Generate figures from existing estimates. Markdown is text-only.
+pca_report_render,interactive,Embed a self-contained Plotly score widget in HTML only.
+pca_report_render,max_rows,"Maximum displayed rows per table, from 1 to 1000."
+pca_report_render,digits,"Display precision, 2 to 12 significant digits."
+pca_report_render,style,Figure editorial settings.
+pca_report_render,pdf_engine,Installed LaTeX engine: xelatex or pdflatex.

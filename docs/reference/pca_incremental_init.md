@@ -22,6 +22,12 @@ pca_incremental_init(p, center = TRUE, scale = FALSE)
 
   Scale data to unit variance in the final model.
 
+## Value
+
+An object of class pca_incremental_state with zero observations, running
+means and cross-product accumulators, centering and scaling flags, and
+initially unset variable names.
+
 ## Examples
 
 ``` r
@@ -34,5 +40,13 @@ st <- pca_incremental_update(st, X[51:100, ])
 st <- pca_incremental_update(st, X[101:150, ])
 fit <- pca_incremental_finalize(st, ncomp = 2)
 fit$eigenvalues
-#> [1] 1.319716 1.016553
+
+# Initialize a covariance-scale stream.
+a <- pca_incremental_init(3, scale = FALSE)
+a <- pca_incremental_update(a, X[, 1:3])
+pca_incremental_finalize(a, ncomp = 2)$eigenvalues
+# Initialize a stream for a two-variable instrument.
+b <- pca_incremental_init(2, center = TRUE, scale = TRUE)
+b <- pca_incremental_update(b, X[, 1:2])
+pca_incremental_finalize(b, ncomp = 2)$loadings
 ```

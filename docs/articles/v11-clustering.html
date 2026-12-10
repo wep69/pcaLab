@@ -6,21 +6,22 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Clustering on PCA Scores • pcaLab</title>
-<script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Clustering on PCA Scores">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
+<meta property="og:title" content="Clustering on PCA Scores">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
-    <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
+    <nav class="navbar navbar-expand-lg fixed-top " aria-label="Site navigation"><div class="container">
 
     <a class="navbar-brand me-2" href="../index.html">pcaLab</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -29,22 +30,22 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../articles/v00-start-here-integrated-workflow.html">Start here</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="active nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/v00-start-here-integrated-workflow.html">Start Here: An Integrated pcaLab Workflow from Data Audit to Scientific Reporting</a></li>
-    <li><a class="dropdown-item" href="../articles/v01-foundations-eigen-svd-and-reconstruction.html">PCA Foundations: Rotation, Eigenvalues, Eigenvectors, SVD, and Reconstruction</a></li>
-    <li><a class="dropdown-item" href="../articles/v02-classical-preprocessing-interpretation.html">Classical PCA in Practice: Preprocessing, Scores, Loadings, Biplots, Prediction, and Supplementary Information</a></li>
-    <li><a class="dropdown-item" href="../articles/v03-dimension-inference-bootstrap-stability.html">How Many Components? Dimensionality, Permutation Inference, Bootstrap, and Stability</a></li>
-    <li><a class="dropdown-item" href="../articles/v04-diagnostics-robust-sparse-rpca.html">Difficult Observations: Diagnostics, ROBPCA, Cellwise PCA, Sparse PCA, and RPCA</a></li>
-    <li><a class="dropdown-item" href="../articles/v05-missing-probabilistic-high-dimensional.html">Incomplete and High-Dimensional Data: NIPALS, EM, PPCA, Bayesian, Shrinkage, and Randomized PCA</a></li>
-    <li><a class="dropdown-item" href="../articles/v06-nonlinear-generalized-special-geometries.html">Beyond Ordinary Euclidean PCA: Kernel, Nonlinear, Logistic, GLM, Compositional, Functional, Dynamic, and Multilevel PCA</a></li>
-    <li><a class="dropdown-item" href="../articles/v07-structured-experimental-streaming-pca.html">Structured PCA: ASCA, Multiblock Integration, and Incremental Workflows</a></li>
-    <li><a class="dropdown-item" href="../articles/v08-tours-publication-reporting.html">Exploration and Communication: Tours, Publication-Ready Figures, Tables, and Reproducible Reports</a></li>
-    <li><a class="dropdown-item" href="../articles/v09-method-choice-limitations-validation.html">Choosing the Right PCA: Method Comparison, Failure Modes, State of the Art, and Validation</a></li>
-    <li><a class="dropdown-item" href="../articles/v10-teaching-lab-course-sequence.html">Teaching PCA with pcaLab: From Visual Rotation to Advanced Component Reasoning</a></li>
-    <li><a class="dropdown-item" href="../articles/v11-clustering.html">Clustering on PCA Scores</a></li>
+<li class="active nav-item"><a class="nav-link" href="../articles/index.html">Articles</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-resources" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Resources</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-resources">
+<li><a class="dropdown-item" href="../resources/index.html">Documentation library</a></li>
+    <li><a class="dropdown-item" href="../validation/index.html">Local validation</a></li>
+    <li><a class="dropdown-item" href="../tutorial/index.html">Integrated scientific tutorial</a></li>
+    <li><a class="dropdown-item" href="../manual/pcaLab_reference_manual.html">Reference manual</a></li>
+    <li><a class="dropdown-item" href="../manual/pcaLab_contrasting_examples.html">Contrasting examples</a></li>
+    <li><a class="dropdown-item" href="../cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a class="dropdown-item" href="../atlas/index.html">Scientific atlas</a></li>
+    <li><a class="dropdown-item" href="../exercises/index.html">Worked exercises</a></li>
+    <li><a class="dropdown-item" href="../infographics/index.html">Teaching infographics</a></li>
+    <li><a class="dropdown-item" href="../reading/index.html">Reading edition and exercises</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -53,6 +54,15 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/wep69/pcaLab" aria-label="Source repository"><span class="fa fab fa-github"></span></a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-lightswitch" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" aria-label="Light switch"><span class="fa fa-sun"></span></button>
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdown-lightswitch">
+<li><button class="dropdown-item" data-bs-theme-value="light"><span class="fa fa-sun"></span> Light</button></li>
+    <li><button class="dropdown-item" data-bs-theme-value="dark"><span class="fa fa-moon"></span> Dark</button></li>
+    <li><button class="dropdown-item" data-bs-theme-value="auto"><span class="fa fa-adjust"></span> Auto</button></li>
+  </ul>
+</li>
       </ul>
 </div>
 
@@ -69,15 +79,67 @@
       <h1>Clustering on PCA Scores</h1>
             
       
-
+      <small class="dont-index">Source: <a href="https://github.com/wep69/pcaLab/blob/HEAD/vignettes/v11-clustering.Rmd" class="external-link"><code>vignettes/v11-clustering.Rmd</code></a></small>
       <div class="d-none name"><code>v11-clustering.Rmd</code></div>
     </div>
 
     
     
+<blockquote>
+<p><strong>Execution status.</strong> This is an instructional source
+for pcaLab 0.8.0.9010. R examples are intentionally not evaluated during
+vignette rendering. Run each complete example locally after installing
+its dependencies. The HTML reading edition contains no computed R
+output; numerical illustrations are algebraic or identified independent
+references. All constructed agronomy data are synthetic, not evidence
+from a field trial.</p>
+</blockquote>
+<p><strong>Code conventions.</strong> The R code in this chapter is
+illustrative. Every chunk is declared <code>eval = FALSE</code>, so no
+output shown here was produced by the build, and some fragments use
+objects introduced in the narrative or in an earlier chapter. Run the
+code in the order presented, in a clean R session, after the
+initialization step.</p>
+<p>Run this initialization once in a clean local R session before
+following the examples.</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/wep69/pcaLab" class="external-link">pcaLab</a></span><span class="op">)</span></span></code></pre></div>
+<div class="section level3">
+<h3 id="visual-summary">Visual summary<a class="anchor" aria-label="anchor" href="#visual-summary"></a>
+</h3>
+<div class="float">
+<img src="figures09D/pcaLab_11.svg" alt="Clustering on PCA scores: scientific teaching infographic, diagram and interpretation guide."><div class="figcaption">Clustering on PCA scores: scientific teaching
+infographic, diagram and interpretation guide.</div>
+</div>
+<p>The numbered panels summarize this tutorial. Diagrams are schematic
+unless numerical values are stated. The independent benchmark example in
+vignette 39 is identified separately from R execution.</p>
+</div>
+<div class="section level3">
+<h3 id="r04-data-registry">R04 data registry<a class="anchor" aria-label="anchor" href="#r04-data-registry"></a>
+</h3>
+<p>Run the following once before the new recipes. All R chunks remain
+unevaluated in this reading edition. Historical recipes retained below
+may require additional setup or optional dependencies.</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/wep69/pcaLab" class="external-link">pcaLab</a></span><span class="op">)</span></span>
+<span><span class="va">root</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"validation"</span>, <span class="st">"editorial09BR01"</span>, package<span class="op">=</span><span class="st">"pcaLab"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nchar.html" class="external-link">nzchar</a></span><span class="op">(</span><span class="va">root</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">registry</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">root</span>,<span class="st">"dataset_registry.csv"</span><span class="op">)</span>, stringsAsFactors<span class="op">=</span><span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">get_case</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">id</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">r</span> <span class="op">&lt;-</span> <span class="va">registry</span><span class="op">[</span><span class="va">registry</span><span class="op">$</span><span class="va">dataset</span><span class="op">==</span><span class="va">id</span>,,drop<span class="op">=</span><span class="cn">FALSE</span><span class="op">]</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">r</span><span class="op">)</span><span class="op">==</span><span class="fl">1L</span><span class="op">)</span></span>
+<span>  <span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">root</span>,<span class="st">"datasets"</span>,<span class="va">r</span><span class="op">$</span><span class="va">file</span><span class="op">)</span>,stringsAsFactors<span class="op">=</span><span class="cn">FALSE</span><span class="op">)</span></span>
+<span>  <span class="va">vars</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/strsplit.html" class="external-link">strsplit</a></span><span class="op">(</span><span class="va">r</span><span class="op">$</span><span class="va">response_columns</span>,<span class="st">";"</span>,fixed<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">[[</span><span class="fl">1L</span><span class="op">]</span><span class="op">]</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>data<span class="op">=</span><span class="va">d</span>, x<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">d</span><span class="op">[</span>,<span class="va">vars</span>,drop<span class="op">=</span><span class="cn">FALSE</span><span class="op">]</span><span class="op">)</span>, registry<span class="op">=</span><span class="va">r</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+</div>
 <div class="section level2">
-<h2 id="why-this-tutorial-exists">1. Why this tutorial exists<a class="anchor" aria-label="anchor" href="#why-this-tutorial-exists"></a>
+<h2 id="part-i--practical-clustering-foundations">Part I. Practical clustering foundations<a class="anchor" aria-label="anchor" href="#part-i--practical-clustering-foundations"></a>
 </h2>
+<div class="section level3">
+<h3 id="why-this-tutorial-exists">1. Why this tutorial exists<a class="anchor" aria-label="anchor" href="#why-this-tutorial-exists"></a>
+</h3>
 <p>PCA reduces high-dimensional data to a small number of principal
 components. Once the most informative low-dimensional representation is
 available, clustering on those scores reveals structure that
@@ -90,9 +152,9 @@ multiple-method comparison, bootstrap stability assessment, cluster
 boundary computation, custom labelling, and a structured summary.</p>
 <hr>
 </div>
-<div class="section level2">
-<h2 id="learning-objectives">2. Learning objectives<a class="anchor" aria-label="anchor" href="#learning-objectives"></a>
-</h2>
+<div class="section level3">
+<h3 id="learning-objectives">2. Learning objectives<a class="anchor" aria-label="anchor" href="#learning-objectives"></a>
+</h3>
 <p>After working through this tutorial, the reader should be able
 to:</p>
 <ol style="list-style-type: decimal">
@@ -114,9 +176,9 @@ clearly.</li>
 </ol>
 <hr>
 </div>
-<div class="section level2">
-<h2 id="package-map-clustering-functions-in-pcalab">3. Package map: clustering functions in pcaLab<a class="anchor" aria-label="anchor" href="#package-map-clustering-functions-in-pcalab"></a>
-</h2>
+<div class="section level3">
+<h3 id="package-map-clustering-functions-in-pcalab">3. Package map: clustering functions in pcaLab<a class="anchor" aria-label="anchor" href="#package-map-clustering-functions-in-pcalab"></a>
+</h3>
 <table class="table">
 <colgroup>
 <col width="33%">
@@ -171,15 +233,16 @@ stability</td>
 comparison panel decides which method; the stability panel documents how
 confident the assignment is; the boundary and label panels prepare the
 final figure; the report brings everything together.</p>
-<p>Every function accepts either a <code>pca_fit</code> object or a raw
-numeric matrix. All optional backends (cluster, mclust, dbscan, e1071)
-are guarded with <code><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace()</a></code>; missing packages
-produce informative errors.</p>
+<p>Clustering functions that accept a raw numeric matrix operate on the
+supplied coordinates; pass a PCA fit when component scores are intended.
+All optional backends (cluster, mclust, dbscan, e1071) are guarded with
+<code><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace()</a></code>; missing packages produce informative
+errors.</p>
 <hr>
 </div>
-<div class="section level2">
-<h2 id="the-dataset-fishers-iris-measurements">4. The dataset: Fisher’s iris measurements<a class="anchor" aria-label="anchor" href="#the-dataset-fishers-iris-measurements"></a>
-</h2>
+<div class="section level3">
+<h3 id="the-dataset-fishers-iris-measurements">4. The dataset: Fisher’s iris measurements<a class="anchor" aria-label="anchor" href="#the-dataset-fishers-iris-measurements"></a>
+</h3>
 <p>The iris dataset contains 150 observations of 4 morphological
 measurements from 3 species of iris.</p>
 <table class="table">
@@ -226,238 +289,158 @@ measurements from 3 species of iris.</p>
 </tr>
 </tbody>
 </table>
-<p>The three species form visually distinct clusters in the first two
-PCA dimensions – a good starting point for method comparison. For a more
-challenging case, add noise or reduce sample size.</p>
+<p>The three species provide known botanical labels for comparison;
+overlap in the score plane is possible. For a more challenging case, add
+noise or reduce sample size.</p>
 <hr>
 </div>
-<div class="section level2">
-<h2 id="step-1-fit-pca-and-select-the-number-of-components">5. Step 1: Fit PCA and select the number of components<a class="anchor" aria-label="anchor" href="#step-1-fit-pca-and-select-the-number-of-components"></a>
-</h2>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">pcaLab</span><span class="op">)</span></span>
+<div class="section level3">
+<h3 id="step-1-fit-pca-and-select-the-number-of-components">5. Step 1: Fit PCA and select the number of components<a class="anchor" aria-label="anchor" href="#step-1-fit-pca-and-select-the-number-of-components"></a>
+</h3>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/wep69/pcaLab" class="external-link">pcaLab</a></span><span class="op">)</span></span>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span><span class="va">iris</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, center <span class="op">=</span> <span class="cn">TRUE</span>, scale <span class="op">=</span> <span class="cn">TRUE</span>, ncomp <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
-<span><span class="co">#&gt; pcaLab summary</span></span>
-<span><span class="co">#&gt; Method: classical</span></span>
-<span><span class="co">#&gt;  component eigenvalue    variance cumulative</span></span>
-<span><span class="co">#&gt;        PC1 2.91849782 0.729624454  0.7296245</span></span>
-<span><span class="co">#&gt;        PC2 0.91403047 0.228507618  0.9581321</span></span>
-<span><span class="co">#&gt;        PC3 0.14675688 0.036689219  0.9948213</span></span>
-<span><span class="co">#&gt;        PC4 0.02071484 0.005178709  1.0000000</span></span>
-<span><span class="va">fit</span><span class="op">$</span><span class="va">variance_explained</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span></span>
-<span><span class="co">#&gt;       PC1       PC2 </span></span>
-<span><span class="co">#&gt; 0.7296245 0.2285076</span></span></code></pre></div>
-<p>The first two components capture over 95% of the total standardized
-variance. The <code>dims</code> argument in every clustering function
-lets us use any subset.</p>
-<div class="section level3">
-<h3 id="how-many-pcs-to-retain">5.1 How many PCs to retain?<a class="anchor" aria-label="anchor" href="#how-many-pcs-to-retain"></a>
-</h3>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<span><span class="va">fit</span><span class="op">$</span><span class="va">variance_explained</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span></span></code></pre></div>
+<p>Inspect the cumulative standardized variance returned by the fit; do
+not infer group recovery from this percentage. The <code>dims</code>
+argument in every clustering function lets us use any subset.</p>
+<div class="section level4">
+<h4 id="how-many-pcs-to-retain">5.1 How many PCs to retain?<a class="anchor" aria-label="anchor" href="#how-many-pcs-to-retain"></a>
+</h4>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sel</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_ncomp.html">pca_ncomp</a></span><span class="op">(</span><span class="va">fit</span>, methods <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"parallel"</span>, <span class="st">"cv"</span><span class="op">)</span>, nperm <span class="op">=</span> <span class="fl">49</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="va">sel</span><span class="op">$</span><span class="va">recommendations</span></span>
-<span><span class="co">#&gt;     method suggested_k</span></span>
-<span><span class="co">#&gt; 1 parallel           1</span></span>
-<span><span class="co">#&gt; 2       cv           1</span></span></code></pre></div>
-<p>Parallel analysis and cross-validation both suggest 2 components –
-consistent with the clear two-dimensional scatter in the score plot.</p>
+<span><span class="va">sel</span><span class="op">$</span><span class="va">recommendations</span></span></code></pre></div>
+<p>Compare the returned recommendations; the criteria answer different
+questions and need not agree.</p>
 <hr>
 </div>
 </div>
-<div class="section level2">
-<h2 id="step-2-evaluate-the-number-of-clusters">6. Step 2: Evaluate the number of clusters<a class="anchor" aria-label="anchor" href="#step-2-evaluate-the-number-of-clusters"></a>
-</h2>
+<div class="section level3">
+<h3 id="step-2-evaluate-the-number-of-clusters">6. Step 2: Evaluate the number of clusters<a class="anchor" aria-label="anchor" href="#step-2-evaluate-the-number-of-clusters"></a>
+</h3>
 <p><code><a href="../reference/pca_cluster_evaluate.html">pca_cluster_evaluate()</a></code> computes WSS, silhouette,
 Calinski-Harabasz, and the gap statistic for each candidate k.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ev</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_evaluate.html">pca_cluster_evaluate</a></span><span class="op">(</span><span class="va">iris</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, method <span class="op">=</span> <span class="st">"kmeans"</span>, k_range <span class="op">=</span> <span class="fl">2</span><span class="op">:</span><span class="fl">6</span>, B <span class="op">=</span> <span class="fl">499</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning: Cluster gap statistic selected k=5; silhouette suggests k=2.</span></span>
-<span><span class="va">ev</span></span>
-<span><span class="co">#&gt; Cluster evaluation: kmeans </span></span>
-<span><span class="co">#&gt;  k     wss silhouette     ch    gap gap_se</span></span>
-<span><span class="co">#&gt;  2 3899.41     0.6810 707.46 0.0857 0.0302</span></span>
-<span><span class="co">#&gt;  3 3924.73     0.5528 633.90 0.3819 0.0238</span></span>
-<span><span class="co">#&gt;  4 3921.50     0.4981 483.89 0.4893 0.0213</span></span>
-<span><span class="co">#&gt;  5 3837.83     0.4887 647.08 0.5408 0.0210</span></span>
-<span><span class="co">#&gt;  6 3861.99     0.3648 497.78 0.5457 0.0200</span></span>
-<span><span class="co">#&gt; Suggested k: 5</span></span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">ev</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_evaluate.html">pca_cluster_evaluate</a></span><span class="op">(</span><span class="va">fit</span>, method <span class="op">=</span> <span class="st">"kmeans"</span>, k_range <span class="op">=</span> <span class="fl">2</span><span class="op">:</span><span class="fl">6</span>, B <span class="op">=</span> <span class="fl">499</span><span class="op">)</span></span>
+<span><span class="va">ev</span></span></code></pre></div>
 <p><strong>Interpretation caution:</strong> The gap statistic and
 silhouette sometimes disagree. Disagreement is informative, not a
 failure. Report both values and explain why you chose a particular
 k.</p>
 <hr>
 </div>
-<div class="section level2">
-<h2 id="step-3-cluster-the-data">7. Step 3: Cluster the data<a class="anchor" aria-label="anchor" href="#step-3-cluster-the-data"></a>
-</h2>
+<div class="section level3">
+<h3 id="step-3-cluster-the-data">7. Step 3: Cluster the data<a class="anchor" aria-label="anchor" href="#step-3-cluster-the-data"></a>
+</h3>
 <p><code><a href="../reference/pca_cluster.html">pca_cluster()</a></code> accepts any supported method and returns a
 structured object that all downstream functions can consume.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">cl</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster.html">pca_cluster</a></span><span class="op">(</span><span class="va">iris</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, method <span class="op">=</span> <span class="st">"kmeans"</span>, k <span class="op">=</span> <span class="fl">3</span>, dims <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">)</span></span>
-<span><span class="va">cl</span></span>
-<span><span class="co">#&gt; PCA-based clustering: kmeans with k = 3 </span></span>
-<span><span class="co">#&gt; Observations: 150 </span></span>
-<span><span class="co">#&gt; Silhouette (mean): 0.4451 </span></span>
-<span><span class="co">#&gt; Cluster sizes: 53, 50, 47</span></span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cl</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster.html">pca_cluster</a></span><span class="op">(</span><span class="va">fit</span>, method <span class="op">=</span> <span class="st">"kmeans"</span>, k <span class="op">=</span> <span class="fl">3</span>, dims <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">cl</span></span></code></pre></div>
 <p>Available methods: kmeans (base R, fast spherical), pam (cluster,
 robust), hclust (base R, hierarchical), mclust (model-based), dbscan
 (density-based).</p>
 <p>Restrict to a subspace of principal components:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">cl2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster.html">pca_cluster</a></span><span class="op">(</span><span class="va">iris</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, method <span class="op">=</span> <span class="st">"kmeans"</span>, k <span class="op">=</span> <span class="fl">3</span>, dims <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">cl2</span><span class="op">$</span><span class="va">cluster</span>, <span class="va">iris</span><span class="op">$</span><span class="va">Species</span><span class="op">)</span></span>
-<span><span class="co">#&gt;    </span></span>
-<span><span class="co">#&gt;     setosa versicolor virginica</span></span>
-<span><span class="co">#&gt;   1      0          5        37</span></span>
-<span><span class="co">#&gt;   2     50          0         0</span></span>
-<span><span class="co">#&gt;   3      0         45        13</span></span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cl2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster.html">pca_cluster</a></span><span class="op">(</span><span class="va">fit</span>, method <span class="op">=</span> <span class="st">"kmeans"</span>, k <span class="op">=</span> <span class="fl">3</span>, dims <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">cl2</span><span class="op">$</span><span class="va">cluster</span>, <span class="va">iris</span><span class="op">$</span><span class="va">Species</span><span class="op">)</span></span></code></pre></div>
 <hr>
 </div>
-<div class="section level2">
-<h2 id="step-4-compare-clustering-methods">8. Step 4: Compare clustering methods<a class="anchor" aria-label="anchor" href="#step-4-compare-clustering-methods"></a>
-</h2>
+<div class="section level3">
+<h3 id="step-4-compare-clustering-methods">8. Step 4: Compare clustering methods<a class="anchor" aria-label="anchor" href="#step-4-compare-clustering-methods"></a>
+</h3>
 <p><code><a href="../reference/pca_cluster_compare.html">pca_cluster_compare()</a></code> runs each method and returns a
 table of internal validation indices plus the adjusted Rand index
 between every pair.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">cmp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_compare.html">pca_cluster_compare</a></span><span class="op">(</span><span class="va">iris</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, methods <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"kmeans"</span>, <span class="st">"pam"</span>, <span class="st">"hclust"</span><span class="op">)</span>, k <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
-<span><span class="va">cmp</span></span>
-<span><span class="co">#&gt; Cluster comparison at k = 3 </span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  method silhouette     ch     wss</span></span>
-<span><span class="co">#&gt;  kmeans     0.5528 561.63 3924.73</span></span>
-<span><span class="co">#&gt;     pam     0.5528 561.63 3924.73</span></span>
-<span><span class="co">#&gt;  hclust     0.5543 558.06 3895.77</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Adjusted Rand index between methods:</span></span>
-<span><span class="co">#&gt;    kmeans vs pam : 0.6583 </span></span>
-<span><span class="co">#&gt;    kmeans vs hclust : 0.6472 </span></span>
-<span><span class="co">#&gt;    pam vs hclust : 0.6472 </span></span>
-<span><span class="co">#&gt;    hclust vs hclust : 0.6536</span></span></code></pre></div>
-<p>The Rand index measures how much two clusterings agree beyond chance.
-A value close to 1 means near-perfect agreement; near 0 means random
-overlap.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cmp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_compare.html">pca_cluster_compare</a></span><span class="op">(</span><span class="va">fit</span>, methods <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"kmeans"</span>, <span class="st">"pam"</span>, <span class="st">"hclust"</span><span class="op">)</span>, k <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="va">cmp</span></span></code></pre></div>
+<p>The adjusted Rand index measures agreement corrected for chance under
+its reference model. A value close to 1 means near-perfect agreement;
+near 0 means random overlap.</p>
 <hr>
 </div>
-<div class="section level2">
-<h2 id="step-5-assess-bootstrap-stability">9. Step 5: Assess bootstrap stability<a class="anchor" aria-label="anchor" href="#step-5-assess-bootstrap-stability"></a>
-</h2>
-<p><code><a href="../reference/pca_cluster_stability.html">pca_cluster_stability()</a></code> draws nboot bootstrap samples,
-clusters each sample, and constructs a consensus matrix.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">st</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_stability.html">pca_cluster_stability</a></span><span class="op">(</span><span class="va">iris</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, method <span class="op">=</span> <span class="st">"kmeans"</span>, k <span class="op">=</span> <span class="fl">3</span>, nboot <span class="op">=</span> <span class="fl">199</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<div class="section level3">
+<h3 id="step-5-assess-bootstrap-stability">9. Step 5: Assess bootstrap stability<a class="anchor" aria-label="anchor" href="#step-5-assess-bootstrap-stability"></a>
+</h3>
+<p><code><a href="../reference/pca_cluster_stability.html">pca_cluster_stability()</a></code> resamples fixed input rows,
+without refitting PCA. For experimental data use
+<code><a href="../reference/pca_boot_cluster.html">pca_boot_cluster()</a></code> after a design-aware PCA bootstrap. The
+revised consensus denominator counts jointly grouped rows, not
+coassignments. Missing or conflicting labels are unavailable; noise is
+excluded from grouped-pair denominators.</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">st</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_stability.html">pca_cluster_stability</a></span><span class="op">(</span><span class="va">fit</span>, method <span class="op">=</span> <span class="st">"kmeans"</span>, k <span class="op">=</span> <span class="fl">3</span>, nboot <span class="op">=</span> <span class="fl">19</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="va">st</span></span>
-<span><span class="co">#&gt; Cluster stability: kmeans k = 3 </span></span>
-<span><span class="co">#&gt; Bootstrap replicates: 199 </span></span>
-<span><span class="co">#&gt; Mean membership stability: 0.2382 </span></span>
-<span><span class="co">#&gt; Cophenetic correlation: -0.4618 </span></span>
-<span><span class="co">#&gt; Mean silhouette: 0.5516</span></span></code></pre></div>
-<table class="table">
-<colgroup>
-<col width="33%">
-<col width="33%">
-<col width="33%">
-</colgroup>
-<thead><tr class="header">
-<th>Diagnostic</th>
-<th>Good range</th>
-<th>Meaning</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td>mean stability</td>
-<td>&gt; 0.85</td>
-<td>Most observations are consistently assigned</td>
-</tr>
-<tr class="even">
-<td>cophenetic correlation</td>
-<td>&gt; 0.75</td>
-<td>Consensus distances resemble original distances</td>
-</tr>
-<tr class="odd">
-<td>mean silhouette</td>
-<td>&gt; 0.50</td>
-<td>Average separation between clusters</td>
-</tr>
-</tbody>
-</table>
-<p>If mean stability is below 0.70, the cluster boundaries are fragile.
-This is not a reason to hide the fact – it is a scientific finding about
-the data.</p>
+<span><span class="va">st</span><span class="op">$</span><span class="va">jaccard_summary</span></span></code></pre></div>
+<p>Report pair counts, coverage and failure rates alongside agreement.
+Membership stability is the pooled coassociation with other members of
+the reference group, conditional on joint grouping; singleton reference
+groups have no estimate. No universal numerical cutoffs are assumed. The
+historical <code>cophenetic_correlation</code> field measures
+correlation of original Euclidean distances with supported consensus
+dissimilarities, not the cophenetic correlation of a tree.</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">f</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span><span class="va">iris</span><span class="op">[</span>,<span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, ncomp<span class="op">=</span><span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">b</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_boot_design.html">pca_boot_design</a></span><span class="op">(</span><span class="fu"><a href="../reference/pca_boot_plan.html">pca_boot_plan</a></span><span class="op">(</span><span class="va">f</span>,<span class="st">"iid"</span>,<span class="cn">TRUE</span><span class="op">)</span>,nboot<span class="op">=</span><span class="fl">5</span>,seed<span class="op">=</span><span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_boot_cluster.html">pca_boot_cluster</a></span><span class="op">(</span><span class="va">b</span>,<span class="st">"hclust"</span>,k<span class="op">=</span><span class="fl">3</span>,seed<span class="op">=</span><span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">r</span><span class="op">$</span><span class="va">agreement</span></span></code></pre></div>
+<p>For mean profiles, repeat the same design-aware procedure for each
+fitted level. Compare summaries descriptively, not individual entries of
+consensus matrices with different observation identities. R execution
+and calibration remain pending.</p>
 <hr>
 </div>
-<div class="section level2">
-<h2 id="step-6-compute-cluster-boundaries">10. Step 6: Compute cluster boundaries<a class="anchor" aria-label="anchor" href="#step-6-compute-cluster-boundaries"></a>
-</h2>
+<div class="section level3">
+<h3 id="step-6-compute-cluster-boundaries">10. Step 6: Compute cluster boundaries<a class="anchor" aria-label="anchor" href="#step-6-compute-cluster-boundaries"></a>
+</h3>
 <p><code><a href="../reference/pca_cluster_boundary.html">pca_cluster_boundary()</a></code> computes one of several
 options.</p>
 <p><strong>Mahalanobis confidence ellipse (default):</strong></p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">bd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_boundary.html">pca_cluster_boundary</a></span><span class="op">(</span><span class="va">iris</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, <span class="va">cl</span><span class="op">$</span><span class="va">cluster</span>, method <span class="op">=</span> <span class="st">"ellipse"</span>, level <span class="op">=</span> <span class="fl">0.95</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">bd</span><span class="op">$</span><span class="va">boundaries</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 600</span></span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">bd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_boundary.html">pca_cluster_boundary</a></span><span class="op">(</span><span class="va">fit</span>, <span class="va">cl</span><span class="op">$</span><span class="va">cluster</span>, method <span class="op">=</span> <span class="st">"ellipse"</span>, level <span class="op">=</span> <span class="fl">0.95</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">bd</span><span class="op">$</span><span class="va">boundaries</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Convex hull:</strong></p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">bd_hull</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_boundary.html">pca_cluster_boundary</a></span><span class="op">(</span><span class="va">iris</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, <span class="va">cl</span><span class="op">$</span><span class="va">cluster</span>, method <span class="op">=</span> <span class="st">"convex"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">bd_hull</span><span class="op">$</span><span class="va">boundaries</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 26</span></span></code></pre></div>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">bd_hull</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_boundary.html">pca_cluster_boundary</a></span><span class="op">(</span><span class="va">fit</span>, <span class="va">cl</span><span class="op">$</span><span class="va">cluster</span>, method <span class="op">=</span> <span class="st">"convex"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">bd_hull</span><span class="op">$</span><span class="va">boundaries</span><span class="op">)</span></span></code></pre></div>
 <p><strong>SVM decision surface (requires e1071):</strong></p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"e1071"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">bd_svm</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_boundary.html">pca_cluster_boundary</a></span><span class="op">(</span><span class="va">iris</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, <span class="va">cl</span><span class="op">$</span><span class="va">cluster</span>, method <span class="op">=</span> <span class="st">"svm"</span><span class="op">)</span></span>
+<span>  <span class="va">bd_svm</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_boundary.html">pca_cluster_boundary</a></span><span class="op">(</span><span class="va">fit</span>, <span class="va">cl</span><span class="op">$</span><span class="va">cluster</span>, method <span class="op">=</span> <span class="st">"svm"</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">bd_svm</span><span class="op">$</span><span class="va">boundaries</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="co">#&gt; [1] 12194</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
 <hr>
 </div>
-<div class="section level2">
-<h2 id="step-7-generate-observation-labels">11. Step 7: Generate observation labels<a class="anchor" aria-label="anchor" href="#step-7-generate-observation-labels"></a>
-</h2>
+<div class="section level3">
+<h3 id="step-7-generate-observation-labels">11. Step 7: Generate observation labels<a class="anchor" aria-label="anchor" href="#step-7-generate-observation-labels"></a>
+</h3>
 <p><code><a href="../reference/pca_cluster_labels.html">pca_cluster_labels()</a></code> provides four modes: group, mean,
 observation, and external.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/pca_cluster_labels.html">pca_cluster_labels</a></span><span class="op">(</span><span class="va">iris</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, <span class="va">cl</span><span class="op">$</span><span class="va">cluster</span>, type <span class="op">=</span> <span class="st">"group"</span><span class="op">)</span>, <span class="fl">10</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  [1] "Cluster 2" "Cluster 2" "Cluster 2" "Cluster 2" "Cluster 2" "Cluster 2"</span></span>
-<span><span class="co">#&gt;  [7] "Cluster 2" "Cluster 2" "Cluster 2" "Cluster 2"</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/pca_cluster_labels.html">pca_cluster_labels</a></span><span class="op">(</span><span class="va">iris</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, <span class="va">cl</span><span class="op">$</span><span class="va">cluster</span>, type <span class="op">=</span> <span class="st">"mean"</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span></span>
-<span><span class="co">#&gt;                                     2                                     2 </span></span>
-<span><span class="co">#&gt; "Cluster 2: (5.01, 3.43, 1.46, 0.25)" "Cluster 2: (5.01, 3.43, 1.46, 0.25)" </span></span>
-<span><span class="co">#&gt;                                     2 </span></span>
-<span><span class="co">#&gt; "Cluster 2: (5.01, 3.43, 1.46, 0.25)"</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/pca_cluster_labels.html">pca_cluster_labels</a></span><span class="op">(</span><span class="va">iris</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, <span class="va">cl</span><span class="op">$</span><span class="va">cluster</span>, type <span class="op">=</span> <span class="st">"observation"</span><span class="op">)</span>, <span class="fl">5</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Obs1" "Obs2" "Obs3" "Obs4" "Obs5"</span></span>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/pca_cluster_labels.html">pca_cluster_labels</a></span><span class="op">(</span><span class="va">fit</span>, <span class="va">cl</span><span class="op">$</span><span class="va">cluster</span>, type <span class="op">=</span> <span class="st">"group"</span><span class="op">)</span>, <span class="fl">10</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/pca_cluster_labels.html">pca_cluster_labels</a></span><span class="op">(</span><span class="va">fit</span>, <span class="va">cl</span><span class="op">$</span><span class="va">cluster</span>, type <span class="op">=</span> <span class="st">"mean"</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/pca_cluster_labels.html">pca_cluster_labels</a></span><span class="op">(</span><span class="va">fit</span>, <span class="va">cl</span><span class="op">$</span><span class="va">cluster</span>, type <span class="op">=</span> <span class="st">"observation"</span><span class="op">)</span>, <span class="fl">5</span><span class="op">)</span></span>
 <span><span class="va">ext_lab</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="st">"Setosa"</span>, <span class="fl">50</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="st">"Vers"</span>, <span class="fl">50</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="st">"Virgin"</span>, <span class="fl">50</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/pca_cluster_labels.html">pca_cluster_labels</a></span><span class="op">(</span><span class="va">iris</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, <span class="va">cl</span><span class="op">$</span><span class="va">cluster</span>, type <span class="op">=</span> <span class="st">"external"</span>, labels <span class="op">=</span> <span class="va">ext_lab</span><span class="op">)</span>, <span class="fl">5</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Setosa" "Setosa" "Setosa" "Setosa" "Setosa"</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/pca_cluster_labels.html">pca_cluster_labels</a></span><span class="op">(</span><span class="va">fit</span>, <span class="va">cl</span><span class="op">$</span><span class="va">cluster</span>, type <span class="op">=</span> <span class="st">"external"</span>, labels <span class="op">=</span> <span class="va">ext_lab</span><span class="op">)</span>, <span class="fl">5</span><span class="op">)</span></span></code></pre></div>
 <hr>
 </div>
-<div class="section level2">
-<h2 id="step-8-generate-the-full-report">12. Step 8: Generate the full report<a class="anchor" aria-label="anchor" href="#step-8-generate-the-full-report"></a>
-</h2>
-<p><code><a href="../reference/pca_cluster_report.html">pca_cluster_report()</a></code> gathers evaluation, stability,
-silhouette, and cluster sizes into a single printable summary.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">rpt</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_report.html">pca_cluster_report</a></span><span class="op">(</span><span class="va">iris</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, method <span class="op">=</span> <span class="st">"kmeans"</span>, k_range <span class="op">=</span> <span class="fl">2</span><span class="op">:</span><span class="fl">3</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning: Cluster gap statistic selected k=3; silhouette suggests k=2.</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">rpt</span><span class="op">)</span></span>
-<span><span class="co">#&gt; PCA Clustering Report</span></span>
-<span><span class="co">#&gt; ---</span></span>
-<span><span class="co">#&gt; Method: kmeans | k = 3 | n = 150 | dimensions used: 4</span></span>
-<span><span class="co">#&gt; Overall silhouette: 0.5528</span></span>
-<span><span class="co">#&gt; Cluster sizes: 62, 50, 38</span></span>
-<span><span class="co">#&gt; Mean silhouette per cluster: 0.4173, 0.7981, 0.4511</span></span>
-<span><span class="co">#&gt; PVE (used dimensions): NA% </span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Evaluation table:</span></span>
-<span><span class="co">#&gt;  k     wss silhouette     ch    gap gap_se</span></span>
-<span><span class="co">#&gt;  2 3899.41     0.6810 513.92 0.0898 0.0297</span></span>
-<span><span class="co">#&gt;  3 3924.73     0.5528 546.99 0.3831 0.0232</span></span></code></pre></div>
+<div class="section level3">
+<h3 id="step-8-generate-the-full-report">12. Step 8: Generate the full report<a class="anchor" aria-label="anchor" href="#step-8-generate-the-full-report"></a>
+</h3>
+<p><code><a href="../reference/pca_cluster_report.html">pca_cluster_report()</a></code> gathers descriptive evaluation,
+silhouette, coverage and cluster sizes into a printable summary.
+Bootstrap stability is a separate descriptive procedure, pending R
+validation.</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">rpt</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_report.html">pca_cluster_report</a></span><span class="op">(</span><span class="va">fit</span>, method <span class="op">=</span> <span class="st">"kmeans"</span>, k_range <span class="op">=</span> <span class="fl">2</span><span class="op">:</span><span class="fl">3</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">rpt</span><span class="op">)</span></span></code></pre></div>
 <hr>
 </div>
-<div class="section level2">
-<h2 id="interpretation-safeguards">13. Interpretation safeguards<a class="anchor" aria-label="anchor" href="#interpretation-safeguards"></a>
-</h2>
+<div class="section level3">
+<h3 id="interpretation-safeguards">13. Interpretation safeguards<a class="anchor" aria-label="anchor" href="#interpretation-safeguards"></a>
+</h3>
 <ol style="list-style-type: decimal">
 <li>
 <strong>PCA orientation is arbitrary.</strong> Cluster boundaries
@@ -477,28 +460,25 @@ external biology is a hypothesis, not a conclusion.</li>
 </ol>
 <hr>
 </div>
-<div class="section level2">
-<h2 id="putting-it-all-together">14. Putting it all together<a class="anchor" aria-label="anchor" href="#putting-it-all-together"></a>
-</h2>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="section level3">
+<h3 id="putting-it-all-together">14. Putting it all together<a class="anchor" aria-label="anchor" href="#putting-it-all-together"></a>
+</h3>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span><span class="va">iris</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, center <span class="op">=</span> <span class="cn">TRUE</span>, scale <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">ev</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_evaluate.html">pca_cluster_evaluate</a></span><span class="op">(</span><span class="va">fit</span>, k_range <span class="op">=</span> <span class="fl">2</span><span class="op">:</span><span class="fl">5</span>, B <span class="op">=</span> <span class="fl">499</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning: Cluster gap statistic selected k=4; silhouette suggests k=2.</span></span>
 <span><span class="va">cl</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster.html">pca_cluster</a></span><span class="op">(</span><span class="va">fit</span>, method <span class="op">=</span> <span class="st">"kmeans"</span>, k <span class="op">=</span> <span class="va">ev</span><span class="op">$</span><span class="va">best_k</span>, dims <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">)</span></span>
 <span><span class="va">st</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_stability.html">pca_cluster_stability</a></span><span class="op">(</span><span class="va">fit</span>, method <span class="op">=</span> <span class="st">"kmeans"</span>, k <span class="op">=</span> <span class="va">ev</span><span class="op">$</span><span class="va">best_k</span>, nboot <span class="op">=</span> <span class="fl">199</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="va">bd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_boundary.html">pca_cluster_boundary</a></span><span class="op">(</span><span class="va">fit</span>, <span class="va">cl</span><span class="op">$</span><span class="va">cluster</span>, method <span class="op">=</span> <span class="st">"ellipse"</span>, level <span class="op">=</span> <span class="fl">0.95</span><span class="op">)</span></span>
 <span><span class="va">lb</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_labels.html">pca_cluster_labels</a></span><span class="op">(</span><span class="va">fit</span>, <span class="va">cl</span><span class="op">$</span><span class="va">cluster</span>, type <span class="op">=</span> <span class="st">"group"</span><span class="op">)</span></span>
 <span><span class="va">rpt</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_report.html">pca_cluster_report</a></span><span class="op">(</span><span class="va">fit</span>, clustering <span class="op">=</span> <span class="va">cl</span><span class="op">$</span><span class="va">cluster</span>, k_range <span class="op">=</span> <span class="fl">2</span><span class="op">:</span><span class="fl">3</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning: Cluster gap statistic selected k=3; silhouette suggests k=2.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"k = %d | mean silhouette = %.3f | stability = %.3f | PVE = %.1f%%\n"</span>,</span>
 <span>            <span class="va">cl</span><span class="op">$</span><span class="va">k</span>, <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">cl</span><span class="op">$</span><span class="va">silhouette_per_obs</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
-<span>            <span class="va">st</span><span class="op">$</span><span class="va">mean_stability</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">fit</span><span class="op">$</span><span class="va">variance_explained</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; k = 4 | mean silhouette = 0.441 | stability = 0.182 | PVE = 95.8%</span></span></code></pre></div>
+<span>            <span class="va">st</span><span class="op">$</span><span class="va">mean_stability</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">fit</span><span class="op">$</span><span class="va">variance_explained</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <hr>
 </div>
-<div class="section level2">
-<h2 id="notes">15. Notes<a class="anchor" aria-label="anchor" href="#notes"></a>
-</h2>
+<div class="section level3">
+<h3 id="notes">15. Notes<a class="anchor" aria-label="anchor" href="#notes"></a>
+</h3>
 <ul>
 <li>All clustering functions accept either a pca_fit object or a raw
 numeric matrix.</li>
@@ -509,6 +489,946 @@ subspace.</li>
 <li>Bootstrap cluster stability is not a substitute for replicate study
 design.</li>
 </ul>
+</div>
+<div class="section level3">
+<h3 id="hierarchical-clustering-with-explicit-geometry-development-04a">Hierarchical clustering with explicit geometry (development
+04A)<a class="anchor" aria-label="anchor" href="#hierarchical-clustering-with-explicit-geometry-development-04a"></a>
+</h3>
+<p>Use Ward.D2 with ordinary Euclidean distance, or average (UPGMA),
+complete, single and mcquitty with a declared distance. The choice
+changes the geometry. No extra scaling is applied. For experimental
+fits, cluster either all active rows or the fitted mean profiles.
+Supplementary replicate coordinates are not cluster assignments. The
+fitted row identifiers and metadata are retained.</p>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">h</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_hierarchical.html">pca_cluster_hierarchical</a></span><span class="op">(</span><span class="va">fit</span>, k <span class="op">=</span> <span class="fl">3</span>, dims <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">h</span><span class="op">$</span><span class="va">membership</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">6</span>, <span class="op">]</span></span>
+<span><span class="va">h</span><span class="op">$</span><span class="va">cophenetic_correlation</span></span>
+<span><span class="va">h2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster.html">pca_cluster</a></span><span class="op">(</span><span class="va">fit</span>, method <span class="op">=</span> <span class="st">"hclust"</span>, k <span class="op">=</span> <span class="fl">3</span>,</span>
+<span>                  linkage <span class="op">=</span> <span class="st">"average"</span>, distance <span class="op">=</span> <span class="st">"manhattan"</span>, dims <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/pca_cluster_evaluate.html">pca_cluster_evaluate</a></span><span class="op">(</span><span class="va">fit</span>, method <span class="op">=</span> <span class="st">"hclust"</span>, k_range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">4</span><span class="op">)</span>, B <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>                     linkage <span class="op">=</span> <span class="st">"average"</span>, distance <span class="op">=</span> <span class="st">"manhattan"</span>, dims <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">)</span></span></code></pre></div>
+<p>The stored tree is suitable for dendrograms. A distance workspace
+guard limits large allocations approximately; it is not a total process
+memory guarantee. WSS and CH are Euclidean criteria; the hierarchical
+evaluation omits them for other distances. Gap is optional and
+restricted to Euclidean geometry. The revised consensus implementation
+is descriptive and pending R validation.</p>
+</div>
+<div class="section level3">
+<h3 id="partition-and-density-methods-development-04b">Partition and density methods (development 04B)<a class="anchor" aria-label="anchor" href="#partition-and-density-methods-development-04b"></a>
+</h3>
+<p>Choose k-means for squared Euclidean loss, PAM for representative
+observed medoids, or CLARA for sampling-based medoid clustering of
+larger datasets. Use DBSCAN when a radius and minimum neighborhood size
+are meaningful, and HDBSCAN to explore a density hierarchy. Neither
+density method requires k. Use the same frozen geometry when comparing
+methods; Manhattan distance is available for PAM and CLARA only in this
+interface. Active mean profiles and individual rows are different
+targets; fitted row IDs and experimental metadata are retained.
+Supplementary projections do not acquire membership automatically.</p>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_partition.html">pca_cluster_partition</a></span><span class="op">(</span><span class="va">fit</span>, k <span class="op">=</span> <span class="fl">3</span>, dims <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span>, seed <span class="op">=</span> <span class="fl">17</span><span class="op">)</span></span>
+<span><span class="va">p</span><span class="op">$</span><span class="va">membership</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">6</span>, <span class="op">]</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"cluster"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_partition.html">pca_cluster_partition</a></span><span class="op">(</span><span class="va">fit</span>, <span class="fl">3</span>, <span class="st">"pam"</span>, dims <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span>, metric <span class="op">=</span> <span class="st">"manhattan"</span><span class="op">)</span></span>
+<span>  <span class="va">large</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_partition.html">pca_cluster_partition</a></span><span class="op">(</span><span class="va">fit</span>, <span class="fl">3</span>, <span class="st">"clara"</span>, seed <span class="op">=</span> <span class="fl">17</span>, silhouette <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"dbscan"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">z</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="fl">0</span><span class="op">:</span><span class="fl">4</span><span class="op">/</span><span class="fl">20</span>, <span class="fl">0</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="fl">3</span> <span class="op">+</span> <span class="fl">0</span><span class="op">:</span><span class="fl">4</span><span class="op">/</span><span class="fl">20</span>, <span class="fl">3</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster.html">pca_cluster</a></span><span class="op">(</span><span class="va">z</span>, method <span class="op">=</span> <span class="st">"dbscan"</span>, eps <span class="op">=</span> <span class="fl">0.3</span>, minPts <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
+<span>  <span class="va">d</span><span class="op">$</span><span class="va">membership</span></span>
+<span>  <span class="va">d</span><span class="op">$</span><span class="va">coverage</span></span>
+<span>  <span class="va">h</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_density.html">pca_cluster_density</a></span><span class="op">(</span><span class="va">z</span>, <span class="st">"hdbscan"</span>, minPts <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
+<span>  <span class="va">h</span><span class="op">$</span><span class="va">membership</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<p>Label 0 means noise, not an additional group. Noise is excluded from
+silhouettes; report coverage and the evaluated denominator, not just
+conditional silhouette. A high silhouette among a small fraction of rows
+is not necessarily desirable. The HDBSCAN membership strength is not a
+calibrated probability of a true group. For large data, skip exact
+silhouettes or keep the memory budget explicit. Coverage-aware
+comparisons are available; density bootstrap consensus conditions on
+jointly grouped observations.</p>
+</div>
+<div class="section level3">
+<h3 id="soft-clustering-gaussian-mixtures-and-fuzzy-c-means">Soft clustering: Gaussian mixtures and fuzzy c-means<a class="anchor" aria-label="anchor" href="#soft-clustering-gaussian-mixtures-and-fuzzy-c-means"></a>
+</h3>
+<p>These methods operate on the same active rows as hierarchical and
+partition clustering. For a PCA of treatment means, the membership
+matrix describes the means, not the original replicates. For a PCA of
+individual observations, each row refers to its own observation ID. No
+supplementary row is classified.</p>
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"mclust"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">g</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_probabilistic.html">pca_cluster_probabilistic</a></span><span class="op">(</span><span class="va">fit</span>, k <span class="op">=</span> <span class="fl">3</span>, modelNames <span class="op">=</span> <span class="st">"EEE"</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">g</span><span class="op">$</span><span class="va">membership</span><span class="op">)</span></span>
+<span>  <span class="va">g</span><span class="op">$</span><span class="va">soft_mass</span></span>
+<span>  <span class="va">g</span><span class="op">$</span><span class="va">bic</span></span>
+<span><span class="op">}</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"e1071"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">fz</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_fuzzy.html">pca_cluster_fuzzy</a></span><span class="op">(</span><span class="va">fit</span>, k <span class="op">=</span> <span class="fl">3</span>, m <span class="op">=</span> <span class="fl">2</span>, seed <span class="op">=</span> <span class="fl">17</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">fz</span><span class="op">$</span><span class="va">membership_matrix</span><span class="op">)</span></span>
+<span>  <span class="va">fz</span><span class="op">$</span><span class="va">fuzzy_indices</span></span>
+<span>  <span class="va">fz</span><span class="op">$</span><span class="va">start_diagnostics</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<p>Gaussian posterior probabilities are conditional on the fitted
+mixture and its covariance assumptions. Fuzzy membership degrees are
+relative geometric assignments, not probabilities. Both have row sums of
+one; entropy and the largest-minus-second-largest membership margin
+describe assignment ambiguity, not sampling uncertainty. A fitted
+component may have positive soft mass but no maximum-membership rows.
+<code>model_k</code> and <code>k</code> record these distinct counts.
+The fuzzy objective is the sum of membership-to-the-power-m times
+squared Euclidean distances; Xie-Beni divides it by the row count and
+smallest squared center separation. The hard partition indices are not
+soft-model selection criteria. BIC is comparable only for likelihood
+fits to the same data and geometry. The next phase addresses candidate
+selection, and phase 06D addresses resampling. Neither is certified by
+these descriptive metrics.</p>
+</div>
+<div class="section level3">
+<h3 id="validation-and-candidate-selection-0-4-0-candidate">Validation and candidate selection (0.4.0 candidate)<a class="anchor" aria-label="anchor" href="#validation-and-candidate-selection-0-4-0-candidate"></a>
+</h3>
+<p>Fit candidate configurations on identical input rows and dimensions.
+Conditional silhouette and Dunn for density methods must be read with
+coverage and common row identity. A small subset of tightly grouped rows
+does not automatically constitute a superior solution. BIC and ICL
+compare Gaussian mixture models in the same data space; component count
+is not necessarily the hard group count. For fuzzy clustering, Xie-Beni
+is minimized (with fixed fuzzifier across k). These are descriptive
+criteria, not hypothesis tests or bootstrap stability.</p>
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">grid</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_grid.html">pca_cluster_grid</a></span><span class="op">(</span><span class="va">fit</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>  ward2<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>method<span class="op">=</span><span class="st">"hclust"</span>,k<span class="op">=</span><span class="fl">2</span><span class="op">)</span>,</span>
+<span>  ward3<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>method<span class="op">=</span><span class="st">"hclust"</span>,k<span class="op">=</span><span class="fl">3</span><span class="op">)</span>,</span>
+<span>  km3<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>method<span class="op">=</span><span class="st">"kmeans"</span>,k<span class="op">=</span><span class="fl">3</span><span class="op">)</span><span class="op">)</span>, seed<span class="op">=</span><span class="fl">7</span><span class="op">)</span></span>
+<span><span class="va">grid</span><span class="op">$</span><span class="va">evaluation</span><span class="op">[</span>,<span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"candidate"</span>,<span class="st">"k"</span>,<span class="st">"silhouette"</span>,<span class="st">"ch"</span>,<span class="st">"dunn"</span>,<span class="st">"davies_bouldin"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="va">grid</span><span class="op">$</span><span class="va">agreement</span></span></code></pre></div>
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"dbscan"</span>,quietly<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_grid.html">pca_cluster_grid</a></span><span class="op">(</span><span class="va">fit</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>    eps03<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>method<span class="op">=</span><span class="st">"dbscan"</span>,eps<span class="op">=</span><span class="fl">.3</span>,minPts<span class="op">=</span><span class="fl">4</span><span class="op">)</span>,</span>
+<span>    eps06<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>method<span class="op">=</span><span class="st">"dbscan"</span>,eps<span class="op">=</span><span class="fl">.6</span>,minPts<span class="op">=</span><span class="fl">4</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">d</span><span class="op">$</span><span class="va">evaluation</span><span class="op">[</span>,<span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"candidate"</span>,<span class="st">"k"</span>,<span class="st">"coverage"</span>,<span class="st">"silhouette"</span>,<span class="st">"status"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<p>Candidate failures and engine warnings remain available. For large
+datasets, exact distance-based indices may be unavailable under the
+memory budget.</p>
+</div>
+<div class="section level3">
+<h3 id="scientific-figures-from-stored-clustering-results-07c">Scientific figures from stored clustering results (07C)<a class="anchor" aria-label="anchor" href="#scientific-figures-from-stored-clustering-results-07c"></a>
+</h3>
+<p>The following workflow does not refit the PCA or the partition.
+Display axes are positions within the clustering matrix; a
+two-dimensional view may omit axes used by the clustering engine. Grey
+crosses denote noise, and arithmetic centers are not medoids or Gaussian
+mixture parameters. Regions describe dispersion, not confidence in
+treatment means. Compare panels independently; colours do not imply
+matching labels across different fits or levels.</p>
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">z</span> <span class="op">&lt;-</span> <span class="va">iris</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">150</span>, by <span class="op">=</span> <span class="fl">5</span><span class="op">)</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span></span>
+<span><span class="va">f</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span><span class="va">z</span>, ncomp <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_hierarchical.html">pca_cluster_hierarchical</a></span><span class="op">(</span><span class="va">f</span>, k <span class="op">=</span> <span class="fl">3</span>, dims <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">)</span></span>
+<span><span class="va">b</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_hierarchical.html">pca_cluster_hierarchical</a></span><span class="op">(</span><span class="va">f</span>, k <span class="op">=</span> <span class="fl">2</span>, linkage <span class="op">=</span> <span class="st">"average"</span><span class="op">)</span></span>
+<span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_plot_cluster.html">pca_plot_cluster</a></span><span class="op">(</span><span class="va">a</span>, region <span class="op">=</span> <span class="st">"hull"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/pca_plot_cluster.html">pca_plot_cluster</a></span><span class="op">(</span><span class="va">a</span>, <span class="st">"dendrogram"</span>, labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/pca_plot_cluster.html">pca_plot_cluster</a></span><span class="op">(</span><span class="va">a</span>, <span class="st">"distance"</span>, order <span class="op">=</span> <span class="st">"tree"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/pca_plot_cluster.html">pca_plot_cluster</a></span><span class="op">(</span><span class="va">a</span>, <span class="st">"silhouette"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/pca_plot_cluster_compare.html">pca_plot_cluster_compare</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>Ward <span class="op">=</span> <span class="va">a</span>, Average <span class="op">=</span> <span class="va">b</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>Consensus heatmaps preserve unsupported entries as missing, and
+support heatmaps show the jointly grouped denominator. Plot membership
+for mixtures or fuzzy clustering only after fitting the corresponding
+engine. Posterior membership, fuzzy degrees and bootstrap stability are
+distinct quantities.</p>
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">s</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_stability.html">pca_cluster_stability</a></span><span class="op">(</span><span class="va">f</span>, method <span class="op">=</span> <span class="st">"hclust"</span>, k <span class="op">=</span> <span class="fl">3</span>, nboot <span class="op">=</span> <span class="fl">200</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/pca_plot_cluster.html">pca_plot_cluster</a></span><span class="op">(</span><span class="va">s</span>, <span class="st">"consensus"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/pca_plot_cluster.html">pca_plot_cluster</a></span><span class="op">(</span><span class="va">s</span>, <span class="st">"support"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/pca_plot_cluster.html">pca_plot_cluster</a></span><span class="op">(</span><span class="va">s</span>, <span class="st">"jaccard"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/pca_plot_cluster.html">pca_plot_cluster</a></span><span class="op">(</span><span class="va">s</span>, <span class="st">"agreement"</span>, metric <span class="op">=</span> <span class="st">"ari"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/pca_plot_cluster.html">pca_plot_cluster</a></span><span class="op">(</span><span class="va">s</span>, <span class="st">"noise"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="worked-coassociation-and-support-example">Worked coassociation and support example<a class="anchor" aria-label="anchor" href="#worked-coassociation-and-support-example"></a>
+</h3>
+<p>Consider four observations and three bootstrap attempts. The labels
+are arbitrary within each attempt; zero denotes noise and an unavailable
+label is missing.</p>
+<table class="table">
+<thead><tr class="header">
+<th>Observation</th>
+<th align="right">Attempt 1</th>
+<th align="right">Attempt 2</th>
+<th align="right">Attempt 3</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">2</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td align="right">1</td>
+<td align="right">2</td>
+<td align="right">2</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td align="right">1</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">NA</td>
+</tr>
+</tbody>
+</table>
+<div class="float">
+<img src="figures09B/coassociation.svg" alt="Independent arithmetic example: numerator and denominator in each cell."><div class="figcaption">Independent arithmetic example: numerator and
+denominator in each cell.</div>
+</div>
+<p>A and B are together in two of three jointly grouped attempts, giving
+2/3. D is jointly grouped with A only in the second attempt. D’s absence
+in attempt three and noise in attempt one do not count as evidence of
+disagreement. The denominator for D–A is therefore one, and the reported
+fraction has much less support than the A–B fraction. Report a support
+map and use a predeclared minimum pair count. When a pair has no jointly
+grouped attempts, the result must be missing rather than a forced
+zero.</p>
+<p>For bootstrap partitions with repeated copies, reduce each attempt to
+one label per original identifier only when the copies agree; otherwise
+leave the assignment indeterminate. A coassociation matrix is invariant
+to label renumbering within attempts. It is not a conventional
+covariance or correlation matrix, and a dissimilarity derived from it
+may not satisfy every metric property. The consensus tree is a
+descriptive summary constructed only with sufficient pair support.</p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="part-ii--clustering-as-a-distinct-statistical-objective">Part II. Clustering as a distinct statistical objective<a class="anchor" aria-label="anchor" href="#part-ii--clustering-as-a-distinct-statistical-objective"></a>
+</h2>
+<div class="section level3">
+<h3 id="from-variance-to-similarity-what-changes-when-pca-precedes-clustering">From variance to similarity: what changes when PCA precedes
+clustering?<a class="anchor" aria-label="anchor" href="#from-variance-to-similarity-what-changes-when-pca-precedes-clustering"></a>
+</h3>
+<p>PCA and clustering solve different optimization problems. Classical
+PCA seeks a low-dimensional orthogonal representation that captures
+maximum total scatter in a specified metric. Clustering assigns
+observations to groups according to a criterion involving distances,
+densities, likelihoods or membership degrees. The leading direction of a
+PCA can be determined by a widespread nuisance gradient that is
+unrelated to the group structure of interest. Conversely, a low-variance
+direction can distinguish groups even though it contributes little to
+total scatter. Retaining a large percentage of variance does not
+guarantee recovery of relevant groups. A clustering analysis on scores
+must therefore treat the retained dimension as part of the clustering
+specification rather than a purely preliminary choice.</p>
+<p>The distinction is especially important in agricultural applications.
+Genotypes may be similar in their overall size and yield but differ in a
+nutrient-balance contrast. Sites may share a broad environmental
+gradient that dominates PCA while differing in a small set of soil
+properties. Experimental treatment labels are known allocations, not
+clusters to be estimated. Unsupervised grouping can reveal patterns in
+observed responses, but it does not replace statistical testing of
+treatment effects. A cluster is a model-based or algorithmic description
+of the measured similarity structure. Its scientific interpretation
+depends on the variables, preprocessing and sampling process. Even an
+internally stable cluster may not correspond to a reproducible genotype
+class or ecological type in a new population.</p>
+</div>
+<div class="section level3">
+<h3 id="the-metric-induced-by-retained-scores">The metric induced by retained scores<a class="anchor" aria-label="anchor" href="#the-metric-induced-by-retained-scores"></a>
+</h3>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+be a centered or standardized
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">n\times p</annotation></semantics></math>
+matrix and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>k</mi></msub><annotation encoding="application/x-tex">V_k</annotation></semantics></math>
+a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>×</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">p\times k</annotation></semantics></math>
+matrix of orthonormal principal directions. The score matrix is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>k</mi></msub><mo>=</mo><mi>Z</mi><msub><mi>V</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">T_k=ZV_k</annotation></semantics></math>.
+For rows
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+the squared Euclidean distance between their retained scores is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>d</mi><mi>k</mi><mn>2</mn></msubsup><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>h</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>i</mi></msub><mo>−</mo><msub><mi>z</mi><mi>j</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mi>⊤</mi></msup><msub><mi>v</mi><mi>h</mi></msub><msup><mo stretchy="false" form="postfix">]</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">d_k^2(i,j)=\sum_{h=1}^{k}[(z_i-z_j)^\top v_h]^2.</annotation></semantics></math></p>
+<p>If all nonzero directions spanning the row space are retained, the
+score distance equals the original processed Euclidean distance, up to
+numerical tolerance. If only the first
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+directions are retained, the difference between the full and retained
+squared distances is the sum of squared omitted coordinates. Every
+distance can only decrease or stay unchanged under an orthogonal
+projection, but different distances may decrease by different
+proportions. The nearest neighbor of a point can therefore change. A
+clustering result based on a retained plane can differ from a full-score
+result even though PCA itself is a deterministic orthogonal
+transformation.</p>
+<p>The common practice of scaling the original variables to unit
+variance must be distinguished from scaling the retained scores.
+Standardizing active variables before PCA gives each nonconstant
+original column unit sample variance. Dividing each retained score
+column by the square root of its eigenvalue gives whitened coordinates.
+This changes the distance metric to a truncated Mahalanobis-like
+distance,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>d</mi><mrow><mi mathvariant="normal">w</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi></mrow><mn>2</mn></msubsup><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>h</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mrow><mi>i</mi><mi>h</mi></mrow></msub><mo>−</mo><msub><mi>t</mi><mrow><mi>j</mi><mi>h</mi></mrow></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><msub><mi>λ</mi><mi>h</mi></msub></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">d_{\mathrm{white}}^2(i,j)=\sum_{h=1}^k\frac{(t_{ih}-t_{jh})^2}{\lambda_h},</annotation></semantics></math></p>
+<p>for positive eigenvalues. A small but noisy eigenvalue can receive
+disproportionate weight. Ordinary Euclidean clustering of unwhitened PCA
+scores retains the variance weighting of the orthogonal projection.
+Whitening should not be introduced as an unnoticed secondary
+preprocessing step, and near-zero eigenvalues must never be inverted
+without a justified regularization. The metric and exact component
+indices are part of the scientific report.</p>
+</div>
+<div class="section level3">
+<h3 id="case-a--known-synthetic-groups-and-the-effect-of-retaining-dimensions">Case A. Known synthetic groups and the effect of retaining
+dimensions<a class="anchor" aria-label="anchor" href="#case-a--known-synthetic-groups-and-the-effect-of-retaining-dimensions"></a>
+</h3>
+<p>G09 is a constructed dataset with 120 rows, four active generic
+unitless measurements and a known class label called <code>truth</code>.
+The labels are only used to evaluate recovery after fitting, not as
+active variables or inputs to the PCA. The independent reference
+computes a standardized classical PCA, then clusters the unwhitened
+scores using several retained dimensions. The plot of PC1 and PC2 shows
+that the known labels do not separate perfectly in this plane. This
+observation is the starting point for checking the omitted directions
+rather than a reason to relabel observations or tune the view until the
+groups look better.</p>
+<div class="float">
+<img src="figuresR04/v11-01.svg" alt="Known synthetic groups in the PC1–PC2 plane. Truth labels displayed for validation, not used to fit PCA or clusters. Independent Python reference; not executed in pcaLab."><div class="figcaption">Known synthetic groups in the PC1–PC2 plane.
+Truth labels displayed for validation, not used to fit PCA or clusters.
+Independent Python reference; not executed in pcaLab.</div>
+</div>
+<p>The full-score distance equality was verified with maximum absolute
+error
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.66</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.66\times10^{-15}</annotation></semantics></math>.
+This is an independent NumPy result. The hierarchy calculated with the
+first two score axes uses SciPy Ward linkage. Cutting this tree into
+three groups gives adjusted Rand index 0.542603 against the known
+generator labels. The figure shows a truncated dendrogram for
+legibility, with collapsed leaves representing sets of observations. The
+merge heights depend on the Ward convention; use the matching distance
+and linkage definition when comparing software. Do not infer that a
+displayed branch height is a test statistic for a biological group.</p>
+<div class="float">
+<img src="figuresR04/v11-02.svg" alt="Ward hierarchy on the retained plane. Independent SciPy Ward linkage; tree cut at three groups. Independent Python reference; not executed in pcaLab."><div class="figcaption">Ward hierarchy on the retained plane.
+Independent SciPy Ward linkage; tree cut at three groups. Independent
+Python reference; not executed in pcaLab.</div>
+</div>
+<p>Ward’s minimum-variance criterion can be understood from the increase
+in within-group sum of squares when two Euclidean clusters A and B are
+merged. With sizes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>A</mi></msub><mo>,</mo><msub><mi>n</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">n_A,n_B</annotation></semantics></math>
+and centroids
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>t</mi><mo accent="true">‾</mo></mover><mi>A</mi></msub><mo>,</mo><msub><mover><mi>t</mi><mo accent="true">‾</mo></mover><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">\bar t_A,\bar t_B</annotation></semantics></math>,
+the increase is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msub><mi>n</mi><mi>A</mi></msub><msub><mi>n</mi><mi>B</mi></msub></mrow><mrow><msub><mi>n</mi><mi>A</mi></msub><mo>+</mo><msub><mi>n</mi><mi>B</mi></msub></mrow></mfrac><mo stretchy="false" form="postfix">∥</mo><msub><mover><mi>t</mi><mo accent="true">‾</mo></mover><mi>A</mi></msub><mo>−</mo><msub><mover><mi>t</mi><mo accent="true">‾</mo></mover><mi>B</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\Delta(A,B)=\frac{n_An_B}{n_A+n_B}\|\bar t_A-\bar t_B\|^2.</annotation></semantics></math></p>
+<p>This follows by decomposing each member’s deviation from the merged
+centroid into its deviation from its original centroid plus a centroid
+shift. The within-group cross-terms sum to zero. The criterion explains
+why Ward linkage favors compact groups in Euclidean space. It also
+explains why an arbitrary substitution of Manhattan distance into a
+minimum-squared-Euclidean-scatter algorithm is not justified. The
+package requires Euclidean geometry for Ward and for k-means, while
+other hierarchical linkages can use compatible alternative distances. A
+comparison of different metric-linkage pairs must describe the metric
+for each candidate.</p>
+<p>The independent k-means comparison holds the number of groups fixed
+at three, uses 20 initializations with a fixed Python seed, and varies
+only the number of score dimensions. The known-label recovery and mean
+silhouette are as follows.</p>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr class="header">
+<th align="right">Retained dimensions</th>
+<th align="right">Adjusted Rand index against known labels</th>
+<th align="right">Mean silhouette</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="right">1</td>
+<td align="right">0.235238</td>
+<td align="right">0.594379</td>
+</tr>
+<tr class="even">
+<td align="right">2</td>
+<td align="right">0.578752</td>
+<td align="right">0.438240</td>
+</tr>
+<tr class="odd">
+<td align="right">3</td>
+<td align="right">0.810263</td>
+<td align="right">0.384806</td>
+</tr>
+<tr class="even">
+<td align="right">4</td>
+<td align="right">1.000000</td>
+<td align="right">0.374169</td>
+</tr>
+</tbody>
+</table>
+<p>These are independent scikit-learn results, not pcaLab output. The
+silhouette is highest for the one-dimensional solution, yet the
+known-group recovery is lowest there. The full four-dimensional solution
+perfectly recovers the particular constructed labels, with a lower mean
+silhouette. This demonstrates that a higher internal separation index in
+a different metric does not guarantee better recovery of a target
+grouping. It would be invalid to conclude that four dimensions are
+universally best from this single fixture. In real data, truth is
+generally unavailable, and a higher-dimensional solution may be driven
+by noise or measurement artifacts. Evaluate the proposed rank and
+grouping across independently generated or sampled units, not by
+selecting a single favorable index.</p>
+<div class="float">
+<img src="figuresR04/v11-03.svg" alt="Known-label recovery by retained rank. K-means with fixed K=3; ARI is an external diagnostic only because truth is available. Independent Python reference; not executed in pcaLab."><div class="figcaption">Known-label recovery by retained rank. K-means
+with fixed K=3; ARI is an external diagnostic only because truth is
+available. Independent Python reference; not executed in pcaLab.</div>
+</div>
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu">get_case</span><span class="op">(</span><span class="st">"G09"</span><span class="op">)</span>; <span class="va">z</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/scale.html" class="external-link">scale</a></span><span class="op">(</span><span class="va">g</span><span class="op">$</span><span class="va">x</span><span class="op">)</span></span>
+<span><span class="va">s</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/svd.html" class="external-link">svd</a></span><span class="op">(</span><span class="va">z</span><span class="op">)</span>; <span class="cn">T</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sweep.html" class="external-link">sweep</a></span><span class="op">(</span><span class="va">s</span><span class="op">$</span><span class="va">u</span>,<span class="fl">2</span>,<span class="va">s</span><span class="op">$</span><span class="va">d</span>,<span class="st">"*"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/vector.html" class="external-link">as.vector</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="va">z</span><span class="op">)</span><span class="op">)</span><span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/vector.html" class="external-link">as.vector</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="cn">T</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">&lt;</span><span class="fl">1e-8</span><span class="op">)</span></span>
+<span><span class="va">f</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span><span class="va">g</span><span class="op">$</span><span class="va">x</span>,center<span class="op">=</span><span class="cn">TRUE</span>,scale<span class="op">=</span><span class="cn">TRUE</span>,ncomp<span class="op">=</span><span class="fl">4</span><span class="op">)</span></span>
+<span><span class="va">ward</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_hierarchical.html">pca_cluster_hierarchical</a></span><span class="op">(</span><span class="va">f</span>,k<span class="op">=</span><span class="fl">3</span>,dims<span class="op">=</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span>,linkage<span class="op">=</span><span class="st">"ward.D2"</span><span class="op">)</span></span>
+<span><span class="co"># R and Python use different initializers; compare objectives and results, not bitwise labels.</span></span>
+<span><span class="va">fits</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span>,<span class="kw">function</span><span class="op">(</span><span class="va">k</span><span class="op">)</span> <span class="fu"><a href="../reference/pca_cluster_partition.html">pca_cluster_partition</a></span><span class="op">(</span><span class="va">f</span>,k<span class="op">=</span><span class="fl">3</span>,method<span class="op">=</span><span class="st">"kmeans"</span>,</span>
+<span>                        dims<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="va">k</span><span class="op">)</span>,seed<span class="op">=</span><span class="fl">4104</span>,nstart<span class="op">=</span><span class="fl">20</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">fits</span>,<span class="kw">function</span><span class="op">(</span><span class="va">a</span><span class="op">)</span> <span class="fu"><a href="../reference/pca_cluster_validate.html">pca_cluster_validate</a></span><span class="op">(</span><span class="va">a</span><span class="op">)</span><span class="op">$</span><span class="va">metrics</span><span class="op">)</span></span></code></pre></div>
+<p>For a fair comparison to the Python reference, note that R and
+scikit-learn may use different initial centers, algorithms and
+convergence settings. There is no requirement that a stochastic k-means
+solution must reproduce an exact ARI with the same integer seed across
+languages. The deterministic full-score distance identity is a stronger
+direct numerical test. For the known synthetic labels, a base-R
+contingency table can be used to calculate the adjusted Rand index for
+each solution. Do not choose a dimension using truth and then claim the
+reported agreement is an independent external validation; reserve a
+separate fixture or generation seed for that purpose.</p>
+</div>
+<div class="section level3">
+<h3 id="the-mathematical-meaning-of-clustering-criteria">The mathematical meaning of clustering criteria<a class="anchor" aria-label="anchor" href="#the-mathematical-meaning-of-clustering-criteria"></a>
+</h3>
+<p>K-means minimizes the sum of squared distances between observations
+and their assigned cluster means. For fixed labels, the sample mean is
+the unique minimizer of the squared Euclidean loss for a nonempty
+cluster. For fixed centers, assigning each point to the nearest center
+minimizes the loss over assignments. Iterating these two steps can
+reduce the objective but may reach a local optimum. Multiple
+initializations and a fixed seed help assess computational sensitivity.
+They do not guarantee that the algorithm finds the global optimum. An
+alternative such as PAM chooses representative observations called
+medoids and can use another declared dissimilarity. The medoid is
+constrained to an observed point, whereas a centroid can lie at a
+location where no actual observation exists. CLARA uses subsets to
+approximate a medoid analysis for larger datasets. Record the sampling
+and evaluation settings before comparing it with a full PAM fit.</p>
+<p>For an observation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+in cluster A, the silhouette compares its average dissimilarity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math>
+to the other members of A with the smallest average dissimilarity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_i</annotation></semantics></math>
+to any other nonempty cluster. The usual expression is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>−</mo><msub><mi>a</mi><mi>i</mi></msub></mrow><mrow><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo>,</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">s_i=\frac{b_i-a_i}{\max(a_i,b_i)}.</annotation></semantics></math></p>
+<p>The silhouette is near one when the observation is much closer to its
+own group than to the nearest competing group, near zero when the
+average distances are similar, and negative when another group is on
+average closer. Singleton conventions require care; the customary
+silhouette for a singleton is zero rather than one. The method is due to
+<span class="citation">Rousseeuw (<a href="#ref-Rousseeuw1987">1987</a>)</span>. The mean silhouette can hide
+a small set of poorly represented rows or a weak cluster. Inspect the
+distribution by group and identify the geometry used to calculate it.
+The following independent figure shows the distribution for the two-axis
+G09 k-means fit, rather than reporting only its mean.</p>
+<div class="float">
+<img src="figuresR04/v11-04.svg" alt="Silhouette distribution for the two-axis solution. Individual silhouette values, not just the mean. Independent Python reference; not executed in pcaLab."><div class="figcaption">Silhouette distribution for the two-axis
+solution. Individual silhouette values, not just the mean. Independent
+Python reference; not executed in pcaLab.</div>
+</div>
+<p>If comparing solutions by an external label, an adjusted Rand index
+corrects pair agreement for the expected overlap under a permutation
+model with fixed margins <span class="citation">(<a href="#ref-HubertArabie1985">Hubert and Arabie 1985</a>)</span>. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><annotation encoding="application/x-tex">n_{ab}</annotation></semantics></math>
+be entries of a contingency table,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mrow><mi>a</mi><mo>⋅</mo></mrow></msub><annotation encoding="application/x-tex">n_{a\cdot}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mrow><mi>⋅</mi><mi>b</mi></mrow></msub><annotation encoding="application/x-tex">n_{\cdot b}</annotation></semantics></math>
+its margins, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+the number of common grouped observations. Define
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><msub><mo>∑</mo><mrow><mi>a</mi><mi>b</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><msub><mi>n</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">I=\sum_{ab}\binom{n_{ab}}{2}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msub><mo>∑</mo><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><msub><mi>n</mi><mrow><mi>a</mi><mo>⋅</mo></mrow></msub><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=\sum_a\binom{n_{a\cdot}}2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><msub><mo>∑</mo><mi>b</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><msub><mi>n</mi><mrow><mi>⋅</mi><mi>b</mi></mrow></msub><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B=\sum_b\binom{n_{\cdot b}}2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M=\binom n2</annotation></semantics></math>.
+Then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ARI</mi><mo>⁡</mo></mrow><mo>=</mo><mfrac><mrow><mi>I</mi><mo>−</mo><mi>A</mi><mi>B</mi><mi>/</mi><mi>M</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>−</mo><mi>A</mi><mi>B</mi><mi>/</mi><mi>M</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{ARI}=\frac{I-AB/M}{(A+B)/2-AB/M}.</annotation></semantics></math></p>
+<p>Handle degenerate denominators explicitly. The value does not depend
+on renumbering cluster labels. For example, partitions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1,2,2)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>7</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(7,7,3,3)</annotation></semantics></math>
+are identical as partitions. Their labels differ but the pair relations
+are the same. An ARI close to zero does not necessarily mean that every
+individual was misclassified; it refers to chance-adjusted agreement of
+pair relations under the chosen comparison. When density clustering
+produces noise labels, restrict the comparison to the common grouped
+rows if using that convention, and report how many observations were
+included. A high agreement calculated on a small subset should not be
+presented as a high agreement for the entire dataset.</p>
+</div>
+<div class="section level3">
+<h3 id="case-b--density-noise-and-coverage">Case B. Density, noise and coverage<a class="anchor" aria-label="anchor" href="#case-b--density-noise-and-coverage"></a>
+</h3>
+<p>Density clustering answers a different question from a partition with
+a fixed number of groups. DBSCAN uses a neighborhood radius and a
+minimum count of neighboring observations to identify dense regions and
+noise <span class="citation">(<a href="#ref-Ester1996">Ester et al.
+1996</a>)</span>. Its output can include points not assigned to any
+cluster. The radius depends on the scale and retained dimensions of the
+score metric. An identical numeric radius can have very different
+consequences if the same rows are standardized differently or a score
+dimension is added. The independent G09 reference varies the radius from
+0.15 to 1.5 in the first two score axes, with a minimum neighborhood
+count of five. At the smallest radius, no observations are assigned to
+clusters; at the largest, all are assigned. A fraction of one does not
+establish that all assigned groups are meaningful; the radius can
+connect previously distinct structures.</p>
+<div class="float">
+<img src="figuresR04/v11-05.svg" alt="Density clustering coverage across radius. Independent DBSCAN; minimum neighborhood size five; radius in the two-axis score metric. Independent Python reference; not executed in pcaLab."><div class="figcaption">Density clustering coverage across radius.
+Independent DBSCAN; minimum neighborhood size five; radius in the
+two-axis score metric. Independent Python reference; not executed in
+pcaLab.</div>
+</div>
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu">get_case</span><span class="op">(</span><span class="st">"G09"</span><span class="op">)</span>; <span class="va">f</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span><span class="va">g</span><span class="op">$</span><span class="va">x</span>,scale<span class="op">=</span><span class="cn">TRUE</span>,ncomp<span class="op">=</span><span class="fl">4</span><span class="op">)</span></span>
+<span><span class="kw">if</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"dbscan"</span>,quietly<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span> <span class="va">radii</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">.15</span>,<span class="fl">1.5</span>,length.out<span class="op">=</span><span class="fl">10</span><span class="op">)</span></span>
+<span> <span class="va">dens</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">radii</span>,<span class="kw">function</span><span class="op">(</span><span class="va">eps</span><span class="op">)</span> <span class="fu"><a href="../reference/pca_cluster_density.html">pca_cluster_density</a></span><span class="op">(</span><span class="va">f</span>,method<span class="op">=</span><span class="st">"dbscan"</span>,</span>
+<span>                    eps<span class="op">=</span><span class="va">eps</span>,minPts<span class="op">=</span><span class="fl">5</span>,dims<span class="op">=</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>eps<span class="op">=</span><span class="va">radii</span>,coverage<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="va">dens</span>,<span class="kw">function</span><span class="op">(</span><span class="va">a</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">a</span><span class="op">$</span><span class="va">cluster</span><span class="op">&gt;</span><span class="fl">0</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>            groups<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="va">dens</span>,<span class="kw">function</span><span class="op">(</span><span class="va">a</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">a</span><span class="op">$</span><span class="va">cluster</span><span class="op">[</span><span class="va">a</span><span class="op">$</span><span class="va">cluster</span><span class="op">&gt;</span><span class="fl">0</span><span class="op">]</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<p>The R density backend may use implementation conventions different
+from scikit-learn, particularly at borders and ties. Compare the
+declared neighborhood definition rather than assuming identical labels
+at every radius. In pcaLab the noise label is zero, while scikit-learn
+uses minus one. Do not treat all noise rows as one scientific cluster
+just because they share the same numerical label. When comparing density
+fits, retain both coverage and cluster count. Compute an internal index
+only where its definition is valid. A solution with one cluster or no
+grouped rows does not have an ordinary mean silhouette comparable to a
+multigroup partition. An undefined result is not zero. A valid analysis
+of density may leave a considerable fraction of rows unassigned, and
+this may be preferable to forcing all unusual samples into groups. It is
+a modeling choice that should be linked to the scientific purpose.</p>
+<p>A model-based mixture also differs from density clustering.
+Conditional membership probabilities arise from a fitted mixture model
+and depend on its likelihood, covariance assumptions and estimated
+mixture weights. A fuzzy c-means membership degree comes from minimizing
+a weighted distance objective with a fuzziness parameter. Although both
+can return values between zero and one with row sums one, their
+interpretation is not the same. The maximum posterior probability or
+maximum fuzzy membership is not a bootstrap confidence level for the
+cluster assignment. It describes the fitted model or optimization on the
+given data. Assess sampling stability separately. If a mixture solution
+has an empty or poorly identified component, retain the diagnostic
+instead of forcing an ordinary hard partition with the requested number
+of groups.</p>
+</div>
+<div class="section level3">
+<h3 id="case-c--sampling-variability-and-sensitivity-to-an-extreme-observation">Case C. Sampling variability and sensitivity to an extreme
+observation<a class="anchor" aria-label="anchor" href="#case-c--sampling-variability-and-sensitivity-to-an-extreme-observation"></a>
+</h3>
+<p>The G10 fixture contains an intentionally injected extreme first row.
+Fit the full standardized geometry and compare the cluster assignments
+with a temporary omission sensitivity fit. Do not permanently remove
+that row. This comparison changes two things at once if preprocessing
+and PCA are refitted: the geometry and the set of rows. A frozen-space
+comparison that omits the row only from the clustering stage helps
+separate the second effect from the first. To interpret agreement, match
+observations by exact identifier and compare the common rows. The number
+of matched rows should be reported rather than inferred from the size of
+an output table. If the retained eigenvalues are nearly tied, the basis
+can rotate; for unwhitened Euclidean clustering using the entire tied
+subspace, that rotation leaves distances invariant. If a rank boundary
+splits the tie, the retained geometry can be unstable.</p>
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu">get_case</span><span class="op">(</span><span class="st">"G10"</span><span class="op">)</span>; <span class="va">x</span> <span class="op">&lt;-</span> <span class="va">g</span><span class="op">$</span><span class="va">x</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">g</span><span class="op">$</span><span class="va">data</span><span class="op">$</span><span class="va">observation_id</span></span>
+<span><span class="va">f</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span><span class="va">x</span>,scale<span class="op">=</span><span class="cn">TRUE</span>,ncomp<span class="op">=</span><span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_partition.html">pca_cluster_partition</a></span><span class="op">(</span><span class="va">f</span>,k<span class="op">=</span><span class="fl">3</span>,dims<span class="op">=</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span>,seed<span class="op">=</span><span class="fl">4111</span><span class="op">)</span></span>
+<span><span class="va">f2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_fit.html">pca_fit</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="op">-</span><span class="fl">1</span>,,drop<span class="op">=</span><span class="cn">FALSE</span><span class="op">]</span>,scale<span class="op">=</span><span class="cn">TRUE</span>,ncomp<span class="op">=</span><span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">b</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pca_cluster_partition.html">pca_cluster_partition</a></span><span class="op">(</span><span class="va">f2</span>,k<span class="op">=</span><span class="fl">3</span>,dims<span class="op">=</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span>,seed<span class="op">=</span><span class="fl">4111</span><span class="op">)</span></span>
+<span><span class="co"># The common row IDs are explicit because both subsets are known here.</span></span>
+<span><span class="va">common</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sets.html" class="external-link">intersect</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>,<span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">[</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">a</span><span class="op">$</span><span class="va">cluster</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/match.html" class="external-link">match</a></span><span class="op">(</span><span class="va">common</span>,<span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">]</span>,<span class="va">b</span><span class="op">$</span><span class="va">cluster</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/match.html" class="external-link">match</a></span><span class="op">(</span><span class="va">common</span>,<span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">[</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
+<p>For an uncertainty analysis with independently sampled units,
+bootstrap resampling can assess the frequency with which pairs of
+observations are assigned to the same group. For an experimental study,
+the resampling unit and design-aware scheme must follow the scientific
+assumptions. The package distinguishes a fixed-geometry clustering
+stability procedure from the design-aware refitting workflow. These are
+different sources of variability. The clusterwise Jaccard approach
+discussed by <span class="citation">Hennig (<a href="#ref-Hennig2007">2007</a>)</span> measures how an original cluster
+overlaps the best matching cluster in a perturbed solution. It can
+indicate a group that is repeatedly dissolved or split, but it depends
+on the mapping and perturbation procedure. It is not a universal
+threshold proving the existence of a population cluster.</p>
+<p>For consensus, let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">N_{ij}</annotation></semantics></math>
+be the number of replicates in which both observations are present and
+have eligible non-noise assignments, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">A_{ij}</annotation></semantics></math>
+the number of such replicates in which they share a group. Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi>/</mi><msub><mi>N</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">C_{ij}=A_{ij}/N_{ij}</annotation></semantics></math>
+whenever
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N_{ij}&gt;0</annotation></semantics></math>.
+If a pair has no eligible support, its consensus value is undefined and
+must be reported as missing, not zero. A consensus of one based on one
+eligible replicate and a consensus of one based on 200 replicates have
+different evidential support. Plot the support matrix alongside the
+consensus matrix. Duplicate bootstrap draws and observations not
+represented in a replicate require explicit mapping to original IDs; the
+labels of clusters can change from replicate to replicate. Pair
+coassociation avoids the need to match arbitrary numerical labels across
+replicates, but it does not eliminate the need to match observation
+identities.</p>
+</div>
+<div class="section level3">
+<h3 id="reporting-a-defensible-grouping-analysis">Reporting a defensible grouping analysis<a class="anchor" aria-label="anchor" href="#reporting-a-defensible-grouping-analysis"></a>
+</h3>
+<p>A scientific report should state the processed variables, the
+retained score dimensions and whether the scores were whitened, the
+algorithm and its tuning settings, the random seed where relevant, and
+the rule for determining the number of groups. Report failed candidate
+configurations and cases where a metric is undefined. In density
+clustering report both coverage and the number of groups, and describe
+noise without implying it is one biological class. A scatter plot with
+ellipses is useful as a description of group spread, but the ellipses
+should not be labeled as confidence regions for scientifically defined
+populations without a valid inferential procedure. For mixed
+memberships, state whether values are probabilities or fuzzy degrees.
+For a sensitivity analysis, keep the original data and define the change
+made to the fitting procedure. When an external validation label is
+available only for a constructed benchmark, identify it as such. For
+real genotype characterization, confirm the stability and scientific
+usefulness of any proposed grouping with an appropriate independent
+collection of observations and domain evidence. A new label based solely
+on this algorithm does not establish a genetic or agronomic
+category.</p>
+</div>
+<div class="section level3">
+<h3 id="exercises-and-solutions">Exercises and solutions<a class="anchor" aria-label="anchor" href="#exercises-and-solutions"></a>
+</h3>
+<p><strong>Exercise 1 (conceptual).</strong> Why can the one-dimensional
+G09 solution have the highest silhouette but the lowest known-label
+recovery among the four candidates?</p>
+<p><strong>Solution.</strong> The silhouette measures internal
+dissimilarity in the chosen projected metric. A lower-dimensional
+projection can suppress distances that distinguish the true generating
+groups and still produce compact groups under its own metric. ARI uses
+external known labels and measures a different criterion. Neither
+quantity should be substituted for the other.</p>
+<p><strong>Exercise 2 (conceptual).</strong> Two groups each contain
+five observations and their centroids are three units apart in the score
+metric. Compute the increase in within-cluster squared scatter when they
+merge under Ward’s criterion.</p>
+<p><strong>Solution.</strong> The increase is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><mn>5</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>+</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mo>×</mo><msup><mn>3</mn><mn>2</mn></msup><mo>=</mo><mn>22.5</mn></mrow><annotation encoding="application/x-tex">5\times5/(5+5)\times3^2=22.5</annotation></semantics></math>
+in squared score units. This is the Euclidean objective increment, not
+necessarily the numerical height displayed by every Ward
+implementation.</p>
+<p><strong>Exercise 3 (conceptual).</strong> A pair shares a group in 12
+replicates and both members are eligible in 15 of 50 attempted
+replicates. What should be reported?</p>
+<p><strong>Solution.</strong> The conditional consensus is 12/15=0.8,
+support is 15, and support relative to all attempts is 15/50=0.3. The
+unconditional fraction of attempted replicates that coassign the pair is
+12/50=0.24. These denominators answer distinct questions.</p>
+<p><strong>Exercise 4 (computational).</strong> Verify label-invariance
+of the adjusted Rand index for two equivalent partitions with different
+numerical labels.</p>
+<p><strong>Solution.</strong> Form
+<code>tab &lt;- table(c(1,1,2,2),c(7,7,3,3))</code>. With
+<code>I &lt;- sum(choose(tab,2)); A &lt;- sum(choose(rowSums(tab),2)); B &lt;- sum(choose(colSums(tab),2)); M &lt;- choose(sum(tab),2)</code>,
+evaluate <code>(I-A*B/M)/((A+B)/2-A*B/M)</code>. It equals one. The
+formula uses pair counts, not direct equality of numeric labels.</p>
+<p><strong>Exercise 5 (computational).</strong> Compare G09 pair
+distances for ranks two and four. Which identity should pass regardless
+of the particular sign orientation chosen by the SVD?</p>
+<p><strong>Solution.</strong> After the rank recipe, compare
+<code>as.vector(dist(z))^2-as.vector(dist(T[,1:2]))^2</code> with
+<code>as.vector(dist(T[,3:4]))^2</code>. They agree to a suitable
+numerical tolerance. At full rank the score distances equal the
+processed Euclidean distances; at rank two the omitted coordinates
+account for the difference.</p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="part-iii--cluster-geometry-uncertainty-and-reproducible-interpretation">Part III. Cluster geometry, uncertainty, and reproducible
+interpretation<a class="anchor" aria-label="anchor" href="#part-iii--cluster-geometry-uncertainty-and-reproducible-interpretation"></a>
+</h2>
+<div class="section level3">
+<h3 id="choosing-whether-to-whiten-the-retained-scores">Choosing whether to whiten the retained scores<a class="anchor" aria-label="anchor" href="#choosing-whether-to-whiten-the-retained-scores"></a>
+</h3>
+<p>Clustering in a principal coordinate system can use the ordinary
+score distances or a metric that weights the component differences. The
+two choices are not equivalent. In an unweighted Euclidean score
+geometry, directions with larger score variances typically contribute
+more to pairwise distances. This is consistent with the
+variance-maximizing objective of ordinary PCA. A whitening
+transformation divides each retained score by the square root of its
+eigenvalue. For components with positive eigenvalues the transformed
+training scores then have unit sample variance. The resulting squared
+distance weights each component by the reciprocal of its eigenvalue.
+This may make lower-variance structure more influential, but can also
+amplify noise in a direction with a very small eigenvalue. Whitening is
+not simply a graphical adjustment: if used before clustering, it changes
+the objective of the clustering algorithm.</p>
+<p>For a centered full-rank Euclidean representation, whitening all
+principal coordinates yields the Mahalanobis metric associated with the
+sample covariance. With truncation, it uses the inverse eigenvalues only
+on the retained subspace, leaving the omitted directions unrepresented.
+If a covariance matrix is singular or ill-conditioned, a direct inverse
+is not a defensible default. A regularized metric may be more
+appropriate, or the scientifically meaningful subspace may be restricted
+before whitening. In the context of G09, known synthetic labels allow
+the effect of these choices on group recovery to be evaluated, but in an
+observational genotype characterization there may be no known labels.
+One should not tune the metric using the labels and then call the
+resulting agreement an independent validation. Labels used for tuning
+belong to the training procedure, and the final comparison must use
+independent data or a clearly described simulation target.</p>
+<p>Consider an illustrative pair of score vectors differing by two units
+in the first component and one unit in the second. If the respective
+eigenvalues are four and one, their ordinary squared distance is five
+and their whitened squared distance is two. For another pair differing
+by zero units in the first component and two in the second, the ordinary
+squared distance is four and the whitened squared distance is also four.
+The pair ordering reverses under whitening. There is no contradiction;
+the two metrics encode different similarity relationships. This example
+also explains why the result of clustering on PCA scores after
+standardizing the scores again can differ from clustering on the
+original standardized measurements, even if every positive component is
+retained. Orthogonal rotation alone preserves Euclidean distances;
+dividing each coordinate by its own scale is not an orthogonal
+rotation.</p>
+<p>The following local base-R calculation uses G09, retaining three
+positive components. It compares the two geometries and evaluates the
+relationship between pair distances without using the known labels for
+choosing a metric. The cluster labels may vary across implementations
+because of initialization and optimization. The code reports
+within-cluster dispersion in each method’s own geometry; those values
+are not directly comparable across geometries. If the purpose is
+comparison on a common physical or standardized scale, compute the
+dispersion of each partition in that common reference separately.</p>
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu">get_case</span><span class="op">(</span><span class="st">"G09"</span><span class="op">)</span></span>
+<span><span class="va">A</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/scale.html" class="external-link">scale</a></span><span class="op">(</span><span class="va">g</span><span class="op">$</span><span class="va">x</span><span class="op">)</span></span>
+<span><span class="va">S</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/svd.html" class="external-link">svd</a></span><span class="op">(</span><span class="va">A</span><span class="op">)</span></span>
+<span><span class="cn">T</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sweep.html" class="external-link">sweep</a></span><span class="op">(</span><span class="va">S</span><span class="op">$</span><span class="va">u</span><span class="op">[</span>,<span class="fl">1</span><span class="op">:</span><span class="fl">3</span>,drop<span class="op">=</span><span class="cn">FALSE</span><span class="op">]</span>,<span class="fl">2</span>,<span class="va">S</span><span class="op">$</span><span class="va">d</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span>,<span class="st">"*"</span><span class="op">)</span></span>
+<span><span class="va">lam</span> <span class="op">&lt;-</span> <span class="va">S</span><span class="op">$</span><span class="va">d</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span><span class="op">^</span><span class="fl">2</span><span class="op">/</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">A</span><span class="op">)</span><span class="op">-</span><span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">W</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sweep.html" class="external-link">sweep</a></span><span class="op">(</span><span class="cn">T</span>,<span class="fl">2</span>,<span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="va">lam</span><span class="op">)</span>,<span class="st">"/"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cov</a></span><span class="op">(</span><span class="va">W</span><span class="op">)</span><span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/diag.html" class="external-link">diag</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">&lt;</span><span class="fl">1e-10</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>distance_correlation<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/vector.html" class="external-link">as.vector</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="cn">T</span><span class="op">)</span><span class="op">)</span>,<span class="fu"><a href="https://rdrr.io/r/base/vector.html" class="external-link">as.vector</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="va">W</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">91</span><span class="op">)</span>; <span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/kmeans.html" class="external-link">kmeans</a></span><span class="op">(</span><span class="cn">T</span>,centers<span class="op">=</span><span class="fl">3</span>,nstart<span class="op">=</span><span class="fl">30</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">91</span><span class="op">)</span>; <span class="va">b</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/kmeans.html" class="external-link">kmeans</a></span><span class="op">(</span><span class="va">W</span>,centers<span class="op">=</span><span class="fl">3</span>,nstart<span class="op">=</span><span class="fl">30</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">a</span><span class="op">$</span><span class="va">cluster</span>,<span class="va">b</span><span class="op">$</span><span class="va">cluster</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="deriving-the-increase-in-within-cluster-dispersion-under-merging">Deriving the increase in within-cluster dispersion under
+merging<a class="anchor" aria-label="anchor" href="#deriving-the-increase-in-within-cluster-dispersion-under-merging"></a>
+</h3>
+<p>For a group of score vectors with centroid
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>t</mi><mo accent="true">‾</mo></mover><mi>g</mi></msub><annotation encoding="application/x-tex">\bar t_g</annotation></semantics></math>,
+its within-group sum of squares is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>g</mi></mrow></msub><mo stretchy="false" form="postfix">∥</mo><msub><mi>t</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>t</mi><mo accent="true">‾</mo></mover><mi>g</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sum_{i\in g}\|t_i-\bar t_g\|^2</annotation></semantics></math>.
+If groups
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+are merged, the new centroid is the size-weighted average of the two old
+centroids. Expanding deviations from the new centroid around each old
+centroid gives the exact additional sum of squares</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msub><mi>n</mi><mi>A</mi></msub><msub><mi>n</mi><mi>B</mi></msub></mrow><mrow><msub><mi>n</mi><mi>A</mi></msub><mo>+</mo><msub><mi>n</mi><mi>B</mi></msub></mrow></mfrac><mo stretchy="false" form="postfix">∥</mo><msub><mover><mi>t</mi><mo accent="true">‾</mo></mover><mi>A</mi></msub><mo>−</mo><msub><mover><mi>t</mi><mo accent="true">‾</mo></mover><mi>B</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\Delta(A,B)=\frac{n_A n_B}{n_A+n_B}\|\bar t_A-\bar t_B\|^2.</annotation></semantics></math></p>
+<p>The cross-terms vanish because the deviations from each old centroid
+sum to zero. The identity explains the Ward minimum-variance criterion
+and why group sizes matter in hierarchical agglomeration. Two pairs of
+clusters with identical centroid separation need not have equal merging
+costs. A pair of large groups incurs a greater increase in dispersion
+than a pair of small groups at the same separation. It also explains why
+a method based on a minimum interpoint distance may connect observations
+differently: single linkage is not minimizing the same dispersion
+increase. A hierarchy produced by Ward’s algorithm is not guaranteed to
+give the globally optimal k-means partition at each possible cut,
+because earlier agglomerations are not undone. This difference is useful
+when discussing alternative solutions, rather than treating every
+disagreement as an error.</p>
+<p>For the Euclidean version of Ward’s method, use the distance
+convention expected by the implementation. R’s <code>hclust</code> with
+<code>ward.D2</code> takes Euclidean dissimilarities and internally uses
+the squared-distance convention required for that method. Pre-squaring
+an ordinary Euclidean distance vector would change the input and should
+not be done simply because the formula contains squared distances. An
+arbitrary non-Euclidean dissimilarity does not automatically admit a
+centroid sum-of-squares interpretation. The dendrogram height also
+depends on the particular algorithm and convention; it should not be
+copied into a paper as the raw increase in within-cluster sum of squares
+without verifying the implementation’s scaling.</p>
+<p>A small independent verification of the identity uses two groups in
+the first two coordinates of G09. The labels in this example specify an
+arbitrary temporary partition, not a fitted clustering result. It is an
+algebraic check that the change in sum of squares is accounted for by
+the centroid difference.</p>
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu">get_case</span><span class="op">(</span><span class="st">"G09"</span><span class="op">)</span>; <span class="va">z</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/scale.html" class="external-link">scale</a></span><span class="op">(</span><span class="va">g</span><span class="op">$</span><span class="va">x</span><span class="op">)</span></span>
+<span><span class="cn">T</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/svd.html" class="external-link">svd</a></span><span class="op">(</span><span class="va">z</span><span class="op">)</span><span class="op">$</span><span class="va">u</span><span class="op">[</span>,<span class="fl">1</span><span class="op">:</span><span class="fl">2</span>,drop<span class="op">=</span><span class="cn">FALSE</span><span class="op">]</span><span class="op"><a href="https://rdrr.io/r/base/matmult.html" class="external-link">%*%</a></span><span class="fu"><a href="https://rdrr.io/r/base/diag.html" class="external-link">diag</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/svd.html" class="external-link">svd</a></span><span class="op">(</span><span class="va">z</span><span class="op">)</span><span class="op">$</span><span class="va">d</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">A</span> <span class="op">&lt;-</span> <span class="cn">T</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">12</span>,,drop<span class="op">=</span><span class="cn">FALSE</span><span class="op">]</span>; <span class="va">B</span> <span class="op">&lt;-</span> <span class="cn">T</span><span class="op">[</span><span class="fl">13</span><span class="op">:</span><span class="fl">32</span>,,drop<span class="op">=</span><span class="cn">FALSE</span><span class="op">]</span></span>
+<span><span class="va">ss</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sweep.html" class="external-link">sweep</a></span><span class="op">(</span><span class="va">x</span>,<span class="fl">2</span>,<span class="fu"><a href="https://rdrr.io/r/base/colSums.html" class="external-link">colMeans</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>,<span class="st">"-"</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">actual</span> <span class="op">&lt;-</span> <span class="fu">ss</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="va">A</span>,<span class="va">B</span><span class="op">)</span><span class="op">)</span><span class="op">-</span><span class="fu">ss</span><span class="op">(</span><span class="va">A</span><span class="op">)</span><span class="op">-</span><span class="fu">ss</span><span class="op">(</span><span class="va">B</span><span class="op">)</span></span>
+<span><span class="va">expected</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">A</span><span class="op">)</span><span class="op">*</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">B</span><span class="op">)</span><span class="op">/</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">A</span><span class="op">)</span><span class="op">+</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">B</span><span class="op">)</span><span class="op">)</span><span class="op">*</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html" class="external-link">colMeans</a></span><span class="op">(</span><span class="va">A</span><span class="op">)</span><span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html" class="external-link">colMeans</a></span><span class="op">(</span><span class="va">B</span><span class="op">)</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">actual</span><span class="op">-</span><span class="va">expected</span><span class="op">)</span><span class="op">&lt;</span><span class="fl">1e-10</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="stability-of-clusters-is-conditional-on-the-resampling-target">Stability of clusters is conditional on the resampling target<a class="anchor" aria-label="anchor" href="#stability-of-clusters-is-conditional-on-the-resampling-target"></a>
+</h3>
+<p>A bootstrap analysis of clusters can either hold the PCA reference
+fixed while resampling observations, or refit the PCA and clustering
+procedure in every replicate. These answer different questions. Holding
+the representation fixed isolates part of the variation attributable to
+clustering; refitting includes uncertainty in preprocessing,
+dimensionality if it is reselected, and the principal subspace. If
+preprocessing is recomputed in each bootstrap fit, the resulting
+coordinates can differ in scale and orientation. Comparing clustering
+partitions through common observation identifiers avoids a requirement
+that numeric cluster labels or component signs agree. A comparison of
+centroids or direction-specific patterns, however, requires a common
+metric and appropriate alignment. Repeated copies of the same
+observation within a bootstrap sample are not additional independent
+evaluation observations; use a defined rule for mapping results to the
+original observation identifiers.</p>
+<p>For a consensus matrix, each pair can be jointly eligible in a
+different number of replicates. A pair that appears together in one
+replicate and is always assigned to the same group has an estimated
+coassociation of one, but very little support. Another pair with
+coassociation 0.95 based on hundreds of jointly eligible replicates
+provides a different level of evidence. The support matrix is therefore
+indispensable. When using density-based clustering, a pair involving
+noise may be excluded from the eligible denominator under the package’s
+convention. This convention must be reported: treating all noise points
+as one cluster would make unrelated unassigned observations appear
+associated. An absent pair with zero eligible replicates has no
+estimated coassociation and should not be rendered as zero similarity.
+Likewise, consensus values with different supports do not necessarily
+form a positive semidefinite kernel or a metric. A second clustering of
+the consensus matrix is a separate analysis with its own assumptions and
+should not be presented automatically as the original bootstrap
+result.</p>
+<p>An observational study may discover a stable group whose members
+share a site or instrument batch rather than a biological
+characteristic. Stability does not distinguish measurement artifacts
+from meaningful biological structure. Inspect group distributions across
+known metadata, but remember that exploratory comparisons with many
+metadata variables can yield apparent patterns by chance. A follow-up
+designed experiment or an independent collection can evaluate a
+prespecified biological interpretation. If clusters are subsequently
+named according to their mean yield, this naming is descriptive of the
+fitted sample. It is not evidence that cluster membership predicts yield
+in a future field season. For that target, freeze a scientifically
+appropriate representation and assignment rule, evaluate independent
+units and report the rate of unassignable or ambiguous observations.
+Density-based procedures may not expose a general new-observation
+assignment interface; this limitation should be made explicit rather
+than treating a fresh clustering of a new dataset as a prediction of the
+original labels.</p>
+<p>In a report comparing partitions, include the number of active
+observations, the preprocessing, component indices, metric, method,
+parameters, number of groups and noise treatment. Where two partitions
+are compared on common rows, record the intersection size and the
+handling of unassigned observations. The adjusted Rand index is
+invariant to relabeling, but its value depends on which observations are
+included and on the partitions of those observations. A large agreement
+on a small selected subset is not comparable to the same agreement on
+the full dataset without disclosing coverage. For experimental designs,
+a bootstrap resample of plots may be appropriate for one target and a
+resample of blocks for another; neither is universally valid. These
+details make the comparison interpretable and reproducible, while
+leaving the biological meaning of the groups open to independent
+scientific evaluation.</p>
+</div>
+<div class="section level3">
+<h3 id="assignment-uncertainty-versus-boundary-uncertainty">Assignment uncertainty versus boundary uncertainty<a class="anchor" aria-label="anchor" href="#assignment-uncertainty-versus-boundary-uncertainty"></a>
+</h3>
+<p>In a Gaussian mixture, a fitted posterior membership probability
+describes the conditional allocation of a row under the estimated model
+and mixture weights. It is not an interval measuring uncertainty in the
+estimated population parameters. For a fuzzy partition, the membership
+values solve a different optimization problem and need not have a
+probability interpretation at all. In both cases a row with similar
+memberships in two groups merits an ambiguous description rather than an
+automatic biological label. A bootstrap experiment can examine how the
+estimated memberships vary after refitting, but this requires a
+correspondence rule for the clusters and an explicit treatment of
+missing or split groups. Aligning only by the most frequent label may
+hide genuine changes in the partition. For visualization, show the
+estimated membership and the assigned group separately, and use a
+scientifically justified rule if an uncertain assignment must be
+excluded from subsequent decision making. Record the number of excluded
+rows, their identifiers and the threshold sensitivity; a threshold
+should not be chosen merely to increase the reported agreement with
+known labels.</p>
+<p>The independent complementary reference for G09 confirms that the
+three whitened score columns have an identity sample covariance to
+numerical rounding. The Pearson correlation between all pair distances
+before and after whitening is approximately 0.99687 for this particular
+example; a high global association does not imply identical distances or
+partitions. The Ward merging identity gives a dispersion increment of
+approximately 2.57972 for the specified two temporary groups, with
+agreement to rounding between the centroid expression and direct
+calculation. The groups are arbitrary subsets for checking the identity,
+not results of a fitted hierarchy.</p>
+</div>
+</div>
+<div class="section level2">
+<h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</h2>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-Ester1996" class="csl-entry">
+Ester, Martin, Hans-Peter Kriegel, Jörg Sander, and Xiaowei Xu. 1996.
+<span>“A Density-Based Algorithm for Discovering Clusters in Large
+Spatial Databases with Noise.”</span> <em>Proceedings of the Second
+International Conference on Knowledge Discovery and Data Mining</em>,
+226–31.
+</div>
+<div id="ref-Hennig2007" class="csl-entry">
+Hennig, Christian. 2007. <span>“Cluster-Wise Assessment of Cluster
+Stability.”</span> <em>Computational Statistics and Data Analysis</em>
+52 (1): 258–71. <a href="https://doi.org/10.1016/j.csda.2006.11.025" class="external-link">https://doi.org/10.1016/j.csda.2006.11.025</a>.
+</div>
+<div id="ref-HubertArabie1985" class="csl-entry">
+Hubert, Lawrence, and Phipps Arabie. 1985. <span>“Comparing
+Partitions.”</span> <em>Journal of Classification</em> 2: 193–218. <a href="https://doi.org/10.1007/BF01908075" class="external-link">https://doi.org/10.1007/BF01908075</a>.
+</div>
+<div id="ref-Rousseeuw1987" class="csl-entry">
+Rousseeuw, Peter J. 1987. <span>“Silhouettes: A Graphical Aid to the
+Interpretation and Validation of Cluster Analysis.”</span> <em>Journal
+of Computational and Applied Mathematics</em> 20: 53–65. <a href="https://doi.org/10.1016/0377-0427(87)90125-7" class="external-link">https://doi.org/10.1016/0377-0427(87)90125-7</a>.
+</div>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

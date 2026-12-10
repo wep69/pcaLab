@@ -1,270 +1,75 @@
-# pcaLab CRAN Submission Checklist
-
-Use this checklist only after the complete development tree has been
-copied to a machine with a current R installation.
-
-## A. Identity and metadata
-
-Replace `maintainer@example.org` with the real maintainer email.
-
-Confirm all author names, roles, ORCID identifiers if added, package
-URL, and bug-report URL.
-
-Confirm version and release date.
-
-Confirm GPL-3 licensing metadata and any bundled third-party notices.
-
-Verify every DOI, title, author list, year, journal, volume, and pages
-in the bibliography.
-
-Ensure the README and vignettes do not claim runtime validation that has
-not been performed.
-
-## B. Dependencies
-
-Install in a clean R library.
-
-Confirm every `Imports` package is required at runtime.
-
-Confirm every `Suggests` package is either conditionally used or needed
-for tests/vignettes/output.
-
-Verify graceful skips/errors when optional packages are absent.
-
-Check availability of all suggested packages on the intended
-repositories.
-
-## C. Documentation generation
-
-``` r
-
-devtools::document("pcaLab_0.1.0")
-```
-
-Inspect generated `NAMESPACE`.
-
-Inspect all Rd pages for missing arguments or malformed math.
-
-Confirm all 43 exported functions are documented.
-
-Run [`tools::checkRd()`](https://rdrr.io/r/tools/checkRd.html)
-indirectly through package checks.
-
-## D. Core tests
-
-``` r
-
-devtools::test("pcaLab_0.1.0")
-source("pcaLab_0.1.0/inst/validation/validate_core.R")
-```
-
-Classical PCA agrees with
-[`stats::prcomp()`](https://rdrr.io/r/stats/prcomp.html) up to
-sign/degenerate-subspace equivalence.
-
-SVD and covariance eigenvalues agree under the documented denominator.
-
-Reconstruction error is non-increasing with retained rank.
-
-Weighted PCA identities pass.
-
-Missing-data tests pass.
-
-Incremental and batch covariance/eigenspace tests pass.
-
-Inference is reproducible for fixed seeds.
-
-Near-tied-eigenvalue tests evaluate subspaces rather than raw signs.
-
-## E. Optional-engine tests
-
-``` r
-
-source("pcaLab_0.1.0/inst/validation/validate_optional_engines.R")
-```
-
-ROBPCA adapter.
-
-MacroPCA adapter and prediction behavior.
-
-Sparse PCA adapters.
-
-Robust sparse PCA adapter.
-
-Bayesian/NLPCA backend.
-
-Shrinkage PCA and reconstruction.
-
-Logistic PCA scores/loadings, fitted probabilities, prediction, and
-cross-validation.
-
-GLM-PCA orientation, loadings/factors, fitted mean matrix, and
-convergence diagnostics.
-
-MFPCA path if advertised in release notes.
-
-`irlba` randomized path if advertised in release notes.
-
-## F. Statistical stress tests
-
-p much larger than n.
-
-n much larger than p.
-
-exactly and nearly collinear variables.
-
-repeated/nearly repeated eigenvalues.
-
-constant and near-constant variables.
-
-extreme scale differences.
-
-heavy-tailed data.
-
-casewise contamination.
-
-cellwise contamination.
-
-sparse gross-error matrices.
-
-MCAR missingness and difficult missingness patterns.
-
-binary matrices.
-
-Poisson/negative-binomial count matrices.
-
-compositional zeros with explicitly documented replacement.
-
-nonlinear manifolds.
-
-temporal autocorrelation and lag embeddings.
-
-repeated-measures/multilevel structure.
-
-designed effects for ASCA.
-
-heterogeneous multiblock scales.
-
-## G. Dimensionality-selection audit
-
-Verify scree/cumulative results on known spectra.
-
-Verify Kaiser is unavailable outside centered unit-variance PCA.
-
-Verify broken-stick expectation.
-
-Verify normal and permutation parallel analysis.
-
-Verify Marchenko-Pastur screening only under its stated reference
-geometry.
-
-Verify masked CV on planted-rank simulations.
-
-Verify stability criterion under repeated eigenvalues.
-
-Verify PPCA-BIC behavior.
-
-Verify logistic PCA uses engine-specific cross-validated negative log
-likelihood.
-
-Verify generalized/nonlinear engines do not silently inherit invalid
-Gaussian-PCA rules.
-
-## H. Inferential audit
-
-Simulate independent standardized variables and assess Type-I behavior
-of global/axis tests.
-
-Simulate correlated low-rank alternatives and assess detection.
-
-Check Monte Carlo p-value correction.
-
-Check multiplicity adjustment.
-
-Confirm variable-association flags require axis significance when a test
-result is supplied.
-
-Confirm bootstrap does not serve as the permutation null hypothesis.
-
-## I. Vignettes and examples
-
-``` r
-
-devtools::run_examples("pcaLab_0.1.0")
-devtools::build_vignettes("pcaLab_0.1.0")
-```
-
-Build all 24 vignettes.
-
-Inspect equations and code output.
-
-Confirm teaching figures are original and do not reproduce restricted
-figures from external articles.
-
-Confirm generalized/nonlinear vignettes use method-specific
-interpretation.
-
-Confirm no example depends on internet access.
-
-## J. Publication-output audit
-
-PDF figures are vector where intended.
-
-SVG output is editable.
-
-TIFF/PNG export produces requested DPI and dimensions.
-
-Labels and legends are not clipped.
-
-Axis titles include PC variance only when that quantity is valid for the
-engine.
-
-Color is not the only group discriminator where accessibility requires
-redundant encoding.
-
-Group regions are labeled correctly as descriptive ellipses,
-mean-confidence ellipses, bootstrap regions, or isotropic circles.
-
-Tables retain component names, units, uncertainty, and adjusted
-p-values.
-
-DOCX/XLSX/HTML exports open correctly in independent software.
-
-## K. Build and check
-
-From the parent directory:
-
-``` text
-R CMD build pcaLab_0.1.0
-R CMD check --as-cran pcaLab_0.1.0.tar.gz
-```
-
-Zero ERRORs.
-
-Zero WARNINGs.
-
-Every NOTE investigated and documented.
-
-Check on Windows.
-
-Check on Linux.
-
-Check on macOS when feasible.
-
-Check current R release and R-devel when feasible.
-
-## L. Final release record
-
-Save [`sessionInfo()`](https://rdrr.io/r/utils/sessionInfo.html).
-
-Save package dependency versions.
-
-Save exact random seeds for validation simulations.
-
-Save `R CMD check` logs.
-
-Save SHA-256 of the exact source tarball that passed checks.
-
-Update NEWS.
-
-Tag the release only after the checked tarball is frozen.
+# pcaLab 0.9.0 candidate: CRAN and scientific release checklist
+
+This is a pending-work register, not a certification. Static editorial
+checks are documented separately in the 09E9 audit. The package is not
+authorized for release or submission. Follow LOCAL_VALIDATION.md.
+
+| Gate | Acceptance evidence | State |
+|----|----|----|
+| 1 Scope | Accurate capability/limitation matrix; distinct exploratory and inferential estimands | Partial |
+| 2 Ecosystem | Current comparator packages and literature; gaps and novelty verified | Partial |
+| 3 Architecture | Source inspection, dependency isolation, fit schema, reproducibility | Partial |
+| 4 API | 117 exports, 14 S3 registrations, 118 Rd; native documentation and signatures | Static only |
+| 5 Implementation | Native installation; core and optional engines; Shiny/3D | Not run |
+| 6 Mathematics/statistics | Differential tests, degeneracy and geometry, experimental designs, inference calibration | Partial, independent references only |
+| 7 Tests | Native testthat, examples, stress tests, warnings/skips, regression tests | Not run |
+| 8 Tutorials | 40 vignettes, 200 solutions, 265 SVG; native build and recipe checks | Static only |
+| 9 Literature | 39 consolidated references, metadata and citation alignment fully verified | Partial |
+| 10 Dependencies | Clean/minimal/full libraries, actual availability, compatible versions, optional guards | Static only |
+| 11 Manual | All public help, 382 calls; Rd2pdf, example execution and contrast verification | Static only |
+| 12 Runtime | Full R CMD build/check, platform checks, package size, performance | Not run |
+| 13 Artifacts | Snapshot and documentation hashes, native build, licenses, frozen reproducibility | Partial |
+| 14 Final audit | Evidence-backed approval, no critical unresolved issues, release tag | Not run |
+
+## Submission-specific checks
+
+- [ ] Confirm maintainer email, ORCID, author roles, title, description,
+  GPL-3 and any third-party notices; confirm repository and bug-report
+  URLs before adding them to DESCRIPTION. No author metadata was
+  inferred or changed by 09E9.
+- [ ] Review description against current functionality and remove claims
+  not demonstrated. Validate package name availability and any prior
+  CRAN history.
+- [ ] Review every `Imports` and `Suggests`; confirm R \>=4.2.0
+  compatibility and actual backend versions; check Bioconductor
+  installation and all optional guards. The lexical scan cannot discover
+  all dynamic dependencies.
+- [ ] Review all remaining references (31 not externally verified during
+  R12), plus citation-to-entry mapping, mathematical derivations and
+  exercises. Review seven historical figures without located specific
+  generators.
+- [ ] Verify statistical claims: rank/geometry, identifiability,
+  weighted covariance, missingness, transformations, means/repetitions,
+  adjusted means and ASCA/RM-ASCA+ scope, correct exchangeability,
+  bootstrap eligibility and intervals, OC strict cutoff sensitivity,
+  cluster noise and consensus denominators.
+- [ ] Calibrate type-I error/power/coverage in an expanded simulation;
+  record MCSE, conditional emission, failures, performance and memory.
+  Do not claim full calibration from historical pilots.
+- [ ] Review native `roxygen2` output and all Rd links; exercise
+  examples including guarded and manual workflows. Confirm 40 vignettes
+  render and examples are evaluated where intended. Verify WebGL and
+  interactive controls separately.
+- [ ] Inspect built archive for unnecessary files, duplicated research
+  evidence, size and binary artifacts; CRAN generally expects small
+  packages and justification for large submissions. `docs` is excluded
+  by .Rbuildignore; the substantial `inst/validation` research archive
+  still needs a size decision. Preserve companion evidence outside any
+  lean distribution; test after any exclusions.
+- [ ] Audit writes (tempdir or user-authorized path), network behavior,
+  CPU/parallel workers, test runtime, stdout, RNG and session changes.
+  Verify no hidden credentials or personal research data in distributed
+  materials.
+- [ ] Achieve clean full `R CMD check --as-cran` and review all NOTEs;
+  repeat on supported Windows/Linux/macOS, R-release/devel and minimum R
+  where feasible. Use win-builder / R-hub as appropriate, with explicit
+  authorization for uploads.
+- [ ] Confirm all package files, native tarball checksum, NEWS, release
+  metadata, license, CRAN comments, citation and maintainer approval.
+  Submit only the exact approved R-built release (planned 1.0.0, not
+  unvalidated 0.9.0 snapshot).
+
+Official policy and checklist (checked 2026-12-04):
+<https://cran.r-project.org/web/packages/policies.html> and
+<https://cran.r-project.org/web/packages/submission_checklist.html>.
+Recheck at actual submission.

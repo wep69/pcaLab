@@ -1,0 +1,33 @@
+chapter,case,metric,value
+32,Observation fit,PC1+PC2 percent,74.50122099591306
+32,Mean-profile fit,PC1+PC2 percent,92.37370129120562
+32,T1,hull area,0.7611056452194795
+32,T2,hull area,0.5530193856134886
+32,T3,hull area,0.7391891381319897
+32,T4,hull area,0.49842257302134574
+32,T5,hull area,0.8644284512565412
+32,T1,raw-adjusted distance in retained geometry,0.09052763217310383
+32,T2,raw-adjusted distance in retained geometry,0.11724168278393117
+32,T3,raw-adjusted distance in retained geometry,0.23857923033292014
+32,T4,raw-adjusted distance in retained geometry,0.03644290333509975
+32,T5,raw-adjusted distance in retained geometry,0.19405938119427107
+32,G06,segments,48.0
+32,T1,nonlinear projection-centroid gap,0.022329896035541977
+32,T2,nonlinear projection-centroid gap,0.009627101296559713
+32,T3,nonlinear projection-centroid gap,0.008807466496403278
+32,T4,nonlinear projection-centroid gap,0.07998866021660214
+33,G09 Ward,mean silhouette,0.42910052740733007
+33,G09 Ward,negative silhouettes,3.0
+33,G10 eps=0.35,coverage,0.35
+33,G10 eps=0.35,groups,2.0
+33,G10 eps=0.65,coverage,0.8625
+33,G10 eps=0.65,groups,2.0
+33,G09 refit,consensus offdiag minimum,0.0
+33,G09 refit,consensus offdiag maximum,1.0
+33,G09 refit,support offdiag minimum,17.0
+33,G09 refit,support offdiag maximum,48.0
+34,G07,attempts,240.0
+34,G07,PC1 eigenvalue,2.7534704399746457
+34,G07,PC1 contribution total,100.00000000000003
+34,PC1,eligible,240.0
+34,PC2,eligible,240.0

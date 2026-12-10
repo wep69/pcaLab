@@ -13,7 +13,7 @@ pca_preprocess(
 )
 }
 \arguments{
-\item{data}{Numeric matrix or data frame.}
+\item{data}{Numeric matrix or data frame, or a validated \code{pca_data} object.}
 
 \item{center}{Logical; subtract column means.}
 
@@ -34,4 +34,11 @@ Centers, scales, transforms, audits, and optionally retains missing values.
 prep <- pca_preprocess(iris[, 1:4], center = TRUE, scale = "uv")
 head(prep$data)
 prep$audit
+
+# Preserve covariance units while centering.
+ex <- pca_example_agronomy(seed = 7)
+pca_preprocess(ex$data, scale = FALSE)$audit
+# Explicit nonlinear transformation and missing-row policy.
+x <- iris[, 1:4]; x[1, 1] <- NA_real_
+pca_preprocess(x, transform = "log1p", scale = TRUE, na_action = "omit")$audit
 }

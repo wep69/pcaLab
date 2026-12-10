@@ -44,4 +44,14 @@ grp <- pca_group(fit, iris$Species, region = "data_chisq")
 grp$centroids
 head(grp$regions)
 # group labels remain supplementary to the unsupervised fit
+
+# Centroids only, with no regions.
+ex <- pca_example_agronomy(seed = 7)
+f_ag <- pca_fit(ex$data, scale = TRUE, ncomp = 2)
+pca_group(f_ag, ex$metadata$treatment, region = "none")$centroids
+# Descriptive regions in another retained plane.
+pca_group(fit, iris$Species, dims = c(1, 3), region = "data_chisq",
+          level = 0.80)$regions
 }
+
+\note{For individual experimental fits, only none and data_chisq descriptive regions are available.}

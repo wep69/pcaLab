@@ -1,0 +1,447 @@
+{
+  "pages": [
+    {
+      "file": "api.html",
+      "images": 0,
+      "failed": 0,
+      "math": 0,
+      "title": "Public API index",
+      "headings": 1,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "exercises.html",
+      "images": 0,
+      "failed": 0,
+      "math": 186,
+      "title": "Solved exercises",
+      "headings": 241,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "figures.html",
+      "images": 0,
+      "failed": 0,
+      "math": 0,
+      "title": "Figure catalogue",
+      "headings": 41,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "index.html",
+      "images": 0,
+      "failed": 0,
+      "math": 0,
+      "title": "pcaLab integrated reading collection",
+      "headings": 7,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v00-start-here-integrated-workflow.html",
+      "images": 0,
+      "failed": 0,
+      "math": 196,
+      "title": "Principal Component Analysis: From Mathematical Foundations to Advanced Agricultural and Experimental Applications with pcaLab",
+      "headings": 57,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v01-foundations-eigen-svd-and-reconstruction.html",
+      "images": 0,
+      "failed": 0,
+      "math": 126,
+      "title": "PCA Foundations: Rotation, Eigenvalues, Eigenvectors, SVD, and Reconstruction",
+      "headings": 28,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v02-classical-preprocessing-interpretation.html",
+      "images": 0,
+      "failed": 0,
+      "math": 69,
+      "title": "Classical PCA in Practice: Preprocessing, Scores, Loadings, Biplots, Prediction, and Supplementary Information",
+      "headings": 28,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v03-dimension-inference-bootstrap-stability.html",
+      "images": 0,
+      "failed": 0,
+      "math": 46,
+      "title": "How Many Components? Dimensionality, Permutation Inference, Bootstrap, and Stability",
+      "headings": 29,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v04-diagnostics-robust-sparse-rpca.html",
+      "images": 0,
+      "failed": 0,
+      "math": 53,
+      "title": "Difficult Observations: Diagnostics, ROBPCA, Cellwise PCA, Sparse PCA, and RPCA",
+      "headings": 25,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v05-missing-probabilistic-high-dimensional.html",
+      "images": 0,
+      "failed": 0,
+      "math": 106,
+      "title": "Incomplete and High-Dimensional Data: NIPALS, EM, PPCA, Bayesian, Shrinkage, and Randomized PCA",
+      "headings": 28,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v06-nonlinear-generalized-special-geometries.html",
+      "images": 0,
+      "failed": 0,
+      "math": 105,
+      "title": "Beyond Ordinary Euclidean PCA: Kernel, Nonlinear, Logistic, GLM, Compositional, Functional, Dynamic, and Multilevel PCA",
+      "headings": 49,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v07-structured-experimental-streaming-pca.html",
+      "images": 0,
+      "failed": 0,
+      "math": 61,
+      "title": "Structured PCA: ASCA, Multiblock Integration, and Incremental Workflows",
+      "headings": 43,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v08-tours-publication-reporting.html",
+      "images": 0,
+      "failed": 0,
+      "math": 51,
+      "title": "Exploration and Communication: Tours, Publication-Ready Figures, Tables, and Reproducible Reports",
+      "headings": 58,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v09-method-choice-limitations-validation.html",
+      "images": 0,
+      "failed": 0,
+      "math": 29,
+      "title": "Choosing the Right PCA: Method Comparison, Failure Modes, State of the Art, and Validation",
+      "headings": 60,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v10-teaching-lab-course-sequence.html",
+      "images": 0,
+      "failed": 0,
+      "math": 73,
+      "title": "Teaching PCA with pcaLab: From Visual Rotation to Advanced Component Reasoning",
+      "headings": 45,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v11-clustering.html",
+      "images": 0,
+      "failed": 0,
+      "math": 39,
+      "title": "Clustering on PCA Scores",
+      "headings": 41,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v12-data-contracts.html",
+      "images": 0,
+      "failed": 0,
+      "math": 36,
+      "title": "Data contracts, identifiers and experimental metadata",
+      "headings": 38,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v13-design-contracts.html",
+      "images": 0,
+      "failed": 0,
+      "math": 49,
+      "title": "Experimental design, units and exchangeability",
+      "headings": 34,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v14-observations-and-means.html",
+      "images": 0,
+      "failed": 0,
+      "math": 84,
+      "title": "Individual PCA and observed treatment profiles",
+      "headings": 37,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v15-adjusted-profiles.html",
+      "images": 0,
+      "failed": 0,
+      "math": 65,
+      "title": "Model-adjusted means and incomplete blocks",
+      "headings": 35,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v16-effect-decomposition.html",
+      "images": 0,
+      "failed": 0,
+      "math": 80,
+      "title": "ASCA and within-between experimental decomposition",
+      "headings": 34,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v17-supplementary-projections.html",
+      "images": 0,
+      "failed": 0,
+      "math": 62,
+      "title": "Frozen projections, centroids and comparable levels",
+      "headings": 36,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v18-dimension-selection.html",
+      "images": 0,
+      "failed": 0,
+      "math": 44,
+      "title": "Dimensionality selection and validation leakage",
+      "headings": 42,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v19-permutation-inference.html",
+      "images": 0,
+      "failed": 0,
+      "math": 45,
+      "title": "Permutation inference and variable associations",
+      "headings": 35,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v20-variable-geometry.html",
+      "images": 0,
+      "failed": 0,
+      "math": 79,
+      "title": "Eigenvectors, correlations and contribution geometry",
+      "headings": 30,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v21-ovalles-collins.html",
+      "images": 0,
+      "failed": 0,
+      "math": 56,
+      "title": "Ovalles-Collins screening and cutoff sensitivity",
+      "headings": 31,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v22-ranking-and-redundancy.html",
+      "images": 0,
+      "failed": 0,
+      "math": 34,
+      "title": "Variable ranking, redundancy and consensus",
+      "headings": 29,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v23-design-bootstrap.html",
+      "images": 0,
+      "failed": 0,
+      "math": 49,
+      "title": "Design-aware bootstrap plans and sampling maps",
+      "headings": 30,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v24-alignment-and-subspaces.html",
+      "images": 0,
+      "failed": 0,
+      "math": 60,
+      "title": "Optimal alignment, Procrustes and spectral ambiguity",
+      "headings": 26,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v25-bootstrap-variable-uncertainty.html",
+      "images": 0,
+      "failed": 0,
+      "math": 44,
+      "title": "Bootstrap intervals for contributions and communalities",
+      "headings": 24,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v26-bootstrap-oc.html",
+      "images": 0,
+      "failed": 0,
+      "math": 33,
+      "title": "Bootstrap Ovalles-Collins frequencies and margins",
+      "headings": 25,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v27-hierarchical-clustering.html",
+      "images": 0,
+      "failed": 0,
+      "math": 24,
+      "title": "Hierarchical clustering and geometry of distances",
+      "headings": 36,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v28-partition-density-clustering.html",
+      "images": 0,
+      "failed": 0,
+      "math": 11,
+      "title": "Partition and density clustering with noise",
+      "headings": 34,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v29-soft-clustering.html",
+      "images": 0,
+      "failed": 0,
+      "math": 29,
+      "title": "Gaussian mixtures and fuzzy membership",
+      "headings": 34,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v30-cluster-validation.html",
+      "images": 0,
+      "failed": 0,
+      "math": 25,
+      "title": "Cluster validation and candidate comparison",
+      "headings": 37,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v31-cluster-bootstrap-consensus.html",
+      "images": 0,
+      "failed": 0,
+      "math": 18,
+      "title": "Bootstrap clustering stability and coassociation",
+      "headings": 38,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v32-experimental-graphics.html",
+      "images": 0,
+      "failed": 0,
+      "math": 27,
+      "title": "Scientific figures for experimental scores",
+      "headings": 35,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v33-cluster-graphics.html",
+      "images": 0,
+      "failed": 0,
+      "math": 6,
+      "title": "Cluster figures, membership and consensus maps",
+      "headings": 37,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v34-variable-graphics.html",
+      "images": 0,
+      "failed": 0,
+      "math": 20,
+      "title": "Contribution, communality and ranking figures",
+      "headings": 36,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v35-oc-graphics.html",
+      "images": 0,
+      "failed": 0,
+      "math": 22,
+      "title": "Ovalles-Collins graphics and selection trajectories",
+      "headings": 37,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v36-interactive-3d.html",
+      "images": 0,
+      "failed": 0,
+      "math": 29,
+      "title": "Interactive three-dimensional PCA and projections",
+      "headings": 30,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v37-editorial-export.html",
+      "images": 0,
+      "failed": 0,
+      "math": 7,
+      "title": "Editorial styles, export and graphical audit",
+      "headings": 38,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v38-explorer-and-teaching.html",
+      "images": 0,
+      "failed": 0,
+      "math": 18,
+      "title": "Explorer and interactive agronomy laboratory",
+      "headings": 32,
+      "js_errors": [],
+      "pass_": true
+    },
+    {
+      "file": "v39-scientific-reports-benchmarks.html",
+      "images": 0,
+      "failed": 0,
+      "math": 29,
+      "title": "Reproducible reports and benchmark evidence",
+      "headings": 35,
+      "js_errors": [],
+      "pass_": true
+    }
+  ],
+  "passed_pages": 44,
+  "total_pages": 44,
+  "scope": "Chromium set_content with all external requests blocked; loading check, not exhaustive visual review or R execution. Navigation via local HTTP was blocked by environment. Local link targets checked structurally. 3D WebGL excluded."
+}

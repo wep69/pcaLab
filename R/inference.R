@@ -29,9 +29,16 @@
 #' tst <- pca_test(fit, nperm = 49, seed = 1)
 #' tst$global
 #' tst$axes
+#'
+#' # Global and axis tests only; no variable-level tests.
+#' pca_test(fit, nperm = 19, variable_tests = FALSE, seed = 7)$global
+#' # Alternative multiplicity adjustment for the same variable geometry.
+#' pca_test(fit, nperm = 19, adjust = "holm", seed = 7)$variable_correlation_q
+#' @note Individual experimental fits are rejected until design-aware inference or resampling is implemented.
 #' @export
 pca_test <- function(x, nperm = 999L, alpha = 0.05, variable_tests = TRUE,
                      adjust = "BH", seed = NULL) {
+  .pca_require_nonexperimental_resampling(x, "pca_test()")
   if (!is.null(seed)) set.seed(seed)
   if (inherits(x, "pca_fit")) {
     if (!identical(x$method, "classical"))
@@ -137,8 +144,16 @@ pca_test <- function(x, nperm = 999L, alpha = 0.05, variable_tests = TRUE,
 #' bt <- pca_boot(fit, nboot = 50, seed = 1)
 #' bt$eigenvalue_ci
 #' bt$sign_stability
+#'
+#' # Compare a different nominal interval level.
+#' pca_boot(fit, nboot = 30, conf = 0.90, seed = 2)$eigenvalue_ci
+#' # Covariance geometry, with the classical refit explicitly requested.
+#' f2 <- pca_fit(iris[, 1:4], scale = FALSE, ncomp = 2)
+#' pca_boot(f2, nboot = 30, refit = "classical", seed = 3)$sign_stability
+#' @note Legacy processed-row bootstrap. For original-scale refits use pca_boot_plan and pca_boot_design, followed by pca_boot_align. Experimental fits are rejected here. Signs are applied consistently; legacy intervals remain uncalibrated and do not screen eigengaps.
 #' @export
 pca_boot <- function(fit, nboot = 999L, refit = c("same","classical"), conf = 0.95, seed = NULL) {
+  .pca_require_nonexperimental_resampling(fit, "pca_boot()")
   stopifnot(inherits(fit,"pca_fit"))
   if (is.null(fit$loadings)) .pca_stop("Bootstrap loading inference requires a model with explicit variable loadings.")
   refit <- match.arg(refit)
@@ -173,11 +188,7 @@ pca_boot <- function(fit, nboot = 999L, refit = c("same","classical"), conf = 0.
     L[b,,] <- lb
     perm[b,] <- al$permutation
     for (j in seq_len(k)) sim[b,j] <- abs(sum(fit$loadings[,j]*lb[,j]))
-    sb <- fb$scores[,al$permutation,drop=FALSE]
-    for (j in seq_len(k)) {
-      sgn <- sign(sum(fit$loadings[,j]*lb[,j])); if(!is.finite(sgn)||sgn==0) sgn<-1
-      sb[,j] <- sb[,j]*sgn
-    }
+    sb <- sweep(fb$scores[,al$permutation,drop=FALSE],2L,al$signs,"*")
     C[b,,] <- .pca_safe_cor(X[idx,,drop=FALSE], sb)
   }
   a <- (1-conf)/2
@@ -209,14 +220,22 @@ pca_boot <- function(fit, nboot = 999L, refit = c("same","classical"), conf = 0.
 #' @param seed Optional seed.
 #' @param refit Bootstrap refit target: `"same"` for supported engines or `"classical"`
 #'   for an explicitly requested local Euclidean-PCA sensitivity analysis.
-#' @return Stability summaries based on aligned loading similarity and principal angles.
+#' @return Stability summaries based on matched loading similarity and principal angles of leading spectral subspaces.
 #' @examples
 #' fit <- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 3)
 #' st <- pca_stability(fit, nboot = 40, seed = 1)
 #' st$summary
+#'
+#' # Assess only the leading one-dimensional subspace.
+#' pca_stability(fit, kmax = 1, nboot = 30, seed = 7)$summary
+#' # Covariance PCA instead of standardized PCA.
+#' f2 <- pca_fit(iris[, 1:4], scale = FALSE, ncomp = 2)
+#' pca_stability(f2, nboot = 30, refit = "classical", seed = 7)$summary
+#' @note Individual experimental fits are rejected until design-aware inference or resampling is implemented.
 #' @export
 pca_stability <- function(fit, nboot=500L, kmax=min(fit$ncomp,10L), seed=NULL,
                           refit=c("same", "classical")) {
+  .pca_require_nonexperimental_resampling(fit, "pca_stability()")
   if (!is.null(seed)) set.seed(seed)
   refit <- match.arg(refit)
   boot <- pca_boot(fit,nboot=nboot,refit=refit,seed=seed)
@@ -226,6 +245,8 @@ pca_stability <- function(fit, nboot=500L, kmax=min(fit$ncomp,10L), seed=NULL,
     Lb <- boot$loadings[b,,,drop=FALSE]
     Lb <- matrix(Lb,nrow=nrow(fit$loadings),ncol=fit$ncomp)
     if(any(!is.finite(Lb))) next
+    # Restore spectral order for nested leading subspaces. Signs do not matter.
+    Lb <- Lb[,order(boot$permutations[b,]),drop=FALSE]
     for(k in seq_len(kmax)) {
       ang <- .pca_subspace_angles(fit$loadings[,seq_len(k),drop=FALSE],Lb[,seq_len(k),drop=FALSE])
       maxang[b,k]<-max(ang); medang[b,k]<-stats::median(ang)
@@ -252,6 +273,12 @@ pca_stability <- function(fit, nboot=500L, kmax=min(fit$ncomp,10L), seed=NULL,
 #' fit <- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 2)
 #' bt <- pca_boot(fit, nboot = 30, seed = 1)
 #' head(pca_associate(fit, boot = bt))
+#'
+#' # Descriptive variable-component relationships, without inference.
+#' head(pca_associate(fit))
+#' # Permutation-adjusted associations (small demonstration, not final inference).
+#' tst <- pca_test(fit, nperm = 19, seed = 7)
+#' head(pca_associate(fit, test = tst, alpha = 0.10))
 #' @export
 pca_associate <- function(fit, test=NULL, boot=NULL, alpha=.05, min_sign_stability=.80) {
   stopifnot(inherits(fit,"pca_fit"))

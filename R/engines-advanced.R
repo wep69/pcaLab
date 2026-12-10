@@ -417,8 +417,7 @@
   colnames(fit$extra$part_loadings) <- colnames(fit$loadings)
   part_names <- colnames(X)
   fit$extra$input_transform <- function(newdata) {
-    A <- .pca_as_numeric_matrix(newdata, allow_na = FALSE)
-    if (ncol(A) != ncol(X)) .pca_stop("New compositional data have the wrong number of parts.")
+    A <- .pca_process_newdata(newdata, list(variable_names = part_names, transform = "none"))
     if (any(A < 0)) .pca_stop("Compositional prediction requires non-negative parts.")
     if (any(A <= 0)) {
       if (is.null(pseudocount)) .pca_stop("Zeros detected in new compositional data; the fitted model did not use a pseudocount.")
@@ -429,7 +428,11 @@
     A <- A / rs
     LA <- log(A)
     CA <- sweep(LA, 1, rowMeans(LA), "-")
-    if (coordinate == "ilr") CA %*% basis else CA
+    if (coordinate == "ilr") {
+      out <- CA %*% basis
+      colnames(out) <- colnames(Z)
+      out
+    } else CA
   }
   fit$extra$original_scale_function <- function(coord) {
     C <- if (coordinate == "ilr") as.matrix(coord) %*% t(basis) else as.matrix(coord)

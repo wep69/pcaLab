@@ -1,0 +1,165 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pcaLab quick reference</title><style>body{font:16px/1.6 system-ui,sans-serif;color:#253746;background:#f2f5f6;margin:0}main{max-width:1140px;margin:auto;padding:24px}header,.sheet{background:white;padding:25px;border:1px solid #d0dbe0;border-radius:9px;margin-bottom:24px}h1,h2{color:#16344c;line-height:1.2;margin:6px 0 12px}h3,.kicker{color:#126d73}h3{margin:20px 0 6px}.kicker{font-size:13px;font-weight:bold;letter-spacing:.09em}.sub{color:#506575}.columns{display:grid;grid-template-columns:1fr 1fr;gap:24px}pre{background:#eff5f6;padding:12px;border-radius:6px;overflow:auto;font-size:13px;line-height:1.5}p{margin:0 0 12px}footer{border-top:1px solid #cbd9e0;margin-top:18px;padding-top:12px;color:#506575;font-size:13px}a{color:#126d73}nav{columns:2;line-height:1.9}@media(max-width:720px){.columns{grid-template-columns:1fr}nav{columns:1}}@media print{body{background:white}.sheet{break-after:page;border:0}header{break-after:page}}</style><main><header><div class="kicker">pcaLab · 0.8.0.9022 · 09E.3</div><h1>Scientific quick reference collection</h1><p>Twelve thematic guides. All code is illustrative; R execution is pending. <a href="pcaLab_cheatsheets_12.pdf">Consolidated PDF</a>.</p><nav><ol><li><a href="#s01">01 · PCA foundations</a></li><li><a href="#s02">02 · Data preparation and method choice</a></li><li><a href="#s03">03 · Dimension selection and diagnostics</a></li><li><a href="#s04">04 · Experimental PCA: means and replicates</a></li><li><a href="#s05">05 · ASCA, ASCA+ and RM-ASCA+</a></li><li><a href="#s06">06 · Clustering and validation</a></li><li><a href="#s07">07 · Bootstrap, alignment and stability</a></li><li><a href="#s08">08 · Variable geometry and contributions</a></li><li><a href="#s09">09 · Ovalles–Collins selection criterion</a></li><li><a href="#s10">10 · Scientific 2D and 3D graphics</a></li><li><a href="#s11">11 · Publication export and reporting</a></li><li><a href="#s12">12 · Explorer, teaching and integrated workflow</a></li></ol></nav></header><section class="sheet" id="s01"><div class="kicker">pcaLab / QUICK REFERENCE · 01/12</div><h2>PCA foundations</h2><p class="sub">Understand the geometry before interpreting any component.</p><div class="columns"><div><h3>01  Geometry</h3><p>For a centered n × p matrix Z, the singular value decomposition is Z = U D Vᵀ. Scores T = ZV = UD; eigenvalues of the sample covariance are λₖ = dₖ²/(n−1). Columns of V are orthonormal. PCA maximizes projected variance, not biological relevance.</p><pre><code>library(pcaLab)
+X &lt;- iris[, 1:4]
+f &lt;- pca_fit(X, scale = TRUE, ncomp = 3)
+summary(f)</code></pre><h3>02  Select the geometry</h3><p>Use covariance PCA when units and relative variances are scientifically meaningful; use correlation PCA when variables on unlike scales should receive equal variance weighting. Standardization is not a substitute for data quality.</p><pre><code>g &lt;- pca_fit(X, scale = FALSE, ncomp = 3)
+summary(g)</code></pre></div><div><h3>03  Interpret and reconstruct</h3><p>For a standardized classical PCA, rⱼₖ = √λₖ vⱼₖ and contribution (%) = 100 vⱼₖ². Squared correlations describe representation, not contribution. Truncated reconstruction in processed coordinates is Tₖ Vₖᵀ. Signs of axes are arbitrary.</p><pre><code>pca_variable_metrics(f, 1:2)$axis
+r &lt;- pca_reconstruct(f, ncomp = 2)
+head(r)</code></pre><h3>04  Check before reporting</h3><p>State the preprocessing, retained axes, variance denominator and variable units. Near-tied eigenvalues make individual directions unstable; interpret the joint subspace. Do not label a component solely from one high loading.</p></div></div><footer>Read next: v01, v02, v20 · Source: Rd help and vignettes · Native R validation pending. <a href="pdf/01-pca-foundations.pdf">PDF</a></footer></section><section class="sheet" id="s02"><div class="kicker">pcaLab / QUICK REFERENCE · 02/12</div><h2>Data preparation and method choice</h2><p class="sub">Choose an estimator and preprocessing that match the data-generating process.</p><div class="columns"><div><h3>01  Audit the input</h3><p>Check numeric response columns, missingness, constant variables, units and observation identifiers. Keep factors and identifiers outside the response matrix. Diagnose discrepancies before deciding on treatment.</p><pre><code>library(pcaLab)
+X &lt;- iris[, 1:4]
+pca_doctor(X)
+p &lt;- pca_preprocess(X, scale = &quot;uv&quot;)
+p$audit</code></pre><h3>02  Make preprocessing explicit</h3><p>Centering, scaling and nonlinear transformations change the estimand. log1p requires a valid domain. Document omissions and fit preprocessing using training data for prediction. Do not silently delete extreme observations.</p><pre><code>x &lt;- X; x[1, 1] &lt;- NA_real_
+pca_preprocess(x, transform = &quot;log1p&quot;,
+  scale = TRUE, na_action = &quot;omit&quot;)$audit</code></pre></div><div><h3>03  Select a method</h3><p>Classical: complete quantitative data. Weighted: justified row weights. NIPALS/EM: method-specific missingness assumptions. Sparse: constrained loadings. Robust/cellwise: contamination model. Compositional: logratio coordinates and explicit zero policy. Kernel: nonlinear geometry; do not reuse classical loading formulas.</p><pre><code>subset(pca_capabilities(), available)
+f &lt;- pca_fit(X, method = &quot;classical&quot;,
+  scale = TRUE, ncomp = 2)
+w &lt;- pca_fit(X, method = &quot;weighted&quot;,
+  weights = seq_len(nrow(X)), ncomp = 2)</code></pre><h3>04  Preserve the contract</h3><p>Check optional engines before fitting; availability does not prove appropriateness. Record the package version and input transformations. Compare methods only on commensurate targets.</p></div></div><footer>Read next: v02, v04–v06, v09, v12 · Source: Rd help and vignettes · Native R validation pending. <a href="pdf/02-data-preparation-and-method-choice.pdf">PDF</a></footer></section><section class="sheet" id="s03"><div class="kicker">pcaLab / QUICK REFERENCE · 03/12</div><h2>Dimension selection and diagnostics</h2><p class="sub">Triangulate dimensionality, reconstruction error and scientific interpretability.</p><div class="columns"><div><h3>01  Compare retention rules</h3><p>Scree: shape of spectrum. Cumulative variance: descriptive target. Broken stick and parallel analysis: reference structures. Cross-validation: predictive reconstruction under its holdout scheme. No single criterion is universally optimal.</p><pre><code>library(pcaLab)
+X &lt;- iris[, 1:4]
+f &lt;- pca_fit(X, scale = TRUE)
+s &lt;- pca_ncomp(f, methods = c(&quot;scree&quot;,
+  &quot;cumulative&quot;, &quot;broken_stick&quot;))
+s$recommendations
+s$consensus</code></pre><h3>02  Independent reference checks</h3><p>Use fixed seeds for Monte Carlo methods. Choose the null and the holdout scheme deliberately. The small simulation counts below demonstrate the API only.</p><pre><code>pca_parallel(X, nperm = 49, null = &quot;normal&quot;,
+  seed = 1)$k
+pca_cv(X, kmax = 3, repeats = 5,
+  seed = 1)$table</code></pre></div><div><h3>03  Inspect residual geometry</h3><p>A large score distance and a large orthogonal residual answer different questions. Inspect outliers rather than removing them mechanically. Compare reconstruction errors in the same units.</p><pre><code>g &lt;- pca_fit(X, scale = TRUE, ncomp = 2)
+head(pca_diagnose(g))
+r &lt;- pca_reconstruct(g, 2, FALSE)
+sqrt(mean((g$processed_data - r)^2))</code></pre><h3>04  Permutation inference</h3><p>Column-wise permutations test a particular independence null; they are not a generic experimental randomization test. Respect exchangeability. The finite-simulation correction is (b+1)/(B+1). Do not interpret a component retention rule as a p-value.</p><pre><code>t &lt;- pca_test(f, nperm = 49, seed = 1)
+t$global
+t$axes</code></pre></div></div><footer>Read next: v03, v04, v18, v19 · Source: Rd help and vignettes · Native R validation pending. <a href="pdf/03-dimension-selection-and-diagnostics.pdf">PDF</a></footer></section><section class="sheet" id="s04"><div class="kicker">pcaLab / QUICK REFERENCE · 04/12</div><h2>Experimental PCA: means and replicates</h2><p class="sub">Keep the analysis unit, design and projection geometry explicit.</p><div class="columns"><div><h3>01  Define the experiment</h3><p>A plot, a treatment mean and an adjusted mean are different units of analysis. Specify observation IDs, treatment, blocks and repeated units. Never infer independence from the number of rows.</p><pre><code>library(pcaLab)
+e &lt;- pca_example_agronomy(seed = 12)
+md &lt;- transform(e$metadata,
+  observation_id = rownames(e$data))
+d &lt;- pca_data(e$data, metadata = md)
+g &lt;- pca_design(d, &quot;treatment&quot;, block = &quot;block&quot;,
+  design = &quot;RCBD&quot;)
+pca_design_audit(g)</code></pre><h3>02  Choose the active rows</h3><p>Individual PCA represents total observed variation. Mean PCA describes variation among profiles. Weighted means alter aggregation weights, not necessarily PCA weights. Report the actual active row count.</p><pre><code>i &lt;- pca_experiment(d, g, level = &quot;individual&quot;,
+  ncomp = 2)
+m &lt;- pca_experiment(d, g, level = &quot;means&quot;,
+  ncomp = 2)</code></pre></div><div><h3>03  Adjust and project</h3><p>Use an explicit estimable model for adjusted means. Model block effects and declare repeated units. The current mixed-model adjustment is limited to random intercepts. Marginal SEs are not PCA uncertainty.</p><pre><code>if (requireNamespace(&quot;emmeans&quot;, quietly=TRUE)) {
+  a &lt;- pca_experiment(d, g, level=&quot;adjusted_means&quot;,
+    formula=~ treatment + block, ncomp=2)
+}
+head(pca_project_replicates(m)$observations)</code></pre><h3>04  Compare, not conflate</h3><p>Fit geometry stays fixed during supplementary projection. A projected raw mean can differ from the mean of projected rows after nonlinear transformations. Compare subspaces using common original observations, not raw explained variance percentages.</p><pre><code>pca_compare_levels(list(individual=i, means=m))
+if (requireNamespace(&quot;ggplot2&quot;, quietly=TRUE))
+  pca_plot_experiment(m, view=&quot;combined&quot;,
+    links=TRUE, labels=&quot;profiles&quot;)</code></pre></div></div><footer>Read next: v12–v15, v17, v32 · Source: Rd help and vignettes · Native R validation pending. <a href="pdf/04-experimental-pca-means-and-replicates.pdf">PDF</a></footer></section><section class="sheet" id="s05"><div class="kicker">pcaLab / QUICK REFERENCE · 05/12</div><h2>ASCA, ASCA+ and RM-ASCA+</h2><p class="sub">Decompose multivariate responses according to an explicit experimental model.</p><div class="columns"><div><h3>01  Define the effects</h3><p>ASCA combines ANOVA effect matrices with PCA. Use the classical engine for orthogonal fixed effects; ASCA+ for compatible nonorthogonal models. Type I sums depend on term order; type III compares adjusted hypotheses. Nonorthogonal effect percentages need not sum to 100%.</p><pre><code>library(pcaLab)
+m &lt;- expand.grid(A=factor(1:2),
+  B=factor(1:2), rep=1:3)
+Y &lt;- cbind(y=2*as.numeric(m$A)+m$rep,
+  z=as.numeric(m$B)+m$rep^2)
+f &lt;- pca_asca(Y, ~ A*B, m, ncomp=2)
+f$effect_table</code></pre><h3>02  Unbalanced data</h3><p>Inspect rank and estimability before interpreting an adjusted effect. Do not normalize nonadditive hypothesis sums to force a total of 100%.</p><pre><code>k &lt;- seq_len(nrow(m))[-1]
+a &lt;- pca_asca(Y[k,], ~ A*B, m[k,],
+  engine=&quot;asca_plus&quot;)
+a$hypothesis_table</code></pre></div><div><h3>03  Effect and augmented scores</h3><p>Project the effect plus the explicitly chosen reference matrix into the same effect axes. This describes dispersion and is not a confidence region. Unvalidated or nonsignificant effects require an exploratory flag.</p><pre><code>pca_asca_scores(f, &quot;A&quot;, exploratory=TRUE)</code></pre><h3>04  Inference and repeated measures</h3><p>Residual permutations are approximate and require exchangeability; block restriction is not sufficient for every effect. Current RM-ASCA+ is descriptive with random intercepts. Do not report mixed-model permutation significance. Examine residuals, rank and sensitivity to the model. Calibrate error rates before scientific inference.</p><pre><code># Demonstration only: exchangeability must be justified.
+m &lt;- expand.grid(trt=factor(1:3),
+  block=factor(1:4))
+set.seed(8)
+Y &lt;- cbind(y=as.numeric(m$trt)+rnorm(12),
+  z=rnorm(12))
+f &lt;- pca_asca(Y, ~trt+block, m, nperm=19,
+  seed=3, permutation_blocks=&quot;block&quot;,
+  exchangeable=TRUE)
+f$hypothesis_table</code></pre></div></div><footer>Read next: v07, v16, v19 · Source: Rd help and vignettes · Native R validation pending. <a href="pdf/05-asca-asca-and-rm-asca.pdf">PDF</a></footer></section><section class="sheet" id="s06"><div class="kicker">pcaLab / QUICK REFERENCE · 06/12</div><h2>Clustering and validation</h2><p class="sub">Specify the space, distance, algorithm and validation target.</p><div class="columns"><div><h3>01  Choose a partitioning target</h3><p>Cluster the original processed variables or retained scores; the latter omit residual directions. Cluster treatment means or plots depending on the scientific question. Ward.D2 requires Euclidean geometry; k-means minimizes within-group squared Euclidean distances.</p><pre><code>library(pcaLab)
+f &lt;- pca_fit(iris[,1:4], scale=TRUE, ncomp=2)
+h &lt;- pca_cluster_hierarchical(f, k=3)
+k &lt;- pca_cluster_partition(f, k=3, seed=7)
+pca_cluster_validate(h)$metrics</code></pre><h3>02  Alternative geometries</h3><p>PAM/CLARA: medoid-based alternatives. DBSCAN/HDBSCAN: density structure and noise. Gaussian mixtures: model-based probabilities; fuzzy c-means: memberships, not posterior probabilities. Check optional backends.</p><pre><code>if (requireNamespace(&quot;dbscan&quot;, quietly=TRUE)) {
+  d &lt;- pca_cluster_density(f, eps=.4, minPts=5)
+  pca_cluster_validate(d)$metrics
+}</code></pre></div><div><h3>03  Validate with multiple criteria</h3><p>Silhouette assesses cohesion/separation; CH and WSS require compatible geometry; Gap uses a reference distribution. BIC compares fitted mixture models. Density metrics conditioned on grouped rows must be paired with coverage. No universal best k.</p><pre><code>g &lt;- pca_cluster_grid(f, list(
+  a=list(method=&quot;kmeans&quot;, k=2),
+  b=list(method=&quot;hclust&quot;, k=3)), seed=7)
+g$evaluation
+g$agreement</code></pre><h3>04  Report stability separately</h3><p>ARI is label-invariant; high agreement does not establish biological validity. Fixed-score stability and complete PCA refits quantify different uncertainty. Show pair support with consensus; noise and missing pairs are not ordinary clusters.</p><pre><code>p &lt;- cbind(c(1,1,2), c(2,2,1), c(1,NA,2))
+a &lt;- pca_cluster_consensus(p)
+a$consensus_matrix
+a$grouped_counts</code></pre></div></div><footer>Read next: v11, v27–v31, v33 · Source: Rd help and vignettes · Native R validation pending. <a href="pdf/06-clustering-and-validation.pdf">PDF</a></footer></section><section class="sheet" id="s07"><div class="kicker">pcaLab / QUICK REFERENCE · 07/12</div><h2>Bootstrap, alignment and stability</h2><p class="sub">Resample the correct units and separate axis identity from subspace stability.</p><div class="columns"><div><h3>01  Specify the sampling unit</h3><p>iid is for independent rows. Stratified, unit, block and whole_plot resampling preserve different structures. Choose using the scientific sampling mechanism, not merely a convenient data layout. The following simulation is an API demonstration.</p><pre><code>library(pcaLab)
+s &lt;- pca_simulate(n=80, p=5, rank=2, seed=7)
+f &lt;- pca_fit(s$data, scale=TRUE, ncomp=2)
+p &lt;- pca_boot_plan(f, &quot;iid&quot;, confirm=TRUE)
+b &lt;- pca_boot_design(p, nboot=199, seed=7)
+b$ledger
+b$n_valid</code></pre><h3>02  Refit the complete workflow</h3><p>Design-aware bootstrap reconstructs the data and re-estimates preprocessing and PCA. Failed draws are logged, not silently replaced. Record valid fraction and seed. Use larger B and calibrate coverage for actual inference.</p></div><div><h3>03  Align axes and subspaces</h3><p>Optimal matching and sign correction address arbitrary axis labeling. Near-tied eigenvalues make individual axes unreliable. Procrustes alignment compares subspaces; rotated axes are not individual eigenvectors with their original eigenvalues.</p><pre><code>a &lt;- pca_boot_align(b)
+a$axis_summary
+a$subspace_summary
+v &lt;- pca_boot_variable_metrics(a)
+v$axis</code></pre><h3>04  Cluster stability</h3><p>Compare fixed-geometry reampling with complete refits only under comparable sampling assumptions. Inspect eligible denominators, failures, noise, and group-specific Jaccard stability. Conditional percentile intervals do not guarantee nominal coverage.</p><pre><code>pca_boot_cluster(b, &quot;kmeans&quot;, k=3,
+  seed=7)$jaccard_summary</code></pre></div></div><footer>Read next: v23–v26, v31 · Source: Rd help and vignettes · Native R validation pending. <a href="pdf/07-bootstrap-alignment-and-stability.pdf">PDF</a></footer></section><section class="sheet" id="s08"><div class="kicker">pcaLab / QUICK REFERENCE · 08/12</div><h2>Variable geometry and contributions</h2><p class="sub">Distinguish coefficients, correlation loadings, contributions and representation.</p><div class="columns"><div><h3>01  Interpret distinct metrics</h3><p>For classical correlation PCA: vⱼₖ is an eigenvector coefficient; rⱼₖ = √λₖ vⱼₖ is a correlation; contribution = 100 vⱼₖ²; cos² = rⱼₖ². Contributions sum to 100% for a nonzero axis. Communality over retained axes is the sum of squared correlations. Do not apply correlation-PCA identities unchanged to other geometries.</p><pre><code>library(pcaLab)
+f &lt;- pca_fit(iris[,1:4], scale=TRUE, ncomp=3)
+m &lt;- pca_variable_metrics(f, 1:2)
+m$axis
+m$variable</code></pre><h3>02  Rank and screen</h3><p>Weighted contribution and communality are proportional in correlation PCA. Avoid double counting. Redundancy based on correlation does not imply biological equivalence.</p><pre><code>pca_variable_rank(f, 1:2)$ranking
+pca_variable_redundancy(f, 1:2,
+  threshold=.9)$groups</code></pre></div><div><h3>03  Display the right units</h3><p>Use signed correlation plots to show direction, contribution percentages for relative importance, and communality to show quality of representation. A contribution above 100/p is a descriptive reference, not significance.</p><pre><code>if (requireNamespace(&quot;ggplot2&quot;, quietly=TRUE)) {
+  pca_plot_variable(f,&quot;pareto&quot;,components=1)
+  pca_plot_variable(f,&quot;heatmap&quot;,
+    metric=&quot;correlation_loading&quot;)
+}</code></pre><h3>04  Uncertainty</h3><p>Use eligible aligned draws to estimate conditional intervals. A missing interval is not a zero contribution. For nearly tied axes emphasize the joint subspace rather than a deceptively precise axis-specific ranking.</p><pre><code>b &lt;- pca_boot_design(pca_boot_plan(f,&quot;iid&quot;,TRUE),
+  nboot=199, seed=7)
+a &lt;- pca_boot_align(b)
+v &lt;- pca_boot_variable_metrics(a)
+if (requireNamespace(&quot;ggplot2&quot;, quietly=TRUE))
+  pca_plot_variable(v,&quot;dot&quot;,
+    metric=&quot;contribution_pct&quot;)</code></pre></div></div><footer>Read next: v20, v22, v25, v34 · Source: Rd help and vignettes · Native R validation pending. <a href="pdf/08-variable-geometry-and-contributions.pdf">PDF</a></footer></section><section class="sheet" id="s09"><div class="kicker">pcaLab / QUICK REFERENCE · 09/12</div><h2>Ovalles–Collins selection criterion</h2><p class="sub">Apply a magnitude rule, evaluate sensitivity, then quantify bootstrap stability.</p><div class="columns"><div><h3>01  Original rule and extension</h3><p>For classical correlation PCA, select when |vⱼₖ| &gt; c/√λₖ, equivalently |rⱼₖ| &gt; c. The original c = 0.50; pcaLab extends it to 0.70. Equality is not selected. Only positive eligible eigenvalues permit interpretation. This is not a statistical test.</p><pre><code>library(pcaLab)
+f &lt;- pca_fit(iris[,1:4],scale=TRUE,ncomp=3)
+o &lt;- pca_ovalles_collins(f, 1:2, cutoff=.50)
+o$axis
+pca_ovalles_collins(f, 1:2, cutoff=.70)$axis</code></pre><h3>02  Sensitivity</h3><p>With a fixed PCA, the selected set cannot grow as c increases. Grid persistence is not a bootstrap probability. Compare the same components and units.</p><pre><code>s &lt;- pca_oc_sensitivity(f, 1:2, step=.01)
+s$axis
+if (requireNamespace(&quot;ggplot2&quot;, quietly=TRUE))
+  pca_plot_oc(f,&quot;trajectory&quot;)</code></pre></div><div><h3>03  Recalculate within each draw</h3><p>Re-estimate λ and coefficients for each draw. Selection frequency uses only eligible draws for the specific variable/component; failed or ineligible draws are not nonselections. Check both frequency and support.</p><pre><code>b &lt;- pca_boot_design(pca_boot_plan(f,&quot;iid&quot;,TRUE),
+  nboot=199, seed=7)
+a &lt;- pca_boot_align(b)
+z &lt;- pca_boot_oc(a, cutoffs=c(.50,.60,.70))
+z$axis
+if (requireNamespace(&quot;ggplot2&quot;, quietly=TRUE)) {
+  pca_plot_oc(z,&quot;frequency&quot;)
+  pca_plot_oc(z,&quot;eligibility&quot;)
+}</code></pre><h3>04  Report decisions</h3><p>Report cutoff, component, eigenvalue, sign, margin, number of eligible draws and stability warning. Bootstrap frequency is not a posterior probability or a p-value. The original source is Ovalles &amp; Collins (1988), SSSAJ 52:1430–1435; see the package bibliography for details.</p></div></div><footer>Read next: v21, v26, v35 · Source: Rd help and vignettes · Native R validation pending. <a href="pdf/09-ovalles-collins-selection-criterion.pdf">PDF</a></footer></section><section class="sheet" id="s10"><div class="kicker">pcaLab / QUICK REFERENCE · 10/12</div><h2>Scientific 2D and 3D graphics</h2><p class="sub">Choose the plot by the question, not by visual complexity.</p><div class="columns"><div><h3>01  Scores, biplots and groups</h3><p>A score plot displays projected observations. A biplot uses a particular scaling of scores and vectors; distances and angles must be interpreted within that scaling. Distinguish data ellipses and centroid confidence regions. A hull describes the observed boundary.</p><pre><code>library(pcaLab)
+f &lt;- pca_fit(iris[,1:4],scale=TRUE,ncomp=3)
+if (requireNamespace(&quot;ggplot2&quot;, quietly=TRUE)) {
+  pca_plot(f,&quot;scree&quot;)
+  pca_plot_cluster(pca_cluster_hierarchical(f,k=3),
+    &quot;dendrogram&quot;)
+}</code></pre><h3>02  Match variable plots to metrics</h3><p>Use dot/heatmap for signed loadings, Pareto for contributions, and separate support panels for uncertainty. The cumulative Pareto curve has no bootstrap interval in the current implementation.</p><pre><code>if (requireNamespace(&quot;ggplot2&quot;, quietly=TRUE))
+  pca_plot_variable(f,&quot;heatmap&quot;,
+    metric=&quot;correlation_loading&quot;)</code></pre></div><div><h3>03  Explore three dimensions</h3><p>Use plotly for interactive rotation; keep the geometry and vector scaling recorded. Select three eligible components. A cube aspect can visually distort distances relative to a data aspect. A static companion is needed for publication.</p><pre><code>if (requireNamespace(&quot;plotly&quot;, quietly=TRUE)) {
+  pca_plot_3d(f,group=iris$Species)
+  pca_plot_3d(f,&quot;biplot&quot;,vector_scale=3)
+}
+if (requireNamespace(&quot;ggplot2&quot;, quietly=TRUE))
+  pca_plot_3d_static(f,group=iris$Species)</code></pre><h3>04  Graphic checklist</h3><p>Label axes with variance fractions for the correct geometry. Provide sample size, grouping unit, scaling, cutoff, method and uncertainty type. Use accessible palettes; avoid overplotting. Do not change estimates when changing aesthetics.</p></div></div><footer>Read next: v32–v36 · Source: Rd help and vignettes · Native R validation pending. <a href="pdf/10-scientific-2d-and-3d-graphics.pdf">PDF</a></footer></section><section class="sheet" id="s11"><div class="kicker">pcaLab / QUICK REFERENCE · 11/12</div><h2>Publication export and reporting</h2><p class="sub">Export figures at physical dimensions and retain the numerical provenance.</p><div class="columns"><div><h3>01  Editorial settings</h3><p>Define output size in mm, base typography, palette, legend and dpi. For raster images, pixels = mm/25.4 × dpi. Resolution does not improve statistical accuracy. Vector PDF/SVG preserves scalable geometry where supported.</p><pre><code>library(pcaLab)
+f &lt;- pca_fit(iris[,1:4],scale=TRUE,ncomp=2)
+s &lt;- pca_plot_style(&quot;single_column&quot;, dpi=300)
+if (requireNamespace(&quot;ggplot2&quot;,quietly=TRUE)) {
+  p &lt;- pca_plot(f,&quot;scree&quot;)
+  path &lt;- tempfile(fileext=&quot;.pdf&quot;)
+  pca_export_figure(p,path,style=s)
+  pca_graphic_audit(path,style=s)
+}</code></pre><h3>02  Audit the export</h3><p>Use unique file destinations. Check physical dimensions, resolution, readable text and colors; an audit of file headers does not replace visual inspection. Archive figure inputs and scripts.</p></div><div><h3>03  Reproducible reports</h3><p>Generate reports from existing estimates, not a fresh stochastic fit. Store settings, package version, random seed and data identity. Observation-level tables can disclose data; enable them deliberately.</p><pre><code>r &lt;- pca_report_data(f, profile=&quot;scientific&quot;)
+pca_report_render(r, tempfile(fileext=&quot;.md&quot;),
+  figures=FALSE)
+if (requireNamespace(&quot;rmarkdown&quot;,quietly=TRUE) &amp;&amp;
+    rmarkdown::pandoc_available()) {
+  pca_report_render(r,tempfile(fileext=&quot;.html&quot;),
+    figures=FALSE)
+}</code></pre><h3>04  Evidence and limitations</h3><p>Distinguish independent numerical checks, native unit tests, benchmark accuracy, inference calibration and performance. Keep failed or unavailable cases in the ledger. HTML interactivity, DOCX/PDF generation and optional engines need local checks.</p></div></div><footer>Read next: v08, v37, v39 · Source: Rd help and vignettes · Native R validation pending. <a href="pdf/11-publication-export-and-reporting.pdf">PDF</a></footer></section><section class="sheet" id="s12"><div class="kicker">pcaLab / QUICK REFERENCE · 12/12</div><h2>Explorer, teaching and integrated workflow</h2><p class="sub">Use the same public API for interactive and scripted analyses.</p><div class="columns"><div><h3>01  Prepare a scientific workflow</h3><p>Import complete finite numeric responses, preserve metadata, choose the analysis unit and diagnose preprocessing. Explorer accepts a data frame and settings list. Start small, then reproduce with a scripted workflow.</p><pre><code>library(pcaLab)
+e &lt;- pca_explorer_analyze(iris,list(
+  variables=names(iris)[1:4],cluster=&quot;kmeans&quot;))
+r &lt;- pca_report_data(e,title=&quot;Iris analysis&quot;)
+pca_report_render(r,tempfile(fileext=&quot;.md&quot;),
+  figures=FALSE)</code></pre><h3>02  Teach using contrasts</h3><p>Vary one element at a time: scaling, angle, rank, cutoff or outliers. Ask students to predict the change before revealing the result. Synthetic scenarios illustrate concepts, not empirical crop conclusions.</p><pre><code>a &lt;- pca_teach_lab_data(&quot;mixed_units&quot;,
+  standardize=FALSE,rank=2)
+a$scaling
+b &lt;- pca_teach_lab_data(&quot;outlier&quot;,cutoff=.65,k=4)
+b$reconstruction$rows</code></pre></div><div><h3>03  Launch or construct apps</h3><p>Use run=FALSE for noninteractive smoke checks; interactive launch needs local Shiny and compatible dependencies. Keep data and settings under local control.</p><pre><code>if (requireNamespace(&quot;shiny&quot;,quietly=TRUE) &amp;&amp;
+    requireNamespace(&quot;ggplot2&quot;,quietly=TRUE)) {
+  app &lt;- pca_explorer_app(run=FALSE)
+  lab &lt;- pca_teach_lab_app(run=FALSE)
+  stopifnot(inherits(app,&quot;shiny.appobj&quot;),
+            inherits(lab,&quot;shiny.appobj&quot;))
+}</code></pre><h3>04  End-to-end checklist</h3><p>1. Define question and units. 2. Audit inputs and design. 3. Fit and select axes. 4. Inspect diagnostics. 5. Evaluate contributions and clustering. 6. Resample compatible units. 7. Export figures and report. 8. Archive scripts, seeds and failures. Compare methods using the same target, not just attractive plots.</p></div></div><footer>Read next: v00, v10, v38, v39 · Source: Rd help and vignettes · Native R validation pending. <a href="pdf/12-explorer-teaching-and-integrated-workflow.pdf">PDF</a></footer></section></main></html>

@@ -42,15 +42,22 @@ pca_parallel(
 List with observed eigenvalues, null envelopes, and selected
 dimensionality.
 
+## Note
+
+Individual experimental fits are rejected until design-aware inference
+or resampling is implemented.
+
 ## Examples
 
 ``` r
 # Horn parallel analysis with independent Gaussian reference variables
 pa <- pca_parallel(iris[, 1:4], nperm = 49, null = "normal", seed = 1)
 pa$k
-#> [1] 1
 # Column-wise permutation parallel analysis
 pa <- pca_parallel(iris[, 1:4], nperm = 49, null = "permutation", seed = 1)
 pa$k
-#> [1] 1
+
+# Sensitivity to the reference quantile, on a synthetic dataset.
+s <- pca_simulate(n = 80, p = 6, rank = 2, seed = 7)
+pca_parallel(s$data, nperm = 49, quantile = 0.90, seed = 7)$k
 ```

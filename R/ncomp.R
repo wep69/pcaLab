@@ -7,6 +7,16 @@
 #' bs <- pca_broken_stick(8)
 #' bs
 #' sum(bs)  # proportions sum to one
+#'
+#' # Two-dimensional reference.
+#' pca_broken_stick(2)
+#' # Reference in a larger variable space.
+#' head(pca_broken_stick(20))
+#'
+#' # Compare observed proportions with the reference at the same dimension.
+#' f <- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 4)
+#' cbind(observed = f$eigenvalues / sum(f$eigenvalues),
+#'       reference = pca_broken_stick(4))
 #' @export
 pca_broken_stick <- function(p) {
   p <- as.integer(p)
@@ -29,9 +39,15 @@ pca_broken_stick <- function(p) {
 #' # Column-wise permutation parallel analysis
 #' pa <- pca_parallel(iris[, 1:4], nperm = 49, null = "permutation", seed = 1)
 #' pa$k
+#'
+#' # Sensitivity to the reference quantile, on a synthetic dataset.
+#' s <- pca_simulate(n = 80, p = 6, rank = 2, seed = 7)
+#' pca_parallel(s$data, nperm = 49, quantile = 0.90, seed = 7)$k
+#' @note Individual experimental fits are rejected until design-aware inference or resampling is implemented.
 #' @export
 pca_parallel <- function(x, nperm = 499L, quantile = 0.95,
                          null = c("permutation", "normal"), seed = NULL) {
+  .pca_require_nonexperimental_resampling(x, "pca_parallel()")
   if (!is.null(seed)) set.seed(seed)
   null <- match.arg(null)
   if (inherits(x, "pca_fit")) {
@@ -104,8 +120,16 @@ pca_parallel <- function(x, nperm = 499L, quantile = 0.95,
 #' cv <- pca_cv(iris[, 1:4], kmax = 4, repeats = 5, seed = 1)
 #' cv$table
 #' cv$k
+#'
+#' # Smaller candidate rank and a different held-out fraction.
+#' pca_cv(iris[, 1:4], kmax = 2, repeats = 5, holdout = 0.20, seed = 2)$table
+#' # Simulated latent structure, with a bounded candidate rank.
+#' s <- pca_simulate(n = 60, p = 5, rank = 2, seed = 4)
+#' pca_cv(s$data, kmax = 3, repeats = 5, seed = 4)$table
+#' @note Individual experimental fits are rejected until design-aware inference or resampling is implemented.
 #' @export
 pca_cv <- function(x, kmax = NULL, repeats = 20L, holdout = 0.1, seed = NULL) {
+  .pca_require_nonexperimental_resampling(x, "pca_cv()")
   if (!is.null(seed)) set.seed(seed)
   if (inherits(x, "pca_fit")) {
     if (!x$method %in% c("classical", "randomized"))
@@ -185,6 +209,13 @@ pca_cv <- function(x, kmax = NULL, repeats = 20L, holdout = 0.1, seed = NULL) {
 #'                  nperm = 19, nboot = 20, seed = 1)
 #' sel$recommendations
 #' sel$consensus
+#'
+#' # Sensitivity to the cumulative variance target.
+#' pca_ncomp(fit, methods = "cumulative", cumulative_threshold = 0.80)$recommendations
+#' # Parallel analysis on a simulated low-rank example.
+#' s <- pca_simulate(n = 60, p = 5, rank = 2, seed = 7)
+#' pca_ncomp(s$data, methods = "parallel", nperm = 19, seed = 7)$recommendations
+#' @note Individual experimental fits currently support only scree and cumulative descriptive criteria.
 #' @export
 pca_ncomp <- function(x, methods = "all", cumulative_threshold = 0.90,
                       nperm = 199L, nboot = 100L, cv_folds = 5L, seed = NULL) {
@@ -228,6 +259,11 @@ pca_ncomp <- function(x, methods = "all", cumulative_threshold = 0.90,
     allowed <- setdiff(allowed, c("kaiser", "parallel", "permutation", "rmt", "ppca_bic"))
   if (fit$method %in% c("glmpca", "nlpca")) {
     .pca_stop("No universal Gaussian-PCA component-number rule is valid for method='", fit$method, "'. Use likelihood/deviance or method-specific validation for candidate latent ranks.")
+  }
+  if (.pca_is_experiment(fit)) {
+    allowed <- intersect(allowed, c("scree", "cumulative"))
+    if (!requested_all && any(!methods %in% allowed))
+      .pca_stop("Experimental fits currently support descriptive scree and cumulative criteria only.")
   }
   methods <- if (requested_all) allowed else intersect(methods, allowed)
   if (!length(methods)) {

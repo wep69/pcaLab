@@ -40,7 +40,18 @@ Computes visual cluster boundaries using Mahalanobis ellipses,
 convex hulls, or SVM decision surfaces.
 }
 \examples{
+set.seed(7)
 cl <- pca_cluster(iris[, 1:4], method = "kmeans", k = 3)
 bd <- pca_cluster_boundary(iris[, 1:4], cl$cluster, method = "ellipse")
 nrow(bd$boundaries)
+
+# Convex hulls rather than covariance ellipses.
+set.seed(7)
+cl <- pca_cluster(iris[, 1:4], method = "kmeans", k = 3)
+pca_cluster_boundary(iris[, 1:4], cl$cluster, method = "convex")
+# Change the descriptive ellipse coverage and number of vertices.
+pca_cluster_boundary(iris[, 1:4], cl$cluster, method = "ellipse",
+                     level = 0.80, npoints = 60)
 }
+
+\details{Label zero denotes noise and is rejected; explicitly subset non-noise rows before constructing boundaries.}

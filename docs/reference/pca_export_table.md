@@ -35,8 +35,13 @@ fit <- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 3)
 f <- tempfile(fileext = ".csv")
 pca_export_table(pca_table(fit, type = "eigenvalues"), f)
 utils::read.csv(f)
-#>   component eigenvalue explained_variance cumulative_variance
-#> 1       PC1  2.9184978         0.72962445           0.7296245
-#> 2       PC2  0.9140305         0.22850762           0.9581321
-#> 3       PC3  0.1467569         0.03668922           0.9948213
+
+# Tab-separated scores for downstream analysis.
+f <- tempfile(fileext = ".tsv")
+pca_export_table(pca_table(fit, "scores"), f)
+head(utils::read.delim(f)); unlink(f)
+# Markdown summary with controlled display precision.
+f <- tempfile(fileext = ".md")
+pca_export_table(pca_table(fit, "eigenvalues"), f, digits = 3)
+head(readLines(f)); unlink(f)
 ```

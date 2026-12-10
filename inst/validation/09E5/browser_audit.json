@@ -1,0 +1,125 @@
+{
+  "file_navigation": {
+    "pages": [
+      {
+        "path": "index.html",
+        "status": "failed",
+        "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///mnt/data/e5_work/pcaLab/docs/index.html\nCall log:\n  - navigating to \"file:///mnt/data/e5_work/pcaLab/docs/index.html\", waiting until \"load\"\n"
+      },
+      {
+        "path": "reference/index.html",
+        "status": "failed",
+        "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///mnt/data/e5_work/pcaLab/docs/reference/index.html\nCall log:\n  - navigating to \"file:///mnt/data/e5_work/pcaLab/docs/reference/index.html\", waiting until \"load\"\n"
+      },
+      {
+        "path": "reference/pca_adjusted_means.html",
+        "status": "failed",
+        "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///mnt/data/e5_work/pcaLab/docs/reference/pca_adjusted_means.html\nCall log:\n  - navigating to \"file:///mnt/data/e5_work/pcaLab/docs/reference/pca_adjusted_means.html\", waiting until \"load\"\n"
+      },
+      {
+        "path": "reference/print.pca_cluster.html",
+        "status": "failed",
+        "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///mnt/data/e5_work/pcaLab/docs/reference/print.pca_cluster.html\nCall log:\n  - navigating to \"file:///mnt/data/e5_work/pcaLab/docs/reference/print.pca_cluster.html\", waiting until \"load\"\n"
+      },
+      {
+        "path": "articles/index.html",
+        "status": "failed",
+        "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///mnt/data/e5_work/pcaLab/docs/articles/index.html\nCall log:\n  - navigating to \"file:///mnt/data/e5_work/pcaLab/docs/articles/index.html\", waiting until \"load\"\n"
+      },
+      {
+        "path": "articles/v00-start-here-integrated-workflow.html",
+        "status": "failed",
+        "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///mnt/data/e5_work/pcaLab/docs/articles/v00-start-here-integrated-workflow.html\nCall log:\n  - navigating to \"file:///mnt/data/e5_work/pcaLab/docs/articles/v00-start-here-integrated-workflow.html\", waiting until \"load\"\n"
+      },
+      {
+        "path": "resources/index.html",
+        "status": "failed",
+        "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///mnt/data/e5_work/pcaLab/docs/resources/index.html\nCall log:\n  - navigating to \"file:///mnt/data/e5_work/pcaLab/docs/resources/index.html\", waiting until \"load\"\n"
+      },
+      {
+        "path": "manual/pcaLab_reference_manual.html",
+        "status": "failed",
+        "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///mnt/data/e5_work/pcaLab/docs/manual/pcaLab_reference_manual.html\nCall log:\n  - navigating to \"file:///mnt/data/e5_work/pcaLab/docs/manual/pcaLab_reference_manual.html\", waiting until \"load\"\n"
+      },
+      {
+        "path": "cheatsheets/index.html",
+        "status": "failed",
+        "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///mnt/data/e5_work/pcaLab/docs/cheatsheets/index.html\nCall log:\n  - navigating to \"file:///mnt/data/e5_work/pcaLab/docs/cheatsheets/index.html\", waiting until \"load\"\n"
+      },
+      {
+        "path": "atlas/index.html",
+        "status": "failed",
+        "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///mnt/data/e5_work/pcaLab/docs/atlas/index.html\nCall log:\n  - navigating to \"file:///mnt/data/e5_work/pcaLab/docs/atlas/index.html\", waiting until \"load\"\n"
+      }
+    ],
+    "page_errors": []
+  },
+  "content_rendering": [
+    {
+      "path": "index.html",
+      "title": "Principal component analysis, from geometry to scientific workflows | pcaLab",
+      "status": "rendered",
+      "broken_images": 0
+    },
+    {
+      "path": "reference/index.html",
+      "title": "Function reference | pcaLab",
+      "status": "rendered",
+      "broken_images": 0,
+      "search_matches": 1
+    },
+    {
+      "path": "reference/pca_adjusted_means.html",
+      "title": "pca_adjusted_means | pcaLab",
+      "status": "rendered",
+      "broken_images": 0
+    },
+    {
+      "path": "reference/print.pca_cluster.html",
+      "title": "print.pca_cluster | pcaLab",
+      "status": "rendered",
+      "broken_images": 0
+    },
+    {
+      "path": "articles/index.html",
+      "title": "pcaLab integrated reading collection",
+      "status": "rendered",
+      "broken_images": 0
+    },
+    {
+      "path": "articles/v00-start-here-integrated-workflow.html",
+      "title": "Principal Component Analysis: From Mathematical Foundations to Advanced Agricultural and Experimental Applications with pcaLab",
+      "status": "rendered",
+      "broken_images": 0
+    },
+    {
+      "path": "resources/index.html",
+      "title": "Documentation library | pcaLab",
+      "status": "rendered",
+      "broken_images": 0
+    },
+    {
+      "path": "manual/pcaLab_reference_manual.html",
+      "title": "pcaLab reference manual 0.8.0.9021",
+      "status": "rendered",
+      "broken_images": 0
+    },
+    {
+      "path": "cheatsheets/index.html",
+      "title": "pcaLab quick reference",
+      "status": "rendered",
+      "broken_images": 0
+    },
+    {
+      "path": "atlas/index.html",
+      "title": "pcaLab scientific figure atlas",
+      "status": "rendered",
+      "broken_images": 222
+    }
+  ],
+  "page_errors": [],
+  "atlas_eager_decode": {
+    "total": 225,
+    "decoded": 225
+  }
+}

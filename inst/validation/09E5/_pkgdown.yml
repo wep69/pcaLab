@@ -1,0 +1,237 @@
+template:
+  bootstrap: 5
+  light-switch: true
+  bslib:
+    primary: '#17685D'
+url: https://wep69.github.io/pcaLab
+reference:
+- title: Package overview
+  contents:
+  - pcaLab-package
+- title: Core PCA and data contracts
+  contents:
+  - pca_fit
+  - pca_preprocess
+  - pca_reconstruct
+  - pca_data
+  - pca_validate_data
+  - pca_object_audit
+  - pca_upgrade_fit
+  - pca_doctor
+  - pca_capabilities
+  - pca_simulate
+  - pca_example_agronomy
+- title: Experimental designs and supplementary profiles
+  contents:
+  - pca_design
+  - pca_validate_design
+  - pca_design_audit
+  - pca_attach_design
+  - pca_experiment
+  - pca_experiment_scores
+  - pca_aggregate
+  - pca_adjusted_means
+  - pca_project_replicates
+  - pca_project_centroids
+  - pca_compare_levels
+  - pca_supplementary
+  - pca_group
+- title: Structured and incremental PCA
+  contents:
+  - pca_asca
+  - pca_asca_scores
+  - pca_within_between
+  - pca_multiblock
+  - pca_incremental_init
+  - pca_incremental_update
+  - pca_incremental_finalize
+- title: Dimensionality, diagnostics and inference
+  contents:
+  - pca_ncomp
+  - pca_parallel
+  - pca_cv
+  - pca_broken_stick
+  - pca_test
+  - pca_associate
+  - pca_diagnose
+  - pca_compare
+- title: Variable metrics and Ovalles-Collins
+  contents:
+  - pca_variable_metrics
+  - pca_ovalles_collins
+  - pca_oc_sensitivity
+  - pca_variable_rank
+  - pca_variable_redundancy
+  - pca_variable_consensus
+- title: Bootstrap, alignment and stability
+  contents:
+  - pca_boot
+  - pca_boot_plan
+  - pca_boot_control
+  - pca_boot_sample
+  - pca_boot_design
+  - pca_align_draw
+  - pca_boot_align
+  - pca_boot_variable_metrics
+  - pca_boot_oc
+  - pca_stability
+- title: Clustering and consensus
+  contents:
+  - pca_cluster
+  - pca_cluster_hierarchical
+  - pca_cluster_partition
+  - pca_cluster_density
+  - pca_cluster_probabilistic
+  - pca_cluster_fuzzy
+  - pca_cluster_validate
+  - pca_cluster_grid
+  - pca_cluster_evaluate
+  - pca_cluster_compare
+  - pca_cluster_stability
+  - pca_boot_cluster
+  - pca_cluster_consensus
+  - pca_cluster_boundary
+  - pca_cluster_labels
+  - pca_cluster_report
+- title: Scientific graphics and interactive geometry
+  contents:
+  - pca_plot
+  - pca_theme_publication
+  - pca_plot_style
+  - pca_plot_palette
+  - pca_style_plot
+  - pca_experiment_plot_data
+  - pca_plot_experiment
+  - pca_plot_experiment_compare
+  - pca_cluster_plot_data
+  - pca_plot_cluster
+  - pca_plot_cluster_compare
+  - pca_variable_plot_data
+  - pca_plot_variable
+  - pca_plot_variable_compare
+  - pca_oc_plot_data
+  - pca_plot_oc
+  - pca_plot_oc_compare
+  - pca_3d_data
+  - pca_plot_3d
+  - pca_plot_3d_static
+  - pca_tour
+  - pca_tour_compare
+- title: Export and reproducible reporting
+  contents:
+  - pca_export_plot
+  - pca_export_figure
+  - pca_export_batch
+  - pca_graphic_audit
+  - pca_table
+  - pca_export_table
+  - pca_report
+  - pca_report_data
+  - pca_report_render
+- title: Explorer and teaching
+  contents:
+  - pca_teach_app
+  - pca_teach_rotation
+  - pca_teach_variance
+  - pca_teach_eigen
+  - pca_teach_svd
+  - pca_teach_scores
+  - pca_teach_loadings
+  - pca_teach_reconstruction
+  - pca_teach_scaling
+  - pca_teach_ncomp
+  - pca_teach_biplot
+  - pca_explorer_analyze
+  - pca_explorer_app
+  - pca_teach_lab_data
+  - pca_teach_lab_app
+articles:
+- title: Start here
+  contents:
+  - v00-start-here-integrated-workflow
+- title: Foundations and methods
+  contents:
+  - v01-foundations-eigen-svd-and-reconstruction
+  - v02-classical-preprocessing-interpretation
+  - v03-dimension-inference-bootstrap-stability
+  - v04-diagnostics-robust-sparse-rpca
+  - v05-missing-probabilistic-high-dimensional
+  - v06-nonlinear-generalized-special-geometries
+  - v07-structured-experimental-streaming-pca
+  - v08-tours-publication-reporting
+  - v09-method-choice-limitations-validation
+  - v10-teaching-lab-course-sequence
+  - v11-clustering
+- title: Data and experimental designs
+  contents:
+  - v12-data-contracts
+  - v13-design-contracts
+  - v14-observations-and-means
+  - v15-adjusted-profiles
+  - v16-effect-decomposition
+  - v17-supplementary-projections
+- title: Dimensionality and variable interpretation
+  contents:
+  - v18-dimension-selection
+  - v19-permutation-inference
+  - v20-variable-geometry
+  - v21-ovalles-collins
+  - v22-ranking-and-redundancy
+- title: Bootstrap and uncertainty
+  contents:
+  - v23-design-bootstrap
+  - v24-alignment-and-subspaces
+  - v25-bootstrap-variable-uncertainty
+  - v26-bootstrap-oc
+- title: Clustering
+  contents:
+  - v27-hierarchical-clustering
+  - v28-partition-density-clustering
+  - v29-soft-clustering
+  - v30-cluster-validation
+  - v31-cluster-bootstrap-consensus
+- title: Scientific graphics and applications
+  contents:
+  - v32-experimental-graphics
+  - v33-cluster-graphics
+  - v34-variable-graphics
+  - v35-oc-graphics
+  - v36-interactive-3d
+  - v37-editorial-export
+  - v38-explorer-and-teaching
+  - v39-scientific-reports-benchmarks
+navbar:
+  structure:
+    left:
+    - intro
+    - reference
+    - articles
+    - resources
+    - news
+    right:
+    - search
+    - github
+    - lightswitch
+  components:
+    intro:
+      text: Start here
+      href: articles/v00-start-here-integrated-workflow.html
+    resources:
+      text: Resources
+      menu:
+      - text: Documentation library
+        href: resources/index.html
+      - text: Reference manual
+        href: manual/pcaLab_reference_manual.html
+      - text: Contrasting examples
+        href: manual/pcaLab_contrasting_examples.html
+      - text: Cheatsheets
+        href: cheatsheets/index.html
+      - text: Scientific atlas
+        href: atlas/index.html
+      - text: Reading edition and exercises
+        href: reading/index.html
+    github:
+      icon: fab fa-github
+      href: https://github.com/wep69/pcaLab
+      aria-label: Source repository

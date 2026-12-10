@@ -1,0 +1,32 @@
+---
+title: "Chapter title"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Chapter title}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval=FALSE, collapse=TRUE, comment="#>")
+```
+
+> Execution status: R chunks are not executed in the reading edition; independent calculations are labeled.
+
+# Scientific motivation
+# Learning objectives
+# Conceptual foundations
+# Mathematical formulation
+# Assumptions, estimand and data requirements
+# Worked numerical example
+# Implementation in R
+# Contrasting case studies
+## Basic case
+## Applied agronomy case
+## Advanced or boundary case
+# Scientific visualization
+# Diagnostics and sensitivity
+# Limitations and common mistakes
+# Scientific reporting
+# Exercises and worked solutions
+# API, reproducibility and references

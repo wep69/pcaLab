@@ -64,7 +64,7 @@ interpretation boundaries.
 
 A high-level workflow is:
 
-``` text
+```text
 Data audit
   -> scientifically defensible preprocessing
   -> PCA family selection

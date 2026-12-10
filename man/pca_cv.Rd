@@ -27,4 +27,12 @@ Masked cross-validation for PCA dimensionality
 cv <- pca_cv(iris[, 1:4], kmax = 4, repeats = 5, seed = 1)
 cv$table
 cv$k
+
+# Smaller candidate rank and a different held-out fraction.
+pca_cv(iris[, 1:4], kmax = 2, repeats = 5, holdout = 0.20, seed = 2)$table
+# Simulated latent structure, with a bounded candidate rank.
+s <- pca_simulate(n = 60, p = 5, rank = 2, seed = 4)
+pca_cv(s$data, kmax = 3, repeats = 5, seed = 4)$table
 }
+
+\note{Individual experimental fits are rejected until design-aware inference or resampling is implemented.}

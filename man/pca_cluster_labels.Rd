@@ -38,7 +38,12 @@ either from observation names, cluster means, group titles, or a custom
 external list.
 }
 \examples{
+set.seed(7)
 cl <- pca_cluster(iris[, 1:4], method = "kmeans", k = 3)
 pca_cluster_labels(iris[, 1:4], cl$cluster, type = "group")
 pca_cluster_labels(iris[, 1:4], cl$cluster, type = "mean")
+
+# External labels aligned to observations.
+pca_cluster_labels(iris[, 1:4], cl$cluster, type = "external",
+                   labels = as.character(iris$Species))
 }

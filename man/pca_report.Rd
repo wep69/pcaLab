@@ -40,4 +40,10 @@ fit <- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 3)
 f <- tempfile(fileext = ".md")
 pca_report(fit, f)
 writeLines(head(readLines(f), 6))
+
+# A brief report without diagnostics or variable details.
+pca_report(fit, include_diagnostics = FALSE, include_variable_table = FALSE)
+# Include a descriptive component-selection summary.
+sel <- pca_ncomp(fit, methods = "cumulative")
+pca_report(fit, selection = sel)
 }

@@ -18,12 +18,21 @@ pca_teach_eigen(data = NULL, scale = FALSE)
 
   Standardize before building the covariance/correlation matrix.
 
+## Value
+
+An object of class pca_teaching. Its data list contains the covariance
+or correlation matrix, eigenvalues, eigenvectors, and norms of the
+eigen-equation residuals.
+
 ## Examples
 
 ``` r
 t <- pca_teach_eigen(iris[, 1:4], scale = TRUE)
 t$data$eigenvalues
-#> [1] 2.91849782 0.91403047 0.14675688 0.02071484
 max(t$data$eigen_equation_residual)
-#> [1] 2.071094e-15
+
+# Default two-variable teaching data.
+pca_teach_eigen()$data$eigenvalues
+# Covariance matrix instead of correlation matrix.
+pca_teach_eigen(iris[, 1:4], scale = FALSE)$data$eigenvalues
 ```

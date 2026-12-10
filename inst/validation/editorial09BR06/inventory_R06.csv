@@ -1,0 +1,6 @@
+id,file,title,baseline_R05_words,narrative_words,added_words,ratio_to_main,word_gate,new_figures,new_cases,new_exercises,new_R_blocks,mathml,html_bytes
+18,v18-dimension-selection.Rmd,Dimensionality selection and validation leakage,1163,6424,5261,0.517147,PASS,5,3,5,3,44,245487
+19,v19-permutation-inference.Rmd,Permutation inference and variable associations,828,6383,5555,0.513846,PASS,5,3,5,3,45,219696
+20,v20-variable-geometry.Rmd,"Eigenvectors, correlations and contribution geometry",992,6265,5273,0.504347,PASS,5,3,5,4,79,236339
+21,v21-ovalles-collins.Rmd,Ovalles-Collins screening and cutoff sensitivity,1594,6317,4723,0.508533,PASS,5,3,5,3,56,232971
+22,v22-ranking-and-redundancy.Rmd,"Variable ranking, redundancy and consensus",1065,6445,5380,0.518838,PASS,5,3,5,4,34,209785

@@ -1,0 +1,3 @@
+/* pcaLab documentation accessibility: retain Bootstrap defaults. */
+pre { overflow-x: auto; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }

@@ -1,0 +1,15 @@
+method,Rd,status
+print.pca_fit,pca_fit.Rd,alias_present
+summary.pca_fit,pca_fit.Rd,alias_present
+print.summary.pca_fit,pca_fit.Rd,alias_present
+predict.pca_fit,pca_fit.Rd,alias_present
+fitted.pca_fit,pca_fit.Rd,alias_present
+residuals.pca_fit,pca_fit.Rd,alias_present
+plot.pca_fit,pca_fit.Rd,alias_present
+print.pca_cluster,pca_cluster.Rd,alias_present
+print.pca_cluster_evaluate,pca_cluster_evaluate.Rd,alias_present
+print.pca_cluster_compare,pca_cluster_compare.Rd,alias_present
+print.pca_cluster_stability,pca_cluster_stability.Rd,alias_present
+print.pca_cluster_report,pca_cluster_report.Rd,alias_present
+print.pca_data,pca_data.Rd,alias_present
+print.pca_design,pca_design.Rd,alias_present

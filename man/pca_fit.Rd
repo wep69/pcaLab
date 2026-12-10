@@ -40,7 +40,7 @@ pca_fit(
 \method{plot}{pca_fit}(x, ...)
 }
 \arguments{
-\item{data}{Numeric matrix/data frame, except where an engine documents a specialized input.}
+\item{data}{Numeric matrix/data frame, or a \code{pca_data} object for ordinary matrix engines. Specialized engines use their documented input.}
 
 \item{method}{PCA engine. See \code{pca_capabilities()}.}
 
@@ -62,7 +62,7 @@ pca_fit(
 
 \item{original_scale}{Return residuals in the original measurement scale.}
 
-\item{newdata}{New observations with the original variables.}
+\item{newdata}{New observations with the original variables. Named columns must match the training variables; unnamed matrices are allowed only for the canonical V1, V2, ... naming convention.}
 }
 \value{
 An object of class \code{pca_fit}.
@@ -83,4 +83,9 @@ pca_fit(iris[, 1:4], method = "weighted", ncomp = 2,
 # Compositional PCA on a small parts matrix
 parts <- matrix(c(1, 2, 3, 2, 5, 4, 4, 3, 2), nrow = 3, byrow = TRUE)
 pca_fit(parts, method = "compositional", coordinate = "ilr", ncomp = 2)
+
+# Synthetic agronomy with heterogeneous physical units.
+ex <- pca_example_agronomy(seed = 7)
+fa <- pca_fit(ex$data, scale = TRUE, ncomp = 2)
+summary(fa)
 }

@@ -1,0 +1,27 @@
+chapter,case,metric,value
+6,G07,kernel_centering_max_abs_error,8.881784197001252e-16
+6,G07,single_batch_projection_max_abs_error,5.551115123125783e-17
+6,zero illustration,clr_distance_delta_0.01,1.957873291662626
+6,zero illustration,first_ratio_delta_0.01,-5.303304908059076
+6,zero illustration,clr_distance_delta_0.1,0.5659523030068884
+6,zero illustration,first_ratio_delta_0.1,-3.044522437723423
+6,zero illustration,clr_distance_delta_0.5,0.14886492775168408
+6,zero illustration,first_ratio_delta_0.5,-1.6094379124341003
+7,G04,full_rank,6.0
+7,G04,missing_cell_rank,5.0
+7,G04,additive_missing_cell_rank,4.0
+7,G07,whole_block_duplication_error,6.938893903907228e-18
+7,G07,one_column_duplication_change,0.011450299703930286
+8,G07,pair_retained_fraction_min,0.0018415035097970615
+8,G07,pair_retained_fraction_q25,0.6858936455671951
+8,G07,pair_retained_fraction_median,0.8720492313134038
+8,G07,pair_retained_fraction_q75,0.9542464850204879
+8,G07,pair_retained_fraction_max,0.9999214905144144
+8,G07,distance_weighted_fraction,0.8736463974012353
+9,G06,heldout_plots,3.0
+9,G06,heldout_rows,15.0
+10,G07,correlation_identity_error,9.992007221626409e-16
+11,G09,whitened_covariance_error,4.440892098500626e-16
+11,G09,distance_correlation,0.9968704146251282
+11,G09,ward_merge_ss_increase,2.5797185528747306
+11,G09,ward_identity_abs_error,8.881784197001252e-16

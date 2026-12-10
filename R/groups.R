@@ -31,6 +31,15 @@
 #' grp$centroids
 #' head(grp$regions)
 #' # group labels remain supplementary to the unsupervised fit
+#'
+#' # Centroids only, with no regions.
+#' ex <- pca_example_agronomy(seed = 7)
+#' f_ag <- pca_fit(ex$data, scale = TRUE, ncomp = 2)
+#' pca_group(f_ag, ex$metadata$treatment, region = "none")$centroids
+#' # Descriptive regions in another retained plane.
+#' pca_group(fit, iris$Species, dims = c(1, 3), region = "data_chisq",
+#'           level = 0.80)$regions
+#' @note For individual experimental fits, only none and data_chisq descriptive regions are available.
 #' @export
 pca_group <- function(fit, group, dims=c(1,2),
                       region=c("mean_chisq","data_chisq","bootstrap","circle_chisq","none"),
@@ -38,7 +47,10 @@ pca_group <- function(fit, group, dims=c(1,2),
   stopifnot(inherits(fit,"pca_fit"))
   if(length(group)!=nrow(fit$scores)) .pca_stop("group must have one value per observation.")
   dims<-as.integer(dims); if(length(dims)!=2L||any(dims<1|dims>fit$ncomp)) .pca_stop("dims must identify two retained PCs.")
-  region<-match.arg(region); if(!is.null(seed)) set.seed(seed)
+  region<-match.arg(region)
+  if (region %in% c("mean_chisq", "bootstrap", "circle_chisq"))
+    .pca_require_nonexperimental_resampling(fit, "pca_group() confidence region")
+  if(!is.null(seed)) set.seed(seed)
   S<-fit$scores[,dims,drop=FALSE]; g<-as.factor(group)
   cents<-do.call(rbind,lapply(levels(g),function(lev){
     z<-S[g==lev,,drop=FALSE]

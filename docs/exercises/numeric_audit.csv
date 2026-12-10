@@ -1,0 +1,61 @@
+exercise,quantity,computed,source_target,max_abs_error,tolerance,passed,scope
+V00-01,covariance spectrum,"[0.666666666666667, 6.0]","[0.6666666666666666, 6.0]",3.3306690738754696e-16,1e-09,True,independent selected arithmetic or algebra
+V00-02,rank ceilings,"[2.0, 7.0]","[2.0, 7.0]",0.0,1e-09,True,independent selected arithmetic or algebra
+V00-03,absolute loading and contribution,"[0.6, 25.0]","[0.6, 25.0]",0.0,1e-09,True,independent selected arithmetic or algebra
+V00-04,"frequency and eligibility, emission and coverage","[0.8, 0.75, 0.9333333333333333, 0.84]","[0.8, 0.75, 0.9333, 0.84]",3.333333333332966e-05,5e-05,True,independent selected arithmetic or algebra
+V01-04,residual loss,1.8019609728144315,1.801961,2.7185568463039544e-08,1e-06,True,independent selected arithmetic or algebra
+V03-04,corrected p and minimum,"[0.025, 0.005]","[0.025, 0.005]",0.0,1e-09,True,independent selected arithmetic or algebra
+V03-05,"emission, conditional, joint","[0.95, 0.9912280701754386, 0.9416666666666667]","[0.95, 0.99123, 0.94167]",3.3333333333551707e-06,1e-05,True,independent selected arithmetic or algebra
+V04-04,score distance,3.605551275463989,3.606,0.00044872453601074724,0.001,True,independent selected arithmetic or algebra
+V06-03,clr distance,1.1102230246251565e-16,0.0,1.1102230246251565e-16,1e-09,True,independent selected arithmetic or algebra
+V08-04,pixels,"[2008.0, 1535.0]","[2008.0, 1535.0]",0.0,1e-09,True,independent selected arithmetic or algebra
+V10-04,reconstruction SSE,1.801960972814431,1.80196,9.728144310106046e-07,1e-05,True,independent selected arithmetic or algebra
+V11-02,Ward increment,22.5,22.5,0.0,1e-09,True,independent selected arithmetic or algebra
+V11-04,ARI invariant,1.0,1.0,0.0,1e-09,True,independent selected arithmetic or algebra
+V12-02,complete rows,21.0,21.0,0.0,1e-09,True,independent selected arithmetic or algebra
+V13-01,plots and readings,"[24.0, 72.0]","[24.0, 72.0]",0.0,1e-09,True,independent selected arithmetic or algebra
+V13-02,"whole plots, subplots, water error df","[8.0, 24.0, 3.0]","[8.0, 24.0, 3.0]",0.0,1e-09,True,independent selected arithmetic or algebra
+V13-03,design effect and equivalent row count,"[3.4, 17.647058823529413]","[3.4, 17.65]",0.0029411764705855603,0.005,True,independent selected arithmetic or algebra
+V14-01,leading variance share,0.8,0.8,0.0,1e-09,True,independent selected arithmetic or algebra
+V14-03,ordinary and weighted means,"[5.333333333333333, 6.5]","[5.333333333333333, 6.5]",0.0,1e-09,True,independent selected arithmetic or algebra
+V14-04,equal-row/unit averages,"[5.333333333333333, 6.5]","[5.333333333333333, 6.5]",0.0,1e-09,True,independent selected arithmetic or algebra
+V14-05,log gap,0.2938933324510593,0.29389,3.33245105932356e-06,1e-05,True,independent selected arithmetic or algebra
+V15-01,parameters and residual df,"[10.0, 20.0]","[10.0, 20.0]",0.0,1e-09,True,independent selected arithmetic or algebra
+V15-03,SE of difference,0.3,0.3,0.0,1e-09,True,independent selected arithmetic or algebra
+V16-01,standardized inertia,92.0,92.0,0.0,1e-09,True,independent selected arithmetic or algebra
+V16-02,effect and total shares,"[0.75, 0.1875, 0.25]","[0.75, 0.1875, 0.25]",0.0,1e-09,True,independent selected arithmetic or algebra
+V16-03,sum squared norm,26.0,26.0,0.0,1e-09,True,independent selected arithmetic or algebra
+V17-02,retained and full distance,"[0.0, 5.0]","[0.0, 5.0]",0.0,1e-09,True,independent selected arithmetic or algebra
+V19-01,global statistics,"[0.31999999999999995, 0.39999999999999997]","[0.32, 0.4]",5.551115123125783e-17,1e-09,True,independent selected arithmetic or algebra
+V20-01,variable geometry,"[16.000000000000004, 0.632455532033676, 0.4000000000000001]","[16.0, 0.63246, 0.4]",4.467966324028794e-06,1e-05,True,independent selected arithmetic or algebra
+V21-01,critical cutoff and contribution,"[0.6008327554319921, 14.44]","[0.60083, 14.44]",2.7554319921296866e-06,1e-05,True,independent selected arithmetic or algebra
+V21-04,strict count bound,"[2.0, 1.0]","[2.0, 1.0]",0.0,1e-09,True,independent selected arithmetic or algebra
+V21-05,frequency and support,"[0.7, 0.7, 0.49]","[0.7, 0.7, 0.49]",0.0,1e-09,True,independent selected arithmetic or algebra
+V22-01,weighted share,20.0,20.0,0.0,1e-09,True,independent selected arithmetic or algebra
+V23-01,distinct blocks,3.9906121399176953,3.990612,1.3991769520771413e-07,1e-06,True,independent selected arithmetic or algebra
+V23-05,eligibility,0.77,0.77,0.0,1e-09,True,independent selected arithmetic or algebra
+V24-03,mean cos squared and projector norm,"[0.875, 0.7071067811865475]","[0.875, 0.7071]",6.78118654751092e-06,1e-05,True,independent selected arithmetic or algebra
+V24-04,rotated covariance spectrum,"[1.0, 2.0]","[1.0, 2.0]",0.0,1e-09,True,independent selected arithmetic or algebra
+V25-02,type 7 interval,"[10.2, 23.6]","[10.2, 23.6]",0.0,1e-09,True,independent selected arithmetic or algebra
+V25-03,coverage rates,"[0.9, 0.95, 0.855]","[0.9, 0.95, 0.855]",0.0,1e-09,True,independent selected arithmetic or algebra
+V26-03,any and all,"[0.9, 0.3]","[0.9, 0.3]",0.0,1e-09,True,independent selected arithmetic or algebra
+V27-01,retained and full distance,"[5.0, 13.0]","[5.0, 13.0]",0.0,1e-09,True,independent selected arithmetic or algebra
+V27-02,Ward increment,30.0,30.0,0.0,1e-09,True,independent selected arithmetic or algebra
+V27-03,linkage updates,"[6.0, 5.0]","[6.0, 5.0]",0.0,1e-09,True,independent selected arithmetic or algebra
+V28-01,mean and minimum squared loss,"[3.75, 92.75]","[3.75, 92.75]",0.0,1e-09,True,independent selected arithmetic or algebra
+V28-05,hypergeometric probability,0.7733725339739158,0.77,0.0033725339739157922,0.01,True,independent selected arithmetic or algebra
+V29-01,responsibilities,"[0.48275862068965514, 0.5172413793103449]","[0.483, 0.517]",0.00024137931034484694,0.001,True,independent selected arithmetic or algebra
+V29-02,fuzzy memberships,"[0.8999999999999999, 0.75]","[0.9, 0.75]",1.1102230246251565e-16,1e-09,True,independent selected arithmetic or algebra
+V30-01,silhouette,0.3333333333333333,0.3333333333333333,0.0,1e-09,True,independent selected arithmetic or algebra
+V30-03,ARI,-0.5,-0.5,0.0,1e-09,True,independent selected arithmetic or algebra
+V31-03,best Jaccard,0.4,0.4,0.0,1e-09,True,independent selected arithmetic or algebra
+V31-04,joint support,80.1109746696589,80.0,0.11097466965890135,1,True,independent selected arithmetic or algebra
+V32-05,observed segments,7.0,7.0,0.0,1e-09,True,independent selected arithmetic or algebra
+V33-04,coassociation,0.6,0.6,0.0,1e-09,True,independent selected arithmetic or algebra
+V34-01,"loading, contribution, squared correlation","[-0.6000000000000001, 16.000000000000004, 0.3600000000000001]","[-0.6, 16.0, 0.36]",3.552713678800501e-15,1e-09,True,independent selected arithmetic or algebra
+V35-03,strict grid and persistence,"[14.0, 0.7]","[14.0, 0.7]",0.0,1e-09,True,independent selected arithmetic or algebra
+V35-05,squared correlations,1.3205000000000002,1.3205,2.220446049250313e-16,1e-09,True,independent selected arithmetic or algebra
+V36-03,reconstruction and scaled product,"[0.6000000000000001, 1.8000000000000005]","[0.6, 1.8]",4.440892098500626e-16,1e-09,True,independent selected arithmetic or algebra
+V37-01,pixel counts,"[3082280.0, 12333136.0]","[3082280.0, 12333136.0]",0.0,1e-09,True,independent selected arithmetic or algebra
+V38-03,Rayleigh quotients,"[1.6, 0.4]","[1.6, 0.4]",0.0,1e-09,True,independent selected arithmetic or algebra
+V39-02,planned replicates,1900.0,1900.0,0.0,1e-09,True,independent selected arithmetic or algebra

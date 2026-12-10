@@ -26,20 +26,29 @@ pca_tour_compare(fit, dims = c(1, 2), max_bases = 50L, angle = pi/8)
 
   Local-tour radius.
 
+## Value
+
+A list with pca_basis, local, guided, grand, and note, containing the
+reference PCA basis, three saved tour histories, and an interpretation
+note.
+
 ## Examples
 
 ``` r
 if (requireNamespace("tourr", quietly = TRUE)) {
+  set.seed(7)
   fit <- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 4)
   tc <- pca_tour_compare(fit, max_bases = 10)
   length(tc$local)
   length(tc$grand)
 }
-#> No better bases found after 25 tries.  Giving up.
-#> Final projection: 
-#>  0.521  -0.377  
-#> -0.269  -0.923  
-#>  0.580  -0.024  
-#>  0.565  -0.067  
-#> [1] 10
+
+if (requireNamespace("tourr", quietly = TRUE)) {
+  set.seed(7)
+  fit <- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 4)
+  # Anchor the comparison in a different retained plane.
+  pca_tour_compare(fit, dims = c(1, 3), max_bases = 5)$pca_basis
+  # Restrict the local tour to smaller rotations.
+  pca_tour_compare(fit, max_bases = 5, angle = pi/16)$pca_basis
+}
 ```

@@ -16,7 +16,7 @@ test_that("dynamic PCA creates lag-embedded variables", {
 test_that("ASCA returns effect matrices", {
   set.seed(1); design <- data.frame(A=factor(rep(1:2,each=10)),B=factor(rep(1:2,10)))
   Y <- cbind(y1=rnorm(20)+as.numeric(design$A),y2=rnorm(20)+2*as.numeric(design$B))
-  z <- pca_asca(Y,~A+B,design,ncomp=1,nperm=9,seed=1)
+  z <- pca_asca(Y,~A+B,design,ncomp=1,nperm=9,seed=1,exchangeable=TRUE)
   expect_true(all(c("A","B") %in% names(z$effect_matrices)))
   expect_true(all(z$effect_p > 0 & z$effect_p <= 1,na.rm=TRUE))
 })

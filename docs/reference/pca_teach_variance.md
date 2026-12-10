@@ -18,18 +18,20 @@ pca_teach_variance(data = NULL, angles = seq(0, 180, by = 1))
 
   Candidate angles in degrees.
 
+## Value
+
+An object of class pca_teaching. Its data frame contains the candidate
+angles and the sample variances of their projections.
+
 ## Examples
 
 ``` r
 t <- pca_teach_variance()
 head(t$data)
-#>   angle projected_variance
-#> 1     0           2.500000
-#> 2     1           2.577817
-#> 3     2           2.655872
-#> 4     3           2.734069
-#> 5     4           2.812312
-#> 6     5           2.890507
 t$data$angle[which.max(t$data$projected_variance)]
-#> [1] 48
+
+# A coarse grid illustrates numerical approximation to the optimum.
+pca_teach_variance(angles = seq(0, 180, by = 30))$data
+# Two measured variables, on a finer grid.
+pca_teach_variance(iris[, 1:2], angles = seq(0, 180, by = 5))$data
 ```

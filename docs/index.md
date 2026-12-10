@@ -1,237 +1,254 @@
 # pcaLab
 
 **pcaLab** is an R framework for teaching, fitting, validating,
-interpreting, comparing, and reporting Principal Component Analysis
-(PCA) and advanced PCA variants. It is designed around one principle: a
-PCA result should not be treated as a black box. The package therefore
-connects geometry, eigenvalues/eigenvectors, singular-value
-decomposition, dimensionality selection, inference, bootstrap stability,
-diagnostics, robust and nonlinear extensions, projection tours, and
-publication-ready reporting through a common workflow.
+interpreting, comparing, and reporting **principal component analysis**
+and its advanced variants — robust, sparse, kernel, generalized,
+compositional, functional, dynamic, multilevel, multiblock, randomized,
+and streaming PCA.
 
-## Core design goals
+[Documentation site](https://wep69.github.io/pcaLab/) · [Function
+reference](https://wep69.github.io/pcaLab/reference/) ·
+[Articles](https://wep69.github.io/pcaLab/articles/) ·
+[Changelog](https://wep69.github.io/pcaLab/news/)
 
-1.  **Teach the mathematics visually and progressively.** Rotation,
-    variance, projection, covariance, eigenvectors, eigenvalues, SVD,
-    scores, loadings, reconstruction, and scaling are connected
-    explicitly.
-2.  **Separate descriptive PCA from inferential claims.** Permutation
-    tests, Monte Carlo reference distributions, bootstrap confidence
-    intervals, and subspace stability are available as separate
-    analyses.
-3.  **Treat dimensionality as a model-selection problem.** Scree,
-    cumulative variance, Kaiser, broken-stick, Horn parallel analysis,
-    column-wise permutation, Marchenko-Pastur screening, masked
-    cross-validation, bootstrap stability, PPCA-BIC, and engine-specific
-    validation when available can be compared rather than collapsed into
-    a single unquestioned rule.
-4.  **Distinguish advanced PCA families correctly.** Casewise robust
-    PCA, cellwise robust PCA, low-rank-plus-sparse decomposition, sparse
-    PCA, robust sparse PCA, shrinkage PCA, kernel PCA, nonlinear PCA,
-    generalized PCA, compositional PCA, functional PCA, dynamic PCA,
-    multilevel PCA, multiblock PCA, randomized PCA, and streaming PCA
-    are not conflated.
-5.  **Make interpretation auditable.** Variable-component association
-    combines raw loadings, correlations, cos², contributions,
-    permutation/FDR evidence, bootstrap intervals, and sign stability.
-6.  **Produce publication-ready outputs.** Static ggplot2 figures,
-    interactive Plotly score plots, tours, 600-dpi raster export, vector
-    PDF/SVG export, and tables for CSV/TSV/Markdown/LaTeX/XLSX/HTML/DOCX
-    are supported.
+- **Version:** 0.9.4 · **License:** GPL-3 · **Requires:** R ≥ 4.2 · pure
+  R, no compilation
+- **Checks:** `R CMD check --as-cran` and win-builder (Windows, R
+  4.6.2): **0 ERROR, 0 WARNING**, with the 2 expected NOTEs (new
+  submission; documented PSOCK worker assignments)
 
-## Installation from a local source directory
+------------------------------------------------------------------------
 
-``` r
+## Why pcaLab
 
-install.packages(c("ggplot2", "testthat"))
-install.packages("path/to/pcaLab_0.1.0", repos = NULL, type = "source")
+Most PCA tools stop at “run it and plot it”. pcaLab treats a PCA result
+as a claim that has to survive scrutiny:
+
+- the **geometry** is exposed (loadings, eigenvalues, scores,
+  reconstruction, projection), not hidden;
+- **dimensionality** is a model-selection decision with several criteria
+  shown side by side, not a single unquestioned rule;
+- **inference** is explicit — permutation tests, bootstrap uncertainty,
+  subspace stability — and is kept separate from descriptive geometry;
+- **advanced families** (robust, sparse, kernel, GLM, functional,
+  multilevel…) are not conflated: each engine keeps its own contract and
+  diagnostics;
+- **reporting** is reproducible: publication figures, tables, and a
+  report file from the same fitted object.
+
+------------------------------------------------------------------------
+
+## Installation
+
+pcaLab is distributed as an R source package. Install R ≥ 4.2 first;
+nothing needs compiling.
+
+### Recommended: `remotes`
+
+\
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"remotes"``)`\
+`remotes``::``install_github``(``"wep69/pcaLab"``)`
+
+### Other ways to install
+
+**With `pak`** (faster resolver):
+
+\
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`\
+`pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"wep69/pcaLab"``)`
+
+**With `devtools`**:
+
+\
+`devtools``::`[`install_github`](https://devtools.r-lib.org/reference/install-deprecated.html)`(``"wep69/pcaLab"``)`
+
+**From a release tarball** (pinned version, no git):
+
+\
+`remotes``::``install_url``(`\
+`  ``"https://github.com/wep69/pcaLab/releases/download/v0.9.4/pcaLab_0.9.4.tar.gz"`\
+`)`
+
+**From a local clone**:
+
+``` sh
+git clone https://github.com/wep69/pcaLab.git
+R CMD INSTALL pcaLab
 ```
 
-Advanced engines are optional.
-[`pca_capabilities()`](https://wep69.github.io/pcaLab/reference/pca_capabilities.md)
-reports what is available in the current R installation.
+**From a local source directory or tarball** you already have:
 
-## Minimal workflow
+\
+`remotes``::``install_local``(``"path/to/pcaLab"``)``          ``# directory`\
+`remotes``::``install_local``(``"path/to/pcaLab_0.9.4.tar.gz"``)``  ``# tarball`
 
-``` r
+**Including the vignettes** (adds build time, gives you the 40 chapters
+offline):
 
-library(pcaLab)
+\
+`remotes``::``install_github``(``"wep69/pcaLab"``, build_vignettes ``=`` ``TRUE``)`
 
-ex <- pca_example_agronomy(seed = 42)
-fit <- pca_fit(ex$data, method = "classical", center = TRUE, scale = TRUE)
+### Optional engines
 
-summary(fit)
-pca_plot(fit, "scree")
-pca_plot(fit, "scores", group = ex$metadata$treatment)
-pca_plot(fit, "correlation_circle")
+The classical engine needs nothing beyond R. Advanced engines are
+optional and are reported by
+[`pca_capabilities()`](https://wep69.github.io/pcaLab/reference/pca_capabilities.md);
+install only what you use:
 
-selection <- pca_ncomp(fit, methods = "all", nperm = 499, nboot = 200, seed = 42)
-test <- pca_test(fit, nperm = 999, seed = 42)
-boot <- pca_boot(fit, nboot = 999, seed = 42)
-assoc <- pca_associate(fit, test = test, boot = boot)
+\
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"ggplot2"``, ``"plotly"``, ``"shiny"``, ``"mclust"``, ``"dbscan"``,`\
+`                   ``"e1071"``, ``"cluster"``, ``"emmeans"``, ``"lme4"``, ``"irlba"``,`\
+`                   ``"sparsepca"``, ``"rospca"``, ``"cellWise"``, ``"corpcor"``,`\
+`                   ``"logisticPCA"``, ``"glmpca"``, ``"tourr"``, ``"MFPCA"``)``)`
 
-grp <- pca_group(fit, ex$metadata$treatment, region = "bootstrap", nboot = 999, seed = 42)
-pca_plot(fit, "scores", group = ex$metadata$treatment, group_region = grp)
+------------------------------------------------------------------------
 
-pca_report(fit, "pca_report.md", inference = test, selection = selection, bootstrap = boot)
-```
+## Five self-contained examples
 
-## Classical and advanced engines
+Every block below is complete: it creates its own data, runs in a few
+seconds, and needs only `pcaLab` (plots additionally need `ggplot2`).
+Copy any block into a fresh R session.
 
-``` r
+### 1. Fit a PCA and read the variance
 
-pca_capabilities()
-```
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`pcaLab`](https://github.com/wep69/pcaLab)`)`\
+\
+`ex``  ``<-`` `[`pca_example_agronomy`](https://wep69.github.io/pcaLab/reference/pca_example_agronomy.md)`(``seed ``=`` ``42``)``   ``# 72 plots x 7 traits, 6 treatments`\
+`fit`` ``<-`` `[`pca_fit`](https://wep69.github.io/pcaLab/reference/pca_fit.md)`(``ex``$``data``, scale ``=`` ``TRUE``, ncomp ``=`` ``5``)`\
+\
+[`summary`](https://rdrr.io/r/base/summary.html)`(``fit``)``   ``# eigenvalues, explained variance, cumulative variance`\
+`# component eigenvalue   variance cumulative`\
+`#       PC1 4.61358684 0.65908383  0.6590838`\
+`#       PC2 1.85951740 0.26564534  0.9247292`\
+`#       PC3 0.15780939 0.02254420  0.9472734`
 
-The common
-[`pca_fit()`](https://wep69.github.io/pcaLab/reference/pca_fit.md)
-interface currently includes:
+### 2. How many components should be retained?
 
-- `classical`: centered/scaled SVD PCA;
-- `weighted`: observation-weighted covariance PCA;
-- `nipals`: internal NIPALS with missing values;
-- `em`: iterative low-rank EM-style missing-data PCA;
-- `ppca`: probabilistic PCA;
-- `bayesian`: Bayesian PCA through `pcaMethods`;
-- `robust`: ROBPCA through `rospca`;
-- `cellwise`: MacroPCA through `cellWise`;
-- `sparse`: sparse PCA through `sparsepca` or `elasticnet`;
-- `robust_sparse`: robust sparse PCA through optional backends;
-- `rpca`: Principal Component Pursuit low-rank + sparse decomposition;
-- `shrinkage`: shrinkage-covariance PCA through `corpcor`;
-- `kernel`: RBF, polynomial, or linear kernel PCA with out-of-sample
-  projection;
-- `nlpca`: inverse nonlinear PCA through `pcaMethods`;
-- `logistic`: logistic PCA for binary data;
-- `glmpca`: exponential-family generalized PCA;
-- `compositional`: clr or ilr PCA;
-- `functional`: dense-grid FPCA or optional multivariate FPCA;
-- `dynamic`: lag-embedded classical or robust dynamic PCA;
-- `multilevel`: within- or between-subject PCA;
-- `multiblock`: block-scaled consensus PCA;
-- `randomized`: truncated/randomized SVD through `irlba` when available;
-- `incremental`: streaming covariance aggregation and final
-  eigendecomposition.
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`pcaLab`](https://github.com/wep69/pcaLab)`)`\
+\
+`ex``  ``<-`` `[`pca_example_agronomy`](https://wep69.github.io/pcaLab/reference/pca_example_agronomy.md)`(``seed ``=`` ``42``)`\
+`fit`` ``<-`` `[`pca_fit`](https://wep69.github.io/pcaLab/reference/pca_fit.md)`(``ex``$``data``, scale ``=`` ``TRUE``, ncomp ``=`` ``5``)`\
+\
+`sel`` ``<-`` `[`pca_ncomp`](https://wep69.github.io/pcaLab/reference/pca_ncomp.md)`(``fit``, methods ``=`` ``"all"``, nperm ``=`` ``99``, nboot ``=`` ``50``, seed ``=`` ``42``)`\
+`sel``$``recommendations``   ``# suggested k for each criterion`\
+`sel``$``consensus``         ``# transparent summary across criteria`\
+`sel``$``caution``           ``# what the consensus does and does not mean`
 
-## What a principal component means
+Nine criteria disagree on purpose — scree suggests 3, most others
+suggest 2. `sel$disagreement_range` reports the span, and `pcaLab` never
+hides it behind a single number.
 
-For a centered matrix (X), the first principal direction solves
+### 3. Is the structure real? Permutation inference
 
-\[ \_{\|v\|=1} v^T S v, S = X^T X. \]
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`pcaLab`](https://github.com/wep69/pcaLab)`)`\
+\
+`ex``  ``<-`` `[`pca_example_agronomy`](https://wep69.github.io/pcaLab/reference/pca_example_agronomy.md)`(``seed ``=`` ``42``)`\
+`fit`` ``<-`` `[`pca_fit`](https://wep69.github.io/pcaLab/reference/pca_fit.md)`(``ex``$``data``, scale ``=`` ``TRUE``, ncomp ``=`` ``5``)`\
+\
+`tst`` ``<-`` `[`pca_test`](https://wep69.github.io/pcaLab/reference/pca_test.md)`(``fit``, nperm ``=`` ``199``, variable_tests ``=`` ``FALSE``, seed ``=`` ``42``)`\
+`tst``$``global``   ``# Psi and Phi statistics with Monte Carlo p-values`\
+`tst``$``axes``     ``# which components carry structure`
 
-The Lagrange condition gives
-
-\[ S v_k = \_k v_k, \]
-
-so the eigenvector (v_k) defines the component direction and the
-eigenvalue (\_k) is the component variance. Equivalently, if
-
-\[ X = UDV^T, \]
-
-then the loading directions are the columns of (V), the scores are (UD),
-and
-
-\[ \_k = d_k^2/(n-1). \]
-
-[`pca_teach_eigen()`](https://wep69.github.io/pcaLab/reference/pca_teach_eigen.md)
-and
-[`pca_teach_svd()`](https://wep69.github.io/pcaLab/reference/pca_teach_svd.md)
-expose every object in these equations, while
-[`pca_teach_app()`](https://wep69.github.io/pcaLab/reference/pca_teach_app.md)
-provides an interactive laboratory.
-
-## Inference and stability
-
-PCA is descriptive unless an inferential framework is added
-deliberately.
 [`pca_test()`](https://wep69.github.io/pcaLab/reference/pca_test.md)
-implements a PCAtest-style permutation workflow for:
+permutes columns to build the null distribution; p-values use the
+`(b + 1)/(B + 1)` convention, so they are never exactly zero.
 
-- global structure statistics () and ();
-- rank-of-roots/eigenvalue evidence for individual axes;
-- variable loading-index evidence;
-- variable-PC correlation evidence;
-- multiplicity correction.
+### 4. How stable is the solution? Bootstrap
 
-[`pca_boot()`](https://wep69.github.io/pcaLab/reference/pca_boot.md)
-resamples observations and then matches/reorients bootstrap components
-before summarizing eigenvalues, PVE, loadings, correlations, and
-loading-sign stability.
-[`pca_stability()`](https://wep69.github.io/pcaLab/reference/pca_stability.md)
-additionally reports principal-angle stability for nested subspaces.
-This distinction matters when eigenvalues are nearly tied: individual
-eigenvectors can rotate while the joint subspace remains stable.
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`pcaLab`](https://github.com/wep69/pcaLab)`)`\
+\
+`ex``  ``<-`` `[`pca_example_agronomy`](https://wep69.github.io/pcaLab/reference/pca_example_agronomy.md)`(``seed ``=`` ``42``)`\
+`fit`` ``<-`` `[`pca_fit`](https://wep69.github.io/pcaLab/reference/pca_fit.md)`(``ex``$``data``, scale ``=`` ``TRUE``, ncomp ``=`` ``5``)`\
+\
+`boot`` ``<-`` `[`pca_boot`](https://wep69.github.io/pcaLab/reference/pca_boot.md)`(``fit``, nboot ``=`` ``199``, seed ``=`` ``42``)`\
+`boot``$``eigenvalue_ci``   ``# percentile intervals per component`\
+`boot``$``sign_stability``  ``# how often each loading keeps its sign`
 
-## How variables are associated with PCs
+Bootstrap components are matched and reoriented before being summarized,
+so an eigenvector that flips sign does not fake instability. The
+documentation states that the intervals are approximations: a
+calibration study measured conditional coverage of 0.932–0.985 for a
+nominal 95 %.
 
-[`pca_associate()`](https://wep69.github.io/pcaLab/reference/pca_associate.md)
-does not define importance using a universal absolute-loading cutoff. It
-combines:
+### 5. A designed experiment: PCA of treatment means
 
-- eigenvector loading;
-- variable-PC correlation;
-- cos²;
-- contribution relative to the average (1/p);
-- permutation/FDR evidence;
-- bootstrap loading interval;
-- loading-sign stability.
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`pcaLab`](https://github.com/wep69/pcaLab)`)`\
+\
+`ex`` ``<-`` `[`pca_example_agronomy`](https://wep69.github.io/pcaLab/reference/pca_example_agronomy.md)`(``seed ``=`` ``42``)`\
+\
+`d`` ``<-`` `[`pca_data`](https://wep69.github.io/pcaLab/reference/pca_data.md)`(``ex``$``data``,`\
+`              observation_id ``=`` ``ex``$``metadata``$``plot``,`\
+`              metadata ``=`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``observation_id ``=`` ``ex``$``metadata``$``plot``,`\
+`                                    treatment ``=`` ``ex``$``metadata``$``treatment``,`\
+`                                    block ``=`` ``ex``$``metadata``$``block``)``)`\
+`g``     ``<-`` `[`pca_design`](https://wep69.github.io/pcaLab/reference/pca_design.md)`(``d``, ``"treatment"``, block ``=`` ``"block"``, design ``=`` ``"RCBD"``)`\
+`means`` ``<-`` `[`pca_experiment`](https://wep69.github.io/pcaLab/reference/pca_experiment.md)`(``d``, ``g``, level ``=`` ``"means"``, ncomp ``=`` ``2``)`\
+\
+[`summary`](https://rdrr.io/r/base/summary.html)`(``means``)`\
+[`pca_experiment_scores`](https://wep69.github.io/pcaLab/reference/pca_experiment_scores.md)`(``means``)``   ``# one score per treatment, not per plot`
 
-The final flag is therefore an auditable synthesis, not a hard-coded
-folklore threshold.
+The same design object supports `level = "individual"`,
+`"weighted_means"` and `"adjusted_means"` (with
+`formula = ~ treatment + block`), so the unit of analysis is a declared
+decision rather than an accident.
 
-## Projection tours
+------------------------------------------------------------------------
 
-[`pca_tour()`](https://wep69.github.io/pcaLab/reference/pca_tour.md)
-uses PCA loadings as an anchor and supports grand, guided, local, and
-radial tours through `tourr`. Local tours assess how visually stable the
-PCA projection is under nearby rotations. Guided/grand tours can reveal
-structures that a variance-maximizing projection does not emphasize.
+## What the package covers
 
-## Group overlays remain supplementary
+| Area | Functions |
+|----|----|
+| Classical and data contracts | [`pca_fit()`](https://wep69.github.io/pcaLab/reference/pca_fit.md), [`pca_data()`](https://wep69.github.io/pcaLab/reference/pca_data.md), [`pca_validate_data()`](https://wep69.github.io/pcaLab/reference/pca_validate_data.md), [`pca_design()`](https://wep69.github.io/pcaLab/reference/pca_design.md), [`pca_validate_design()`](https://wep69.github.io/pcaLab/reference/pca_validate_design.md) |
+| Dimensionality | [`pca_ncomp()`](https://wep69.github.io/pcaLab/reference/pca_ncomp.md) (scree, cumulative, Kaiser, broken-stick, parallel, permutation, RMT, CV, stability, PPCA-BIC) |
+| Inference | [`pca_test()`](https://wep69.github.io/pcaLab/reference/pca_test.md), [`pca_associate()`](https://wep69.github.io/pcaLab/reference/pca_associate.md), [`pca_stability()`](https://wep69.github.io/pcaLab/reference/pca_stability.md) |
+| Bootstrap | [`pca_boot()`](https://wep69.github.io/pcaLab/reference/pca_boot.md), [`pca_boot_variable_metrics()`](https://wep69.github.io/pcaLab/reference/pca_boot_variable_metrics.md), [`pca_boot_oc()`](https://wep69.github.io/pcaLab/reference/pca_boot_oc.md), [`pca_boot_cluster()`](https://wep69.github.io/pcaLab/reference/pca_boot_cluster.md) |
+| Experimental PCA | [`pca_experiment()`](https://wep69.github.io/pcaLab/reference/pca_experiment.md), [`pca_aggregate()`](https://wep69.github.io/pcaLab/reference/pca_aggregate.md), [`pca_adjusted_means()`](https://wep69.github.io/pcaLab/reference/pca_adjusted_means.md), [`pca_asca()`](https://wep69.github.io/pcaLab/reference/pca_asca.md), [`pca_multiblock()`](https://wep69.github.io/pcaLab/reference/pca_multiblock.md) |
+| Clustering on scores | [`pca_cluster()`](https://wep69.github.io/pcaLab/reference/pca_cluster.md), [`pca_cluster_hierarchical()`](https://wep69.github.io/pcaLab/reference/pca_cluster_hierarchical.md), [`pca_cluster_partition()`](https://wep69.github.io/pcaLab/reference/pca_cluster_partition.md), [`pca_cluster_density()`](https://wep69.github.io/pcaLab/reference/pca_cluster_density.md), [`pca_cluster_probabilistic()`](https://wep69.github.io/pcaLab/reference/pca_cluster_probabilistic.md), [`pca_cluster_fuzzy()`](https://wep69.github.io/pcaLab/reference/pca_cluster_fuzzy.md) |
+| Graphics and export | [`pca_plot()`](https://wep69.github.io/pcaLab/reference/pca_plot.md), [`pca_plot_experiment()`](https://wep69.github.io/pcaLab/reference/pca_plot_experiment.md), [`pca_plot_3d()`](https://wep69.github.io/pcaLab/reference/pca_plot_3d.md), [`pca_export_figure()`](https://wep69.github.io/pcaLab/reference/pca_export_figure.md), [`pca_table()`](https://wep69.github.io/pcaLab/reference/pca_table.md), [`pca_report()`](https://wep69.github.io/pcaLab/reference/pca_report.md) |
+| Teaching | `pca_teach_*()`, [`pca_teach_app()`](https://wep69.github.io/pcaLab/reference/pca_teach_app.md), [`pca_explorer_app()`](https://wep69.github.io/pcaLab/reference/pca_explorer_app.md), [`pca_tour()`](https://wep69.github.io/pcaLab/reference/pca_tour.md) |
 
-PCA remains unsupervised. Treatment, cultivar, environment, site, or
-disease labels supplied to
-[`pca_group()`](https://wep69.github.io/pcaLab/reference/pca_group.md)
-are used after fitting to calculate centroids and regions. Available
-regions include data ellipses, chi-square ellipses for the centroid
-mean, bootstrap centroid regions, and isotropic chi-square circles. No
-group label is silently used to rotate the PCA solution.
+117 exported functions. All engines share one `pca_fit` object, so
+downstream code does not change when the engine does.
 
-## Reproducibility and release status
+------------------------------------------------------------------------
 
-This source tree includes tests, vignettes, an implementation matrix,
-validation instructions, references, a teaching Shiny application, and
-publication-output helpers.
+## Documentation
 
-The package has been run through the complete local validation procedure
-on a clean Windows installation with R 4.6.0: documentation
-regeneration, the full unit-test suite, the core mathematical validation
-script (agreement with
-[`stats::prcomp()`](https://rdrr.io/r/stats/prcomp.html), SVD/eigenvalue
-identities, reconstruction, sign invariance, explained-variance
-denominators, planted-rank subspace recovery, incremental covariance
-equivalence, missing-data engines, RPCA decomposition, permutation
-p-value bounds, bootstrap alignment, ASCA permutation), the
-optional-engine validation script, all 23 engine labels in their
-appropriate data geometries, stress and edge-case audits,
-dimensionality-selection and inference calibration, bootstrap and
-subspace-stability audits, prediction/reconstruction checks, the
-teaching module and Shiny laboratory, tours and GIF rendering,
-publication-plot and table/report export audits, all 24 vignettes,
-`R CMD build`, and `R CMD check --as-cran` with 0 ERRORs, 0 WARNINGs,
-and 0 NOTEs (apart from the documented environment NOTE for a new
-submission). Cross-platform checks on the official remote builders are
-submitted as an additional release gate. Exact software versions, seeds,
-logs, and checksums are archived in the validation record.
+- [Documentation site](https://wep69.github.io/pcaLab/) — function
+  reference and the 40 articles (vignettes).
+- Offline: after `install.packages(...)` with vignettes, use
+  `browseVignettes("pcaLab")`.
+- Each article states its own conventions: the code is **illustrative**
+  and is not evaluated when the site is built; fragments that depend on
+  objects defined in the surrounding text are labelled as such.
 
-## Geometry-aware dimensionality selection
+------------------------------------------------------------------------
 
-[`pca_ncomp()`](https://wep69.github.io/pcaLab/reference/pca_ncomp.md)
-does not silently transfer Gaussian PCA rules to every advanced engine.
-Classical and Euclidean PCA variants can use the full menu of reference
-criteria where their assumptions are meaningful. Kernel PCA is limited
-automatically to feature-space scree/cumulative summaries by the generic
-interface. Logistic PCA adds `method = "engine_cv"`, which delegates
-latent-rank selection to the backend’s cross-validated negative log
-likelihood. GLM-PCA and nonlinear PCA require likelihood/deviance or
-method-specific validation rather than ordinary eigenvalue heuristics.
+## Validation
+
+- 1645 unit tests (0 failures, 3 explicit opt-in skips).
+- 117 documented example topics, all running in `R CMD check`.
+- Continuous check on Windows with R-release (win-builder) and local
+  `R CMD check --as-cran`.
+- The remaining NOTEs are documented in `cran-comments.md` and are not
+  defects: the new-submission note and the deliberate PSOCK worker
+  assignments.
+
+------------------------------------------------------------------------
+
+## Citation
+
+\
+[`citation`](https://rdrr.io/r/utils/citation.html)`(``"pcaLab"``)`
+
+Pereira, W. E. (2026). *pcaLab: Teaching, Inference, Robustness, and
+Advanced Principal Component Analysis*. R package.
+
+## License
+
+GPL-3. See [LICENSE](https://wep69.github.io/pcaLab/LICENSE).

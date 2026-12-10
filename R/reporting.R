@@ -17,6 +17,9 @@
 #' fit <- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 3)
 #' pca_table(fit, type = "eigenvalues")
 #' pca_table(fit, type = "variables", component = 1)
+#'
+#' # Observation coordinates rather than variable contributions.
+#' head(pca_table(fit, type = "scores"))
 #' @export
 pca_table <- function(fit,type=c("eigenvalues","loadings","scores","variables","diagnostics","preprocessing","ncomp",
                                       "inference_global","inference_axes","bootstrap_eigenvalues","associations"),
@@ -76,6 +79,12 @@ pca_table <- function(fit,type=c("eigenvalues","loadings","scores","variables","
 #' f <- tempfile(fileext = ".md")
 #' pca_report(fit, f)
 #' writeLines(head(readLines(f), 6))
+#'
+#' # A brief report without diagnostics or variable details.
+#' pca_report(fit, include_diagnostics = FALSE, include_variable_table = FALSE)
+#' # Include a descriptive component-selection summary.
+#' sel <- pca_ncomp(fit, methods = "cumulative")
+#' pca_report(fit, selection = sel)
 #' @export
 pca_report <- function(fit,file=NULL,include_diagnostics=TRUE,include_variable_table=TRUE,
                        inference=NULL,selection=NULL,bootstrap=NULL) {
@@ -146,6 +155,15 @@ pca_report <- function(fit,file=NULL,include_diagnostics=TRUE,include_variable_t
 #' f <- tempfile(fileext = ".csv")
 #' pca_export_table(pca_table(fit, type = "eigenvalues"), f)
 #' utils::read.csv(f)
+#'
+#' # Tab-separated scores for downstream analysis.
+#' f <- tempfile(fileext = ".tsv")
+#' pca_export_table(pca_table(fit, "scores"), f)
+#' head(utils::read.delim(f)); unlink(f)
+#' # Markdown summary with controlled display precision.
+#' f <- tempfile(fileext = ".md")
+#' pca_export_table(pca_table(fit, "eigenvalues"), f, digits = 3)
+#' head(readLines(f)); unlink(f)
 #' @export
 pca_export_table <- function(table, filename, digits = 4L) {
   d <- as.data.frame(table)

@@ -1,0 +1,31 @@
+chapter,figure,file,title,caption
+6,1,v06-01.svg,RBF kernel coordinates,"A deterministic closed curve, RBF sigma=0.5; coordinates are feature-space scores."
+6,2,v06-02.svg,Log-ratio distance versus closed-share distance,"Constructed closure of five measured nutrients, used only to illustrate ratios; not a claim of exhaustive composition."
+6,3,v06-03.svg,Within and between plot scatter,Common standardized G06 metric. Repeated observations are not independent plots.
+6,4,v06-04.svg,One plot through time,Observed order for one synthetic plot; no cross-plot lag pairs.
+6,5,v06-05.svg,Functional principal directions,"Constructed curves on an irregular grid; trapezoidal metric, no pointwise standardization."
+7,1,v07-01.svg,Balanced factorial effect scatter,Orthogonal balanced fixed-factor decomposition on the same standardized scale.
+7,2,v07-02.svg,Interaction-effect scores,PCA of the interaction effect matrix; repeated fitted profiles overlap.
+7,3,v07-03.svg,Block coefficient mass,"Two illustrative nutrient blocks, each Frobenius normalized; coefficient mass is not causal influence."
+7,4,v07-04.svg,Streaming covariance versus batch covariance,Six batches; maximum absolute discrepancy at each prefix.
+7,5,v07-05.svg,Streaming and batch eigenvalues,Full covariance scale; eigenvalues of final accumulated scatter versus full batch.
+8,1,v08-01.svg,PC1–PC2 reference plane,G02 individual standardized responses; treatment labels supplementary.
+8,2,v08-02.svg,PC1–PC3 alternative plane,Same frozen coordinate system; no refit or test.
+8,3,v08-03.svg,"Correlation circle, not score-space arrows",Correlations of active nutrients with standardized PCA scores.
+8,4,v08-04.svg,Distances omitted by the displayed plane,All pairs in G07; diagonal is equality of full and displayed distances.
+8,5,v08-05.svg,Raster size at fixed physical dimensions,Calculated from 180 × 120 mm; not a measured file size or memory use.
+9,1,v09-01.svg,Observed and adjusted treatment profiles,"Equal-block fixed-model predictions vs observed group means, generic response V1."
+9,2,v09-02.svg,Sensitivity to the injected observation,Temporary omission only; full-data and omit-first covariance eigenvalues.
+9,3,v09-03.svg,High-dimensional rank ceiling,G12 has 32 rows and 80 columns; pad exact unobserved spectral directions with zero.
+9,4,v09-04.svg,Held-out row reconstruction,Training transformation frozen; all features observed at projection. Not missing-cell prediction.
+9,5,v09-05.svg,Held-out residual by active variable,Rank-two frozen fit; residuals evaluated only on the held-out rows.
+10,1,v10-01.svg,Rayleigh quotient by projection angle,Exact four-row example; maximum approaches the leading eigenvalue.
+10,2,v10-02.svg,Changing units changes covariance PCA,Yield converted from t/ha to kg/ha; correlation PCA is invariant.
+10,3,v10-03.svg,Reconstruction error by rank,G01 standardized matrix; training residual squared Frobenius norm.
+10,4,v10-04.svg,First-axis rotation near an eigenvalue tie,Fixed off-diagonal perturbation 0.05; plane unchanged by construction.
+10,5,v10-05.svg,Plot scores and treatment centroids,G02; centroids computed in the same individual-fit coordinate system.
+11,1,v11-01.svg,Known synthetic groups in the PC1–PC2 plane,"Truth labels displayed for validation, not used to fit PCA or clusters."
+11,2,v11-02.svg,Ward hierarchy on the retained plane,Independent SciPy Ward linkage; tree cut at three groups.
+11,3,v11-03.svg,Known-label recovery by retained rank,K-means with fixed K=3; ARI is an external diagnostic only because truth is available.
+11,4,v11-04.svg,Silhouette distribution for the two-axis solution,"Individual silhouette values, not just the mean."
+11,5,v11-05.svg,Density clustering coverage across radius,Independent DBSCAN; minimum neighborhood size five; radius in the two-axis score metric.

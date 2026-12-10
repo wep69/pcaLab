@@ -1,0 +1,32 @@
+{
+  "version": "0.8.0.9020",
+  "public_functions": 117,
+  "rd_topics": 117,
+  "s3_methods": 14,
+  "explicit_s3_aliases": 9,
+  "return_sections": 117,
+  "added_return_sections": 17,
+  "signature_names_match": 117,
+  "lexical_defaults_match": 109,
+  "undocumented_argument_topics": 0,
+  "argument_entries": 582,
+  "example_calls": 357,
+  "topics_three_lexical_calls": 117,
+  "example_count_discrepancies": 0,
+  "mathml_elements": 5,
+  "html_topics": 118,
+  "broken_internal_links": [],
+  "duplicate_ids": [],
+  "pkgdown_unassigned": [
+    "pca_adjusted_means",
+    "pca_project_replicates",
+    "pca_project_centroids",
+    "pca_compare_levels"
+  ],
+  "review_flags": 20,
+  "runtime": "not_run",
+  "defaults_equivalent_static": 117,
+  "decimal_spelling_differences": 8,
+  "review_flags_resolved": 11,
+  "review_flags_remaining": 9
+}

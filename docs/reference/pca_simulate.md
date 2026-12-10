@@ -66,12 +66,15 @@ List with observed data and known truth.
 s <- pca_simulate(n = 150, p = 8, rank = 3,
                    eigenvalues = c(6, 4, 2), noise = 0.2, seed = 1)
 dim(s$data)
-#> [1] 150   8
 s$eigenvalues
-#> [1] 6 4 2
 # recover the planted subspace with classical PCA
 fit <- pca_fit(s$data, scale = FALSE)
 fit$eigenvalues[1:3]
-#>      PC1      PC2      PC3 
-#> 5.150556 4.201947 2.182483 
+
+# Inject casewise contamination for sensitivity analysis.
+a <- pca_simulate(n = 80, p = 6, rank = 2, casewise = 0.05, seed = 7)
+summary(a$data)
+# Increase residual noise while keeping a low-dimensional signal.
+b <- pca_simulate(n = 80, p = 6, rank = 2, noise = 1, seed = 7)
+dim(b$data)
 ```

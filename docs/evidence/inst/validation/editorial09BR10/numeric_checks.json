@@ -1,0 +1,14 @@
+{
+  "three-profile rank <=2": true,
+  "score identity": true,
+  "projection metric": true,
+  "ray scale identity": true,
+  "raster 180x120": true,
+  "correlation units invariant": true,
+  "rmse monotone": true,
+  "all rows preserved": true,
+  "conditional times emission equals joint": true,
+  "coverage equals grouped/n": true,
+  "pilot MCSE": true,
+  "geometry reconstruction": true
+}

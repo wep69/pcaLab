@@ -17,6 +17,9 @@ pca_export_plot(plot, filename, width = 7, height = 5, dpi = 600)
 
 \item{dpi}{Resolution for raster formats.}
 }
+\value{
+Invisibly returns the normalized path to the saved figure. File creation is a side effect of ggplot2::ggsave.
+}
 \description{
 Export a publication-ready PCA figure
 }
@@ -27,5 +30,19 @@ if (requireNamespace("ggplot2", quietly = TRUE)) {
   pca_export_plot(pca_plot(fit, type = "scree"), f,
                   width = 5, height = 4, dpi = 150)
   file.exists(f)
+}
+
+if (requireNamespace("ggplot2", quietly = TRUE)) {
+  # A vector PDF for a manuscript.
+  fit <- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 2)
+  f <- tempfile(fileext = ".pdf")
+  pca_export_plot(pca_plot(fit, "scores"), f, width = 5, height = 4)
+  stopifnot(file.exists(f)); unlink(f)
+  # A raster TIFF for submission (when the device is available).
+  if (capabilities("tiff")) {
+    f <- tempfile(fileext = ".tiff")
+    pca_export_plot(pca_plot(fit, "scree"), f, width = 4, height = 3, dpi = 300)
+    stopifnot(file.exists(f)); unlink(f)
+  }
 }
 }

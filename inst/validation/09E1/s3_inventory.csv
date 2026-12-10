@@ -1,0 +1,15 @@
+method,registered,alias_topic,documentation,runtime
+print.pca_fit,True,pca_fit,alias,not_run
+summary.pca_fit,True,pca_fit,alias,not_run
+print.summary.pca_fit,True,pca_fit,alias,not_run
+predict.pca_fit,True,pca_fit,alias,not_run
+fitted.pca_fit,True,pca_fit,alias,not_run
+residuals.pca_fit,True,pca_fit,alias,not_run
+plot.pca_fit,True,pca_fit,alias,not_run
+print.pca_cluster,True,,no explicit Rd alias,not_run
+print.pca_cluster_evaluate,True,,no explicit Rd alias,not_run
+print.pca_cluster_compare,True,,no explicit Rd alias,not_run
+print.pca_cluster_stability,True,,no explicit Rd alias,not_run
+print.pca_cluster_report,True,,no explicit Rd alias,not_run
+print.pca_data,True,pca_data,alias,not_run
+print.pca_design,True,pca_design,alias,not_run

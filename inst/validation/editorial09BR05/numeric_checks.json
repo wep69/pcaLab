@@ -1,0 +1,15 @@
+{
+  "keyed join exact": true,
+  "G05 whole plot treatment constant": true,
+  "G06 plot treatment constant": true,
+  "total within between closure": true,
+  "balanced equal adjusted and observed": true,
+  "G03 full rank": true,
+  "disconnected design rank deficient": true,
+  "factorial reconstruction": true,
+  "factorial orthogonality": true,
+  "within between G06 closure": true,
+  "affine centroid equality": true,
+  "individual centroid equality": true,
+  "thirty figures": true
+}

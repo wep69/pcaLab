@@ -1,0 +1,160 @@
+dataset,column,role,units,type,missing
+G01,observation_id,identifier,not applicable,object,0
+G01,trt,metadata,not applicable,object,0
+G01,rep,metadata,not applicable,int64,0
+G01,yield_t_ha,active response,t/ha (constructed yield; G06 is a synthetic yield proxy at each date),float64,0
+G01,height_cm,active response,cm,float64,0
+G01,leaf_N_g_kg,active response,g/kg,float64,0
+G01,leaf_P_g_kg,active response,g/kg,float64,0
+G02,V1,active response,unitless generic value,float64,0
+G02,V2,active response,unitless generic value,float64,0
+G02,V3,active response,unitless generic value,float64,0
+G02,V4,active response,unitless generic value,float64,0
+G02,observation_id,identifier,not applicable,object,0
+G02,trt,metadata,not applicable,object,0
+G02,block,metadata,not applicable,object,0
+G02,weight,metadata,dimensionless declared illustrative weight,float64,0
+G03,V1,active response,unitless generic value,float64,0
+G03,V2,active response,unitless generic value,float64,0
+G03,V3,active response,unitless generic value,float64,0
+G03,V4,active response,unitless generic value,float64,0
+G03,observation_id,identifier,not applicable,object,0
+G03,trt,metadata,not applicable,object,0
+G03,block,metadata,not applicable,object,0
+G03,weight,metadata,dimensionless declared illustrative weight,float64,0
+G04,observation_id,identifier,not applicable,object,0
+G04,N_level,metadata,not applicable,object,0
+G04,water,metadata,not applicable,object,0
+G04,rep,metadata,not applicable,int64,0
+G04,yield_t_ha,active response,t/ha (constructed yield; G06 is a synthetic yield proxy at each date),float64,0
+G04,height_cm,active response,cm,float64,0
+G04,leaf_N_g_kg,active response,g/kg,float64,0
+G04,leaf_P_g_kg,active response,g/kg,float64,0
+G05,observation_id,identifier,not applicable,object,0
+G05,block,metadata,not applicable,object,0
+G05,water,metadata,not applicable,object,0
+G05,cultivar,metadata,not applicable,object,0
+G05,whole_plot,identifier,not applicable,object,0
+G05,plot,identifier,not applicable,object,0
+G05,yield_t_ha,active response,t/ha (constructed yield; G06 is a synthetic yield proxy at each date),float64,0
+G05,height_cm,active response,cm,float64,0
+G05,leaf_N_g_kg,active response,g/kg,float64,0
+G05,leaf_P_g_kg,active response,g/kg,float64,0
+G06,observation_id,identifier,not applicable,object,0
+G06,trt,metadata,not applicable,object,0
+G06,plot,identifier,not applicable,object,0
+G06,day,metadata,days,int64,0
+G06,yield_t_ha,active response,t/ha (constructed yield; G06 is a synthetic yield proxy at each date),float64,0
+G06,height_cm,active response,cm,float64,0
+G06,leaf_N_g_kg,active response,g/kg,float64,0
+G06,leaf_P_g_kg,active response,g/kg,float64,0
+G07,observation_id,identifier,not applicable,object,0
+G07,N_g_kg,active response,g/kg,float64,0
+G07,P_g_kg,active response,g/kg,float64,0
+G07,K_g_kg,active response,g/kg,float64,0
+G07,Ca_g_kg,active response,g/kg,float64,0
+G07,Mg_g_kg,active response,g/kg,float64,0
+G07,yield_t_ha,supplementary response,t/ha (constructed yield; G06 is a synthetic yield proxy at each date),float64,0
+G08,observation_id,identifier,not applicable,object,0
+G08,clay_pct,active response,%,float64,0
+G08,organic_C_g_kg,active response,g/kg,float64,0
+G08,pH,active response,dimensionless,float64,0
+G08,CEC_cmolc_kg,active response,cmolc/kg,float64,0
+G08,bulk_density_g_cm3,active response,g/cm^3,float64,0
+G09,observation_id,identifier,not applicable,object,0
+G09,V1,active response,unitless generic value,float64,0
+G09,V2,active response,unitless generic value,float64,0
+G09,V3,active response,unitless generic value,float64,0
+G09,V4,active response,unitless generic value,float64,0
+G09,truth,known simulated class (evaluation only),not applicable,int64,0
+G10,V1,active response,unitless generic value,float64,0
+G10,V2,active response,unitless generic value,float64,0
+G10,V3,active response,unitless generic value,float64,0
+G10,V4,active response,unitless generic value,float64,0
+G10,observation_id,identifier,not applicable,object,0
+G11,V1,active response,unitless generic value,float64,0
+G11,V2,active response,unitless generic value,float64,0
+G11,V3,active response,unitless generic value,float64,0
+G11,V4,active response,unitless generic value,float64,0
+G11,observation_id,identifier,not applicable,object,0
+G12,observation_id,identifier,not applicable,object,0
+G12,V01,active response,unitless generic value,float64,0
+G12,V02,active response,unitless generic value,float64,0
+G12,V03,active response,unitless generic value,float64,0
+G12,V04,active response,unitless generic value,float64,0
+G12,V05,active response,unitless generic value,float64,0
+G12,V06,active response,unitless generic value,float64,0
+G12,V07,active response,unitless generic value,float64,0
+G12,V08,active response,unitless generic value,float64,0
+G12,V09,active response,unitless generic value,float64,0
+G12,V10,active response,unitless generic value,float64,0
+G12,V11,active response,unitless generic value,float64,0
+G12,V12,active response,unitless generic value,float64,0
+G12,V13,active response,unitless generic value,float64,0
+G12,V14,active response,unitless generic value,float64,0
+G12,V15,active response,unitless generic value,float64,0
+G12,V16,active response,unitless generic value,float64,0
+G12,V17,active response,unitless generic value,float64,0
+G12,V18,active response,unitless generic value,float64,0
+G12,V19,active response,unitless generic value,float64,0
+G12,V20,active response,unitless generic value,float64,0
+G12,V21,active response,unitless generic value,float64,0
+G12,V22,active response,unitless generic value,float64,0
+G12,V23,active response,unitless generic value,float64,0
+G12,V24,active response,unitless generic value,float64,0
+G12,V25,active response,unitless generic value,float64,0
+G12,V26,active response,unitless generic value,float64,0
+G12,V27,active response,unitless generic value,float64,0
+G12,V28,active response,unitless generic value,float64,0
+G12,V29,active response,unitless generic value,float64,0
+G12,V30,active response,unitless generic value,float64,0
+G12,V31,active response,unitless generic value,float64,0
+G12,V32,active response,unitless generic value,float64,0
+G12,V33,active response,unitless generic value,float64,0
+G12,V34,active response,unitless generic value,float64,0
+G12,V35,active response,unitless generic value,float64,0
+G12,V36,active response,unitless generic value,float64,0
+G12,V37,active response,unitless generic value,float64,0
+G12,V38,active response,unitless generic value,float64,0
+G12,V39,active response,unitless generic value,float64,0
+G12,V40,active response,unitless generic value,float64,0
+G12,V41,active response,unitless generic value,float64,0
+G12,V42,active response,unitless generic value,float64,0
+G12,V43,active response,unitless generic value,float64,0
+G12,V44,active response,unitless generic value,float64,0
+G12,V45,active response,unitless generic value,float64,0
+G12,V46,active response,unitless generic value,float64,0
+G12,V47,active response,unitless generic value,float64,0
+G12,V48,active response,unitless generic value,float64,0
+G12,V49,active response,unitless generic value,float64,0
+G12,V50,active response,unitless generic value,float64,0
+G12,V51,active response,unitless generic value,float64,0
+G12,V52,active response,unitless generic value,float64,0
+G12,V53,active response,unitless generic value,float64,0
+G12,V54,active response,unitless generic value,float64,0
+G12,V55,active response,unitless generic value,float64,0
+G12,V56,active response,unitless generic value,float64,0
+G12,V57,active response,unitless generic value,float64,0
+G12,V58,active response,unitless generic value,float64,0
+G12,V59,active response,unitless generic value,float64,0
+G12,V60,active response,unitless generic value,float64,0
+G12,V61,active response,unitless generic value,float64,0
+G12,V62,active response,unitless generic value,float64,0
+G12,V63,active response,unitless generic value,float64,0
+G12,V64,active response,unitless generic value,float64,0
+G12,V65,active response,unitless generic value,float64,0
+G12,V66,active response,unitless generic value,float64,0
+G12,V67,active response,unitless generic value,float64,0
+G12,V68,active response,unitless generic value,float64,0
+G12,V69,active response,unitless generic value,float64,0
+G12,V70,active response,unitless generic value,float64,0
+G12,V71,active response,unitless generic value,float64,0
+G12,V72,active response,unitless generic value,float64,0
+G12,V73,active response,unitless generic value,float64,0
+G12,V74,active response,unitless generic value,float64,0
+G12,V75,active response,unitless generic value,float64,0
+G12,V76,active response,unitless generic value,float64,0
+G12,V77,active response,unitless generic value,float64,0
+G12,V78,active response,unitless generic value,float64,0
+G12,V79,active response,unitless generic value,float64,0
+G12,V80,active response,unitless generic value,float64,0

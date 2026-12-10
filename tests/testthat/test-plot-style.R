@@ -1,0 +1,92 @@
+test_that("editorial presets have explicit physical and raster units", {
+  a <- pca_plot_style("single_column")
+  b <- pca_plot_style("double_column")
+  c <- pca_plot_style("presentation")
+  expect_equal(a$width_in, 85/25.4)
+  expect_equal(unname(a$pixels), round(c(85,65)/25.4*600))
+  expect_equal(b$base_size, 11)
+  expect_equal(c$width_mm/c$height_mm, 16/9)
+  expect_equal(unname(c$pixels), c(1500,844))
+})
+test_that("custom values and invalid style arguments are explicit", {
+  s <- pca_plot_style(width_mm=127, height_mm=76.2, dpi=300, base_size=12)
+  expect_equal(unname(s$pixels), c(1500,900))
+  expect_error(pca_plot_style(dpi=0), "positive")
+  expect_error(pca_plot_style(width_mm=NA_real_), "positive")
+  expect_error(pca_plot_style(base_family=c("a","b")), "one character")
+  s$dpi <- 1
+  expect_error(pca_style_plot(NULL,s), "Invalid or modified")
+})
+test_that("named colour mappings preserve category identities", {
+  p <- pca_plot_palette(c("C","A","B"))
+  expect_identical(names(p), c("C","A","B"))
+  expect_identical(unname(p), c("#0072B2", "#D55E00", "#009E73"))
+  expect_identical(p[c("B","C")], p[c(3,1)])
+  g <- pca_plot_palette(letters[1:4], "grayscale")
+  rgb <- grDevices::col2rgb(g)
+  expect_equal(rgb[1,],rgb[2,]); expect_equal(rgb[2,],rgb[3,])
+  expect_error(pca_plot_palette(c("A","A")), "unique")
+  expect_error(pca_plot_palette(c("A",NA_character_)), "unique")
+  expect_warning(pca_plot_palette(letters[1:9]), "eight")
+})
+test_that("themes do not change global settings or numerical plot data", {
+  skip_if_not_installed("ggplot2")
+  old <- ggplot2::theme_get()
+  f <- pca_fit(iris[,1:4], scale=TRUE, ncomp=3)
+  p <- pca_plot(f,"scree")
+  q <- pca_style_plot(p,pca_plot_style("single_column"))
+  expect_equal(p$data,q$data)
+  expect_identical(ggplot2::theme_get(),old)
+  # ggplot2 >= 4.0 derives the point stroke from the theme font size, so a
+  # style that changes text size changes that graphical column only. Every
+  # data-bearing column must remain identical.
+  drop_stroke <- function(d) lapply(d, function(x) { x$stroke <- NULL; x })
+  expect_equal(drop_stroke(ggplot2::ggplot_build(p)$data),
+               drop_stroke(ggplot2::ggplot_build(q)$data))
+  expect_equal(q$theme$text$size,9)
+})
+test_that("explicit discrete scales and continuous scale safeguards work", {
+  skip_if_not_installed("ggplot2")
+  d <- iris
+  p <- ggplot2::ggplot(d, ggplot2::aes(Sepal.Length, Sepal.Width, colour=Species)) + ggplot2::geom_point()
+  q <- pca_style_plot(p,pca_plot_style(),levels(d$Species),"colour")
+  expect_setequal(unique(ggplot2::ggplot_build(q)$data[[1]]$colour),unname(pca_plot_palette(levels(d$Species))))
+  r <- ggplot2::ggplot(d,ggplot2::aes(Sepal.Length,Sepal.Width,colour=Petal.Length)) + ggplot2::geom_point() + ggplot2::scale_colour_gradient()
+  expect_error(pca_style_plot(r,pca_plot_style(),c("A","B"),"colour"),"continuous")
+  r2 <- ggplot2::ggplot(d,ggplot2::aes(Sepal.Length,Sepal.Width,colour=Petal.Length)) + ggplot2::geom_point()
+  expect_error(pca_style_plot(r2,pca_plot_style(),c("A","B"),"colour"),"continuous")
+  expect_error(pca_style_plot(p,pca_plot_style(),levels(d$Species)[1:2],"colour"),"every observed")
+})
+test_that("score figures retain eight group symbols and numerical coordinates", {
+  skip_if_not_installed("ggplot2")
+  f <- pca_fit(iris[,1:4],scale=TRUE,ncomp=3)
+  g <- factor(rep(letters[1:8],length.out=nrow(iris)),levels=letters[1:8])
+  p <- pca_plot(f,"scores",group=g,style=pca_plot_style())
+  b <- ggplot2::ggplot_build(p)$data[[1]]
+  expect_equal(length(unique(b$shape)),8)
+  expect_equal(b$x,unname(f$scores[,1])); expect_equal(b$y,unname(f$scores[,2]))
+})
+test_that("interactive styling preserves coordinates and explicit trace mapping", {
+  skip_if_not_installed("plotly")
+  f <- pca_fit(iris[,1:4],scale=TRUE,ncomp=3)
+  p <- pca_plot(f,"scores3d",dims=1:3,group=iris$Species,style=pca_plot_style(legend_position="none"))
+  b <- plotly::plotly_build(p)$x
+  expect_false(b$layout$showlegend)
+  expect_equal(length(b$data),3)
+  expect_equal(sort(unlist(lapply(b$data,function(z) z$x))),sort(unname(f$scores[,1])))
+  expect_setequal(vapply(b$data,function(z) z$name,character(1)),levels(iris$Species))
+  expect_error(pca_plot(f,"scores3d",dims=c(1,1,3)),"three retained")
+  expect_error(pca_style_plot(p,categories=c("A","B")),"trace construction")
+})
+test_that("style dimensions can be forwarded to the existing raster exporter", {
+  skip_if_not_installed("ggplot2")
+  skip_if_not(capabilities("png"))
+  f <- pca_fit(iris[,1:4],scale=TRUE,ncomp=2)
+  style <- pca_plot_style("single_column", dpi=100)
+  path <- tempfile(fileext=".png")
+  on.exit(unlink(path), add=TRUE)
+  pca_export_plot(pca_plot(f,"scree",style=style),path,
+                  width=style$width_in,height=style$height_in,dpi=style$dpi)
+  expect_true(file.exists(path))
+  expect_gt(file.info(path)$size,0)
+})

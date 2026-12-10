@@ -33,4 +33,10 @@ Associate original variables with principal components
 fit <- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 2)
 bt <- pca_boot(fit, nboot = 30, seed = 1)
 head(pca_associate(fit, boot = bt))
+
+# Descriptive variable-component relationships, without inference.
+head(pca_associate(fit))
+# Permutation-adjusted associations (small demonstration, not final inference).
+tst <- pca_test(fit, nperm = 19, seed = 7)
+head(pca_associate(fit, test = tst, alpha = 0.10))
 }

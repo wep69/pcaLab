@@ -32,8 +32,10 @@ Reconstructed matrix.
 fit <- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 3)
 rec <- pca_reconstruct(fit, ncomp = 2, original_scale = TRUE)
 dim(rec)
-#> [1] 150   4
 # rank-2 approximation error in the processed space
 sqrt(mean((fit$processed_data - pca_reconstruct(fit, 2, FALSE))^2))
-#> [1] 0.2039333
+
+# Full-rank reconstruction in the original units.
+full <- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 4)
+max(abs(as.matrix(iris[, 1:4]) - pca_reconstruct(full)))
 ```

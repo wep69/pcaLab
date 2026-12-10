@@ -11,6 +11,9 @@ pca_teach_app(launch.browser = TRUE, ...)
 
 \item{...}{Additional arguments passed to \code{shiny::runApp()}.}
 }
+\value{
+The result of shiny::runApp after launching the installed teaching application; the call runs the application until it stops.
+}
 \description{
 The application connects geometric rotation, projected variance,
 eigenvalues/eigenvectors, scores, loadings, dimensionality selection, and
@@ -20,5 +23,12 @@ intended for teaching rather than inferential analysis.
 \examples{
 \dontrun{
   pca_teach_app(launch.browser = FALSE)
+}
+
+\dontrun{
+  # Open the application in the default browser.
+  pca_teach_app(launch.browser = TRUE)
+  # Local server with an explicit port; stop it before running other examples.
+  pca_teach_app(launch.browser = FALSE, host = "127.0.0.1", port = 8765)
 }
 }

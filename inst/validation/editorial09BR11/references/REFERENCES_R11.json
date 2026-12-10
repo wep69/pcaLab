@@ -1,0 +1,1072 @@
+[
+  {
+    "DOI": "10.1080/14786440109462720",
+    "author": [
+      {
+        "family": "Pearson",
+        "given": "Karl"
+      }
+    ],
+    "container-title": "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science",
+    "id": "Pearson1901",
+    "issue": "11",
+    "issued": {
+      "date-parts": [
+        [
+          1901
+        ]
+      ]
+    },
+    "page": "559-572",
+    "title": "On lines and planes of closest fit to systems of points in space",
+    "type": "article-journal",
+    "volume": "2"
+  },
+  {
+    "DOI": "10.1037/h0071325",
+    "author": [
+      {
+        "family": "Hotelling",
+        "given": "Harold"
+      }
+    ],
+    "container-title": "Journal of Educational Psychology",
+    "id": "Hotelling1933",
+    "issue": "6",
+    "issued": {
+      "date-parts": [
+        [
+          1933
+        ]
+      ]
+    },
+    "page": "417-441",
+    "title": "Analysis of a complex of statistical variables into principal components",
+    "type": "article-journal",
+    "volume": "24"
+  },
+  {
+    "DOI": "10.1039/C3AY41907J",
+    "author": [
+      {
+        "family": "Bro",
+        "given": "Rasmus"
+      },
+      {
+        "family": "Smilde",
+        "given": "Age K."
+      }
+    ],
+    "container-title": "Analytical Methods",
+    "id": "BroSmilde2014",
+    "issue": "9",
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "page": "2812-2831",
+    "title": "Principal component analysis",
+    "type": "article-journal",
+    "volume": "6"
+  },
+  {
+    "DOI": "10.1111/test.12363",
+    "author": [
+      {
+        "family": "Saccenti",
+        "given": "Edoardo"
+      }
+    ],
+    "container-title": "Teaching Statistics",
+    "id": "Saccenti2024",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "page": "38-52",
+    "title": "A gentle introduction to principal component analysis using tea-pots, dinosaurs, and pizza",
+    "type": "article-journal",
+    "volume": "46"
+  },
+  {
+    "DOI": "10.7717/peerj.12967",
+    "author": [
+      {
+        "family": "Camargo",
+        "given": "Arley"
+      }
+    ],
+    "container-title": "PeerJ",
+    "id": "Camargo2022",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "page": "e12967",
+    "title": "PCAtest: Testing the statistical significance of principal component analysis in r",
+    "title-short": "PCAtest",
+    "type": "article-journal",
+    "volume": "10"
+  },
+  {
+    "DOI": "10.1111/1467-9868.00196",
+    "author": [
+      {
+        "family": "Tipping",
+        "given": "Michael E."
+      },
+      {
+        "family": "Bishop",
+        "given": "Christopher M."
+      }
+    ],
+    "container-title": "Journal of the Royal Statistical Society: Series B (Statistical Methodology)",
+    "id": "TippingBishop1999",
+    "issue": "3",
+    "issued": {
+      "date-parts": [
+        [
+          1999
+        ]
+      ]
+    },
+    "page": "611-622",
+    "title": "Probabilistic principal component analysis",
+    "type": "article-journal",
+    "volume": "61"
+  },
+  {
+    "DOI": "10.1162/089976698300017467",
+    "author": [
+      {
+        "family": "Scholkopf",
+        "given": "Bernhard"
+      },
+      {
+        "family": "Smola",
+        "given": "Alexander"
+      },
+      {
+        "family": "Muller",
+        "given": "Klaus-Robert"
+      }
+    ],
+    "container-title": "Neural Computation",
+    "id": "Scholkopf1998",
+    "issue": "5",
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    },
+    "page": "1299-1319",
+    "title": "Nonlinear component analysis as a kernel eigenvalue problem",
+    "type": "article-journal",
+    "volume": "10"
+  },
+  {
+    "DOI": "10.1198/106186006X113430",
+    "author": [
+      {
+        "family": "Zou",
+        "given": "Hui"
+      },
+      {
+        "family": "Hastie",
+        "given": "Trevor"
+      },
+      {
+        "family": "Tibshirani",
+        "given": "Robert"
+      }
+    ],
+    "container-title": "Journal of Computational and Graphical Statistics",
+    "id": "Zou2006",
+    "issue": "2",
+    "issued": {
+      "date-parts": [
+        [
+          2006
+        ]
+      ]
+    },
+    "page": "265-286",
+    "title": "Sparse principal component analysis",
+    "type": "article-journal",
+    "volume": "15"
+  },
+  {
+    "DOI": "10.1145/1970392.1970395",
+    "author": [
+      {
+        "family": "Candes",
+        "given": "Emmanuel J."
+      },
+      {
+        "family": "Li",
+        "given": "Xiaodong"
+      },
+      {
+        "family": "Ma",
+        "given": "Yi"
+      },
+      {
+        "family": "Wright",
+        "given": "John"
+      }
+    ],
+    "container-title": "Journal of the ACM",
+    "id": "Candes2011",
+    "issue": "3",
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    },
+    "page": "1-37",
+    "title": "Robust principal component analysis?",
+    "type": "article-journal",
+    "volume": "58"
+  },
+  {
+    "DOI": "10.1007/BF02289447",
+    "author": [
+      {
+        "family": "Horn",
+        "given": "John L."
+      }
+    ],
+    "container-title": "Psychometrika",
+    "id": "Horn1965",
+    "issued": {
+      "date-parts": [
+        [
+          1965
+        ]
+      ]
+    },
+    "page": "179-185",
+    "title": "A rationale and test for the number of factors in factor analysis",
+    "type": "article-journal",
+    "volume": "30"
+  },
+  {
+    "DOI": "10.1016/j.chemolab.2015.10.006",
+    "author": [
+      {
+        "family": "Saccenti",
+        "given": "Edoardo"
+      },
+      {
+        "family": "Camacho",
+        "given": "Jose"
+      }
+    ],
+    "container-title": "Chemometrics and Intelligent Laboratory Systems",
+    "id": "SaccentiCamacho2015",
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "page": "99-116",
+    "title": "Determining the number of components in principal components analysis: A comparison of statistical, crossvalidation and approximated methods",
+    "title-short": "Determining the number of components in principal components analysis",
+    "type": "article-journal",
+    "volume": "149"
+  },
+  {
+    "DOI": "10.1016/j.chemolab.2019.103907",
+    "author": [
+      {
+        "family": "Camacho",
+        "given": "Jose"
+      },
+      {
+        "family": "Smilde",
+        "given": "Age K."
+      },
+      {
+        "family": "Saccenti",
+        "given": "Edoardo"
+      },
+      {
+        "family": "Westerhuis",
+        "given": "Johan A."
+      }
+    ],
+    "container-title": "Chemometrics and Intelligent Laboratory Systems",
+    "id": "Camacho2020",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "page": "103907",
+    "title": "All sparse PCA models are wrong, but some are useful. Part i: Computation of scores, residuals and explained variance",
+    "title-short": "All sparse PCA models are wrong, but some are useful. Part i",
+    "type": "article-journal",
+    "volume": "196"
+  },
+  {
+    "DOI": "10.1016/j.chemolab.2020.104212",
+    "author": [
+      {
+        "family": "Camacho",
+        "given": "Jose"
+      },
+      {
+        "family": "Smilde",
+        "given": "Age K."
+      },
+      {
+        "family": "Saccenti",
+        "given": "Edoardo"
+      },
+      {
+        "family": "Westerhuis",
+        "given": "Johan A."
+      },
+      {
+        "family": "Bro",
+        "given": "Rasmus"
+      }
+    ],
+    "container-title": "Chemometrics and Intelligent Laboratory Systems",
+    "id": "Camacho2021",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "page": "104212",
+    "title": "All sparse PCA models are wrong, but some are useful. Part II: Limitations and problems of deflation",
+    "title-short": "All sparse PCA models are wrong, but some are useful. Part II",
+    "type": "article-journal",
+    "volume": "208"
+  },
+  {
+    "DOI": "10.1002/cem.70151",
+    "author": [
+      {
+        "family": "Camacho",
+        "given": "José"
+      },
+      {
+        "family": "Ezenarro",
+        "given": "Jokin"
+      },
+      {
+        "family": "Schorn-García",
+        "given": "Daniel"
+      },
+      {
+        "family": "Westerhuis",
+        "given": "Johan A."
+      }
+    ],
+    "container-title": "Journal of Chemometrics",
+    "id": "Camacho2026",
+    "issue": "6",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "page": "e70151",
+    "title": "From design of experiments to analysis of variance of multivariate data: A tutorial review on ANOVA simultaneous component analysis",
+    "title-short": "From design of experiments to analysis of variance of multivariate data",
+    "type": "article-journal",
+    "volume": "40"
+  },
+  {
+    "DOI": "10.2136/sssaj1988.03615995005200050042x",
+    "author": [
+      {
+        "family": "Ovalles",
+        "given": "F. A."
+      },
+      {
+        "family": "Collins",
+        "given": "M. E."
+      }
+    ],
+    "container-title": "Soil Science Society of America Journal",
+    "id": "OvallesCollins1988",
+    "issue": "5",
+    "issued": {
+      "date-parts": [
+        [
+          1988
+        ]
+      ]
+    },
+    "page": "1430-1435",
+    "title": "Variability of northwest florida soils by principal component analysis",
+    "type": "article-journal",
+    "volume": "52"
+  },
+  {
+    "DOI": "10.1098/rsta.2015.0202",
+    "author": [
+      {
+        "family": "Jolliffe",
+        "given": "Ian T."
+      },
+      {
+        "family": "Cadima",
+        "given": "Jorge"
+      }
+    ],
+    "container-title": "Philosophical Transactions of the Royal Society A",
+    "id": "JolliffeCadima2016",
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "page": "20150202",
+    "title": "Principal component analysis: A review and recent developments",
+    "title-short": "Principal component analysis",
+    "type": "article-journal",
+    "volume": "374"
+  },
+  {
+    "DOI": "10.1037/h0070888",
+    "author": [
+      {
+        "family": "Hotelling",
+        "given": "Harold"
+      }
+    ],
+    "container-title": "Journal of Educational Psychology",
+    "id": "Hotelling1933b",
+    "issue": "7",
+    "issued": {
+      "date-parts": [
+        [
+          1933
+        ]
+      ]
+    },
+    "page": "498-520",
+    "title": "Analysis of a complex of statistical variables into principal components",
+    "type": "article-journal",
+    "volume": "24"
+  },
+  {
+    "DOI": "10.1080/01621459.2015.1062383",
+    "author": [
+      {
+        "family": "Fisher",
+        "given": "Aaron"
+      },
+      {
+        "family": "Caffo",
+        "given": "Brian"
+      },
+      {
+        "family": "Schwartz",
+        "given": "Brian"
+      },
+      {
+        "family": "Zipunnikov",
+        "given": "Vadim"
+      }
+    ],
+    "container-title": "Journal of the American Statistical Association",
+    "id": "Fisher2016",
+    "issue": "514",
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "page": "846-860",
+    "title": "Fast, exact bootstrap principal component analysis for p > 1 million",
+    "type": "article-journal",
+    "volume": "111"
+  },
+  {
+    "DOI": "10.1080/01621459.2016.1270064",
+    "author": [
+      {
+        "family": "Fisher",
+        "given": "Aaron"
+      },
+      {
+        "family": "Caffo",
+        "given": "Brian"
+      },
+      {
+        "family": "Schwartz",
+        "given": "Brian"
+      },
+      {
+        "family": "Zipunnikov",
+        "given": "Vadim"
+      }
+    ],
+    "container-title": "Journal of the American Statistical Association",
+    "id": "Fisher2016Correction",
+    "note": "Correction to Fisher et al., 2016; consult publisher for full metadata before citation",
+    "title": "Correction",
+    "type": "article-journal"
+  },
+  {
+    "DOI": "10.1007/BF02289451",
+    "author": [
+      {
+        "family": "Schönemann",
+        "given": "Peter H."
+      }
+    ],
+    "container-title": "Psychometrika",
+    "id": "Schonemann1966",
+    "issued": {
+      "date-parts": [
+        [
+          1966
+        ]
+      ]
+    },
+    "page": "1-10",
+    "title": "A generalized solution of the orthogonal procrustes problem",
+    "type": "article-journal",
+    "volume": "31"
+  },
+  {
+    "DOI": "10.1007/BF01908075",
+    "author": [
+      {
+        "family": "Hubert",
+        "given": "Lawrence"
+      },
+      {
+        "family": "Arabie",
+        "given": "Phipps"
+      }
+    ],
+    "container-title": "Journal of Classification",
+    "id": "HubertArabie1985",
+    "issued": {
+      "date-parts": [
+        [
+          1985
+        ]
+      ]
+    },
+    "page": "193-218",
+    "title": "Comparing partitions",
+    "type": "article-journal",
+    "volume": "2"
+  },
+  {
+    "DOI": "10.1016/0377-0427(87)90125-7",
+    "author": [
+      {
+        "family": "Rousseeuw",
+        "given": "Peter J."
+      }
+    ],
+    "container-title": "Journal of Computational and Applied Mathematics",
+    "id": "Rousseeuw1987",
+    "issued": {
+      "date-parts": [
+        [
+          1987
+        ]
+      ]
+    },
+    "page": "53-65",
+    "title": "Silhouettes: A graphical aid to the interpretation and validation of cluster analysis",
+    "title-short": "Silhouettes",
+    "type": "article-journal",
+    "volume": "20"
+  },
+  {
+    "DOI": "10.1016/j.csda.2006.11.025",
+    "author": [
+      {
+        "family": "Hennig",
+        "given": "Christian"
+      }
+    ],
+    "container-title": "Computational Statistics and Data Analysis",
+    "id": "Hennig2007",
+    "issue": "1",
+    "issued": {
+      "date-parts": [
+        [
+          2007
+        ]
+      ]
+    },
+    "page": "258-271",
+    "title": "Cluster-wise assessment of cluster stability",
+    "type": "article-journal",
+    "volume": "52"
+  },
+  {
+    "DOI": "10.1093/biomet/58.3.453",
+    "author": [
+      {
+        "family": "Gabriel",
+        "given": "K. Ruben"
+      }
+    ],
+    "container-title": "Biometrika",
+    "id": "Gabriel1971",
+    "issue": "3",
+    "issued": {
+      "date-parts": [
+        [
+          1971
+        ]
+      ]
+    },
+    "page": "453-467",
+    "title": "The biplot graphic display of matrices with application to principal component analysis",
+    "type": "article-journal",
+    "volume": "58"
+  },
+  {
+    "URL": "https://www.aaai.org/Library/KDD/1996/kdd96-037.php",
+    "author": [
+      {
+        "family": "Ester",
+        "given": "Martin"
+      },
+      {
+        "family": "Kriegel",
+        "given": "Hans-Peter"
+      },
+      {
+        "family": "Sander",
+        "given": "Jörg"
+      },
+      {
+        "family": "Xu",
+        "given": "Xiaowei"
+      }
+    ],
+    "container-title": "Proceedings of the second international conference on knowledge discovery and data mining",
+    "id": "Ester1996",
+    "issued": {
+      "date-parts": [
+        [
+          1996
+        ]
+      ]
+    },
+    "page": "226-231",
+    "title": "A density-based algorithm for discovering clusters in large spatial databases with noise",
+    "type": "paper-conference"
+  },
+  {
+    "DOI": "10.1016/j.chemolab.2025.105498",
+    "author": [
+      {
+        "family": "Camacho",
+        "given": "José"
+      },
+      {
+        "family": "Smilde",
+        "given": "Age K."
+      },
+      {
+        "family": "Saccenti",
+        "given": "Edoardo"
+      },
+      {
+        "family": "Westerhuis",
+        "given": "Johan A."
+      },
+      {
+        "family": "Bro",
+        "given": "Rasmus"
+      }
+    ],
+    "container-title": "Chemometrics and Intelligent Laboratory Systems",
+    "id": "Camacho2025",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "title": "All sparse PCA models are wrong, but some are useful. Part III: Model interpretation",
+    "title-short": "All sparse PCA models are wrong, but some are useful. Part III",
+    "type": "article-journal"
+  },
+  {
+    "DOI": "10.1093/biomet/70.1.57",
+    "author": [
+      {
+        "family": "Aitchison",
+        "given": "John"
+      }
+    ],
+    "container-title": "Biometrika",
+    "id": "Aitchison1983",
+    "issue": "1",
+    "issued": {
+      "date-parts": [
+        [
+          1983
+        ]
+      ]
+    },
+    "page": "57-65",
+    "title": "Principal component analysis of compositional data",
+    "type": "article-journal",
+    "volume": "70"
+  },
+  {
+    "URL": "https://www.jstor.org/stable/2683386",
+    "author": [
+      {
+        "family": "Chan",
+        "given": "Tony F."
+      },
+      {
+        "family": "Golub",
+        "given": "Gene H."
+      },
+      {
+        "family": "LeVeque",
+        "given": "Randall J."
+      }
+    ],
+    "container-title": "The American Statistician",
+    "id": "Chan1983",
+    "issue": "3",
+    "issued": {
+      "date-parts": [
+        [
+          1983
+        ]
+      ]
+    },
+    "page": "242-247",
+    "title": "Algorithms for computing the sample variance: Analysis and recommendations",
+    "title-short": "Algorithms for computing the sample variance",
+    "type": "article-journal",
+    "volume": "37"
+  },
+  {
+    "DOI": "10.1111/j.2517-6161.1995.tb02031.x",
+    "author": [
+      {
+        "family": "Benjamini",
+        "given": "Yoav"
+      },
+      {
+        "family": "Hochberg",
+        "given": "Yosef"
+      }
+    ],
+    "container-title": "Journal of the Royal Statistical Society: Series B",
+    "id": "BenjaminiHochberg1995",
+    "issued": {
+      "date-parts": [
+        [
+          1995
+        ]
+      ]
+    },
+    "page": "289-300",
+    "title": "Controlling the false discovery rate: A practical and powerful approach to multiple testing",
+    "title-short": "Controlling the false discovery rate",
+    "type": "article-journal",
+    "volume": "57"
+  },
+  {
+    "DOI": "10.1070/SM1967v001n04ABEH001994",
+    "author": [
+      {
+        "family": "Marchenko",
+        "given": "V. A."
+      },
+      {
+        "family": "Pastur",
+        "given": "L. A."
+      }
+    ],
+    "container-title": "Mathematics of the USSR-Sbornik",
+    "id": "MarchenkoPastur1967",
+    "issued": {
+      "date-parts": [
+        [
+          1967
+        ]
+      ]
+    },
+    "page": "457-483",
+    "title": "Distribution of eigenvalues for some sets of random matrices",
+    "type": "article-journal",
+    "volume": "1"
+  },
+  {
+    "DOI": "10.1214/08-AOAS227",
+    "author": [
+      {
+        "family": "Owen",
+        "given": "Art B."
+      },
+      {
+        "family": "Perry",
+        "given": "Patrick O."
+      }
+    ],
+    "container-title": "Annals of Applied Statistics",
+    "id": "OwenPerry2009",
+    "issued": {
+      "date-parts": [
+        [
+          2009
+        ]
+      ]
+    },
+    "title": "Bi-cross-validation of the SVD and the nonnegative matrix factorization",
+    "type": "article-journal",
+    "volume": "3"
+  },
+  {
+    "DOI": "10.1111/j.1467-9868.2007.00593.x",
+    "author": [
+      {
+        "family": "Field",
+        "given": "C. A."
+      },
+      {
+        "family": "Welsh",
+        "given": "A. H."
+      }
+    ],
+    "container-title": "Journal of the Royal Statistical Society: Series B",
+    "id": "FieldWelsh2007",
+    "issue": "3",
+    "issued": {
+      "date-parts": [
+        [
+          2007
+        ]
+      ]
+    },
+    "page": "369-390",
+    "title": "Bootstrapping clustered data",
+    "type": "article-journal",
+    "volume": "69"
+  },
+  {
+    "DOI": "10.1080/01621459.1963.10500845",
+    "author": [
+      {
+        "family": "Ward",
+        "given": "J. H."
+      }
+    ],
+    "container-title": "Journal of the American Statistical Association",
+    "id": "Ward1963",
+    "issued": {
+      "date-parts": [
+        [
+          1963
+        ]
+      ]
+    },
+    "title": "Hierarchical grouping to optimize an objective function",
+    "type": "article-journal"
+  },
+  {
+    "DOI": "10.1007/s00357-014-9161-z",
+    "author": [
+      {
+        "family": "Murtagh",
+        "given": "F."
+      },
+      {
+        "family": "Legendre",
+        "given": "P."
+      }
+    ],
+    "container-title": "Journal of Classification",
+    "id": "MurtaghLegendre2014",
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "title": "Ward’s hierarchical agglomerative clustering method: Which algorithms implement ward’s criterion?",
+    "title-short": "Ward’s hierarchical agglomerative clustering method",
+    "type": "article-journal"
+  },
+  {
+    "DOI": "10.1007/978-3-642-37456-2_14",
+    "author": [
+      {
+        "family": "Campello",
+        "given": "R. J. G. B."
+      },
+      {
+        "family": "Moulavi",
+        "given": "D."
+      },
+      {
+        "family": "Sander",
+        "given": "J."
+      }
+    ],
+    "container-title": "Advances in knowledge discovery and data mining",
+    "id": "Campello2013",
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "title": "Density-based clustering based on hierarchical density estimates",
+    "type": "paper-conference"
+  },
+  {
+    "DOI": "10.1016/0098-3004(84)90020-7",
+    "author": [
+      {
+        "family": "Bezdek",
+        "given": "J. C."
+      },
+      {
+        "family": "Ehrlich",
+        "given": "R."
+      },
+      {
+        "family": "Full",
+        "given": "W."
+      }
+    ],
+    "container-title": "Computers & Geosciences",
+    "id": "Bezdek1984",
+    "issued": {
+      "date-parts": [
+        [
+          1984
+        ]
+      ]
+    },
+    "title": "FCM: The fuzzy c-means clustering algorithm",
+    "title-short": "FCM",
+    "type": "article-journal"
+  },
+  {
+    "DOI": "10.32614/RJ-2016-021",
+    "author": [
+      {
+        "family": "Scrucca",
+        "given": "L."
+      },
+      {
+        "family": "Fop",
+        "given": "M."
+      },
+      {
+        "family": "Murphy",
+        "given": "T. B."
+      },
+      {
+        "family": "Raftery",
+        "given": "A. E."
+      }
+    ],
+    "container-title": "The R Journal",
+    "id": "Scrucca2016",
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "title": "Mclust 5: Clustering, classification and density estimation using gaussian finite mixture models",
+    "title-short": "Mclust 5",
+    "type": "article-journal"
+  },
+  {
+    "DOI": "10.1111/1467-9868.00293",
+    "author": [
+      {
+        "family": "Tibshirani",
+        "given": "R."
+      },
+      {
+        "family": "Walther",
+        "given": "G."
+      },
+      {
+        "family": "Hastie",
+        "given": "T."
+      }
+    ],
+    "container-title": "Journal of the Royal Statistical Society: Series B",
+    "id": "Tibshirani2001",
+    "issued": {
+      "date-parts": [
+        [
+          2001
+        ]
+      ]
+    },
+    "title": "Estimating the number of clusters in a data set via the gap statistic",
+    "type": "article-journal"
+  },
+  {
+    "DOI": "10.1016/j.jmva.2006.11.013",
+    "author": [
+      {
+        "family": "Meilă",
+        "given": "M."
+      }
+    ],
+    "container-title": "Journal of Multivariate Analysis",
+    "id": "Meila2007",
+    "issued": {
+      "date-parts": [
+        [
+          2007
+        ]
+      ]
+    },
+    "title": "Comparing clusterings: An information based distance",
+    "title-short": "Comparing clusterings",
+    "type": "article-journal"
+  }
+]

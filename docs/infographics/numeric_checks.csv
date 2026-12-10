@@ -1,0 +1,9 @@
+vignette,check,calculated,expected,absolute_tolerance,passed
+v26 and v31,2/3 as percentage,66.66666666666667,66.7,0.051,True
+v35,100*c^2/lambda,18.0,18,1e-12,True
+v37,width px,4252,4252,0,True
+v37,height px,2835,2835,0,True
+v39,conditional coverage percent,99.12280701754386,99.1,0.051,True
+v39,joint coverage percent,94.16666666666667,94.1666666667,1e-08,True
+v39,emission percent,95.0,95,1e-12,True
+v34,illustrative contributions sum,100,100,0,True

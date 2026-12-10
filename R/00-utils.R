@@ -15,15 +15,20 @@
 
 .pca_as_numeric_matrix <- function(x, allow_na = TRUE) {
   if (is.data.frame(x)) {
-    ok <- vapply(x, is.numeric, logical(1))
+    ok <- vapply(x, function(z) is.numeric(z) && !is.complex(z) && is.null(dim(z)), logical(1))
     if (!all(ok)) {
       .pca_stop("All PCA input columns must be numeric. Non-numeric columns: ",
                 paste(names(x)[!ok], collapse = ", "))
     }
+    # as.matrix() drops 'automatic' data frame row names; keep them because
+    # pca_data() documents row names as the default observation identifiers.
+    rn <- row.names(x)
     x <- as.matrix(x)
+    if (is.null(rownames(x))) rownames(x) <- rn
   } else {
     x <- as.matrix(x)
   }
+  if (!is.numeric(x) || is.complex(x)) .pca_stop("PCA input must contain real numeric values.")
   storage.mode(x) <- "double"
   if (length(dim(x)) != 2L || nrow(x) < 2L || ncol(x) < 1L) {
     .pca_stop("Input must be a two-dimensional numeric matrix with at least two rows.")
@@ -57,22 +62,12 @@
   k <- min(ncol(reference), ncol(target))
   reference <- reference[, seq_len(k), drop = FALSE]
   target <- target[, seq_len(k), drop = FALSE]
-  C <- abs(crossprod(reference, target))
-  perm <- integer(k)
-  used <- rep(FALSE, k)
-  for (i in seq_len(k)) {
-    candidates <- order(C[i, ], decreasing = TRUE)
-    pick <- candidates[which(!used[candidates])[1L]]
-    perm[i] <- pick
-    used[pick] <- TRUE
-  }
-  target <- target[, perm, drop = FALSE]
-  for (i in seq_len(k)) {
-    s <- sign(sum(reference[, i] * target[, i], na.rm = TRUE))
-    if (!is.finite(s) || s == 0) s <- 1
-    target[, i] <- target[, i] * s
-  }
-  list(loadings = target, permutation = perm)
+  C <- crossprod(reference, target)
+  perm <- .pca_assignment_max(abs(C))
+  signs <- sign(C[cbind(seq_len(k),perm)])
+  signs[signs==0] <- 1
+  target <- sweep(target[,perm,drop=FALSE],2L,signs,"*")
+  list(loadings=target,permutation=perm,signs=signs)
 }
 
 .pca_subspace_angles <- function(A, B) {
@@ -172,17 +167,51 @@
   out
 }
 
-.pca_process_newdata <- function(newdata, preprocessing) {
-  X <- .pca_as_numeric_matrix(newdata, allow_na = FALSE)
-  if (ncol(X) != length(preprocessing$variable_names)) .pca_stop("newdata has the wrong number of variables.")
-  if (!is.null(colnames(X)) && !identical(colnames(X), preprocessing$variable_names)) {
-    if (all(preprocessing$variable_names %in% colnames(X))) X <- X[, preprocessing$variable_names, drop = FALSE]
+# Shared transform domain checks for fitting and ordinary prediction.
+.pca_transform_values <- function(X, transform) {
+  if (identical(transform, "log1p")) {
+    if (any(X <= -1, na.rm = TRUE)) .pca_stop("log1p transformation requires all values > -1.")
+    X <- log1p(X)
+  } else if (identical(transform, "sqrt")) {
+    if (any(X < 0, na.rm = TRUE)) .pca_stop("sqrt transformation requires non-negative data.")
+    X <- sqrt(X)
   }
-  tr <- preprocessing$transform
-  if (identical(tr, "log1p")) X <- log1p(X)
-  if (identical(tr, "sqrt")) X <- sqrt(X)
+  if (any(is.infinite(X) | is.nan(X))) .pca_stop("Transformation produced non-finite values.")
+  X
+}
+
+.pca_process_newdata <- function(newdata, preprocessing) {
+  # One-row predictions are valid; the fitting converter requires two rows.
+  if (inherits(newdata, "pca_data")) {
+    pca_validate_data(newdata)
+    newdata <- newdata$data
+  }
+  if (!is.matrix(newdata) && !is.data.frame(newdata))
+    .pca_stop("newdata must be a numeric matrix or data frame.")
+  if (nrow(newdata) < 1L) .pca_stop("newdata must contain at least one row.")
+  if (is.data.frame(newdata) && !all(vapply(newdata, function(z) is.numeric(z) && !is.complex(z) && is.null(dim(z)), logical(1))))
+    .pca_stop("newdata must contain real numeric values.")
+  X <- as.matrix(newdata)
+  if (!is.numeric(X) || is.complex(X) || any(!is.finite(X)))
+    .pca_stop("newdata must contain finite real numeric values.")
+  storage.mode(X) <- "double"
+  expected <- preprocessing$variable_names
+  if (ncol(X) != length(expected)) .pca_stop("newdata has the wrong number of variables.")
+  if (is.null(colnames(X))) {
+    # Preserve positional prediction only for models with generated V1,... names.
+    if (!identical(expected, paste0("V", seq_len(ncol(X)))))
+      .pca_stop("newdata must name the original variables.")
+    colnames(X) <- expected
+  }
+  supplied <- .pca_check_ids(colnames(X), ncol(X), "newdata variable names")
+  .pca_check_ids(expected, ncol(X), "Training variable names")
+  if (!setequal(supplied, expected)) .pca_stop("newdata variable names do not match the fitted model.")
+  X <- X[, expected, drop = FALSE]
+  if (is.null(rownames(X))) rownames(X) <- paste0("Obs", seq_len(nrow(X)))
+  X <- .pca_transform_values(X, preprocessing$transform)
   if (!is.null(preprocessing$center_vector)) X <- sweep(X, 2, preprocessing$center_vector, "-")
   if (!is.null(preprocessing$scale_vector)) X <- sweep(X, 2, preprocessing$scale_vector, "/")
+  if (any(!is.finite(X))) .pca_stop("Preprocessing newdata produced non-finite values.")
   X
 }
 
@@ -211,6 +240,17 @@ utils::globalVariables(c(
 #' @return A data frame describing engines and whether their optional backend is installed.
 #' @examples
 #' pca_capabilities()
+#'
+#' # Find engines with installed backends.
+#' subset(pca_capabilities(), available)
+#' # Identify the optional backends needed for unavailable engines.
+#' subset(pca_capabilities(), !available, select = c(method, backend))
+#'
+#' # Select an available engine before dispatching an analysis.
+#' caps <- pca_capabilities()
+#' if (any(caps$method == "classical" & caps$available)) {
+#'   pca_fit(iris[, 1:4], method = "classical", ncomp = 2)
+#' }
 #' @export
 pca_capabilities <- function() {
   spec <- data.frame(

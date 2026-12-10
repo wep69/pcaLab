@@ -1,0 +1,26 @@
+chapter,file,title,caption
+18,v18_01.svg,G07: distinct ordered-root references,399 independent references of each type; quantile type 8 equivalent. No R RNG equivalence.
+18,v18_02.svg,Rank recommendations are not interchangeable,Deterministic criteria; broken-stick uses available rank as in current implementation.
+18,v18_03.svg,G07: masking and preprocessing,"Same masks, comparison in common training-cell scale. Error bars are descriptive SE across masks; convergence rule differs from R."
+18,v18_04.svg,Different reconstruction questions,"Frozen fit on 50 training rows, 22 evaluation rows. Mg is withheld in partial projection."
+18,v18_05.svg,G12: high-dimensional rank ceiling,"32 rows, 80 variables; 31 nonzero directions and 49 structural zeros. MP edge is heuristic."
+19,v19_01.svg,G07: global permutation reference,999 null matrices with preserved marginals; no experimental treatment test.
+19,v19_02.svg,G07: rank-of-roots null,"Boxplots show the distribution of each ordered root, not simultaneous confidence bands."
+19,v19_03.svg,G07: variable-by-axis inference,"BH within each component, separately for the correlation family."
+19,v19_04.svg,G02: exchangeability changes the reference,"Two illustrative column-permutation references, neither a calibrated treatment test."
+19,v19_05.svg,Monte Carlo resolution,"Minimum is 1/(B+1), not zero."
+20,v20_01.svg,G07: contribution and representation,Unit eigenvector contributions sum to 100; squared correlations describe each variable.
+20,v20_02.svg,G07: metric choice changes variance shares,Covariance shares depend on original units; correlation shares weight standardized traits.
+20,v20_03.svg,G07: representation quality by trait,"Sum of squared score correlations on PCs 1 and 2, not a fraction of total matrix variance."
+20,v20_04.svg,G07: residual correlation after two PCs,Diagonal is unrepresented variance; off-diagonal is omitted correlation.
+20,v20_05.svg,Axis contributions depend on the basis,Rotations are illustrative; for unequal roots these are not alternative eigenvectors. Plane projector stays fixed.
+21,v21_01.svg,Ovalles–Collins threshold by root,G07 fixed correlation PCA; original c=0.50 and sensitivity extension through 0.70.
+21,v21_02.svg,G07: strict selection over the cutoff interval,Each row is one variable-axis pair; cutoff changes do not refit the PCA.
+21,v21_03.svg,G07: variable-level persistence,"Length fraction for selection on at least one of the two axes, not probability."
+21,v21_04.svg,G07: selection counts have different denominators,The unique-variable union must not be confused with the number of selected pairs.
+21,v21_05.svg,G02: selection depends on the experimental level,"Same source, different standardized matrices and estimands; no inference."
+22,v22_01.svg,G08: different rank targets,"The consensus uses weighted contribution and persistence, not mean-axis rank."
+22,v22_02.svg,G08: redundancy screening input,"Absolute correlations define the linkage distance, but preserve the signed matrix for interpretation."
+22,v22_03.svg,A high-correlation chain is not a clique,"Constructed PSD correlation matrix; A–B and B–C are high, A–C is low. Ties may change which pair merges."
+22,v22_04.svg,G02: cross-level descriptive consensus,"Equal weight per fit, identical variables, two selected axes. No alignment or probabilistic interpretation."
+22,v22_05.svg,G08: leave-one-row rank sensitivity,80 deterministic omission refits; not bootstrap intervals and no observations permanently deleted.

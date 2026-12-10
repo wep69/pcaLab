@@ -1,79 +1,65 @@
-# Generate a comprehensive clustering report
+# Generate a descriptive clustering report
 
-Produces a multi-part summary combining clustering results, stability,
-boundaries, and comparison metrics.
-
-Produces a multi-part report combining clustering results, stability,
-boundaries, and comparison metrics.
+Generate a descriptive clustering report.
 
 ## Usage
 
 ``` r
-pca_cluster_report(
-  x,
-  clustering = NULL,
-  method = "kmeans",
-  k_range = 2:8,
-  dims = NULL,
-  k_eval_only = FALSE,
-  ...
-)
+pca_cluster_report(x, clustering = NULL, method = "kmeans", k_range = 2:8,
+  dims = NULL, k_eval_only = FALSE, ...)
+
+# S3 method for class 'pca_cluster_report'
+print(x, ...)
 ```
 
 ## Arguments
 
 - x:
 
-  A `pca_fit` object or numeric matrix.
+  For the print method, an object returned by `pca_cluster_report()`.
+  For the fitting function: A pca_fit or numeric matrix.
 
 - clustering:
 
-  Integer cluster membership vector (if NULL, runs `pca_cluster` with
-  `method="kmeans"` and `k=3`).
+  Optional fitted pca_cluster or legacy complete label vector.
 
 - method:
 
-  Clustering method for comparison panel.
+  Clustering method.
 
 - k_range:
 
-  Range of k for evaluation panel.
+  Candidate k values.
 
 - dims:
 
-  Integer vector of score/component indices.
+  Selected PC indices.
 
 - k_eval_only:
 
-  Logical. If TRUE, only show the evaluation table.
+  Legacy logical flag adding an evaluation note.
 
 - ...:
 
-  Additional arguments.
+  Engine options and common B, space, seed and max_dist_bytes.
 
 ## Value
 
-A `pca_cluster_report` object.
+A pca_cluster_report with evaluation and descriptive validation.
 
-A `pca_cluster_report` object (list with table, metrics, and summary
-text).
+## Details
+
+Without a supplied fit, fixed-k methods report the selected candidate.
+Supplied fitted objects and density methods do not run a k search. A
+legacy label vector is accepted for complete default-geometry partitions
+only. No bootstrap stability is claimed.
 
 ## Examples
 
 ``` r
-rpt <- pca_cluster_report(iris[, 1:4], method = "kmeans", k_range = 2:3)
-#> Warning: Cluster gap statistic selected k=3; silhouette suggests k=2.
-rpt
-#> PCA Clustering Report
-#> ---
-#> Method: kmeans | k = 3 | n = 150 | dimensions used: 4
-#> Overall silhouette: 0.5528
-#> Cluster sizes: 50, 62, 38
-#> Mean silhouette per cluster: 0.7981, 0.4173, 0.4511
-#> PVE (used dimensions): NA% 
-#> 
-#> Evaluation table:
-#>  k     wss silhouette     ch    gap gap_se
-#>  2 3899.41     0.6810 513.92 0.0897 0.0282
-#>  3 3924.73     0.5528 561.63 0.3834 0.0228
+pca_cluster_report(iris[,1:4], k_range=2:3, B=0, seed=7)
+pca_cluster_report(iris[,1:4], method="hclust", k_range=2:4, B=0,
+  distance="manhattan",linkage="complete")
+if (requireNamespace("dbscan",quietly=TRUE))
+  pca_cluster_report(iris[,1:4],method="dbscan",eps=.4,minPts=4)
 ```

@@ -1,0 +1,38 @@
+package,declared_role,qualified_R_sources,source_count,runtime_availability,repository_hint
+MFPCA,Suggests,structured.R,1,not_checked,CRAN / verify
+base,base/review,engines-advanced.R;engines-linear.R;plot-cluster.R,3,not_checked,R standard / verify
+base64enc,Suggests,scientific-report.R,1,not_checked,CRAN / verify
+cellWise,Suggests,engines-advanced.R,1,not_checked,CRAN / verify
+cluster,Suggests,clustering-partition-density.R;clustering.R,2,not_checked,CRAN / verify
+corpcor,Suggests,engines-advanced.R,1,not_checked,CRAN / verify
+dbscan,Suggests,clustering-partition-density.R,1,not_checked,CRAN / verify
+e1071,Suggests,clustering-soft.R;clustering.R,2,not_checked,CRAN / verify
+elasticnet,Suggests,engines-advanced.R,1,not_checked,CRAN / verify
+emmeans,Suggests,adjusted-means.R,1,not_checked,CRAN / verify
+flextable,Suggests,reporting.R,1,not_checked,CRAN / verify
+ggplot2,Suggests,graphic-export.R;plot-3d.R;plot-cluster.R;plot-experiment.R;plot-oc.R;plot-style.R;plot-variable.R;plots.R,8,not_checked,CRAN / verify
+gifski,Suggests,,0,not_checked,CRAN / verify
+glmpca,Suggests,engines-advanced.R,1,not_checked,CRAN / verify
+grDevices,Imports,graphic-export.R;plot-experiment.R;plot-style.R;plots.R,4,not_checked,R standard / verify
+grid,Imports,graphic-export.R;plot-3d.R;plot-cluster.R;plot-experiment.R;plot-oc.R;plot-variable.R;plots.R,7,not_checked,R standard / verify
+gt,Suggests,reporting.R,1,not_checked,CRAN / verify
+htmlwidgets,Suggests,graphic-export.R,1,not_checked,CRAN / verify
+irlba,Suggests,engines-advanced.R,1,not_checked,CRAN / verify
+knitr,Suggests,,0,not_checked,CRAN / verify
+lme4,Suggests,adjusted-means.R;asca.R,2,not_checked,CRAN / verify
+logisticPCA,Suggests,engines-advanced.R;ncomp.R,2,not_checked,CRAN / verify
+mclust,Suggests,clustering-soft.R,1,not_checked,CRAN / verify
+officer,Suggests,reporting.R,1,not_checked,CRAN / verify
+openxlsx,Suggests,reporting.R,1,not_checked,CRAN / verify
+parallel,Imports,bootstrap-execution.R,1,not_checked,R standard / verify
+pcaMethods,Suggests,engines-advanced.R;engines-linear.R,2,not_checked,Bioconductor
+plotly,Suggests,plot-3d.R;plot-style.R;plots.R,3,not_checked,CRAN / verify
+rmarkdown,Suggests,graphic-export.R;reporting.R;scientific-report.R,3,not_checked,CRAN / verify
+rospca,Suggests,engines-advanced.R,1,not_checked,CRAN / verify
+shiny,Suggests,explorer.R;teach-app.R;teach-lab.R,3,not_checked,CRAN / verify
+sparsepca,Suggests,engines-advanced.R,1,not_checked,CRAN / verify
+stats,Imports,00-utils.R;adjusted-means.R;asca.R;bootstrap-alignment.R;bootstrap-cluster.R;bootstrap-design.R;bootstrap-execution.R;bootstrap-variable.R;clustering-hierarchical.R;clustering-partition-density.R;clustering-soft.R;clustering-validation.R;clustering.R;data-contract.R;diagnostics.R;engines-advanced.R;engines-linear.R;experiment.R;explorer.R;graphic-export.R;groups.R;inference.R;level-projection.R;ncomp.R;plot-3d.R;plot-cluster.R;plot-experiment.R;plot-oc.R;plot-style.R;plots.R;preprocess.R;simulate.R;structured.R;teach-lab.R;teaching.R;variable-metrics.R;variable-selection.R,37,not_checked,R standard / verify
+testthat,Suggests,,0,not_checked,CRAN / verify
+tools,Imports,graphic-export.R;reporting.R;scientific-report.R,3,not_checked,R standard / verify
+tourr,Suggests,tour.R,1,not_checked,CRAN / verify
+utils,Imports,00-utils.R;adjusted-means.R;bootstrap-execution.R;clustering-validation.R;diagnostics.R;explorer.R;level-projection.R;plot-3d.R;plot-cluster.R;plot-experiment.R;plot-oc.R;plot-variable.R;reporting.R;scientific-report.R,14,not_checked,R standard / verify

@@ -1,0 +1,31 @@
+chapter,file,title,caption
+12,v12_01.svg,Identifier alignment: keyed versus positional,G01: correct keyed labels and position-based labels after a deterministic shuffle.
+12,v12_02.svg,Yield means after a metadata error,G01: wrong labels change summaries without changing the response matrix.
+12,v12_03.svg,Injected missing cells,"Illustrative copy of G01; five missing response cells, original CSV unchanged."
+12,v12_04.svg,"Active nutrients, supplementary yield",G07: color indicates supplementary yield; yield does not enter fitted axes.
+12,v12_05.svg,Column audit before scaling,G01: raw sample standard deviations in different units; not comparable as scientific effect sizes.
+13,v13_01.svg,G02: treatment by block incidence,G02: counts in observed treatment/block cells; white indicates absence.
+13,v13_02.svg,G03: treatment by block incidence,G03: counts in observed treatment/block cells; white indicates absence.
+13,v13_03.svg,Split-plot hierarchy,"G05: 8 whole plots, each containing 3 cultivar subplots."
+13,v13_04.svg,Repeated measurement schedules,"G06: each plotted line is one plot, not five independent experimental units."
+13,v13_05.svg,Rows and relevant randomization units,"G02, G05 and G06: counts; the water-level unit in G05 is the whole plot."
+14,v14_01.svg,Individual geometry with observed group labels,G02: equal-row standardized PCA; groups are supplementary.
+14,v14_02.svg,Equal-profile PCA,G02: five observed means fitted with equal profile weights.
+14,v14_03.svg,Different denominators of explained variance,G02: cumulative variance in separately standardized geometries.
+14,v14_04.svg,Effect of illustrative within-cell weights,G02: weighted minus ordinary observed means in original generic units.
+14,v14_05.svg,Within and between row-level inertia,G02: decomposition in a single frozen standardized row geometry.
+15,v15_01.svg,Disconnected teaching variant,Subset of G02 retaining every level but no path across the two components.
+15,v15_02.svg,Observed and adjusted profiles,G03: V1 estimates for the same five treatment labels.
+15,v15_03.svg,Adjustment matrix,G03: equal-block marginal predictions minus observed means.
+15,v15_04.svg,Design matrix singular values,G03 and disconnected variant: estimability before PCA.
+15,v15_05.svg,Residual versus fitted for V1,"G03: independent ordinary least squares, one response; diagnostic, not an exclusion rule."
+16,v16_01.svg,Effect inertia in the balanced factorial,G04 standardized responses; orthogonal sum of squares.
+16,v16_02.svg,Nitrogen and water interaction in yield,G04: observed means in original synthetic yield units.
+16,v16_03.svg,Nitrogen effect and residual augmentation,"G04: unchanged nitrogen effect loadings; gray points add residuals, not confidence regions."
+16,v16_04.svg,Residual matrix after factorial fit,G04: standardized response residuals; signed colors indicate deviations.
+16,v16_05.svg,Repeated-measurement inertia,G06: within/between partition using equal measurement rows.
+17,v17_01.svg,Replicates projected into the mean reference,G02: hollow points are supplementary original plots; filled points are active means.
+17,v17_02.svg,Nonlinear transformation and centroid discrepancy,G02 log1p: lines connect active transformed means to average projected transformed rows.
+17,v17_03.svg,Individual reference with supplementary centroids,"G02: points are active plots, crosses are projected original-scale means."
+17,v17_04.svg,Frozen day-zero trajectory,G06: day-zero PCA; later observations projected without refitting.
+17,v17_05.svg,Reconstruction loss by occasion,G06: two-axis day-zero geometry; individual plot losses shown.

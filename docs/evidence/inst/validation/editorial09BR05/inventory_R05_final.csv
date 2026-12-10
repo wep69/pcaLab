@@ -1,0 +1,7 @@
+id,file,title,baseline_R04C_words,narrative_words,added_words,ratio_to_main,word_gate,new_figures,new_cases,new_exercises,new_R_blocks,mathml,html_bytes
+12,v12-data-contracts.Rmd,"Data contracts, identifiers and experimental metadata",1000,6868,5868,0.55289,PASS,5,3,5,3,36,219562
+13,v13-design-contracts.Rmd,"Experimental design, units and exchangeability",1251,6360,5109,0.511995,PASS,5,3,5,3,49,213022
+14,v14-observations-and-means.Rmd,Individual PCA and observed treatment profiles,1206,6471,5265,0.520931,PASS,5,3,5,3,84,251768
+15,v15-adjusted-profiles.Rmd,Model-adjusted means and incomplete blocks,1139,6306,5167,0.507648,PASS,5,3,5,4,65,241783
+16,v16-effect-decomposition.Rmd,ASCA and within-between experimental decomposition,1225,6585,5360,0.530108,PASS,5,3,5,4,80,221284
+17,v17-supplementary-projections.Rmd,"Frozen projections, centroids and comparable levels",1272,6500,5228,0.523265,PASS,5,3,5,3,62,272389

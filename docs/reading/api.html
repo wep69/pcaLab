@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Public API index</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">body{max-width:960px;margin:2rem auto;padding:0 1.2rem;font:17px/1.65 system-ui,sans-serif;color:#182532}h1,h2,h3{line-height:1.25;color:#153c55}h1{font-size:2rem}h2{margin-top:2rem}a{color:#155d87}table{border-collapse:collapse;display:block;overflow-x:auto}td,th{padding:.45rem .6rem;border-bottom:1px solid #ddd}pre{overflow:auto;background:#f5f7f9;padding:1rem}img{max-width:100%;height:auto}blockquote{border-left:3px solid #738da1;padding-left:1rem;color:#425465}nav#TOC{background:#f5f7f9;padding:1rem}math{max-width:100%;overflow-x:auto} @media print{body{font-size:11pt}pre{white-space:pre-wrap}}</style>
+</head>
+<body><div style="max-width:100%;padding:12px 16px;margin:0 0 18px;border-bottom:1px solid #b9cbd3;background:#f2f7f8;color:#12354a;font:14px system-ui,sans-serif"><a href="../index.html">pcaLab home</a> · <a href="index.html">Reading collection</a> · <a href="../reference/index.html">Function reference</a> · <a href="../resources/index.html">Resources</a><br>Offline reading edition · source snapshot 0.8.0.9024 · R recipes not executed.</div>
+<details style="margin:1rem 0;padding:.6rem;border:1px solid #cdd6dd;border-radius:5px"><summary style="cursor:pointer;font-weight:600">Table of contents</summary><nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#public-api-index" id="toc-public-api-index">Public API
+index</a></li>
+</ul>
+</nav></details>
+<h1 id="public-api-index">Public API index</h1>
+<p><a href="index.html">Collection index</a></p>
+<p>The call inventory is a lexical search of source code fences, not
+runtime coverage. Primary chapter assignments are inherited from R01.
+Manual example counts are inherited from 09C.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Primary chapter</th>
+<th>Chapters containing calls</th>
+<th>Manual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pca_fit</code></td>
+<td><a href="v02-classical-preprocessing-interpretation.html">v02</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v01-foundations-eigen-svd-and-reconstruction.html">v01</a>, <a href="v02-classical-preprocessing-interpretation.html">v02</a>, <a href="v03-dimension-inference-bootstrap-stability.html">v03</a>, <a href="v04-diagnostics-robust-sparse-rpca.html">v04</a>, <a href="v05-missing-probabilistic-high-dimensional.html">v05</a>, <a href="v06-nonlinear-generalized-special-geometries.html">v06</a>, <a href="v07-structured-experimental-streaming-pca.html">v07</a>, <a href="v08-tours-publication-reporting.html">v08</a>, <a href="v09-method-choice-limitations-validation.html">v09</a>, <a href="v10-teaching-lab-course-sequence.html">v10</a>, <a href="v11-clustering.html">v11</a>, <a href="v12-data-contracts.html">v12</a>, <a href="v13-design-contracts.html">v13</a>, <a href="v17-supplementary-projections.html">v17</a>, <a href="v18-dimension-selection.html">v18</a>, <a href="v19-permutation-inference.html">v19</a>, <a href="v20-variable-geometry.html">v20</a>, <a href="v21-ovalles-collins.html">v21</a>, <a href="v22-ranking-and-redundancy.html">v22</a>, <a href="v23-design-bootstrap.html">v23</a>, <a href="v24-alignment-and-subspaces.html">v24</a>, <a href="v25-bootstrap-variable-uncertainty.html">v25</a>, <a href="v26-bootstrap-oc.html">v26</a>, <a href="v27-hierarchical-clustering.html">v27</a>, <a href="v28-partition-density-clustering.html">v28</a>, <a href="v29-soft-clustering.html">v29</a>, <a href="v30-cluster-validation.html">v30</a>, <a href="v31-cluster-bootstrap-consensus.html">v31</a>, <a href="v33-cluster-graphics.html">v33</a>, <a href="v34-variable-graphics.html">v34</a>, <a href="v35-oc-graphics.html">v35</a>, <a href="v36-interactive-3d.html">v36</a>, <a href="v37-editorial-export.html">v37</a>, <a href="v39-scientific-reports-benchmarks.html">v39</a></td>
+<td><code>pca_fit.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_preprocess</code></td>
+<td><a href="v12-data-contracts.html">v12</a></td>
+<td><a href="v02-classical-preprocessing-interpretation.html">v02</a>,
+<a href="v12-data-contracts.html">v12</a></td>
+<td><code>pca_preprocess.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_reconstruct</code></td>
+<td><a href="v01-foundations-eigen-svd-and-reconstruction.html">v01</a></td>
+<td><a href="v01-foundations-eigen-svd-and-reconstruction.html">v01</a>,
+<a href="v05-missing-probabilistic-high-dimensional.html">v05</a></td>
+<td><code>pca_reconstruct.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_doctor</code></td>
+<td><a href="v12-data-contracts.html">v12</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v02-classical-preprocessing-interpretation.html">v02</a>, <a href="v05-missing-probabilistic-high-dimensional.html">v05</a>, <a href="v09-method-choice-limitations-validation.html">v09</a>, <a href="v12-data-contracts.html">v12</a></td>
+<td><code>pca_doctor.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_ncomp</code></td>
+<td><a href="v18-dimension-selection.html">v18</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v03-dimension-inference-bootstrap-stability.html">v03</a>, <a href="v05-missing-probabilistic-high-dimensional.html">v05</a>, <a href="v06-nonlinear-generalized-special-geometries.html">v06</a>, <a href="v11-clustering.html">v11</a>, <a href="v18-dimension-selection.html">v18</a>, <a href="v19-permutation-inference.html">v19</a></td>
+<td><code>pca_ncomp.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_parallel</code></td>
+<td><a href="v18-dimension-selection.html">v18</a></td>
+<td><a href="v03-dimension-inference-bootstrap-stability.html">v03</a>,
+<a href="v18-dimension-selection.html">v18</a></td>
+<td><code>pca_parallel.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_cv</code></td>
+<td><a href="v18-dimension-selection.html">v18</a></td>
+<td><a href="v03-dimension-inference-bootstrap-stability.html">v03</a>,
+<a href="v18-dimension-selection.html">v18</a></td>
+<td><code>pca_cv.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_broken_stick</code></td>
+<td><a href="v18-dimension-selection.html">v18</a></td>
+<td><a href="v03-dimension-inference-bootstrap-stability.html">v03</a>,
+<a href="v18-dimension-selection.html">v18</a></td>
+<td><code>pca_broken_stick.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_cluster</code></td>
+<td><a href="v27-hierarchical-clustering.html">v27</a></td>
+<td><a href="v11-clustering.html">v11</a>, <a href="v27-hierarchical-clustering.html">v27</a>, <a href="v28-partition-density-clustering.html">v28</a>, <a href="v30-cluster-validation.html">v30</a></td>
+<td><code>pca_cluster.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_cluster_boundary</code></td>
+<td><a href="v27-hierarchical-clustering.html">v27</a></td>
+<td><a href="v11-clustering.html">v11</a>, <a href="v27-hierarchical-clustering.html">v27</a></td>
+<td><code>pca_cluster_boundary.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_cluster_compare</code></td>
+<td><a href="v30-cluster-validation.html">v30</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v11-clustering.html">v11</a>, <a href="v30-cluster-validation.html">v30</a></td>
+<td><code>pca_cluster_compare.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_cluster_evaluate</code></td>
+<td><a href="v30-cluster-validation.html">v30</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v11-clustering.html">v11</a>, <a href="v27-hierarchical-clustering.html">v27</a>, <a href="v30-cluster-validation.html">v30</a></td>
+<td><code>pca_cluster_evaluate.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_cluster_labels</code></td>
+<td><a href="v27-hierarchical-clustering.html">v27</a></td>
+<td><a href="v11-clustering.html">v11</a>, <a href="v27-hierarchical-clustering.html">v27</a></td>
+<td><code>pca_cluster_labels.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_cluster_report</code></td>
+<td><a href="v30-cluster-validation.html">v30</a></td>
+<td><a href="v11-clustering.html">v11</a>, <a href="v30-cluster-validation.html">v30</a></td>
+<td><code>pca_cluster_report.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_cluster_stability</code></td>
+<td><a href="v31-cluster-bootstrap-consensus.html">v31</a></td>
+<td><a href="v11-clustering.html">v11</a>, <a href="v31-cluster-bootstrap-consensus.html">v31</a>, <a href="v33-cluster-graphics.html">v33</a></td>
+<td><code>pca_cluster_stability.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_test</code></td>
+<td><a href="v19-permutation-inference.html">v19</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v03-dimension-inference-bootstrap-stability.html">v03</a>, <a href="v19-permutation-inference.html">v19</a></td>
+<td><code>pca_test.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_boot</code></td>
+<td><a href="v19-permutation-inference.html">v19</a></td>
+<td><a href="v03-dimension-inference-bootstrap-stability.html">v03</a>,
+<a href="v19-permutation-inference.html">v19</a></td>
+<td><code>pca_boot.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_stability</code></td>
+<td><a href="v19-permutation-inference.html">v19</a></td>
+<td><a href="v03-dimension-inference-bootstrap-stability.html">v03</a>,
+<a href="v19-permutation-inference.html">v19</a></td>
+<td><code>pca_stability.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_associate</code></td>
+<td><a href="v19-permutation-inference.html">v19</a></td>
+<td><a href="v03-dimension-inference-bootstrap-stability.html">v03</a>,
+<a href="v19-permutation-inference.html">v19</a></td>
+<td><code>pca_associate.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_diagnose</code></td>
+<td><a href="v04-diagnostics-robust-sparse-rpca.html">v04</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v04-diagnostics-robust-sparse-rpca.html">v04</a>, <a href="v09-method-choice-limitations-validation.html">v09</a></td>
+<td><code>pca_diagnose.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_compare</code></td>
+<td><a href="v39-scientific-reports-benchmarks.html">v39</a></td>
+<td><a href="v04-diagnostics-robust-sparse-rpca.html">v04</a>, <a href="v05-missing-probabilistic-high-dimensional.html">v05</a>, <a href="v07-structured-experimental-streaming-pca.html">v07</a>, <a href="v09-method-choice-limitations-validation.html">v09</a>, <a href="v38-explorer-and-teaching.html">v38</a>, <a href="v39-scientific-reports-benchmarks.html">v39</a></td>
+<td><code>pca_compare.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_group</code></td>
+<td><a href="v17-supplementary-projections.html">v17</a></td>
+<td><a href="v02-classical-preprocessing-interpretation.html">v02</a>,
+<a href="v17-supplementary-projections.html">v17</a></td>
+<td><code>pca_group.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_supplementary</code></td>
+<td><a href="v17-supplementary-projections.html">v17</a></td>
+<td><a href="v02-classical-preprocessing-interpretation.html">v02</a>,
+<a href="v12-data-contracts.html">v12</a>, <a href="v17-supplementary-projections.html">v17</a></td>
+<td><code>pca_supplementary.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_plot</code></td>
+<td><a href="v37-editorial-export.html">v37</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v01-foundations-eigen-svd-and-reconstruction.html">v01</a>, <a href="v04-diagnostics-robust-sparse-rpca.html">v04</a>, <a href="v06-nonlinear-generalized-special-geometries.html">v06</a>, <a href="v07-structured-experimental-streaming-pca.html">v07</a>, <a href="v08-tours-publication-reporting.html">v08</a>, <a href="v18-dimension-selection.html">v18</a>, <a href="v19-permutation-inference.html">v19</a>, <a href="v37-editorial-export.html">v37</a></td>
+<td><code>pca_plot.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_export_plot</code></td>
+<td><a href="v37-editorial-export.html">v37</a></td>
+<td><a href="v08-tours-publication-reporting.html">v08</a>, <a href="v37-editorial-export.html">v37</a></td>
+<td><code>pca_export_plot.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_theme_publication</code></td>
+<td><a href="v37-editorial-export.html">v37</a></td>
+<td><a href="v10-teaching-lab-course-sequence.html">v10</a>, <a href="v37-editorial-export.html">v37</a></td>
+<td><code>pca_theme_publication.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_table</code></td>
+<td><a href="v39-scientific-reports-benchmarks.html">v39</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v02-classical-preprocessing-interpretation.html">v02</a>, <a href="v06-nonlinear-generalized-special-geometries.html">v06</a>, <a href="v07-structured-experimental-streaming-pca.html">v07</a>, <a href="v08-tours-publication-reporting.html">v08</a>, <a href="v19-permutation-inference.html">v19</a>, <a href="v39-scientific-reports-benchmarks.html">v39</a></td>
+<td><code>pca_table.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_report</code></td>
+<td><a href="v39-scientific-reports-benchmarks.html">v39</a></td>
+<td><a href="v08-tours-publication-reporting.html">v08</a>, <a href="v39-scientific-reports-benchmarks.html">v39</a></td>
+<td><code>pca_report.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_teach_app</code></td>
+<td><a href="v38-explorer-and-teaching.html">v38</a></td>
+<td><a href="v10-teaching-lab-course-sequence.html">v10</a>, <a href="v38-explorer-and-teaching.html">v38</a></td>
+<td><code>pca_teach_app.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_export_table</code></td>
+<td><a href="v39-scientific-reports-benchmarks.html">v39</a></td>
+<td><a href="v08-tours-publication-reporting.html">v08</a>, <a href="v39-scientific-reports-benchmarks.html">v39</a></td>
+<td><code>pca_export_table.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_tour</code></td>
+<td><a href="v37-editorial-export.html">v37</a></td>
+<td><a href="v08-tours-publication-reporting.html">v08</a>, <a href="v37-editorial-export.html">v37</a></td>
+<td><code>pca_tour.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_tour_compare</code></td>
+<td><a href="v37-editorial-export.html">v37</a></td>
+<td><a href="v08-tours-publication-reporting.html">v08</a>, <a href="v37-editorial-export.html">v37</a></td>
+<td><code>pca_tour_compare.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_teach_rotation</code></td>
+<td><a href="v01-foundations-eigen-svd-and-reconstruction.html">v01</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v01-foundations-eigen-svd-and-reconstruction.html">v01</a>, <a href="v10-teaching-lab-course-sequence.html">v10</a></td>
+<td><code>pca_teach_rotation.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_teach_variance</code></td>
+<td><a href="v01-foundations-eigen-svd-and-reconstruction.html">v01</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v01-foundations-eigen-svd-and-reconstruction.html">v01</a>, <a href="v10-teaching-lab-course-sequence.html">v10</a></td>
+<td><code>pca_teach_variance.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_teach_eigen</code></td>
+<td><a href="v01-foundations-eigen-svd-and-reconstruction.html">v01</a></td>
+<td><a href="v01-foundations-eigen-svd-and-reconstruction.html">v01</a>,
+<a href="v10-teaching-lab-course-sequence.html">v10</a></td>
+<td><code>pca_teach_eigen.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_teach_svd</code></td>
+<td><a href="v01-foundations-eigen-svd-and-reconstruction.html">v01</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v01-foundations-eigen-svd-and-reconstruction.html">v01</a>, <a href="v10-teaching-lab-course-sequence.html">v10</a></td>
+<td><code>pca_teach_svd.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_teach_scores</code></td>
+<td><a href="v02-classical-preprocessing-interpretation.html">v02</a></td>
+<td><a href="v02-classical-preprocessing-interpretation.html">v02</a>,
+<a href="v10-teaching-lab-course-sequence.html">v10</a></td>
+<td><code>pca_teach_scores.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_teach_loadings</code></td>
+<td><a href="v02-classical-preprocessing-interpretation.html">v02</a></td>
+<td><a href="v02-classical-preprocessing-interpretation.html">v02</a>,
+<a href="v10-teaching-lab-course-sequence.html">v10</a></td>
+<td><code>pca_teach_loadings.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_teach_reconstruction</code></td>
+<td><a href="v01-foundations-eigen-svd-and-reconstruction.html">v01</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v01-foundations-eigen-svd-and-reconstruction.html">v01</a>, <a href="v10-teaching-lab-course-sequence.html">v10</a></td>
+<td><code>pca_teach_reconstruction.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_teach_scaling</code></td>
+<td><a href="v02-classical-preprocessing-interpretation.html">v02</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v02-classical-preprocessing-interpretation.html">v02</a>, <a href="v10-teaching-lab-course-sequence.html">v10</a>, <a href="v12-data-contracts.html">v12</a></td>
+<td><code>pca_teach_scaling.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_teach_ncomp</code></td>
+<td><a href="v03-dimension-inference-bootstrap-stability.html">v03</a></td>
+<td><a href="v03-dimension-inference-bootstrap-stability.html">v03</a>,
+<a href="v10-teaching-lab-course-sequence.html">v10</a></td>
+<td><code>pca_teach_ncomp.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_teach_biplot</code></td>
+<td><a href="v02-classical-preprocessing-interpretation.html">v02</a></td>
+<td><a href="v02-classical-preprocessing-interpretation.html">v02</a>,
+<a href="v10-teaching-lab-course-sequence.html">v10</a></td>
+<td><code>pca_teach_biplot.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_asca</code></td>
+<td><a href="v16-effect-decomposition.html">v16</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v07-structured-experimental-streaming-pca.html">v07</a>, <a href="v16-effect-decomposition.html">v16</a></td>
+<td><code>pca_asca.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_multiblock</code></td>
+<td><a href="v07-structured-experimental-streaming-pca.html">v07</a></td>
+<td><a href="v07-structured-experimental-streaming-pca.html">v07</a></td>
+<td><code>pca_multiblock.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_incremental_init</code></td>
+<td><a href="v07-structured-experimental-streaming-pca.html">v07</a></td>
+<td><a href="v07-structured-experimental-streaming-pca.html">v07</a></td>
+<td><code>pca_incremental_init.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_incremental_update</code></td>
+<td><a href="v07-structured-experimental-streaming-pca.html">v07</a></td>
+<td><a href="v07-structured-experimental-streaming-pca.html">v07</a></td>
+<td><code>pca_incremental_update.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_incremental_finalize</code></td>
+<td><a href="v07-structured-experimental-streaming-pca.html">v07</a></td>
+<td><a href="v07-structured-experimental-streaming-pca.html">v07</a></td>
+<td><code>pca_incremental_finalize.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_simulate</code></td>
+<td><a href="v39-scientific-reports-benchmarks.html">v39</a></td>
+<td><a href="v06-nonlinear-generalized-special-geometries.html">v06</a>,
+<a href="v07-structured-experimental-streaming-pca.html">v07</a>, <a href="v39-scientific-reports-benchmarks.html">v39</a></td>
+<td><code>pca_simulate.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_example_agronomy</code></td>
+<td><a href="v39-scientific-reports-benchmarks.html">v39</a></td>
+<td><a href="v09-method-choice-limitations-validation.html">v09</a>, <a href="v10-teaching-lab-course-sequence.html">v10</a>, <a href="v12-data-contracts.html">v12</a>, <a href="v39-scientific-reports-benchmarks.html">v39</a></td>
+<td><code>pca_example_agronomy.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_capabilities</code></td>
+<td><a href="v39-scientific-reports-benchmarks.html">v39</a></td>
+<td><a href="v39-scientific-reports-benchmarks.html">v39</a></td>
+<td><code>pca_capabilities.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_data</code></td>
+<td><a href="v12-data-contracts.html">v12</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v07-structured-experimental-streaming-pca.html">v07</a>, <a href="v08-tours-publication-reporting.html">v08</a>, <a href="v09-method-choice-limitations-validation.html">v09</a>, <a href="v12-data-contracts.html">v12</a>, <a href="v13-design-contracts.html">v13</a>, <a href="v14-observations-and-means.html">v14</a>, <a href="v15-adjusted-profiles.html">v15</a>, <a href="v16-effect-decomposition.html">v16</a>, <a href="v17-supplementary-projections.html">v17</a>, <a href="v19-permutation-inference.html">v19</a>, <a href="v21-ovalles-collins.html">v21</a>, <a href="v22-ranking-and-redundancy.html">v22</a>, <a href="v23-design-bootstrap.html">v23</a>, <a href="v24-alignment-and-subspaces.html">v24</a>, <a href="v25-bootstrap-variable-uncertainty.html">v25</a>, <a href="v26-bootstrap-oc.html">v26</a>, <a href="v27-hierarchical-clustering.html">v27</a>, <a href="v31-cluster-bootstrap-consensus.html">v31</a>, <a href="v32-experimental-graphics.html">v32</a>, <a href="v33-cluster-graphics.html">v33</a>, <a href="v34-variable-graphics.html">v34</a>, <a href="v35-oc-graphics.html">v35</a></td>
+<td><code>pca_data.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_validate_data</code></td>
+<td><a href="v12-data-contracts.html">v12</a></td>
+<td><a href="v12-data-contracts.html">v12</a></td>
+<td><code>pca_validate_data.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_design</code></td>
+<td><a href="v13-design-contracts.html">v13</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v07-structured-experimental-streaming-pca.html">v07</a>, <a href="v08-tours-publication-reporting.html">v08</a>, <a href="v09-method-choice-limitations-validation.html">v09</a>, <a href="v13-design-contracts.html">v13</a>, <a href="v14-observations-and-means.html">v14</a>, <a href="v15-adjusted-profiles.html">v15</a>, <a href="v16-effect-decomposition.html">v16</a>, <a href="v17-supplementary-projections.html">v17</a>, <a href="v19-permutation-inference.html">v19</a>, <a href="v21-ovalles-collins.html">v21</a>, <a href="v22-ranking-and-redundancy.html">v22</a>, <a href="v23-design-bootstrap.html">v23</a>, <a href="v24-alignment-and-subspaces.html">v24</a>, <a href="v25-bootstrap-variable-uncertainty.html">v25</a>, <a href="v26-bootstrap-oc.html">v26</a>, <a href="v27-hierarchical-clustering.html">v27</a>, <a href="v31-cluster-bootstrap-consensus.html">v31</a>, <a href="v32-experimental-graphics.html">v32</a>, <a href="v33-cluster-graphics.html">v33</a>, <a href="v34-variable-graphics.html">v34</a>, <a href="v35-oc-graphics.html">v35</a></td>
+<td><code>pca_design.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_validate_design</code></td>
+<td><a href="v13-design-contracts.html">v13</a></td>
+<td><a href="v13-design-contracts.html">v13</a></td>
+<td><code>pca_validate_design.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_design_audit</code></td>
+<td><a href="v13-design-contracts.html">v13</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v13-design-contracts.html">v13</a>, <a href="v32-experimental-graphics.html">v32</a></td>
+<td><code>pca_design_audit.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_object_audit</code></td>
+<td><a href="v13-design-contracts.html">v13</a></td>
+<td><a href="v13-design-contracts.html">v13</a></td>
+<td><code>pca_object_audit.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_upgrade_fit</code></td>
+<td><a href="v13-design-contracts.html">v13</a></td>
+<td><a href="v13-design-contracts.html">v13</a></td>
+<td><code>pca_upgrade_fit.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_attach_design</code></td>
+<td><a href="v13-design-contracts.html">v13</a></td>
+<td><a href="v13-design-contracts.html">v13</a></td>
+<td><code>pca_attach_design.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_experiment</code></td>
+<td><a href="v14-observations-and-means.html">v14</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v07-structured-experimental-streaming-pca.html">v07</a>, <a href="v08-tours-publication-reporting.html">v08</a>, <a href="v09-method-choice-limitations-validation.html">v09</a>, <a href="v13-design-contracts.html">v13</a>, <a href="v14-observations-and-means.html">v14</a>, <a href="v15-adjusted-profiles.html">v15</a>, <a href="v17-supplementary-projections.html">v17</a>, <a href="v19-permutation-inference.html">v19</a>, <a href="v21-ovalles-collins.html">v21</a>, <a href="v22-ranking-and-redundancy.html">v22</a>, <a href="v23-design-bootstrap.html">v23</a>, <a href="v24-alignment-and-subspaces.html">v24</a>, <a href="v25-bootstrap-variable-uncertainty.html">v25</a>, <a href="v26-bootstrap-oc.html">v26</a>, <a href="v27-hierarchical-clustering.html">v27</a>, <a href="v31-cluster-bootstrap-consensus.html">v31</a>, <a href="v32-experimental-graphics.html">v32</a>, <a href="v33-cluster-graphics.html">v33</a>, <a href="v34-variable-graphics.html">v34</a>, <a href="v35-oc-graphics.html">v35</a></td>
+<td><code>pca_experiment.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_experiment_scores</code></td>
+<td><a href="v14-observations-and-means.html">v14</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v07-structured-experimental-streaming-pca.html">v07</a>, <a href="v13-design-contracts.html">v13</a>, <a href="v14-observations-and-means.html">v14</a>, <a href="v15-adjusted-profiles.html">v15</a></td>
+<td><code>pca_experiment_scores.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_aggregate</code></td>
+<td><a href="v14-observations-and-means.html">v14</a></td>
+<td><a href="v14-observations-and-means.html">v14</a>, <a href="v15-adjusted-profiles.html">v15</a></td>
+<td><code>pca_aggregate.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_adjusted_means</code></td>
+<td><a href="v15-adjusted-profiles.html">v15</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v15-adjusted-profiles.html">v15</a></td>
+<td><code>pca_adjusted_means.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_within_between</code></td>
+<td><a href="v16-effect-decomposition.html">v16</a></td>
+<td><a href="v07-structured-experimental-streaming-pca.html">v07</a>, <a href="v16-effect-decomposition.html">v16</a></td>
+<td><code>pca_within_between.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_asca_scores</code></td>
+<td><a href="v16-effect-decomposition.html">v16</a></td>
+<td><a href="v16-effect-decomposition.html">v16</a></td>
+<td><code>pca_asca_scores.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_project_replicates</code></td>
+<td><a href="v17-supplementary-projections.html">v17</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v07-structured-experimental-streaming-pca.html">v07</a>, <a href="v17-supplementary-projections.html">v17</a>, <a href="v27-hierarchical-clustering.html">v27</a></td>
+<td><code>pca_project_replicates.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_project_centroids</code></td>
+<td><a href="v17-supplementary-projections.html">v17</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v07-structured-experimental-streaming-pca.html">v07</a>, <a href="v17-supplementary-projections.html">v17</a></td>
+<td><code>pca_project_centroids.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_compare_levels</code></td>
+<td><a href="v17-supplementary-projections.html">v17</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v07-structured-experimental-streaming-pca.html">v07</a>, <a href="v17-supplementary-projections.html">v17</a>, <a href="v32-experimental-graphics.html">v32</a></td>
+<td><code>pca_compare_levels.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_cluster_hierarchical</code></td>
+<td><a href="v27-hierarchical-clustering.html">v27</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v08-tours-publication-reporting.html">v08</a>, <a href="v11-clustering.html">v11</a>, <a href="v27-hierarchical-clustering.html">v27</a>, <a href="v30-cluster-validation.html">v30</a>, <a href="v33-cluster-graphics.html">v33</a>, <a href="v36-interactive-3d.html">v36</a></td>
+<td><code>pca_cluster_hierarchical.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_cluster_partition</code></td>
+<td><a href="v28-partition-density-clustering.html">v28</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v11-clustering.html">v11</a>, <a href="v28-partition-density-clustering.html">v28</a>, <a href="v33-cluster-graphics.html">v33</a></td>
+<td><code>pca_cluster_partition.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_cluster_density</code></td>
+<td><a href="v28-partition-density-clustering.html">v28</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v11-clustering.html">v11</a>, <a href="v28-partition-density-clustering.html">v28</a>, <a href="v30-cluster-validation.html">v30</a>, <a href="v33-cluster-graphics.html">v33</a></td>
+<td><code>pca_cluster_density.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_cluster_probabilistic</code></td>
+<td><a href="v29-soft-clustering.html">v29</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v11-clustering.html">v11</a>, <a href="v29-soft-clustering.html">v29</a>, <a href="v33-cluster-graphics.html">v33</a></td>
+<td><code>pca_cluster_probabilistic.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_cluster_fuzzy</code></td>
+<td><a href="v29-soft-clustering.html">v29</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v11-clustering.html">v11</a>, <a href="v29-soft-clustering.html">v29</a>, <a href="v33-cluster-graphics.html">v33</a></td>
+<td><code>pca_cluster_fuzzy.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_cluster_validate</code></td>
+<td><a href="v30-cluster-validation.html">v30</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v11-clustering.html">v11</a>, <a href="v27-hierarchical-clustering.html">v27</a>, <a href="v28-partition-density-clustering.html">v28</a>, <a href="v29-soft-clustering.html">v29</a>, <a href="v30-cluster-validation.html">v30</a>, <a href="v33-cluster-graphics.html">v33</a></td>
+<td><code>pca_cluster_validate.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_cluster_grid</code></td>
+<td><a href="v30-cluster-validation.html">v30</a></td>
+<td><a href="v11-clustering.html">v11</a>, <a href="v29-soft-clustering.html">v29</a>, <a href="v30-cluster-validation.html">v30</a></td>
+<td><code>pca_cluster_grid.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_variable_metrics</code></td>
+<td><a href="v20-variable-geometry.html">v20</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v02-classical-preprocessing-interpretation.html">v02</a>, <a href="v20-variable-geometry.html">v20</a>, <a href="v34-variable-graphics.html">v34</a></td>
+<td><code>pca_variable_metrics.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_ovalles_collins</code></td>
+<td><a href="v21-ovalles-collins.html">v21</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v02-classical-preprocessing-interpretation.html">v02</a>, <a href="v21-ovalles-collins.html">v21</a>, <a href="v35-oc-graphics.html">v35</a></td>
+<td><code>pca_ovalles_collins.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_oc_sensitivity</code></td>
+<td><a href="v21-ovalles-collins.html">v21</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v21-ovalles-collins.html">v21</a>, <a href="v35-oc-graphics.html">v35</a></td>
+<td><code>pca_oc_sensitivity.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_variable_rank</code></td>
+<td><a href="v22-ranking-and-redundancy.html">v22</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v22-ranking-and-redundancy.html">v22</a>, <a href="v34-variable-graphics.html">v34</a></td>
+<td><code>pca_variable_rank.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_variable_redundancy</code></td>
+<td><a href="v22-ranking-and-redundancy.html">v22</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v22-ranking-and-redundancy.html">v22</a>, <a href="v34-variable-graphics.html">v34</a></td>
+<td><code>pca_variable_redundancy.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_variable_consensus</code></td>
+<td><a href="v22-ranking-and-redundancy.html">v22</a></td>
+<td><a href="v22-ranking-and-redundancy.html">v22</a>, <a href="v34-variable-graphics.html">v34</a></td>
+<td><code>pca_variable_consensus.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_boot_plan</code></td>
+<td><a href="v23-design-bootstrap.html">v23</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v08-tours-publication-reporting.html">v08</a>, <a href="v11-clustering.html">v11</a>, <a href="v13-design-contracts.html">v13</a>, <a href="v23-design-bootstrap.html">v23</a>, <a href="v24-alignment-and-subspaces.html">v24</a>, <a href="v25-bootstrap-variable-uncertainty.html">v25</a>, <a href="v26-bootstrap-oc.html">v26</a>, <a href="v31-cluster-bootstrap-consensus.html">v31</a>, <a href="v33-cluster-graphics.html">v33</a>, <a href="v34-variable-graphics.html">v34</a>, <a href="v35-oc-graphics.html">v35</a></td>
+<td><code>pca_boot_plan.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_boot_sample</code></td>
+<td><a href="v23-design-bootstrap.html">v23</a></td>
+<td><a href="v23-design-bootstrap.html">v23</a></td>
+<td><code>pca_boot_sample.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_boot_design</code></td>
+<td><a href="v23-design-bootstrap.html">v23</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v08-tours-publication-reporting.html">v08</a>, <a href="v11-clustering.html">v11</a>, <a href="v23-design-bootstrap.html">v23</a>, <a href="v24-alignment-and-subspaces.html">v24</a>, <a href="v25-bootstrap-variable-uncertainty.html">v25</a>, <a href="v26-bootstrap-oc.html">v26</a>, <a href="v31-cluster-bootstrap-consensus.html">v31</a>, <a href="v33-cluster-graphics.html">v33</a>, <a href="v34-variable-graphics.html">v34</a>, <a href="v35-oc-graphics.html">v35</a></td>
+<td><code>pca_boot_design.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_align_draw</code></td>
+<td><a href="v24-alignment-and-subspaces.html">v24</a></td>
+<td><a href="v24-alignment-and-subspaces.html">v24</a></td>
+<td><code>pca_align_draw.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_boot_align</code></td>
+<td><a href="v24-alignment-and-subspaces.html">v24</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v08-tours-publication-reporting.html">v08</a>, <a href="v23-design-bootstrap.html">v23</a>, <a href="v24-alignment-and-subspaces.html">v24</a>, <a href="v25-bootstrap-variable-uncertainty.html">v25</a>, <a href="v26-bootstrap-oc.html">v26</a>, <a href="v34-variable-graphics.html">v34</a>, <a href="v35-oc-graphics.html">v35</a></td>
+<td><code>pca_boot_align.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_boot_variable_metrics</code></td>
+<td><a href="v25-bootstrap-variable-uncertainty.html">v25</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v08-tours-publication-reporting.html">v08</a>, <a href="v25-bootstrap-variable-uncertainty.html">v25</a>, <a href="v26-bootstrap-oc.html">v26</a>, <a href="v34-variable-graphics.html">v34</a></td>
+<td><code>pca_boot_variable_metrics.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_boot_oc</code></td>
+<td><a href="v26-bootstrap-oc.html">v26</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v08-tours-publication-reporting.html">v08</a>, <a href="v23-design-bootstrap.html">v23</a>, <a href="v25-bootstrap-variable-uncertainty.html">v25</a>, <a href="v26-bootstrap-oc.html">v26</a>, <a href="v35-oc-graphics.html">v35</a></td>
+<td><code>pca_boot_oc.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_boot_cluster</code></td>
+<td><a href="v31-cluster-bootstrap-consensus.html">v31</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v11-clustering.html">v11</a>, <a href="v23-design-bootstrap.html">v23</a>, <a href="v31-cluster-bootstrap-consensus.html">v31</a>, <a href="v33-cluster-graphics.html">v33</a></td>
+<td><code>pca_boot_cluster.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_cluster_consensus</code></td>
+<td><a href="v31-cluster-bootstrap-consensus.html">v31</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v31-cluster-bootstrap-consensus.html">v31</a>, <a href="v33-cluster-graphics.html">v33</a></td>
+<td><code>pca_cluster_consensus.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_boot_control</code></td>
+<td><a href="v23-design-bootstrap.html">v23</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v23-design-bootstrap.html">v23</a>, <a href="v24-alignment-and-subspaces.html">v24</a></td>
+<td><code>pca_boot_control.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_plot_style</code></td>
+<td><a href="v37-editorial-export.html">v37</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v08-tours-publication-reporting.html">v08</a>, <a href="v32-experimental-graphics.html">v32</a>, <a href="v33-cluster-graphics.html">v33</a>, <a href="v34-variable-graphics.html">v34</a>, <a href="v35-oc-graphics.html">v35</a>, <a href="v36-interactive-3d.html">v36</a>, <a href="v37-editorial-export.html">v37</a>, <a href="v39-scientific-reports-benchmarks.html">v39</a></td>
+<td><code>pca_plot_style.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_plot_palette</code></td>
+<td><a href="v37-editorial-export.html">v37</a></td>
+<td><a href="v37-editorial-export.html">v37</a></td>
+<td><code>pca_plot_palette.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_style_plot</code></td>
+<td><a href="v37-editorial-export.html">v37</a></td>
+<td><a href="v37-editorial-export.html">v37</a></td>
+<td><code>pca_style_plot.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_experiment_plot_data</code></td>
+<td><a href="v32-experimental-graphics.html">v32</a></td>
+<td><a href="v32-experimental-graphics.html">v32</a></td>
+<td><code>pca_experiment_plot_data.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_plot_experiment</code></td>
+<td><a href="v32-experimental-graphics.html">v32</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v08-tours-publication-reporting.html">v08</a>, <a href="v32-experimental-graphics.html">v32</a></td>
+<td><code>pca_plot_experiment.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_plot_experiment_compare</code></td>
+<td><a href="v32-experimental-graphics.html">v32</a></td>
+<td><a href="v08-tours-publication-reporting.html">v08</a>, <a href="v32-experimental-graphics.html">v32</a></td>
+<td><code>pca_plot_experiment_compare.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_cluster_plot_data</code></td>
+<td><a href="v33-cluster-graphics.html">v33</a></td>
+<td><a href="v33-cluster-graphics.html">v33</a></td>
+<td><code>pca_cluster_plot_data.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_plot_cluster</code></td>
+<td><a href="v33-cluster-graphics.html">v33</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v11-clustering.html">v11</a>, <a href="v33-cluster-graphics.html">v33</a></td>
+<td><code>pca_plot_cluster.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_plot_cluster_compare</code></td>
+<td><a href="v33-cluster-graphics.html">v33</a></td>
+<td><a href="v11-clustering.html">v11</a>, <a href="v33-cluster-graphics.html">v33</a></td>
+<td><code>pca_plot_cluster_compare.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_variable_plot_data</code></td>
+<td><a href="v34-variable-graphics.html">v34</a></td>
+<td><a href="v34-variable-graphics.html">v34</a></td>
+<td><code>pca_variable_plot_data.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_plot_variable</code></td>
+<td><a href="v34-variable-graphics.html">v34</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v08-tours-publication-reporting.html">v08</a>, <a href="v34-variable-graphics.html">v34</a></td>
+<td><code>pca_plot_variable.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_plot_variable_compare</code></td>
+<td><a href="v34-variable-graphics.html">v34</a></td>
+<td><a href="v34-variable-graphics.html">v34</a></td>
+<td><code>pca_plot_variable_compare.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_oc_plot_data</code></td>
+<td><a href="v35-oc-graphics.html">v35</a></td>
+<td><a href="v35-oc-graphics.html">v35</a></td>
+<td><code>pca_oc_plot_data.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_plot_oc</code></td>
+<td><a href="v35-oc-graphics.html">v35</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v08-tours-publication-reporting.html">v08</a>, <a href="v35-oc-graphics.html">v35</a></td>
+<td><code>pca_plot_oc.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_plot_oc_compare</code></td>
+<td><a href="v35-oc-graphics.html">v35</a></td>
+<td><a href="v08-tours-publication-reporting.html">v08</a>, <a href="v35-oc-graphics.html">v35</a></td>
+<td><code>pca_plot_oc_compare.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_3d_data</code></td>
+<td><a href="v36-interactive-3d.html">v36</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v08-tours-publication-reporting.html">v08</a>, <a href="v36-interactive-3d.html">v36</a>, <a href="v37-editorial-export.html">v37</a></td>
+<td><code>pca_3d_data.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_plot_3d</code></td>
+<td><a href="v36-interactive-3d.html">v36</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v08-tours-publication-reporting.html">v08</a>, <a href="v36-interactive-3d.html">v36</a>, <a href="v37-editorial-export.html">v37</a></td>
+<td><code>pca_plot_3d.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_plot_3d_static</code></td>
+<td><a href="v36-interactive-3d.html">v36</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v08-tours-publication-reporting.html">v08</a>, <a href="v36-interactive-3d.html">v36</a>, <a href="v37-editorial-export.html">v37</a></td>
+<td><code>pca_plot_3d_static.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_export_figure</code></td>
+<td><a href="v37-editorial-export.html">v37</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v08-tours-publication-reporting.html">v08</a>, <a href="v32-experimental-graphics.html">v32</a>, <a href="v33-cluster-graphics.html">v33</a>, <a href="v34-variable-graphics.html">v34</a>, <a href="v35-oc-graphics.html">v35</a>, <a href="v36-interactive-3d.html">v36</a>, <a href="v37-editorial-export.html">v37</a></td>
+<td><code>pca_export_figure.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_export_batch</code></td>
+<td><a href="v37-editorial-export.html">v37</a></td>
+<td><a href="v08-tours-publication-reporting.html">v08</a>, <a href="v37-editorial-export.html">v37</a></td>
+<td><code>pca_export_batch.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_graphic_audit</code></td>
+<td><a href="v37-editorial-export.html">v37</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v08-tours-publication-reporting.html">v08</a>, <a href="v32-experimental-graphics.html">v32</a>, <a href="v37-editorial-export.html">v37</a></td>
+<td><code>pca_graphic_audit.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_explorer_analyze</code></td>
+<td><a href="v38-explorer-and-teaching.html">v38</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v08-tours-publication-reporting.html">v08</a>, <a href="v38-explorer-and-teaching.html">v38</a>, <a href="v39-scientific-reports-benchmarks.html">v39</a></td>
+<td><code>pca_explorer_analyze.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_explorer_app</code></td>
+<td><a href="v38-explorer-and-teaching.html">v38</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v38-explorer-and-teaching.html">v38</a></td>
+<td><code>pca_explorer_app.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_teach_lab_data</code></td>
+<td><a href="v38-explorer-and-teaching.html">v38</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v10-teaching-lab-course-sequence.html">v10</a>, <a href="v32-experimental-graphics.html">v32</a>, <a href="v36-interactive-3d.html">v36</a>, <a href="v37-editorial-export.html">v37</a>, <a href="v38-explorer-and-teaching.html">v38</a></td>
+<td><code>pca_teach_lab_data.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_teach_lab_app</code></td>
+<td><a href="v38-explorer-and-teaching.html">v38</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v10-teaching-lab-course-sequence.html">v10</a>, <a href="v38-explorer-and-teaching.html">v38</a></td>
+<td><code>pca_teach_lab_app.Rd</code></td>
+</tr>
+<tr class="even">
+<td><code>pca_report_data</code></td>
+<td><a href="v39-scientific-reports-benchmarks.html">v39</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v08-tours-publication-reporting.html">v08</a>, <a href="v39-scientific-reports-benchmarks.html">v39</a></td>
+<td><code>pca_report_data.Rd</code></td>
+</tr>
+<tr class="odd">
+<td><code>pca_report_render</code></td>
+<td><a href="v39-scientific-reports-benchmarks.html">v39</a></td>
+<td><a href="v00-start-here-integrated-workflow.html">v00</a>, <a href="v08-tours-publication-reporting.html">v08</a>, <a href="v39-scientific-reports-benchmarks.html">v39</a></td>
+<td><code>pca_report_render.Rd</code></td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

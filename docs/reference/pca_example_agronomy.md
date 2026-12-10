@@ -24,22 +24,19 @@ List with numeric traits and supplementary treatment/block metadata.
 ``` r
 ex <- pca_example_agronomy(seed = 1)
 head(ex$data)
-#>       plant_height leaf_area chlorophyll photosynthesis stomatal_conductance
-#> Plot1     69.93357  25.09399    35.52906       9.893584            0.1899154
-#> Plot2     65.50083  18.45340    43.86799      17.745686            0.3722617
-#> Plot3     69.45896  19.87693    41.07633      14.819492            0.3993073
-#> Plot4     89.77644  31.11528    39.47994      15.291008            0.2926449
-#> Plot5     67.84829  19.40400    40.56585      15.382051            0.3629483
-#> Plot6     60.97217  23.01995    34.00412      14.450553            0.2806209
-#>         biomass    yield
-#> Plot1 1.2754968 2.445967
-#> Plot2 1.3638781 2.661088
-#> Plot3 0.6950348 1.550282
-#> Plot4 1.4756503 2.598073
-#> Plot5 1.3752376 2.105774
-#> Plot6 0.8621360 2.205947
 table(ex$metadata$treatment)
-#> 
-#> T1 T2 T3 T4 T5 T6 
-#> 12 12 12 12 12 12 
+
+# Reproduce the same simulated experiment using a fixed seed.
+a <- pca_example_agronomy(seed = 12)
+stopifnot(identical(a$data, pca_example_agronomy(seed = 12)$data))
+# Inspect a different simulated experiment before fitting.
+b <- pca_example_agronomy(seed = 22)
+summary(b$data)
+
+# Use synthetic treatment means; metadata are supplementary.
+ex <- pca_example_agronomy(seed = 7)
+md <- transform(ex$metadata, observation_id = rownames(ex$data))
+d <- pca_data(ex$data, metadata = md)
+g <- pca_design(d, "treatment", block = "block", design = "RCBD")
+pca_experiment(d, g, level = "means", ncomp = 2, scale = TRUE)
 ```

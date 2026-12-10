@@ -2,24 +2,27 @@
 % Please edit documentation in R/clustering.R
 \name{pca_cluster}
 \alias{pca_cluster}
+\alias{print.pca_cluster}
 \title{Cluster observations based on PCA scores}
 \usage{
 pca_cluster(
   x,
-  method = c("kmeans", "pam", "hclust", "mclust", "dbscan"),
+  method = c("kmeans", "pam", "hclust", "mclust", "dbscan", "clara", "hdbscan", "fuzzy"),
   k = NULL,
   dims = NULL,
   nstart = 25,
   ...
 )
+
+\method{print}{pca_cluster}(x, ...)
 }
 \arguments{
-\item{x}{A \code{pca_fit} object or numeric matrix.}
+\item{x}{For the print method, an object returned by \code{pca_cluster()}. For the fitting function: A \code{pca_fit} object or numeric matrix.}
 
 \item{method}{Clustering method: \code{"kmeans"}, \code{"pam"},
-\code{"hclust"}, \code{"mclust"}, or \code{"dbscan"}.}
+\code{"hclust"}, \code{"mclust"}, \code{"dbscan"}, \code{"clara"}, \code{"hdbscan"}, or \code{"fuzzy"}.}
 
-\item{k}{Number of clusters. If \code{NULL}, a default of 3 is used.}
+\item{k}{Number of clusters. If \code{NULL}, a default of 3 is used for partition methods. For density methods leave k NULL.}
 
 \item{dims}{Integer vector of score/component indices to use.}
 
@@ -44,4 +47,9 @@ using a specified method and optional pre-determined k.
 cl <- pca_cluster(iris[, 1:4], method = "kmeans", k = 3)
 cl
 table(cl$cluster, iris$Species)
+cl <- pca_cluster(iris[, 1:4], method = "hclust", k = 3,
+                  linkage = "average", distance = "manhattan")
+pca_cluster(matrix(c(0, 1, 5, 7), ncol = 1), method = "hclust", linkage = "single", height = 2)
 }
+
+\details{For method="hclust", named options are forwarded to \code{\link{pca_cluster_hierarchical}}. Default Ward.D2 uses Euclidean distances. A height cut requires k=NULL. The result includes the tree and fitted row IDs. For k-means, PAM and CLARA, see \code{\link{pca_cluster_partition}}. For DBSCAN and HDBSCAN, see \code{\link{pca_cluster_density}}; label zero is noise. For Gaussian mixtures and fuzzy c-means see \code{\link{pca_cluster_probabilistic}} and \code{\link{pca_cluster_fuzzy}}. Soft clustering stability is deferred.}

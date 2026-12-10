@@ -32,4 +32,12 @@ Compare PCA methods on common metrics
 \examples{
 # Compare classical and weighted PCA on common metrics
 pca_compare(iris[, 1:4], methods = c("classical", "weighted"))
+
+# Compare previously fitted models at different retained ranks.
+a <- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 2)
+b <- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 3)
+pca_compare(list(rank2 = a, rank3 = b))
+# Compare classical and randomized engines at a common rank.
+set.seed(7)
+pca_compare(iris[, 1:4], methods = c("classical", "randomized"), ncomp = 2)
 }

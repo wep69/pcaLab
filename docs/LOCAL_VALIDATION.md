@@ -1,231 +1,243 @@
-# Local Validation and Release Procedure for pcaLab
+# pcaLab 0.9.0: local validation protocol (10A)
 
-This source tree was produced in an environment without an R
-interpreter. The following procedure is therefore mandatory before
-scientific use, CRAN submission, or public release.
+**Status:** 0.9.0 is a candidate for local validation, not a certified
+release. The source snapshot has not been built, installed or checked
+with R. Historical reading editions contain unevaluated recipes and
+independent numerical references, not native R results. Keep the
+original archive and its SHA-256 unchanged. Record any fixes in a new
+snapshot and rerun the relevant gates.
 
-## 1. Recommended local environment
+## 1. Set up Windows 11
 
-Use a current R release on Windows, macOS, or Linux. On Windows, install
-the Rtools version that corresponds to the installed R release. A clean
-library is preferable for release testing.
+Install the current R release
+(<https://cran.r-project.org/bin/windows/base/>), matching Rtools
+(<https://cran.r-project.org/bin/windows/Rtools/>), and Pandoc (for
+example, via RStudio or standalone). For the native PDF reference
+manual, install a TeX distribution. Use a short writable directory
+outside OneDrive, e.g. `C:\pcalab`; avoid editing files in the original
+extraction. Use a clean R library. In PowerShell, set the actual
+installed R path (the example below uses the directory returned by your
+R installation, not a guessed version):
 
-## 2. Unpack and inspect
-
-``` r
-
-pkg <- "D:/path/to/pcaLab_0.1.0"
-list.files(pkg)
-read.dcf(file.path(pkg, "DESCRIPTION"))
+``` powershell
+$Work = 'C:\pcalab'
+New-Item -ItemType Directory -Force $Work | Out-Null
+Set-Location $Work
+# Copy the downloaded source snapshot and SHA256SUMS.txt here.
+Get-FileHash .\pcaLab_0.9.0_candidate_source.tar.gz -Algorithm SHA256
+# Compare the hash with SHA256SUMS.txt before extracting.
+tar -xzf .\pcaLab_0.9.0_candidate_source.tar.gz
+$Src = (Resolve-Path .\pcaLab).Path
+$Rhome = Read-Host 'Enter full path to R installation (R.home() in R)'
+$R = Join-Path $Rhome 'bin\R.exe'
+$RS = Join-Path $Rhome 'bin\Rscript.exe'
+if (!(Test-Path $R) -or !(Test-Path $RS)) { throw 'Incorrect R path' }
+$env:R_LIBS_USER = Join-Path $Work 'library'
+New-Item -ItemType Directory -Force $env:R_LIBS_USER | Out-Null
+& $RS --version
+& $RS --vanilla -e 'print(R.version.string); print(.libPaths()); print(Sys.info()); print(extSoftVersion())'
 ```
 
-Replace the placeholder maintainer email in `DESCRIPTION` before
-release.
+Ensure the clean library is selected in all later processes, including
+workers. For each command, record stdout/stderr and `$LASTEXITCODE`; do
+not advance past a failure. In the examples below, `Tee-Object` retains
+logs; check `$LASTEXITCODE` immediately afterwards. Do not suppress
+unexpected warnings. Use a new results directory on each rerun.
 
-## 3. Install development/validation dependencies
+## 2. Dependencies and preflight
 
-``` r
-
-install.packages(c(
-  "devtools", "roxygen2", "testthat", "knitr", "rmarkdown",
-  "ggplot2", "gt", "plotly", "tourr", "irlba", "corpcor"
-))
+``` powershell
+& $RS --vanilla -e 'install.packages(c("testthat","knitr","rmarkdown","pkgdown","roxygen2","devtools","yaml","ggplot2"),repos="https://cloud.r-project.org")'
+& $RS --vanilla -e 'print(rmarkdown::pandoc_available()); print(Sys.which(c("make","pdflatex")))'
+& $RS --vanilla "$Src/inst/validation/09E9/preflight_09E9.R" $Src .\preflight
 ```
 
-Install optional engine packages only if those engines will be validated
-locally:
+Install optional engines listed in DESCRIPTION for the full validation.
+For the core-only run, absence of optional packages is expected and must
+be logged. Install CRAN Suggests individually as needed, recording
+unavailable packages or incompatible versions; install `pcaMethods`
+through BiocManager, not CRAN. FactoMineR and ade4 are optional
+*external benchmark comparators*, not dependencies of pcaLab. Example in
+R:
 
-``` r
+\
+`src`` ``<-`` ``"C:/pcalab/pcaLab"`\
+`d`` ``<-`` `[`read.dcf`](https://rdrr.io/r/base/dcf.html)`(`[`file.path`](https://rdrr.io/r/base/file.path.html)`(``src``, ``"DESCRIPTION"``)``)`\
+`sp`` ``<-`` `[`trimws`](https://rdrr.io/r/base/trimws.html)`(`[`strsplit`](https://rdrr.io/r/base/strsplit.html)`(``d``[``1``, ``"Suggests"``]``, ``","``, fixed``=``TRUE``)``[[``1``]``]``)`\
+`sp`` ``<-`` `[`sub`](https://rdrr.io/r/base/grep.html)`(``"\\s*\\(.*$"``, ``""``, ``sp``)`\
+`for`` ``(``p`` ``in`` `[`setdiff`](https://rdrr.io/r/base/sets.html)`(``sp``, ``"pcaMethods"``)``)`` ``{`\
+`  ``if`` ``(``!`[`requireNamespace`](https://rdrr.io/r/base/ns-load.html)`(``p``, quietly``=``TRUE``)``)`\
+`    `[`try`](https://rdrr.io/r/base/try.html)`(`[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``p``, repos``=``"https://cloud.r-project.org"``)``)`\
+`}`\
+`if`` ``(``!`[`requireNamespace`](https://rdrr.io/r/base/ns-load.html)`(``"BiocManager"``, quietly``=``TRUE``)``)`` `[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"BiocManager"``)`\
+`BiocManager``::`[`install`](https://bioconductor.github.io/BiocManager/reference/install.html)`(``"pcaMethods"``, ask``=``FALSE``, update``=``FALSE``)`\
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"FactoMineR"``, ``"ade4"``)``)`
 
-install.packages(c(
-  "rospca", "cellWise", "sparsepca", "elasticnet",
-  "logisticPCA", "glmpca", "MFPCA", "openxlsx",
-  "officer", "flextable", "shiny"
-))
+Repeat preflight into a new directory. Check package versions, sources,
+and optional dependency coverage. Install a minimal/core library and a
+fully provisioned library separately if testing absence of dependencies.
+Verify R \>= 4.2.0 as declared; testing only a current release does not
+establish minimum-version compatibility.
 
-if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager")
-BiocManager::install("pcaMethods")
+## 3. Build and install
+
+Run from `$Work`, not from the source root. First a diagnostic source
+build without vignettes, then a full build in a separate directory. A
+diagnostic build is not the final artifact.
+
+``` powershell
+New-Item -ItemType Directory -Force .\smoke | Out-Null
+Push-Location .\smoke
+& $R CMD build --no-build-vignettes $Src 2>&1 | Tee-Object build_smoke.log
+if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
+& $R CMD INSTALL .\pcaLab_0.9.0.tar.gz 2>&1 | Tee-Object install_smoke.log
+if ($LASTEXITCODE -ne 0) { throw 'Installation failed' }
+Pop-Location
+& $RS --vanilla -e 'library(pcaLab); stopifnot(as.character(packageVersion("pcaLab"))=="0.9.0"); print(pca_capabilities()); print(sessionInfo())'
 ```
 
-## 4. Regenerate documentation
+## 4. Native unit tests and mathematical checks
 
-``` r
-
-devtools::document(pkg)
+``` powershell
+& $RS --vanilla "$Src/inst/validation/09E9/validate_candidate_09E9.R" $Src .\native_results 2>&1 | Tee-Object native_results.log
+if ($LASTEXITCODE -ne 0) { throw 'Native validation failed' }
 ```
 
-Then inspect the generated `NAMESPACE` and all `man/*.Rd` files. Do not
-continue if roxygen changes indicate an unexpected export or missing
-import.
+This driver checks installed API and S3 registration, fit creation
+metadata, old object compatibility, parses native sources/Rd and 40
+extracted recipes, runs core/optional validation and testthat. Inspect
+every skipped backend and warning. Compare SVD, eigenvalues,
+reconstruction, weighted PCA, centered/scaled data, experimental means
+and repetitions, adjusted means, ASCA decomposition, permutation
+restrictions, variable contributions, OC, alignment, bootstrap
+eligibility and clustering against independent references. A failed
+check is a blocker, not a reason to lower tolerances arbitrarily.
 
-## 5. Run unit tests
+## 5. Examples, vignettes and manual
 
-``` r
-
-devtools::test(pkg)
+``` powershell
+& $RS --vanilla "$Src/inst/validation/09E9/validate_examples_09E9.R" $Src .\example_results 300
+if ($LASTEXITCODE -ne 0) { throw 'Example failures' }
 ```
 
-All base-engine tests must pass. Optional-backend tests should either
-pass or skip explicitly because the relevant package is not installed.
+Review the per-topic logs, missing optional branches, manual-only
+examples and any timeout. The 382 inventoried calls are not all
+automatically evaluated. Execute flagged/manual branches on the
+installed candidate, in a disposable working directory. Do not run
+interactive launch examples unattended. Run the 12 cheatsheet recipes
+(`docs/cheatsheets/scripts`) and 40 vignette scripts
+(`inst/validation/editorial09BR11/scripts`) after reviewing
+prerequisites, interactive calls, output paths and resource demands.
+Scripts are sequential recipes; parsing is not execution. Do not blindly
+enable every `eval=FALSE` chunk. For long or interactive examples use a
+supervised R session and log results by chapter. Confirm the 200
+exercises and their context, all 40 vignette sources and 265 original
+SVGs.
 
-## 6. Run the package’s mathematical validation script
+Rebuild Rd with roxygen2 **in a disposable copy**; compare NAMESPACE and
+Rd against the candidate. Investigate differences (including five added
+S3 aliases), rather than overwriting the frozen source. Native
+`R CMD Rd2pdf` requires TeX; the existing editorial PDF is not
+equivalent to a native manual. Test
+[`devtools::build_vignettes`](https://devtools.r-lib.org/reference/build_vignettes.html)
+in a disposable copy if troubleshooting. The final full `R CMD build`
+below must build the vignettes normally.
 
-``` r
+## 6. Benchmark and inference gates
 
-source(file.path(pkg, "inst", "validation", "validate_core.R"))
+Use `inst/validation/09E9/benchmark_09A_090.R` with the historical
+reference tables; it is a version-adapted copy of the 09A pilot. Output
+must be outside the source tree. Inspect each ledger entry, not just the
+process exit code. Begin with geometry/parallel comparison only, then
+run the coverage pilot:
+
+``` powershell
+& $RS --vanilla "$Src/inst/validation/09E9/benchmark_09A_090.R" "$Src/inst/validation/benchmark09A/reference" .\benchmark_smoke 0 19 '1,2' 1
+& $RS --vanilla "$Src/inst/validation/09E9/benchmark_09A_090.R" "$Src/inst/validation/benchmark09A/reference" .\benchmark_pilot 120 199 '1,2,4' 3
 ```
 
-The script checks SVD/eigenvalue identities, comparison with
-[`stats::prcomp`](https://rdrr.io/r/stats/prcomp.html), sign-invariant
-loading agreement, low-rank reconstruction, incremental covariance
-equivalence, and planted-rank simulations.
+Adjust workers to available RAM/cores. Verify deterministic
+ledgers/partitions/geometry where promised, timings on equivalent
+workloads and comparisons with prcomp, FactoMineR, ade4, pcaMethods
+where available. The historical pilot is limited to M\<=120 and is not a
+full calibration driver. For publication, implement and preregister a
+distinct simulation study with \>=1000 independent Monte Carlo
+replicates per scenario, B\>=999 where appropriate, additional seeds,
+n/p regimes, missingness, contamination, block/repeated/heterogeneous
+structures; quantify type-I error, power, conditional and unconditional
+interval emission/coverage, interval widths, MCSE, selection stability,
+failed draws, clustering agreement, external peak RSS and elapsed time.
+Do not interpret OC frequencies as p-values. RM-ASCA+ is a limited
+descriptive mixed-intercept implementation, not calibrated inference for
+arbitrary covariance structures. vASCA and unsupported resampling
+schemes are outside this release’s scope. Assess all actual advertised
+capabilities before publication.
 
-## 7. Run examples and vignettes
+## 7. Graphics, Shiny and native site
 
-``` r
+In interactive R, exercise static and 3D scores/loadings, means versus
+repetitions, bootstrap contributions, OC sensitivity, consensus
+denominators/noise and export PDF/SVG/PNG. Compare published SVGs to
+regenerated R figures as conceptual/quantitative references, not
+pixel-identical outputs. Check high-DPI physical dimensions and no
+clipping. Test both Shiny apps and teaching interface (inspect
+[`pca_capabilities()`](https://wep69.github.io/pcaLab/reference/pca_capabilities.md)
+and manual for launch functions), data import, invalid inputs, report
+download, frozen analysis state, WebGL on local browser; do not expose
+confidential data. Log screenshots and session information. Open
+`docs/index.html` from the extracted source or use a local HTTP server.
 
-devtools::run_examples(pkg)
-devtools::build_vignettes(pkg)
+``` powershell
+& $RS --vanilla "$Src/inst/validation/09E9/build_pkgdown_090.R" $Src .\native_site
 ```
 
-Inspect all generated figures. Publication graphics must have readable
-labels, no clipped legends, correct units, and no interpretation that
-exceeds what the method estimates.
+Repeat with `--examples` into another output directory after the
+examples pass. This is a local reconstruction, not deployment. Check
+links in the native site; the offline portal is a separate editorial
+edition.
 
-## 8. Run the optional-engine validation script
+## 8. Full build/check (release gate)
 
-``` r
-
-source(file.path(pkg, "inst", "validation", "validate_optional_engines.R"))
+``` powershell
+New-Item -ItemType Directory -Force .\full | Out-Null
+Push-Location .\full
+& $R CMD build $Src 2>&1 | Tee-Object build_full.log
+if ($LASTEXITCODE -ne 0) { throw 'Full build failed' }
+& $R CMD check --as-cran .\pcaLab_0.9.0.tar.gz 2>&1 | Tee-Object check_full.log
+if ($LASTEXITCODE -ne 0) { throw 'Check failed' }
+Get-Content .\pcaLab.Rcheck\00check.log
+Get-FileHash .\pcaLab_0.9.0.tar.gz -Algorithm SHA256
+Pop-Location
 ```
 
-This script checks current backend adapters, including logistic-PCA
-fitted values/prediction/cross-validation, GLM-PCA orientation/fitted
-values, shrinkage projection/reconstruction, and installed
-robust/sparse/randomized/Bayesian engines.
+Zero errors and warnings; inspect and justify every NOTE and skipped
+capability. Do not use –no-vignettes, –no-examples or
+`_R_CHECK_FORCE_SUGGESTS_=false` as release acceptance. A separate
+diagnostic minimal-Suggests check may use the latter only if clearly
+labelled. Review the built archive’s size and contents; this source
+snapshot contains a large historical evidence tree under
+`inst/validation`. Move non-runtime research artifacts to a separate
+archive only after identifying dependencies and documenting a revised
+build policy; do not remove evidence or examples to hide failures. CRAN
+size concerns remain an open gate. The R-built tarball, not this
+hand-packed snapshot, is the candidate for submission after all gates
+pass.
 
-## 9. Manual advanced-engine smoke tests
+## 9. Evidence, subsequent phases and approval
 
-Run at least one reproducible example for every installed engine:
+Keep preflight, native test output, logs, all per-topic examples,
+installed dependency versions, sessionInfo, warnings/skip ledger,
+benchmark outputs, images, browser notes, full `00check.log`, build log
+and SHA-256 in a separate evidence directory. Mark each of the 14 gates
+as pass / fail / partial / not run with evidence path and reviewer. Do
+not mark 10A complete if any critical checks are unrun. 10B repeats on
+Windows/Linux/macOS and supported R releases (including minimum R where
+feasible); 10C reviews scientific and editorial gates; 10D freezes the
+actual 1.0.0 build after approval. Never submit to CRAN or publish
+without maintainer authorization.
 
-``` r
-
-library(pcaLab)
-ex <- pca_example_agronomy(seed = 123)
-X <- ex$data
-
-methods <- c("classical", "weighted", "nipals", "em", "ppca",
-             "rpca", "kernel", "shrinkage", "randomized")
-
-for (m in methods) {
-  cat("\n---", m, "---\n")
-  z <- pca_fit(X, method = m, scale = TRUE, ncomp = 3)
-  print(z)
-}
-```
-
-For optional methods, condition on
-[`pca_capabilities()`](https://wep69.github.io/pcaLab/reference/pca_capabilities.md).
-
-## 10. Check inferential reproducibility
-
-``` r
-
-fit <- pca_fit(X, scale = TRUE)
-a <- pca_test(fit, nperm = 499, seed = 1)
-b <- pca_test(fit, nperm = 499, seed = 1)
-stopifnot(identical(a$global, b$global))
-
-ba <- pca_boot(fit, nboot = 199, seed = 1)
-bb <- pca_boot(fit, nboot = 199, seed = 1)
-stopifnot(isTRUE(all.equal(ba$eigenvalue_ci, bb$eigenvalue_ci)))
-```
-
-## 11. Stress tests
-
-Explicitly test:
-
-- duplicated/constant variables;
-- near-singular covariance matrices;
-- p much larger than n;
-- nearly equal eigenvalues;
-- missing values under NIPALS/EM/BPCA;
-- casewise outliers;
-- cellwise contamination;
-- zeros in compositional data;
-- binary/count data for generalized PCA;
-- nonlinear manifolds for kernel/NLPCA;
-- long time series for dynamic PCA;
-- small chunks for incremental PCA.
-
-Document every numerical warning and decide whether it should become a
-user-facing diagnostic.
-
-## 12. Build source package
-
-``` r
-
-tarball <- devtools::build(pkg, vignettes = TRUE)
-tarball
-```
-
-Do not use the hand-created development archive as the final CRAN source
-tarball. `R CMD build` must create the release artifact.
-
-## 13. Standard check
-
-``` r
-
-devtools::check(pkg, document = FALSE, manual = TRUE, vignettes = TRUE)
-```
-
-Resolve every ERROR and WARNING. Investigate every NOTE.
-
-## 14. CRAN-like check
-
-From a terminal:
-
-``` text
-R CMD build pcaLab_0.1.0
-R CMD check --as-cran pcaLab_0.1.0.tar.gz
-```
-
-Also test with win-builder/rhub if preparing a CRAN submission.
-
-## 15. Numerical cross-validation against reference packages
-
-For classical PCA, compare against
-[`stats::prcomp`](https://rdrr.io/r/stats/prcomp.html). For each
-optional engine, compare the fitted subspace, eigenvalues or
-reconstruction against its native backend. Compare subspaces by absolute
-loading correlations/principal angles rather than raw signs because
-eigenvector signs are arbitrary.
-
-## 16. Final publication-output audit
-
-Generate at minimum:
-
-``` r
-
-pca_export_plot(pca_plot(fit, "scree"), "scree.pdf")
-pca_export_plot(pca_plot(fit, "scores", group = ex$group), "scores.tiff", dpi = 600)
-pca_export_table(pca_table(fit, "eigenvalues"), "eigenvalues.xlsx")
-```
-
-Open each output in an independent viewer. Verify fonts, Unicode
-characters, axis labels, component percentages, raster resolution,
-vector editability, table precision, and captions.
-
-## 17. Release metadata
-
-Before release:
-
-1.  replace placeholder maintainer contact data;
-2.  update package version and date;
-3.  regenerate documentation;
-4.  update `NEWS.md`;
-5.  verify all bibliographic metadata;
-6.  run all tests and vignettes in a clean session;
-7.  store [`sessionInfo()`](https://rdrr.io/r/utils/sessionInfo.html)
-    with the validation record;
-8.  archive the exact source tarball that passed checking.
+Official references checked 2026-12-04:
+<https://cran.r-project.org/web/packages/policies.html> ;
+<https://cran.r-project.org/web/packages/submission_checklist.html> ;
+<https://pkgdown.r-lib.org/reference/build_site.html> . Recheck policies
+at submission time.

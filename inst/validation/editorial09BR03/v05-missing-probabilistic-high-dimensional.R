@@ -1,0 +1,99 @@
+# registry
+library(pcaLab)
+root <- system.file("validation", "editorial09BR01", package="pcaLab")
+stopifnot(nzchar(root))
+registry <- read.csv(file.path(root,"dataset_registry.csv"), stringsAsFactors=FALSE)
+get_case <- function(id) {
+  r <- registry[registry$dataset==id,,drop=FALSE]
+  stopifnot(nrow(r)==1L)
+  d <- read.csv(file.path(root,"datasets",r$file),stringsAsFactors=FALSE)
+  vars <- strsplit(r$response_columns,";",fixed=TRUE)[[1L]]
+  list(data=d, x=as.matrix(d[,vars,drop=FALSE]), registry=r)
+}
+
+# missing-audit
+g7 <- get_case("G07"); X <- g7$x
+set.seed(505)
+mask <- matrix(FALSE,nrow(X),ncol(X))
+repeat {
+  mask[] <- FALSE
+  mask[sample.int(length(mask),45)] <- TRUE
+  if(all(rowSums(!mask)>0)&&all(colSums(!mask)>1)) break
+}
+Xm <- as.matrix(X); Xm[mask] <- NA_real_
+colSums(mask); rowSums(mask)
+pca_doctor(Xm,scale=TRUE)
+f.nip <- pca_fit(Xm,method="nipals",scale=TRUE,ncomp=2)
+f.em <- pca_fit(Xm,method="em",scale=TRUE,ncomp=2)
+f.nip$extra$iterations
+f.em$extra$converged
+f.em$extra$iterations
+
+# missing-evaluation
+R.em <- pca_reconstruct(f.em,original_scale=TRUE)
+R.nip <- pca_reconstruct(f.nip,original_scale=TRUE)
+truth <- as.matrix(X)
+report <- function(pred) {
+  d <- pred-truth
+  data.frame(variable=colnames(truth),
+    n_heldout=colSums(mask),
+    rmse=sapply(seq_len(ncol(truth)),function(j) {
+      ix <- mask[,j]
+      if(!any(ix)||any(!is.finite(d[ix,j]))) return(NA_real_)
+      sqrt(mean(d[ix,j]^2))
+    }))
+}
+report(R.em); report(R.nip)
+
+# ppca-model
+W <- matrix(c(2,1,0),3,1); sigma2 <- 1
+C <- tcrossprod(W)+sigma2*diag(3)
+eigen(C,symmetric=TRUE)$values
+x <- c(3,2,1)
+A <- crossprod(W)+sigma2*diag(1)
+solve(A,crossprod(W,x)); sigma2*solve(A)
+obs <- c(1,3)
+Wo <- W[obs,,drop=FALSE]
+Ao <- crossprod(Wo)+sigma2*diag(1)
+solve(Ao,crossprod(Wo,x[obs])); sigma2*solve(Ao)
+f.pp <- pca_fit(X,method="ppca",scale=TRUE,ncomp=2)
+f.pp$extra$sigma2
+f.pp$extra$W
+head(f.pp$extra$posterior_scores)
+
+# bayesian-optional
+if(requireNamespace("pcaMethods",quietly=TRUE)) {
+  f.bp <- pca_fit(Xm,method="bayesian",scale=TRUE,ncomp=2)
+  f.bp$extra$engine
+  str(f.bp$extra,max.level=1)
+} else message("Optional pcaMethods backend is not installed")
+
+# highdim
+X12 <- get_case("G12")$x
+Z12 <- scale(X12)
+s <- svd(Z12,nu=0,nv=0)$d
+sum(s>max(s)*1e-10)
+S12 <- crossprod(Z12)/(nrow(Z12)-1)
+Sh <- .8*S12+.2*mean(diag(S12))*diag(ncol(S12))
+min(eigen(Sh,symmetric=TRUE,only.values=TRUE)$values)
+if(requireNamespace("corpcor",quietly=TRUE)) {
+  f.sh <- pca_fit(X12,method="shrinkage",scale=TRUE,ncomp=5)
+  f.sh$extra$engine
+  f.sh$extra$lambda
+}
+
+# randomized-approximation
+f.exact <- pca_fit(X12,scale=TRUE,ncomp=3)
+f.rand <- pca_fit(X12,method="randomized",backend="internal",scale=TRUE,
+                  ncomp=3,oversample=5,power=2,seed=506)
+loss <- function(f) sum((f$processed_data-
+  pca_reconstruct(f,original_scale=FALSE))^2)
+loss(f.rand)/loss(f.exact)
+f.rand$extra$engine
+pca_compare(list(exact=f.exact,approx=f.rand),ncomp=3)$subspace_angles
+
+# likelihood-selection
+x1 <- get_case("G01")$x
+f1 <- pca_fit(x1,scale=TRUE)
+pca_ncomp(f1,methods=c("cumulative","ppca_bic"),
+          cumulative_threshold=.90,seed=507)$recommendations

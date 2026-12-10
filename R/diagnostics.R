@@ -8,6 +8,18 @@
 #' @examples
 #' fit <- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 3)
 #' head(pca_diagnose(fit))
+#'
+#' # Compare descriptive flags at a less restrictive threshold.
+#' head(pca_diagnose(fit, level = 0.90))
+#' # Introduce a synthetic extreme case; inspect rather than remove it.
+#' x <- iris[, 1:4]
+#' x[1, 1] <- 20
+#' head(pca_diagnose(pca_fit(x, scale = TRUE, ncomp = 2)))
+#'
+#' # Synthetic agronomy: inspect diagnostic extremes without deleting plots.
+#' ex <- pca_example_agronomy(seed = 7)
+#' f <- pca_fit(ex$data, scale = TRUE, ncomp = 2)
+#' head(pca_diagnose(f))
 #' @export
 pca_diagnose <- function(fit, level=.975) {
   stopifnot(inherits(fit,"pca_fit"))
@@ -64,6 +76,14 @@ pca_diagnose <- function(fit, level=.975) {
 #' @examples
 #' # Compare classical and weighted PCA on common metrics
 #' pca_compare(iris[, 1:4], methods = c("classical", "weighted"))
+#'
+#' # Compare previously fitted models at different retained ranks.
+#' a <- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 2)
+#' b <- pca_fit(iris[, 1:4], scale = TRUE, ncomp = 3)
+#' pca_compare(list(rank2 = a, rank3 = b))
+#' # Compare classical and randomized engines at a common rank.
+#' set.seed(7)
+#' pca_compare(iris[, 1:4], methods = c("classical", "randomized"), ncomp = 2)
 #' @export
 pca_compare <- function(fits, methods=c("classical","robust","sparse","kernel"),
                         ncomp=2L, center=TRUE, scale=TRUE) {
@@ -108,6 +128,12 @@ pca_compare <- function(fits, methods=c("classical","robust","sparse","kernel"),
 #'         variables = cbind(ratio = iris$Petal.Length / iris$Petal.Width))
 #' sup$observation_scores
 #' sup$variable_correlations
+#'
+#' # Project new observations without refitting the PCA.
+#' pca_supplementary(fit, observations = iris[51:55, 1:4])$observation_scores
+#' # Describe a supplementary variable measured on the active observations.
+#' pca_supplementary(fit, variables = cbind(area = iris$Sepal.Length *
+#'                     iris$Sepal.Width))$variable_correlations
 #' @export
 pca_supplementary <- function(fit, observations=NULL, variables=NULL) {
   stopifnot(inherits(fit,"pca_fit"))

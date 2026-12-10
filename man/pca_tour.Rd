@@ -38,6 +38,9 @@ pca_tour(
 
 \item{...}{Additional arguments passed to tourr animation/history functions.}
 }
+\value{
+A saved tour history when save_history is TRUE or type is history; an invisible normalized GIF path when gif_file is supplied; otherwise the result of tourr::animate_xy.
+}
 \description{
 Explore high-dimensional data with projection tours anchored to PCA
 }

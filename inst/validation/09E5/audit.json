@@ -1,0 +1,33 @@
+{
+  "version": "0.8.0.9024",
+  "exports": 117,
+  "S3_methods": 14,
+  "S3_aliases": 14,
+  "reference_topics": 118,
+  "article_topics": 40,
+  "active_html": 196,
+  "local_links_checked": 11548,
+  "external_or_data_uris_not_checked": 354,
+  "broken_local_targets": 0,
+  "native_pkgdown": "not_run",
+  "R": "not_run",
+  "code_preserved_ignoring_roxygen": true,
+  "browser_pages_rendered": 10,
+  "atlas_images_decoded": {
+    "total": 225,
+    "decoded": 225
+  },
+  "browser_file_navigation": "blocked",
+  "search_test": "passed",
+  "Rd_changed": [
+    "man/pca_cluster.Rd",
+    "man/pca_cluster_compare.Rd",
+    "man/pca_cluster_evaluate.Rd",
+    "man/pca_cluster_report.Rd",
+    "man/pca_cluster_stability.Rd"
+  ],
+  "R_files_preserved_executable": 49,
+  "Rmd_preserved": 40,
+  "tests_preserved": 49,
+  "NAMESPACE_preserved": true
+}

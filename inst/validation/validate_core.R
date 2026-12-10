@@ -101,7 +101,7 @@ cat("[OK] Bootstrap alignment and interval dimensions.\n")
 set.seed(1)
 d <- data.frame(A=factor(rep(1:2,each=15)),B=factor(rep(1:3,10)))
 Y <- cbind(y1=rnorm(30)+2*as.numeric(d$A),y2=rnorm(30)+as.numeric(d$B),y3=rnorm(30))
-a <- pca_asca(Y,~A+B,d,ncomp=2,nperm=49,seed=1)
+a <- pca_asca(Y,~A+B,d,ncomp=2,nperm=49,seed=1,exchangeable=TRUE)
 assert(all(a$effect_p>0 & a$effect_p<=1,na.rm=TRUE), "ASCA permutation p-values invalid.")
 cat("[OK] ASCA Freedman-Lane permutation smoke test.\n")
 

@@ -1,0 +1,13 @@
+metric,value,scope
+first_three_pve,0.9942619236166083,balanced teaching data
+third_eigenvalue_three_profiles,3.429893747069624e-30,3 profiles
+third_eigenvalue_five_profiles,0.02283644438540887,5 profiles
+double_column_600_width_px,4252.0,export specification
+double_column_600_height_px,2835.0,export specification
+double_column_600_RGBA_MiB,45.98396301269531,uncompressed buffer only
+lab_covariance_PC1_original,0.9813727669024465,constructed lab
+lab_covariance_PC1_kg,0.9999818706692318,constructed lab
+angle_gap_0.02,39.34503376298989,two-axis analytical example
+near_tie_PC1_conditional_coverage,0.9912280701754386,stored 09A pilot
+near_tie_PC1_joint_coverage,0.9416666666666667,stored 09A pilot
+MCSE_M1000_at_095,0.006892024376045111,design calculation

@@ -1,0 +1,1009 @@
+[
+  {
+    "chapter": "v00",
+    "title": "Principal Component Analysis: From Mathematical Foundations to Advanced Agricultural and Experimental Applications with pcaLab",
+    "source": "v00-start-here-integrated-workflow.Rmd",
+    "theme": "Integrated workflow",
+    "primary_functions": [],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_doctor",
+      "pca_ncomp",
+      "pca_cluster_compare",
+      "pca_cluster_evaluate",
+      "pca_test",
+      "pca_diagnose",
+      "pca_plot",
+      "pca_table",
+      "pca_teach_rotation",
+      "pca_teach_variance",
+      "pca_teach_svd",
+      "pca_teach_reconstruction",
+      "pca_teach_scaling",
+      "pca_asca",
+      "pca_data",
+      "pca_design",
+      "pca_design_audit",
+      "pca_experiment",
+      "pca_experiment_scores",
+      "pca_adjusted_means",
+      "pca_project_replicates",
+      "pca_project_centroids",
+      "pca_compare_levels",
+      "pca_cluster_hierarchical",
+      "pca_cluster_partition",
+      "pca_cluster_density",
+      "pca_cluster_probabilistic",
+      "pca_cluster_fuzzy",
+      "pca_cluster_validate",
+      "pca_variable_metrics",
+      "pca_ovalles_collins",
+      "pca_oc_sensitivity",
+      "pca_variable_rank",
+      "pca_variable_redundancy",
+      "pca_boot_plan",
+      "pca_boot_design",
+      "pca_boot_align",
+      "pca_boot_variable_metrics",
+      "pca_boot_oc",
+      "pca_boot_cluster",
+      "pca_cluster_consensus",
+      "pca_boot_control",
+      "pca_plot_style",
+      "pca_plot_experiment",
+      "pca_plot_cluster",
+      "pca_plot_variable",
+      "pca_plot_oc",
+      "pca_3d_data",
+      "pca_plot_3d",
+      "pca_plot_3d_static",
+      "pca_export_figure",
+      "pca_graphic_audit",
+      "pca_explorer_analyze",
+      "pca_explorer_app",
+      "pca_teach_lab_data",
+      "pca_teach_lab_app",
+      "pca_report_data",
+      "pca_report_render"
+    ],
+    "sha256": "dcb4e8f1ee9cc5d224737bda9de5948ea19d5f77fb7b13cd188fe814894b368b"
+  },
+  {
+    "chapter": "v01",
+    "title": "PCA Foundations: Rotation, Eigenvalues, Eigenvectors, SVD, and Reconstruction",
+    "source": "v01-foundations-eigen-svd-and-reconstruction.Rmd",
+    "theme": "Foundations, methods and teaching",
+    "primary_functions": [
+      "pca_reconstruct",
+      "pca_teach_rotation",
+      "pca_teach_variance",
+      "pca_teach_eigen",
+      "pca_teach_svd",
+      "pca_teach_reconstruction"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_reconstruct",
+      "pca_plot",
+      "pca_teach_rotation",
+      "pca_teach_variance",
+      "pca_teach_eigen",
+      "pca_teach_svd",
+      "pca_teach_reconstruction"
+    ],
+    "sha256": "7e338a17c23fc370dc4c66553adb9f1c54806baad7dec00ee1f2e821b6f4b81f"
+  },
+  {
+    "chapter": "v02",
+    "title": "Classical PCA in Practice: Preprocessing, Scores, Loadings, Biplots, Prediction, and Supplementary Information",
+    "source": "v02-classical-preprocessing-interpretation.Rmd",
+    "theme": "Foundations, methods and teaching",
+    "primary_functions": [
+      "pca_fit",
+      "pca_teach_scores",
+      "pca_teach_loadings",
+      "pca_teach_scaling",
+      "pca_teach_biplot"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_preprocess",
+      "pca_doctor",
+      "pca_group",
+      "pca_supplementary",
+      "pca_table",
+      "pca_teach_scores",
+      "pca_teach_loadings",
+      "pca_teach_scaling",
+      "pca_teach_biplot",
+      "pca_variable_metrics",
+      "pca_ovalles_collins"
+    ],
+    "sha256": "075dc1ae4a11bc16356e4a7dce159cf6f0ea1df4ac1af148b5bd3cf5496c2d30"
+  },
+  {
+    "chapter": "v03",
+    "title": "How Many Components? Dimensionality, Permutation Inference, Bootstrap, and Stability",
+    "source": "v03-dimension-inference-bootstrap-stability.Rmd",
+    "theme": "Foundations, methods and teaching",
+    "primary_functions": [
+      "pca_teach_ncomp"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_ncomp",
+      "pca_parallel",
+      "pca_cv",
+      "pca_broken_stick",
+      "pca_test",
+      "pca_boot",
+      "pca_stability",
+      "pca_associate",
+      "pca_teach_ncomp"
+    ],
+    "sha256": "10ab18cec4611d2c1b7156abec76e05e292253227d34b8d9265d4609d02bf84b"
+  },
+  {
+    "chapter": "v04",
+    "title": "Difficult Observations: Diagnostics, ROBPCA, Cellwise PCA, Sparse PCA, and RPCA",
+    "source": "v04-diagnostics-robust-sparse-rpca.Rmd",
+    "theme": "Foundations, methods and teaching",
+    "primary_functions": [
+      "pca_diagnose"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_diagnose",
+      "pca_compare",
+      "pca_plot"
+    ],
+    "sha256": "62c4142b753d3191702b778bfb489b7323a3b835280bdc3b1ac53d0fd8033660"
+  },
+  {
+    "chapter": "v05",
+    "title": "Incomplete and High-Dimensional Data: NIPALS, EM, PPCA, Bayesian, Shrinkage, and Randomized PCA",
+    "source": "v05-missing-probabilistic-high-dimensional.Rmd",
+    "theme": "Foundations, methods and teaching",
+    "primary_functions": [],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_reconstruct",
+      "pca_doctor",
+      "pca_ncomp",
+      "pca_compare"
+    ],
+    "sha256": "7b693a3e0eb76c58d59ba5367ee778ba4489efd1fc691fad64236735f3b91a7c"
+  },
+  {
+    "chapter": "v06",
+    "title": "Beyond Ordinary Euclidean PCA: Kernel, Nonlinear, Logistic, GLM, Compositional, Functional, Dynamic, and Multilevel PCA",
+    "source": "v06-nonlinear-generalized-special-geometries.Rmd",
+    "theme": "Foundations, methods and teaching",
+    "primary_functions": [],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_ncomp",
+      "pca_plot",
+      "pca_table",
+      "pca_simulate"
+    ],
+    "sha256": "ef069cd8850be9ee40252009748ce9073da24b388b5f3c05e63cbcb3c71ade3d"
+  },
+  {
+    "chapter": "v07",
+    "title": "Structured PCA: ASCA, Multiblock Integration, and Incremental Workflows",
+    "source": "v07-structured-experimental-streaming-pca.Rmd",
+    "theme": "Foundations, methods and teaching",
+    "primary_functions": [
+      "pca_multiblock",
+      "pca_incremental_init",
+      "pca_incremental_update",
+      "pca_incremental_finalize"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_compare",
+      "pca_plot",
+      "pca_table",
+      "pca_asca",
+      "pca_multiblock",
+      "pca_incremental_init",
+      "pca_incremental_update",
+      "pca_incremental_finalize",
+      "pca_simulate",
+      "pca_data",
+      "pca_design",
+      "pca_experiment",
+      "pca_experiment_scores",
+      "pca_within_between",
+      "pca_project_replicates",
+      "pca_project_centroids",
+      "pca_compare_levels"
+    ],
+    "sha256": "f6999ea43a43c629ce138322b33b1419f5eac7f88f4faf18302baccfc0ebfa43"
+  },
+  {
+    "chapter": "v08",
+    "title": "Exploration and Communication: Tours, Publication-Ready Figures, Tables, and Reproducible Reports",
+    "source": "v08-tours-publication-reporting.Rmd",
+    "theme": "Foundations, methods and teaching",
+    "primary_functions": [],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_plot",
+      "pca_export_plot",
+      "pca_table",
+      "pca_report",
+      "pca_export_table",
+      "pca_tour",
+      "pca_tour_compare",
+      "pca_data",
+      "pca_design",
+      "pca_experiment",
+      "pca_cluster_hierarchical",
+      "pca_boot_plan",
+      "pca_boot_design",
+      "pca_boot_align",
+      "pca_boot_variable_metrics",
+      "pca_boot_oc",
+      "pca_plot_style",
+      "pca_plot_experiment",
+      "pca_plot_experiment_compare",
+      "pca_plot_variable",
+      "pca_plot_oc",
+      "pca_plot_oc_compare",
+      "pca_3d_data",
+      "pca_plot_3d",
+      "pca_plot_3d_static",
+      "pca_export_figure",
+      "pca_export_batch",
+      "pca_graphic_audit",
+      "pca_explorer_analyze",
+      "pca_report_data",
+      "pca_report_render"
+    ],
+    "sha256": "ae2aa4837dead1dfa0f853ce3fd382afbef371100c73bb9d703d80f2bed3d7cc"
+  },
+  {
+    "chapter": "v09",
+    "title": "Choosing the Right PCA: Method Comparison, Failure Modes, State of the Art, and Validation",
+    "source": "v09-method-choice-limitations-validation.Rmd",
+    "theme": "Foundations, methods and teaching",
+    "primary_functions": [],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_doctor",
+      "pca_diagnose",
+      "pca_compare",
+      "pca_example_agronomy",
+      "pca_data",
+      "pca_design",
+      "pca_experiment"
+    ],
+    "sha256": "c9197fb8b0f32dffca7e4988accc3ce5c3c3518bf0fae8da5778cc5acf409b29"
+  },
+  {
+    "chapter": "v10",
+    "title": "Teaching PCA with pcaLab: From Visual Rotation to Advanced Component Reasoning",
+    "source": "v10-teaching-lab-course-sequence.Rmd",
+    "theme": "Foundations, methods and teaching",
+    "primary_functions": [],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_theme_publication",
+      "pca_teach_app",
+      "pca_teach_rotation",
+      "pca_teach_variance",
+      "pca_teach_eigen",
+      "pca_teach_svd",
+      "pca_teach_scores",
+      "pca_teach_loadings",
+      "pca_teach_reconstruction",
+      "pca_teach_scaling",
+      "pca_teach_ncomp",
+      "pca_teach_biplot",
+      "pca_example_agronomy",
+      "pca_teach_lab_data",
+      "pca_teach_lab_app"
+    ],
+    "sha256": "d08b9c53548fc04af3469076a6aeb13344c6027e3da9acd64a9e3db662a2bbe2"
+  },
+  {
+    "chapter": "v11",
+    "title": "Clustering on PCA Scores",
+    "source": "v11-clustering.Rmd",
+    "theme": "Foundations, methods and teaching",
+    "primary_functions": [],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_ncomp",
+      "pca_cluster",
+      "pca_cluster_boundary",
+      "pca_cluster_compare",
+      "pca_cluster_evaluate",
+      "pca_cluster_labels",
+      "pca_cluster_report",
+      "pca_cluster_stability",
+      "pca_cluster_hierarchical",
+      "pca_cluster_partition",
+      "pca_cluster_density",
+      "pca_cluster_probabilistic",
+      "pca_cluster_fuzzy",
+      "pca_cluster_validate",
+      "pca_cluster_grid",
+      "pca_boot_plan",
+      "pca_boot_design",
+      "pca_boot_cluster",
+      "pca_plot_cluster",
+      "pca_plot_cluster_compare"
+    ],
+    "sha256": "68a1f0a9c671ad3dc5e7f2609cad6eef5160407b8f40f9813cd7bd814535a6e7"
+  },
+  {
+    "chapter": "v12",
+    "title": "Data contracts, identifiers and experimental metadata",
+    "source": "v12-data-contracts.Rmd",
+    "theme": "Data and experimental designs",
+    "primary_functions": [
+      "pca_preprocess",
+      "pca_doctor",
+      "pca_data",
+      "pca_validate_data"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_preprocess",
+      "pca_doctor",
+      "pca_supplementary",
+      "pca_teach_scaling",
+      "pca_example_agronomy",
+      "pca_data",
+      "pca_validate_data"
+    ],
+    "sha256": "85f4ccaaad96f22cbc87be82877e16e7fb4a7154459669218ebeb44a28017545"
+  },
+  {
+    "chapter": "v13",
+    "title": "Experimental design, units and exchangeability",
+    "source": "v13-design-contracts.Rmd",
+    "theme": "Data and experimental designs",
+    "primary_functions": [
+      "pca_design",
+      "pca_validate_design",
+      "pca_design_audit",
+      "pca_object_audit",
+      "pca_upgrade_fit",
+      "pca_attach_design"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_data",
+      "pca_design",
+      "pca_validate_design",
+      "pca_design_audit",
+      "pca_object_audit",
+      "pca_upgrade_fit",
+      "pca_attach_design",
+      "pca_experiment",
+      "pca_experiment_scores",
+      "pca_boot_plan"
+    ],
+    "sha256": "e31fbded403653e0f4f77117bdc65fdab10ab790b76f9ee9c7cd52a25917f6b5"
+  },
+  {
+    "chapter": "v14",
+    "title": "Individual PCA and observed treatment profiles",
+    "source": "v14-observations-and-means.Rmd",
+    "theme": "Data and experimental designs",
+    "primary_functions": [
+      "pca_experiment",
+      "pca_experiment_scores",
+      "pca_aggregate"
+    ],
+    "chapter_functions": [
+      "pca_data",
+      "pca_design",
+      "pca_experiment",
+      "pca_experiment_scores",
+      "pca_aggregate"
+    ],
+    "sha256": "9dceb2fb822053e79bf7adc98a23f7896e09b9061de45cd848b438a8bee93a33"
+  },
+  {
+    "chapter": "v15",
+    "title": "Model-adjusted means and incomplete blocks",
+    "source": "v15-adjusted-profiles.Rmd",
+    "theme": "Data and experimental designs",
+    "primary_functions": [
+      "pca_adjusted_means"
+    ],
+    "chapter_functions": [
+      "pca_data",
+      "pca_design",
+      "pca_experiment",
+      "pca_experiment_scores",
+      "pca_aggregate",
+      "pca_adjusted_means"
+    ],
+    "sha256": "730685e0c901c09560364fe25bce5e56d94352d38f34c7bc57f5bdc0c04250a8"
+  },
+  {
+    "chapter": "v16",
+    "title": "ASCA and within-between experimental decomposition",
+    "source": "v16-effect-decomposition.Rmd",
+    "theme": "Data and experimental designs",
+    "primary_functions": [
+      "pca_asca",
+      "pca_within_between",
+      "pca_asca_scores"
+    ],
+    "chapter_functions": [
+      "pca_asca",
+      "pca_data",
+      "pca_design",
+      "pca_within_between",
+      "pca_asca_scores"
+    ],
+    "sha256": "b03bfc2b9c8d1d676ef66e65b6486a31fc5974088c4dcfaf65c13050755eac87"
+  },
+  {
+    "chapter": "v17",
+    "title": "Frozen projections, centroids and comparable levels",
+    "source": "v17-supplementary-projections.Rmd",
+    "theme": "Data and experimental designs",
+    "primary_functions": [
+      "pca_group",
+      "pca_supplementary",
+      "pca_project_replicates",
+      "pca_project_centroids",
+      "pca_compare_levels"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_group",
+      "pca_supplementary",
+      "pca_data",
+      "pca_design",
+      "pca_experiment",
+      "pca_project_replicates",
+      "pca_project_centroids",
+      "pca_compare_levels"
+    ],
+    "sha256": "25ffa85a919c0e0ba90ce699fe5200bae725f8c1e65014e43c91de7b80073482"
+  },
+  {
+    "chapter": "v18",
+    "title": "Dimensionality selection and validation leakage",
+    "source": "v18-dimension-selection.Rmd",
+    "theme": "Dimensionality, inference and variables",
+    "primary_functions": [
+      "pca_ncomp",
+      "pca_parallel",
+      "pca_cv",
+      "pca_broken_stick"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_ncomp",
+      "pca_parallel",
+      "pca_cv",
+      "pca_broken_stick",
+      "pca_plot"
+    ],
+    "sha256": "995b52d8b33627dd806f484498166078607a23288f2dc3443a66a80fdf22e9dc"
+  },
+  {
+    "chapter": "v19",
+    "title": "Permutation inference and variable associations",
+    "source": "v19-permutation-inference.Rmd",
+    "theme": "Dimensionality, inference and variables",
+    "primary_functions": [
+      "pca_test",
+      "pca_boot",
+      "pca_stability",
+      "pca_associate"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_ncomp",
+      "pca_test",
+      "pca_boot",
+      "pca_stability",
+      "pca_associate",
+      "pca_plot",
+      "pca_table",
+      "pca_data",
+      "pca_design",
+      "pca_experiment"
+    ],
+    "sha256": "76a41c4e238584f9b7f95be6e9a944ce78025fab90a1378c663c39cf8a951f1f"
+  },
+  {
+    "chapter": "v20",
+    "title": "Eigenvectors, correlations and contribution geometry",
+    "source": "v20-variable-geometry.Rmd",
+    "theme": "Dimensionality, inference and variables",
+    "primary_functions": [
+      "pca_variable_metrics"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_variable_metrics"
+    ],
+    "sha256": "08b6f630eb10a285bb7e79daf16c75ad61e5e722c610b60a2e0cbdd4c5bb0dab"
+  },
+  {
+    "chapter": "v21",
+    "title": "Ovalles-Collins screening and cutoff sensitivity",
+    "source": "v21-ovalles-collins.Rmd",
+    "theme": "Dimensionality, inference and variables",
+    "primary_functions": [
+      "pca_ovalles_collins",
+      "pca_oc_sensitivity"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_data",
+      "pca_design",
+      "pca_experiment",
+      "pca_ovalles_collins",
+      "pca_oc_sensitivity"
+    ],
+    "sha256": "4f5efeb07ec6b9165b38d98d63208065564294794a3ecb69129355233752fd9c"
+  },
+  {
+    "chapter": "v22",
+    "title": "Variable ranking, redundancy and consensus",
+    "source": "v22-ranking-and-redundancy.Rmd",
+    "theme": "Dimensionality, inference and variables",
+    "primary_functions": [
+      "pca_variable_rank",
+      "pca_variable_redundancy",
+      "pca_variable_consensus"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_data",
+      "pca_design",
+      "pca_experiment",
+      "pca_variable_rank",
+      "pca_variable_redundancy",
+      "pca_variable_consensus"
+    ],
+    "sha256": "2eebbdacb694d7f502581f4a6f7b56f0974f5c3e32de16def0299e1df019ccb9"
+  },
+  {
+    "chapter": "v23",
+    "title": "Design-aware bootstrap plans and sampling maps",
+    "source": "v23-design-bootstrap.Rmd",
+    "theme": "Bootstrap and uncertainty",
+    "primary_functions": [
+      "pca_boot_plan",
+      "pca_boot_sample",
+      "pca_boot_design",
+      "pca_boot_control"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_data",
+      "pca_design",
+      "pca_experiment",
+      "pca_boot_plan",
+      "pca_boot_sample",
+      "pca_boot_design",
+      "pca_boot_align",
+      "pca_boot_oc",
+      "pca_boot_cluster",
+      "pca_boot_control"
+    ],
+    "sha256": "5abe4df55fb279e943c9078960fc089af1deed0eacd0afba7c71b0fc224c3704"
+  },
+  {
+    "chapter": "v24",
+    "title": "Optimal alignment, Procrustes and spectral ambiguity",
+    "source": "v24-alignment-and-subspaces.Rmd",
+    "theme": "Bootstrap and uncertainty",
+    "primary_functions": [
+      "pca_align_draw",
+      "pca_boot_align"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_data",
+      "pca_design",
+      "pca_experiment",
+      "pca_boot_plan",
+      "pca_boot_design",
+      "pca_align_draw",
+      "pca_boot_align",
+      "pca_boot_control"
+    ],
+    "sha256": "7c9f9b8a3e326d0b250bfbc8f34d2b58f86265ffbcceca96d0e18f943592316d"
+  },
+  {
+    "chapter": "v25",
+    "title": "Bootstrap intervals for contributions and communalities",
+    "source": "v25-bootstrap-variable-uncertainty.Rmd",
+    "theme": "Bootstrap and uncertainty",
+    "primary_functions": [
+      "pca_boot_variable_metrics"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_data",
+      "pca_design",
+      "pca_experiment",
+      "pca_boot_plan",
+      "pca_boot_design",
+      "pca_boot_align",
+      "pca_boot_variable_metrics",
+      "pca_boot_oc"
+    ],
+    "sha256": "eb0fd5302962cec812ea53d7e6fe419be8c17e516ba87ac0e9fb27a21a8518d6"
+  },
+  {
+    "chapter": "v26",
+    "title": "Bootstrap Ovalles-Collins frequencies and margins",
+    "source": "v26-bootstrap-oc.Rmd",
+    "theme": "Bootstrap and uncertainty",
+    "primary_functions": [
+      "pca_boot_oc"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_data",
+      "pca_design",
+      "pca_experiment",
+      "pca_boot_plan",
+      "pca_boot_design",
+      "pca_boot_align",
+      "pca_boot_variable_metrics",
+      "pca_boot_oc"
+    ],
+    "sha256": "4fad8083bdac708d8d26db660d4bfc258f12b8e8d4c65b0c1e1a4c2325479d34"
+  },
+  {
+    "chapter": "v27",
+    "title": "Hierarchical clustering and geometry of distances",
+    "source": "v27-hierarchical-clustering.Rmd",
+    "theme": "Clustering and validation",
+    "primary_functions": [
+      "pca_cluster",
+      "pca_cluster_boundary",
+      "pca_cluster_labels",
+      "pca_cluster_hierarchical"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_cluster",
+      "pca_cluster_boundary",
+      "pca_cluster_evaluate",
+      "pca_cluster_labels",
+      "pca_data",
+      "pca_design",
+      "pca_experiment",
+      "pca_project_replicates",
+      "pca_cluster_hierarchical",
+      "pca_cluster_validate"
+    ],
+    "sha256": "4d62a3e0bd2936f6afdb20960c8787a01734fa0ee8209ef3c730e757518e39b8"
+  },
+  {
+    "chapter": "v28",
+    "title": "Partition and density clustering with noise",
+    "source": "v28-partition-density-clustering.Rmd",
+    "theme": "Clustering and validation",
+    "primary_functions": [
+      "pca_cluster_partition",
+      "pca_cluster_density"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_cluster",
+      "pca_cluster_partition",
+      "pca_cluster_density",
+      "pca_cluster_validate"
+    ],
+    "sha256": "b77cfef706641ae26fe57b359ed7955d3c72f05a9ccde76436d7159cec8daafc"
+  },
+  {
+    "chapter": "v29",
+    "title": "Gaussian mixtures and fuzzy membership",
+    "source": "v29-soft-clustering.Rmd",
+    "theme": "Clustering and validation",
+    "primary_functions": [
+      "pca_cluster_probabilistic",
+      "pca_cluster_fuzzy"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_cluster_probabilistic",
+      "pca_cluster_fuzzy",
+      "pca_cluster_validate",
+      "pca_cluster_grid"
+    ],
+    "sha256": "ed24c90d362f816dfed555840bb60a4566eebd444a64a466c5c672ad1073265f"
+  },
+  {
+    "chapter": "v30",
+    "title": "Cluster validation and candidate comparison",
+    "source": "v30-cluster-validation.Rmd",
+    "theme": "Clustering and validation",
+    "primary_functions": [
+      "pca_cluster_compare",
+      "pca_cluster_evaluate",
+      "pca_cluster_report",
+      "pca_cluster_validate",
+      "pca_cluster_grid"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_cluster",
+      "pca_cluster_compare",
+      "pca_cluster_evaluate",
+      "pca_cluster_report",
+      "pca_cluster_hierarchical",
+      "pca_cluster_density",
+      "pca_cluster_validate",
+      "pca_cluster_grid"
+    ],
+    "sha256": "e8157e2d98b9576b1ecef3906aeb002ee42e1b2311936e7948801a74a9436b1c"
+  },
+  {
+    "chapter": "v31",
+    "title": "Bootstrap clustering stability and coassociation",
+    "source": "v31-cluster-bootstrap-consensus.Rmd",
+    "theme": "Clustering and validation",
+    "primary_functions": [
+      "pca_cluster_stability",
+      "pca_boot_cluster",
+      "pca_cluster_consensus"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_cluster_stability",
+      "pca_data",
+      "pca_design",
+      "pca_experiment",
+      "pca_boot_plan",
+      "pca_boot_design",
+      "pca_boot_cluster",
+      "pca_cluster_consensus"
+    ],
+    "sha256": "362e76136834d68d0189334ecc1a13df6da8495472da924c18dfd52c73930ad4"
+  },
+  {
+    "chapter": "v32",
+    "title": "Scientific figures for experimental scores",
+    "source": "v32-experimental-graphics.Rmd",
+    "theme": "Scientific graphics and applications",
+    "primary_functions": [
+      "pca_experiment_plot_data",
+      "pca_plot_experiment",
+      "pca_plot_experiment_compare"
+    ],
+    "chapter_functions": [
+      "pca_data",
+      "pca_design",
+      "pca_design_audit",
+      "pca_experiment",
+      "pca_compare_levels",
+      "pca_plot_style",
+      "pca_experiment_plot_data",
+      "pca_plot_experiment",
+      "pca_plot_experiment_compare",
+      "pca_export_figure",
+      "pca_graphic_audit",
+      "pca_teach_lab_data"
+    ],
+    "sha256": "2bba04c8e583a3b851c7dddf19f7444c9d5343483121665fd0dd18f001f57138"
+  },
+  {
+    "chapter": "v33",
+    "title": "Cluster figures, membership and consensus maps",
+    "source": "v33-cluster-graphics.Rmd",
+    "theme": "Scientific graphics and applications",
+    "primary_functions": [
+      "pca_cluster_plot_data",
+      "pca_plot_cluster",
+      "pca_plot_cluster_compare"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_cluster_stability",
+      "pca_data",
+      "pca_design",
+      "pca_experiment",
+      "pca_cluster_hierarchical",
+      "pca_cluster_partition",
+      "pca_cluster_density",
+      "pca_cluster_probabilistic",
+      "pca_cluster_fuzzy",
+      "pca_cluster_validate",
+      "pca_boot_plan",
+      "pca_boot_design",
+      "pca_boot_cluster",
+      "pca_cluster_consensus",
+      "pca_plot_style",
+      "pca_cluster_plot_data",
+      "pca_plot_cluster",
+      "pca_plot_cluster_compare",
+      "pca_export_figure"
+    ],
+    "sha256": "8b3924a387bd3937bb75fbb2e3d9c23340ffdf15d95d16e9fb808b19202ed0c1"
+  },
+  {
+    "chapter": "v34",
+    "title": "Contribution, communality and ranking figures",
+    "source": "v34-variable-graphics.Rmd",
+    "theme": "Scientific graphics and applications",
+    "primary_functions": [
+      "pca_variable_plot_data",
+      "pca_plot_variable",
+      "pca_plot_variable_compare"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_data",
+      "pca_design",
+      "pca_experiment",
+      "pca_variable_metrics",
+      "pca_variable_rank",
+      "pca_variable_redundancy",
+      "pca_variable_consensus",
+      "pca_boot_plan",
+      "pca_boot_design",
+      "pca_boot_align",
+      "pca_boot_variable_metrics",
+      "pca_plot_style",
+      "pca_variable_plot_data",
+      "pca_plot_variable",
+      "pca_plot_variable_compare",
+      "pca_export_figure"
+    ],
+    "sha256": "85612b3719518b6a703ae57391cb53db29657cfa7897460b92c05c539828b40b"
+  },
+  {
+    "chapter": "v35",
+    "title": "Ovalles-Collins graphics and selection trajectories",
+    "source": "v35-oc-graphics.Rmd",
+    "theme": "Scientific graphics and applications",
+    "primary_functions": [
+      "pca_oc_plot_data",
+      "pca_plot_oc",
+      "pca_plot_oc_compare"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_data",
+      "pca_design",
+      "pca_experiment",
+      "pca_ovalles_collins",
+      "pca_oc_sensitivity",
+      "pca_boot_plan",
+      "pca_boot_design",
+      "pca_boot_align",
+      "pca_boot_oc",
+      "pca_plot_style",
+      "pca_oc_plot_data",
+      "pca_plot_oc",
+      "pca_plot_oc_compare",
+      "pca_export_figure"
+    ],
+    "sha256": "14b72f482f4d1469a7af868190a64a0a19ba79c3050073ddc50753d67da51e24"
+  },
+  {
+    "chapter": "v36",
+    "title": "Interactive three-dimensional PCA and projections",
+    "source": "v36-interactive-3d.Rmd",
+    "theme": "Scientific graphics and applications",
+    "primary_functions": [
+      "pca_3d_data",
+      "pca_plot_3d",
+      "pca_plot_3d_static"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_cluster_hierarchical",
+      "pca_plot_style",
+      "pca_3d_data",
+      "pca_plot_3d",
+      "pca_plot_3d_static",
+      "pca_export_figure",
+      "pca_teach_lab_data"
+    ],
+    "sha256": "f39aa9870935b1696c2e8996deefee24ab25d97bd9809150510a4a6178d37f22"
+  },
+  {
+    "chapter": "v37",
+    "title": "Editorial styles, export and graphical audit",
+    "source": "v37-editorial-export.Rmd",
+    "theme": "Scientific graphics and applications",
+    "primary_functions": [
+      "pca_plot",
+      "pca_export_plot",
+      "pca_theme_publication",
+      "pca_tour",
+      "pca_tour_compare",
+      "pca_plot_style",
+      "pca_plot_palette",
+      "pca_style_plot",
+      "pca_export_figure",
+      "pca_export_batch",
+      "pca_graphic_audit"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_plot",
+      "pca_export_plot",
+      "pca_theme_publication",
+      "pca_tour",
+      "pca_tour_compare",
+      "pca_plot_style",
+      "pca_plot_palette",
+      "pca_style_plot",
+      "pca_3d_data",
+      "pca_plot_3d",
+      "pca_plot_3d_static",
+      "pca_export_figure",
+      "pca_export_batch",
+      "pca_graphic_audit",
+      "pca_teach_lab_data"
+    ],
+    "sha256": "501006240f3c5c2edf8255b3f501ee680dcc41480df395517bfb018ef91706ea"
+  },
+  {
+    "chapter": "v38",
+    "title": "Explorer and interactive agronomy laboratory",
+    "source": "v38-explorer-and-teaching.Rmd",
+    "theme": "Scientific graphics and applications",
+    "primary_functions": [
+      "pca_teach_app",
+      "pca_explorer_analyze",
+      "pca_explorer_app",
+      "pca_teach_lab_data",
+      "pca_teach_lab_app"
+    ],
+    "chapter_functions": [
+      "pca_compare",
+      "pca_teach_app",
+      "pca_explorer_analyze",
+      "pca_explorer_app",
+      "pca_teach_lab_data",
+      "pca_teach_lab_app"
+    ],
+    "sha256": "87d2bac194d785343518e0c148fffe5a88f5e37d16fa3186644b3df24d029789"
+  },
+  {
+    "chapter": "v39",
+    "title": "Reproducible reports and benchmark evidence",
+    "source": "v39-scientific-reports-benchmarks.Rmd",
+    "theme": "Scientific graphics and applications",
+    "primary_functions": [
+      "pca_compare",
+      "pca_table",
+      "pca_report",
+      "pca_export_table",
+      "pca_simulate",
+      "pca_example_agronomy",
+      "pca_capabilities",
+      "pca_report_data",
+      "pca_report_render"
+    ],
+    "chapter_functions": [
+      "pca_fit",
+      "pca_compare",
+      "pca_table",
+      "pca_report",
+      "pca_export_table",
+      "pca_simulate",
+      "pca_example_agronomy",
+      "pca_capabilities",
+      "pca_plot_style",
+      "pca_explorer_analyze",
+      "pca_report_data",
+      "pca_report_render"
+    ],
+    "sha256": "6775a0d5985d2c59cc9e16c71d7b1b74bbe580ce310a4f427d36da3b856e6601"
+  }
+]

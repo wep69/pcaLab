@@ -1,0 +1,5 @@
+id,file,title,baseline_R09_words,narrative_words,added_words,ratio_to_main,word_gate,new_figures,new_cases,new_exercises,new_R_blocks
+36,v36-interactive-3d.Rmd,Interactive three-dimensional PCA and projections,1055,6394,5339,0.514732,PASS,5,3,5,11
+37,v37-editorial-export.Rmd,"Editorial styles, export and graphical audit",1800,6444,4644,0.518757,PASS,5,3,5,6
+38,v38-explorer-and-teaching.Rmd,Explorer and interactive agronomy laboratory,1087,6467,5380,0.520609,PASS,5,3,5,11
+39,v39-scientific-reports-benchmarks.Rmd,Reproducible reports and benchmark evidence,1450,6521,5071,0.524956,PASS,5,3,5,6

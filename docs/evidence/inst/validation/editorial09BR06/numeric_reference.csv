@@ -1,0 +1,16 @@
+chapter,metric,value,definition
+18,G07_parallel_permutation,2.0,consecutive leading roots above permutation 95th percentile
+18,G07_parallel_normal,2.0,consecutive leading roots above Gaussian reference
+18,G12_MP_edge,6.793522476900319,(1+sqrt(80/31))^2
+19,G07_Psi,5.447587188700809,full spectrum squared departure from 1
+19,G07_Phi,0.5218997599492076,RMS off-diagonal correlation
+19,G07_Psi_p,0.001,999 column permutations; corrected upper tail
+19,G02_unrestricted_q95,1.690672264025364,first root
+19,G02_restricted_q95,1.576675505050444,first root
+20,G07_top2_inertia,0.8736463974012352,selected fraction of total variance
+20,G07_max_omitted_offdiag,0.18297068213125517,maximum pairwise omitted correlation
+21,G07_selected_pairs_050,8.0,strict pair count
+21,G07_selected_pairs_070,5.0,strict pair count
+21,G07_selected_variables_070,5.0,strict union count
+22,G08_rank_spearman_weighted_vs_mean,0.8999999999999998,rank association
+22,G02_consensus_selected_both_060,3.0,number of variables selected in both levels

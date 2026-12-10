@@ -40,8 +40,13 @@ pca_stability(
 
 ## Value
 
-Stability summaries based on aligned loading similarity and principal
-angles.
+Stability summaries based on matched loading similarity and principal
+angles of leading spectral subspaces.
+
+## Note
+
+Individual experimental fits are rejected until design-aware inference
+or resampling is implemented.
 
 ## Examples
 
@@ -49,8 +54,10 @@ angles.
 fit <- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 3)
 st <- pca_stability(fit, nboot = 40, seed = 1)
 st$summary
-#>   k median_max_angle upper95_max_angle median_similarity
-#> 1 1         3.531237          7.893402         0.9981012
-#> 2 2         2.258416          4.378246         0.9978624
-#> 3 3         2.012355          3.718852         0.9978045
+
+# Assess only the leading one-dimensional subspace.
+pca_stability(fit, kmax = 1, nboot = 30, seed = 7)$summary
+# Covariance PCA instead of standardized PCA.
+f2 <- pca_fit(iris[, 1:4], scale = FALSE, ncomp = 2)
+pca_stability(f2, nboot = 30, refit = "classical", seed = 7)$summary
 ```

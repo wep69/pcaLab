@@ -1,0 +1,11 @@
+{
+  "functions": 117,
+  "original_calls": 357,
+  "updated_calls": 382,
+  "manual_only_calls": 8,
+  "topics_at_least_three": 117,
+  "modified_topics": 23,
+  "optional_topics": 35,
+  "workflow_only_or_config_topics": 9,
+  "runtime": "not_run"
+}

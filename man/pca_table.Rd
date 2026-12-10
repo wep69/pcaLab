@@ -46,4 +46,7 @@ Create publication-ready PCA tables
 fit <- pca_fit(iris[, 1:4], center = TRUE, scale = TRUE, ncomp = 3)
 pca_table(fit, type = "eigenvalues")
 pca_table(fit, type = "variables", component = 1)
+
+# Observation coordinates rather than variable contributions.
+head(pca_table(fit, type = "scores"))
 }
