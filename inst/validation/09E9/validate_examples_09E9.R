@@ -7,7 +7,7 @@ if (length(args) && identical(args[1], "--child")) {
   wd <- tempfile("pcaLab-example-"); dir.create(wd)
   setwd(wd)
   library(pcaLab)
-  stopifnot(as.character(utils::packageVersion("pcaLab")) == "0.9.5")
+  stopifnot(as.character(utils::packageVersion("pcaLab")) == "0.9.6")
   set.seed(20261203)
   full <- tempfile(fileext = ".R"); auto <- tempfile(fileext = ".R")
   obj <- tools::parse_Rd(rd)
@@ -39,7 +39,7 @@ if (length(args) < 2L) stop("Usage: Rscript validate_examples_09E9.R <pcaLab sou
 root <- normalizePath(args[1], mustWork = TRUE)
 dir.create(args[2], recursive = TRUE, showWarnings = FALSE)
 out <- normalizePath(args[2], mustWork = TRUE)
-stopifnot(as.character(utils::packageVersion("pcaLab")) == "0.9.5")
+stopifnot(as.character(utils::packageVersion("pcaLab")) == "0.9.6")
 seconds <- if (length(args) >= 3L) as.integer(args[3]) else 180L
 stopifnot(length(seconds) == 1L, !is.na(seconds), seconds >= 1L)
 scriptarg <- grep("^--file=", commandArgs(FALSE), value = TRUE)

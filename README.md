@@ -10,7 +10,7 @@ dynamic, multilevel, multiblock, randomized, and streaming PCA.
 [Articles](https://wep69.github.io/pcaLab/articles/) ·
 [Changelog](https://wep69.github.io/pcaLab/news/)
 
-* **Version:** 0.9.4 · **License:** GPL-3 · **Requires:** R ≥ 4.2 · pure R, no compilation
+[![GitHub release](https://img.shields.io/github/v/release/wep69/pcaLab?label=version)](https://github.com/wep69/pcaLab/releases) · **License:** GPL-3 · **Requires:** R ≥ 4.2 · pure R, no compilation
 * **Checks:** `R CMD check --as-cran` and win-builder (Windows, R 4.6.2):
   **0 ERROR, 0 WARNING**, with the 2 expected NOTEs (new submission; documented
   PSOCK worker assignments)
@@ -62,12 +62,12 @@ pak::pak("wep69/pcaLab")
 devtools::install_github("wep69/pcaLab")
 ```
 
-**From a release tarball** (pinned version, no git):
+**From a release tarball** (pinned version, no git): download
+`pcaLab_<version>.tar.gz` from the
+[Releases page](https://github.com/wep69/pcaLab/releases) and install it locally:
 
 ```r
-remotes::install_url(
-  "https://github.com/wep69/pcaLab/releases/download/v0.9.4/pcaLab_0.9.4.tar.gz"
-)
+remotes::install_local("path/to/pcaLab_<version>.tar.gz")
 ```
 
 **From a local clone**:
@@ -81,7 +81,7 @@ R CMD INSTALL pcaLab
 
 ```r
 remotes::install_local("path/to/pcaLab")          # directory
-remotes::install_local("path/to/pcaLab_0.9.4.tar.gz")  # tarball
+remotes::install_local("path/to/pcaLab_<version>.tar.gz")  # tarball
 ```
 
 **Including the vignettes** (adds build time, gives you the 40 chapters offline):

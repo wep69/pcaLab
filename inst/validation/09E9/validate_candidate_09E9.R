@@ -3,8 +3,8 @@ a <- commandArgs(TRUE); stopifnot(length(a)==2L)
 root <- normalizePath(a[1],mustWork=TRUE)
 stopifnot(!file.exists(a[2]), dir.create(a[2],recursive=TRUE))
 out <- normalizePath(a[2],mustWork=TRUE)
-stopifnot(read.dcf(file.path(root,"DESCRIPTION"))[1,"Version"]=="0.9.5")
-library(pcaLab); stopifnot(as.character(packageVersion("pcaLab"))=="0.9.5")
+stopifnot(read.dcf(file.path(root,"DESCRIPTION"))[1,"Version"]=="0.9.6")
+library(pcaLab); stopifnot(as.character(packageVersion("pcaLab"))=="0.9.6")
 writeLines(capture.output(sessionInfo()),file.path(out,"sessionInfo.txt"))
 ns <- readLines(file.path(root,"NAMESPACE"),warn=FALSE)
 exports <- sub("^export\\(([^)]+)\\)$","\\1",grep("^export\\(",ns,value=TRUE))
@@ -16,7 +16,7 @@ for (m in methods) {
   stopifnot(length(parts)==2L,is.function(getS3method(parts[1],parts[2],optional=TRUE,envir=asNamespace("pcaLab"))))
 }
 fit <- pca_fit(iris[,1:4],ncomp=2)
-stopifnot(identical(fit$version,"0.9.5"), identical(fit$schema_version,1L),pca_object_audit(fit)$status=="current_schema")
+stopifnot(identical(fit$version,"0.9.6"), identical(fit$schema_version,1L),pca_object_audit(fit)$status=="current_schema")
 for (v in paste0("0.8.0.",9019:9027)) {
   g <- fit; g$version <- v; stopifnot(pca_object_audit(g)$status=="current_schema",identical(g$scores,fit$scores))
 }

@@ -11,11 +11,11 @@ Source:
 [`inst/CITATION`](https://github.com/wep69/pcaLab/blob/HEAD/inst/CITATION)
 
 Pereira, W. E. (2026). pcaLab: Teaching, Inference, Robustness, and
-Advanced Principal Component Analysis. R package version 0.9.5.
+Advanced Principal Component Analysis. R package version 0.9.6.
 
 @Manual{,\
   title = {pcaLab: Teaching, Inference, Robustness, and Advanced Principal Component Analysis},\
   author = {Walter Esfrain Pereira},\
   year = {2026},\
-  note = {R package version 0.9.5},\
+  note = {R package version 0.9.6},\
 }

@@ -11,7 +11,7 @@ if (startsWith(paste0(out, "/"), paste0(src, "/"))) stop("Output must be outside
 if (!requireNamespace("pkgdown", quietly = TRUE)) stop("Install pkgdown and required dependencies first.")
 if (!requireNamespace("rmarkdown", quietly = TRUE) || !rmarkdown::pandoc_available()) stop("Pandoc is required.")
 d <- read.dcf(file.path(src, "DESCRIPTION"))
-if (d[1,"Package"] != "pcaLab" || d[1,"Version"] != "0.9.5") stop("Use the exact 09E.9 snapshot.")
+if (d[1,"Package"] != "pcaLab" || d[1,"Version"] != "0.9.6") stop("Use the exact 09E.9 snapshot.")
 run_examples <- length(args) == 3L
 scratch <- tempfile("pcaLab-pkgdown-"); dir.create(scratch)
 # Keep scratch on failure to permit investigation. No upload or deployment is performed.

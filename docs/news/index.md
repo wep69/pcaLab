@@ -1,6 +1,13 @@
 # Changelog
 
-## pcaLab 0.9.5
+## pcaLab 0.9.6
+
+- Documentation only; no code or statistical behaviour changed.
+
+- README: the version is no longer hard-coded (dynamic release badge)
+  and the installation examples use pcaLab\_.tar.gz, so the text cannot
+  go stale at the next release. The release-tarball route now points to
+  the Releases page instead of a fixed tag URL. \# pcaLab 0.9.5
 
 - Documentation and metadata only; no code or statistical behaviour
   changed.
