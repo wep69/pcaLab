@@ -33,9 +33,17 @@ Status: 2 NOTEs
 
 ### NOTE 1 — CRAN incoming feasibility
 
-New submission. No other issues are reported by this check: the three technical
-terms previously flagged (NIPALS, cellwise, multiblock) are listed in
-`inst/WORDLIST`, and the README license link is an absolute URL.
+New submission.
+
+The check also reports three possibly misspelled words in DESCRIPTION. All three
+are established technical terms and are listed in `inst/WORDLIST` (used by the
+`spelling` package): `NIPALS` (Nonlinear Iterative Partial Least Squares, the
+classical missing-data PCA algorithm), `cellwise` (cellwise/element-wise
+contamination, as opposed to rowwise outliers) and `multiblock` (multiblock PCA,
+the consensus of several data blocks). They are used deliberately and are
+standard in the chemometrics and multivariate-analysis literature the package
+documents. Note that the `--as-cran` aspell check does not read
+`inst/WORDLIST`, so the note persists by design.
 
 ## Notes for the reviewer
 
