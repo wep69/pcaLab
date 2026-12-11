@@ -1,6 +1,17 @@
 # Changelog
 
-## pcaLab 0.9.4
+## pcaLab 0.9.5
+
+- Documentation and metadata only; no code or statistical behaviour
+  changed.
+
+- README: the license link is now an absolute URL. The relative LICENSE
+  link was reported as an invalid file URI by the R-devel check, because
+  LICENSE is excluded from the source tarball.
+
+- inst/WORDLIST added with the three technical terms the CRAN spell
+  check flagged in DESCRIPTION: NIPALS, cellwise and multiblock. \#
+  pcaLab 0.9.4
 
 - Documentation only; no code or statistical behaviour changed.
 

@@ -254,4 +254,4 @@ Principal Component Analysis*. R package.
 
 ## License
 
-GPL-3. See [LICENSE](LICENSE).
+GPL-3. See the [license file](https://github.com/wep69/pcaLab/blob/main/LICENSE).

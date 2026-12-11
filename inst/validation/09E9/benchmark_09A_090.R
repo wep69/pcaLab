@@ -1,4 +1,4 @@
-# R10 adaptation of the historical 09A pilot. Run after installing pcaLab 0.9.4. Not executed in R.
+# R10 adaptation of the historical 09A pilot. Run after installing pcaLab 0.9.5. Not executed in R.
 # Rscript benchmark_09A.R reference results [M=0] [B=199] [workers=1,2,4,7] [timing_reps=3]
 a <- commandArgs(TRUE)
 ref <- if(length(a)>=1) a[1] else system.file('validation','benchmark09A','reference',package='pcaLab')
@@ -10,7 +10,7 @@ reps <- if(length(a)>=6) as.integer(a[6]) else 3L
 stopifnot(dir.exists(ref),M>=0,M<=120,B>=5,reps>=1,all(workers>=1),1L %in% workers,!anyDuplicated(workers))
 if(M>0L && B<100L) stop("Coverage pilot needs B >= 100.")
 workers <- c(1L,setdiff(workers,1L)); dir.create(out,recursive=TRUE,showWarnings=FALSE)
-library(pcaLab); stopifnot(as.character(packageVersion('pcaLab'))=='0.9.4')
+library(pcaLab); stopifnot(as.character(packageVersion('pcaLab'))=='0.9.5')
 writeLines(c(capture.output(sessionInfo()),capture.output(Sys.info()),capture.output(extSoftVersion()),capture.output(Sys.getenv(c('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS')))),file.path(out,'session.txt'))
 read <- function(n) read.csv(file.path(ref,n),check.names=FALSE)
 write <- function(x,n) write.csv(x,file.path(out,n),row.names=FALSE,na='NA')

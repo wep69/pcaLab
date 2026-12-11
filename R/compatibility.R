@@ -1,5 +1,5 @@
 # Explicit compatibility layer; never refit or silently change stored estimates.
-.pca_fit_version <- function() "0.9.4"
+.pca_fit_version <- function() "0.9.5"
 
 #' Inspect compatibility of a stored PCA fit
 #' @param fit A pca_fit object (including legacy S3 fits).

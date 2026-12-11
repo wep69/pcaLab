@@ -251,4 +251,5 @@ Advanced Principal Component Analysis*. R package.
 
 ## License
 
-GPL-3. See [LICENSE](https://wep69.github.io/pcaLab/LICENSE).
+GPL-3. See the [license
+file](https://github.com/wep69/pcaLab/blob/main/LICENSE).

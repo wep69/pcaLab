@@ -95,7 +95,7 @@ test_that("RDS round trip preserves current contracts and migration metadata", {
 
 test_that("candidate retains historical editorial creation versions", {
   f <- pca_fit(iris[, 1:4], ncomp = 2)
-  expect_identical(f$version, "0.9.4")
+  expect_identical(f$version, "0.9.5")
   for (v in paste0("0.8.0.", 9019:9027)) {
     g <- f; g$version <- v
     expect_identical(pca_object_audit(g)$status, "current_schema")

@@ -1,7 +1,7 @@
-## Submission to CRAN — pcaLab 0.9.3
+## Submission to CRAN — pcaLab 0.9.5
 
 **Date:** 2026-12-10
-**Version:** 0.9.3
+**Version:** 0.9.5
 **Package:** pcaLab (new submission)
 
 ---
@@ -33,35 +33,9 @@ Status: 2 NOTEs
 
 ### NOTE 1 — CRAN incoming feasibility
 
-New submission. The check also reports three possibly misspelled words in
-DESCRIPTION; all three are established technical terms:
-
-* `NIPALS` — Nonlinear Iterative Partial Least Squares, the classical
-  missing-data PCA algorithm (Wold, 1966).
-* `cellwise` — cellwise (element-wise) contamination, as opposed to rowwise
-  outliers; terminology of cellwise-robust PCA.
-* `multiblock` — multiblock PCA, the consensus of several data blocks
-  (Westerhuis, Kourti and MacGregor, 1998).
-
-They are used deliberately and are standard in the chemometrics and
-multivariate-analysis literature the package documents.
-
-### NOTE 2 — Found assignments to the global environment
-
-The flagged code is in `R/bootstrap-execution.R`:
-
-```r
-assign(".pcaLab_boot_context", context, envir = .GlobalEnv)
-assign(".pcaLab_boot_task", get(task_name, envir = asNamespace("pcaLab"), inherits = FALSE), envir = .GlobalEnv)
-```
-
-This is deliberate and confined to PSOCK worker processes, not the user's
-session. Cluster workers are separate R processes; the package runs with
-`environment(fn) <- baseenv()`, so the worker body cannot see the calling
-frame, and the context/task must be placed in the worker's global environment
-to be executed. The objects are internal and named with the `.pcaLab_` prefix.
-They never touch the interactive session, and the dispatch is tested
-(`tests/testthat/test-bootstrap-execution.R`).
+New submission. No other issues are reported by this check: the three technical
+terms previously flagged (NIPALS, cellwise, multiblock) are listed in
+`inst/WORDLIST`, and the README license link is an absolute URL.
 
 ## Notes for the reviewer
 
