@@ -1,7 +1,7 @@
-## Submission to CRAN — pcaLab 0.9.5
+## Submission to CRAN — pcaLab 0.9.6
 
 **Date:** 2026-12-10
-**Version:** 0.9.5
+**Version:** 0.9.6
 **Package:** pcaLab (new submission)
 
 ---
