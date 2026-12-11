@@ -23,7 +23,9 @@ functional, dynamic, multilevel, multiblock, randomized, streaming).
   native pkgdown site (244 pages), benchmark suite, and an expanded Monte
   Carlo calibration study (1000 replications per scenario) for inference and
   bootstrap coverage.
-* win-builder (R-devel and R-release) — results to be added.
+* win-builder, R-release (R 4.6.2, 2026-10-29) and R-devel (R 4.7.0
+  pre-release, r91053): **0 ERROR, 0 WARNING, 2 NOTEs** on both, with the same
+  two notes described below.
 
 ## R CMD check results
 
