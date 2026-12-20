@@ -1,0 +1,28 @@
+# Alt texts
+01 overview pca_fit pca_preprocess pca_ncomp pca_diagnose pca_boot
+pca_cluster pca_plot pca_report; generic install small print declared.
+02 pca_data pca_validate_data pca_design pca_validate_design
+pca_design_audit pca_preprocess pca_attach_design pca_doctor.
+03 pca_fit pca_ncomp pca_parallel pca_cv pca_broken_stick
+pca_reconstruct pca_capabilities.
+04 pca_boot pca_test pca_stability pca_associate pca_diagnose.
+05 pca_group pca_supplementary pca_project_replicates
+pca_project_centroids pca_compare_levels.
+06 pca_compare pca_object_audit pca_upgrade_fit.
+07 pca_cluster pca_cluster_hierarchical pca_cluster_partition
+pca_cluster_density pca_cluster_probabilistic pca_cluster_labels.
+08 pca_cluster_evaluate pca_cluster_compare pca_cluster_stability
+pca_cluster_boundary pca_cluster_report.
+09 pca_asca pca_asca_scores pca_multiblock pca_within_between.
+10 pca_experiment pca_experiment_scores pca_aggregate
+pca_adjusted_means.
+11 pca_teach_eigen pca_teach_svd pca_teach_variance
+pca_teach_rotation pca_teach_scaling.
+12 pca_teach_scores pca_teach_loadings pca_teach_biplot
+pca_teach_reconstruction pca_teach_ncomp pca_teach_app.
+13 pca_tour pca_tour_compare pca_incremental_init
+pca_incremental_update pca_incremental_finalize.
+14 pca_plot pca_export_plot pca_theme_publication.
+15 pca_table pca_export_table pca_report.
+16 pca_simulate pca_example_agronomy.
+Schematic numbers illustrative.
